@@ -59,6 +59,17 @@
       "sha256": "134b99195ee94a7a48e394fa74f7eb197e7f20c692757c243ac2f21deb08b6d4",
       "version": "0.2.0"
     },
+    "enterprise-architecture": {
+      "extends": [
+        "mif-base",
+        "shared-traits",
+        "engineering-base",
+        "regulatory-legal"
+      ],
+      "file": "enterprise-architecture.ontology.yaml",
+      "sha256": "6127eced12b7d67cd15de375b0cb9d42af20f8bacb51ffb7e85b0d6330d216a4",
+      "version": "0.1.0"
+    },
     "fitness": {
       "extends": [
         "clinical-health-base"

@@ -52,6 +52,7 @@ column is the YAML `ontology.version` field.
 | `mif-generic` | 1.0.0 | `ontologies/mif-generic.ontology.yaml` | Generic built-in entity types, always enabled for all topics. |
 | `biology-research-lab` | 0.1.0 | `ontologies/biology-research-lab.ontology.yaml` | Biology research lab entities with full lifecycle traits. |
 | `data-engineering` | 0.2.0 | `ontologies/data-engineering.ontology.yaml` | Data engineering domain entities. |
+| `enterprise-architecture` | 0.1.0 | `ontologies/enterprise-architecture.ontology.yaml` | Business capabilities, value streams, and the constraints that bind designs, in EARS form with hardness, authority, and capability scope. |
 | `market-research` | 0.1.0 | `ontologies/market-research.ontology.yaml` | Segments, competitors, sizing, forces, and market intelligence. |
 | `mif-docs` | 1.0.0 | `ontologies/mif-docs.ontology.yaml` | Document genres of the mif-docs suite and the relationships connecting them. |
 | `observability` | 0.1.0 | `ontologies/observability.ontology.yaml` | Services, telemetry signals, ownership registries, and roadmap signals. |
@@ -234,6 +235,7 @@ The `extends` declared by each domain ontology:
 | --- | --- |
 | `biology-research-lab` | `mif-base`, `shared-traits` |
 | `data-engineering` | `engineering-base` |
+| `enterprise-architecture` | `mif-base`, `shared-traits`, `engineering-base`, `regulatory-legal` |
 | `market-research` | `mif-base`, `shared-traits` |
 | `mif-docs` | `mif-base` |
 | `observability` | `engineering-base`, `mif-generic` |

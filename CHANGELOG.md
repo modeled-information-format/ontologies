@@ -37,6 +37,24 @@ this file tracks the corpus as a whole.
 
 ## [Unreleased]
 
+### Added
+
+- `enterprise-architecture` (0.1.0, `extends: [mif-base, shared-traits,
+  engineering-base, regulatory-legal]`): five entity types for the business
+  architecture and constraint domain — `business-capability` (level, parent, tier,
+  strategic classification, status), `value-stream`, `value-stage`, `standard`
+  (an external standard or specification that a constraint rests on), and
+  `constraint` (EARS statements with their patterns, constraint type, hardness,
+  status, capability scope, authority, exception path, and verification points).
+  Relationships `constrains` / `constrained-by`, `part-of` / `has-part`,
+  `supports`, `realized-by` (to `engineering-base` components), `imposed-by` (to
+  `regulatory-legal` acts, obligations, contracts, and authorities, to standards, and
+  to `engineering-base` policies), and
+  `implemented-by` (to policies, controls, and architectural decisions). A
+  constraint links to an obligation rather than subtyping it, since architectural,
+  temporal, and interoperability constraints have no legal bearer. Generated the
+  matching `.ontology.jsonld` projection and `ontologies/index.json` entry.
+
 ## [0.4.0] - 2026-07-06
 
 ### Added

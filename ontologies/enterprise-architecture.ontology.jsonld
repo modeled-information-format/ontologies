@@ -1,0 +1,675 @@
+{
+  "@context": {
+    "@version": 1.1,
+    "@vocab": "https://mif-spec.dev/ns/ontology#",
+    "mif": "https://mif-spec.dev/ns/",
+    "schema": "https://schema.org/",
+    "skos": "http://www.w3.org/2004/02/skos/core#",
+    "owl": "http://www.w3.org/2002/07/owl#",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "ontology": {
+      "@id": "mif:Ontology",
+      "@type": "@id"
+    },
+    "id": {
+      "@id": "@id"
+    },
+    "version": {
+      "@id": "schema:version",
+      "@type": "xsd:string"
+    },
+    "description": {
+      "@id": "schema:description",
+      "@type": "xsd:string"
+    },
+    "schema_url": {
+      "@id": "rdfs:isDefinedBy",
+      "@type": "@id"
+    },
+    "namespaces": {
+      "@id": "mif:hasNamespace",
+      "@container": "@id"
+    },
+    "type_hint": {
+      "@id": "mif:typeHint",
+      "@type": "xsd:string"
+    },
+    "replaces": {
+      "@id": "mif:replaces",
+      "@type": "@id"
+    },
+    "children": {
+      "@id": "mif:hasChildNamespace",
+      "@container": "@id"
+    },
+    "entity_types": {
+      "@id": "mif:definesEntityType",
+      "@container": "@list"
+    },
+    "name": {
+      "@id": "schema:name",
+      "@type": "xsd:string"
+    },
+    "base": {
+      "@id": "mif:baseType",
+      "@type": "@vocab"
+    },
+    "semantic": "mif:SemanticMemory",
+    "episodic": "mif:EpisodicMemory",
+    "procedural": "mif:ProceduralMemory",
+    "traits": {
+      "@id": "mif:definesTrait",
+      "@container": "@id"
+    },
+    "subtype_of": {
+      "@id": "mif:subtypeOf",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "aliases": {
+      "@id": "skos:altLabel",
+      "@container": "@set"
+    },
+    "exemplars": {
+      "@id": "skos:example",
+      "@container": "@set"
+    },
+    "negative_examples": {
+      "@id": "https://mif-spec.dev/ns/ontology#negativeExample",
+      "@container": "@set"
+    },
+    "fields": {
+      "@id": "mif:hasField",
+      "@container": "@id"
+    },
+    "requires": {
+      "@id": "mif:requiresField",
+      "@container": "@list"
+    },
+    "relationships": {
+      "@id": "mif:definesRelationship",
+      "@container": "@id"
+    },
+    "from": {
+      "@id": "rdfs:domain",
+      "@container": "@set"
+    },
+    "to": {
+      "@id": "rdfs:range",
+      "@container": "@set"
+    },
+    "symmetric": {
+      "@id": "owl:SymmetricProperty",
+      "@type": "xsd:boolean"
+    },
+    "discovery": {
+      "@id": "mif:discoveryConfig"
+    },
+    "enabled": {
+      "@id": "mif:discoveryEnabled",
+      "@type": "xsd:boolean"
+    },
+    "patterns": {
+      "@id": "mif:hasDiscoveryPattern",
+      "@container": "@list"
+    },
+    "confidence_threshold": {
+      "@id": "mif:confidenceThreshold",
+      "@type": "xsd:decimal"
+    },
+    "content_pattern": {
+      "@id": "mif:contentPattern",
+      "@type": "xsd:string"
+    },
+    "file_pattern": {
+      "@id": "mif:filePattern",
+      "@type": "xsd:string"
+    },
+    "suggest_entity": {
+      "@id": "mif:suggestsEntityType",
+      "@type": "@id"
+    },
+    "suggest_namespace": {
+      "@id": "mif:suggestsNamespace",
+      "@type": "xsd:string"
+    }
+  },
+  "@id": "mif:ontology/enterprise-architecture",
+  "@type": "mif:Ontology",
+  "identifier": "enterprise-architecture",
+  "version": "0.1.0",
+  "description": "Enterprise architecture domain ontology: business capabilities, value streams, and the constraints that bind designs, stated in EARS form with hardness, authority, and capability scope",
+  "schema_url": "https://mif-spec.dev/schema/ontology/ontology.schema.json",
+  "namespaces": {
+    "semantic": {
+      "@id": "mif:namespace/semantic",
+      "@type": "mif:Namespace",
+      "name": "semantic",
+      "children": {
+        "business-architecture": {
+          "@id": "mif:namespace/semantic/business-architecture",
+          "@type": "mif:Namespace",
+          "name": "business-architecture",
+          "description": "The business capability model and the value streams it serves",
+          "type_hint": "semantic",
+          "children": {
+            "capabilities": {
+              "@id": "mif:namespace/semantic/business-architecture/capabilities",
+              "@type": "mif:Namespace",
+              "name": "capabilities",
+              "description": "Business capabilities, by level",
+              "type_hint": "semantic"
+            },
+            "value-streams": {
+              "@id": "mif:namespace/semantic/business-architecture/value-streams",
+              "@type": "mif:Namespace",
+              "name": "value-streams",
+              "description": "End-to-end value streams and their stages",
+              "type_hint": "semantic"
+            }
+          }
+        },
+        "constraints": {
+          "@id": "mif:namespace/semantic/constraints",
+          "@type": "mif:Namespace",
+          "name": "constraints",
+          "description": "Constraints on designs, in EARS form, by constraint type",
+          "type_hint": "semantic"
+        }
+      }
+    }
+  },
+  "entity_types": [
+    {
+      "@id": "mif:entityType/business-capability",
+      "@type": "mif:EntityType",
+      "name": "business-capability",
+      "base": "semantic",
+      "description": "What the business does, independent of how, who, or with which system; owned by business architecture and decomposed by level",
+      "traits": [
+        "mif:trait/lifecycle",
+        "mif:trait/owned",
+        "mif:trait/reviewed"
+      ],
+      "schema": {
+        "required": [
+          "name",
+          "level"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Capability name: a noun phrase for what is done"
+          },
+          "level": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 6,
+            "description": "Decomposition level: 1 for a major capability area, 2 for the working level, 3 and below only where needed"
+          },
+          "parent_id": {
+            "type": "string",
+            "description": "Identifier of the parent capability, for level 2 and below"
+          },
+          "definition": {
+            "type": "string",
+            "description": "One-sentence definition of what the capability does"
+          },
+          "outcome": {
+            "type": "string",
+            "description": "The business outcome the capability produces"
+          },
+          "tier": {
+            "type": "string",
+            "enum": [
+              "strategic",
+              "core",
+              "enabling"
+            ],
+            "description": "Grouping band for the one-page map; presentation only"
+          },
+          "strategic_classification": {
+            "type": "string",
+            "enum": [
+              "differentiating",
+              "essential",
+              "commodity"
+            ],
+            "description": "How the capability competes: differentiating, essential to operate, or a commodity"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "proposed",
+              "active",
+              "retiring"
+            ],
+            "description": "Capability status in the model"
+          },
+          "maturity_current": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5,
+            "description": "Current maturity on a five-point scale"
+          },
+          "maturity_target": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5,
+            "description": "Target maturity on the same scale"
+          },
+          "health": {
+            "type": "object",
+            "description": "Health rating by dimension, for heat map overlays",
+            "properties": {
+              "people": {
+                "type": "string",
+                "enum": [
+                  "green",
+                  "amber",
+                  "red"
+                ]
+              },
+              "process": {
+                "type": "string",
+                "enum": [
+                  "green",
+                  "amber",
+                  "red"
+                ]
+              },
+              "information": {
+                "type": "string",
+                "enum": [
+                  "green",
+                  "amber",
+                  "red"
+                ]
+              },
+              "technology": {
+                "type": "string",
+                "enum": [
+                  "green",
+                  "amber",
+                  "red"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "@id": "mif:entityType/value-stream",
+      "@type": "mif:EntityType",
+      "name": "value-stream",
+      "base": "semantic",
+      "description": "An end-to-end flow that delivers value to a stakeholder, walked stage by stage across capabilities",
+      "traits": [
+        "mif:trait/owned"
+      ],
+      "schema": {
+        "required": [
+          "name"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Value stream name, written as trigger to outcome"
+          },
+          "stakeholder": {
+            "type": "string",
+            "description": "The stakeholder who receives the value"
+          },
+          "trigger": {
+            "type": "string",
+            "description": "The event that starts the stream"
+          },
+          "outcome": {
+            "type": "string",
+            "description": "The value delivered when the stream completes"
+          }
+        }
+      }
+    },
+    {
+      "@id": "mif:entityType/value-stage",
+      "@type": "mif:EntityType",
+      "name": "value-stage",
+      "base": "semantic",
+      "description": "One stage of a value stream, enabled by one or more capabilities",
+      "schema": {
+        "required": [
+          "name",
+          "value_stream_id"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Stage name"
+          },
+          "value_stream_id": {
+            "type": "string",
+            "description": "Identifier of the value stream the stage belongs to"
+          },
+          "sequence": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Position of the stage in its stream"
+          },
+          "entrance_criteria": {
+            "type": "string"
+          },
+          "exit_criteria": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "@id": "mif:entityType/constraint",
+      "@type": "mif:EntityType",
+      "name": "constraint",
+      "base": "semantic",
+      "description": "A condition every design for the capabilities in scope must satisfy, stated in EARS form, with type, hardness, authority, and scope",
+      "traits": [
+        "mif:trait/lifecycle",
+        "mif:trait/owned",
+        "mif:trait/reviewed"
+      ],
+      "schema": {
+        "required": [
+          "name",
+          "statements",
+          "constraint_type",
+          "hardness"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Short constraint name"
+          },
+          "statements": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            },
+            "description": "The constraint as EARS sentences using shall, usually one; a constraint with a trigger and a response to its end may need two"
+          },
+          "ears_patterns": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "enum": [
+                "ubiquitous",
+                "event-driven",
+                "state-driven",
+                "unwanted-behavior",
+                "optional-feature",
+                "complex"
+              ]
+            },
+            "description": "EARS patterns the statement uses"
+          },
+          "constraint_type": {
+            "type": "string",
+            "enum": [
+              "regulatory",
+              "contractual",
+              "financial",
+              "temporal",
+              "organizational",
+              "technical-platform",
+              "architectural",
+              "data",
+              "security",
+              "accessibility",
+              "interoperability"
+            ],
+            "description": "What kind of authority the constraint rests on"
+          },
+          "hardness": {
+            "type": "string",
+            "enum": [
+              "hard",
+              "firm",
+              "soft"
+            ],
+            "description": "Hard: no exception, the design changes. Firm: departure only through a dated, approved exception. Soft: a preference; departure needs a rationale"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "proposed",
+              "active",
+              "superseded",
+              "retired"
+            ],
+            "description": "Register status"
+          },
+          "scope": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string"
+            },
+            "description": "Identifiers of the capabilities the constraint binds"
+          },
+          "authority": {
+            "type": "string",
+            "description": "The law, contract, policy, decision, or calendar the constraint rests on"
+          },
+          "exception_path": {
+            "type": "string",
+            "description": "How a departure is requested and approved, consistent with the hardness"
+          },
+          "verification": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string"
+            },
+            "description": "Lifecycle points where conformance is checked, such as design review, procurement, build and release, operations"
+          }
+        }
+      }
+    },
+    {
+      "@id": "mif:entityType/standard",
+      "@type": "mif:EntityType",
+      "name": "standard",
+      "base": "semantic",
+      "description": "An external standard or specification issued by a standards or industry body, such as an accessibility guideline, a payment security standard, an interoperability specification, or an accounting standard",
+      "traits": [
+        "mif:trait/versioned"
+      ],
+      "schema": {
+        "required": [
+          "name"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Standard name"
+          },
+          "issuing_body": {
+            "type": "string",
+            "description": "The body that issues and maintains the standard"
+          },
+          "version": {
+            "type": "string",
+            "description": "The version or edition that binds"
+          },
+          "reference": {
+            "type": "string",
+            "description": "Where in the standard the binding text is"
+          }
+        }
+      }
+    }
+  ],
+  "relationships": {
+    "constrains": {
+      "@id": "mif:relationship/constrains",
+      "@type": "mif:Relationship",
+      "name": "constrains",
+      "description": "A constraint binds a capability, value stream, stage, or component; every design for the target must satisfy it",
+      "from": [
+        "mif:entityType/constraint"
+      ],
+      "to": [
+        "mif:entityType/business-capability",
+        "mif:entityType/value-stream",
+        "mif:entityType/value-stage",
+        "mif:entityType/component"
+      ],
+      "symmetric": false
+    },
+    "constrained-by": {
+      "@id": "mif:relationship/constrained-by",
+      "@type": "mif:Relationship",
+      "name": "constrained-by",
+      "description": "Inverse of constrains: the target is bound by the constraint",
+      "from": [
+        "mif:entityType/business-capability",
+        "mif:entityType/value-stream",
+        "mif:entityType/value-stage",
+        "mif:entityType/component"
+      ],
+      "to": [
+        "mif:entityType/constraint"
+      ],
+      "symmetric": false
+    },
+    "part-of": {
+      "@id": "mif:relationship/part-of",
+      "@type": "mif:Relationship",
+      "name": "part-of",
+      "description": "A capability is part of its parent capability; a stage is part of its value stream",
+      "from": [
+        "mif:entityType/business-capability",
+        "mif:entityType/value-stage"
+      ],
+      "to": [
+        "mif:entityType/business-capability",
+        "mif:entityType/value-stream"
+      ],
+      "symmetric": false
+    },
+    "has-part": {
+      "@id": "mif:relationship/has-part",
+      "@type": "mif:Relationship",
+      "name": "has-part",
+      "description": "Inverse of part-of: a capability's children, or a value stream's stages",
+      "from": [
+        "mif:entityType/business-capability",
+        "mif:entityType/value-stream"
+      ],
+      "to": [
+        "mif:entityType/business-capability",
+        "mif:entityType/value-stage"
+      ],
+      "symmetric": false
+    },
+    "supports": {
+      "@id": "mif:relationship/supports",
+      "@type": "mif:Relationship",
+      "name": "supports",
+      "description": "A capability enables a value stream or one of its stages",
+      "from": [
+        "mif:entityType/business-capability"
+      ],
+      "to": [
+        "mif:entityType/value-stream",
+        "mif:entityType/value-stage"
+      ],
+      "symmetric": false
+    },
+    "realized-by": {
+      "@id": "mif:relationship/realized-by",
+      "@type": "mif:Relationship",
+      "name": "realized-by",
+      "description": "A capability is realized by a component or technology; the mapping layer between business and application architecture",
+      "from": [
+        "mif:entityType/business-capability"
+      ],
+      "to": [
+        "mif:entityType/component"
+      ],
+      "symmetric": false
+    },
+    "imposed-by": {
+      "@id": "mif:relationship/imposed-by",
+      "@type": "mif:Relationship",
+      "name": "imposed-by",
+      "description": "A constraint comes from a legal act, regulation, obligation, contract, authority, standard, policy, or architectural decision",
+      "from": [
+        "mif:entityType/constraint"
+      ],
+      "to": [
+        "mif:entityType/legal-act",
+        "mif:entityType/compliance-regulation",
+        "mif:entityType/obligation",
+        "mif:entityType/contract",
+        "mif:entityType/authority",
+        "mif:entityType/standard",
+        "mif:entityType/policy",
+        "mif:entityType/architectural-decision"
+      ],
+      "symmetric": false
+    },
+    "implemented-by": {
+      "@id": "mif:relationship/implemented-by",
+      "@type": "mif:Relationship",
+      "name": "implemented-by",
+      "description": "A constraint is made operable by a policy, control, or architectural decision",
+      "from": [
+        "mif:entityType/constraint"
+      ],
+      "to": [
+        "mif:entityType/policy",
+        "mif:entityType/control",
+        "mif:entityType/architectural-decision"
+      ],
+      "symmetric": false
+    }
+  },
+  "discovery": {
+    "enabled": true,
+    "confidence_threshold": 0.8,
+    "patterns": [
+      {
+        "@id": "mif:pattern/0",
+        "@type": "mif:DiscoveryPattern",
+        "content_pattern": "\\b(business capability|capability model|capability map|level [12] capability)\\b",
+        "suggest_entity": "mif:entityType/business-capability",
+        "suggest_namespace": "_semantic/business-architecture/capabilities"
+      },
+      {
+        "@id": "mif:pattern/1",
+        "@type": "mif:DiscoveryPattern",
+        "content_pattern": "\\b(value stream|value stage|order to cash|procure to pay|lead to order)\\b",
+        "suggest_entity": "mif:entityType/value-stream",
+        "suggest_namespace": "_semantic/business-architecture/value-streams"
+      },
+      {
+        "@id": "mif:pattern/2",
+        "@type": "mif:DiscoveryPattern",
+        "content_pattern": "\\b(When|While|If|Where)\\b[^.]{0,200}\\bshall\\b",
+        "suggest_entity": "mif:entityType/constraint",
+        "suggest_namespace": "_semantic/constraints"
+      },
+      {
+        "@id": "mif:pattern/3",
+        "@type": "mif:DiscoveryPattern",
+        "content_pattern": "\\b(hard constraint|firm constraint|soft constraint|constraint register|binding constraint)\\b",
+        "suggest_entity": "mif:entityType/constraint",
+        "suggest_namespace": "_semantic/constraints"
+      }
+    ]
+  }
+}
