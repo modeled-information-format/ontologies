@@ -138,7 +138,7 @@
   "@id": "mif:ontology/enterprise-architecture",
   "@type": "mif:Ontology",
   "identifier": "enterprise-architecture",
-  "version": "0.3.2",
+  "version": "0.3.3",
   "description": "Enterprise architecture domain ontology: business capabilities, value streams, and the constraints that bind designs, stated in EARS form with hardness, authority, modality, validity, and scope; with the stakeholders, goals, courses of action, resources, roles, organization units, processes, and information a capability model is read against",
   "schema_url": "https://mif-spec.dev/schema/ontology/ontology.schema.json",
   "namespaces": {
