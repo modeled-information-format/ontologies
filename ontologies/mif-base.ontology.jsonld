@@ -315,15 +315,6 @@
       "from": [],
       "to": [],
       "symmetric": false
-    },
-    "depends-on": {
-      "@id": "mif:relationship/depends-on",
-      "@type": "mif:Relationship",
-      "name": "depends-on",
-      "description": "Record depends on another",
-      "from": [],
-      "to": [],
-      "symmetric": false
     }
   },
   "discovery": {

@@ -636,6 +636,20 @@
     }
   },
   "relationships": {
+    "depends-on-component": {
+      "@id": "mif:relationship/depends-on-component",
+      "@type": "mif:Relationship",
+      "name": "depends-on-component",
+      "description": "Component dependency relationship",
+      "from": [
+        "mif:entityType/component"
+      ],
+      "to": [
+        "mif:entityType/component",
+        "mif:entityType/technology"
+      ],
+      "symmetric": false
+    },
     "implements": {
       "@id": "mif:relationship/implements",
       "@type": "mif:Relationship",

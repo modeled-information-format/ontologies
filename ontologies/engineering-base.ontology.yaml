@@ -360,6 +360,14 @@ traits:
 # Relationships among the shared supertypes. Domain packs may add their own edges
 # referencing these types (gate_m20 resolves endpoints across the whole registry).
 relationships:
+  depends-on-component:
+    description: "Component dependency relationship"
+    from:
+      - component
+    to:
+      - component
+      - technology
+    symmetric: false
   implements:
     description: "Component implements a pattern or decision"
     from:

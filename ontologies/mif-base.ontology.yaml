@@ -110,9 +110,9 @@ traits:
         description: "Who captured this record"
 
 # Base relationships
-# Standard relationships that apply across all knowledge types. Each name is the
-# kebab-case token a document writes in `relationships[].type` (SPECIFICATION.md
-# §8.1.1). An empty `from`/`to` admits any entity type. An ontology that extends
+# Standard relationships that apply across all knowledge types, drawn from the
+# MIF core relationship types (SPECIFICATION.md §8.2). Each name is the
+# kebab-case token a document writes in `relationships[].type` (§8.1.1). An empty `from`/`to` admits any entity type. An ontology that extends
 # this one does not redeclare these names; it narrows an endpoint by declaring a
 # subtype (`subtype_of`) or names a distinct relationship.
 relationships:
@@ -130,12 +130,6 @@ relationships:
 
   derived-from:
     description: "Record was derived from another"
-    from: []
-    to: []
-    symmetric: false
-
-  depends-on:
-    description: "Record depends on another"
     from: []
     to: []
     symmetric: false

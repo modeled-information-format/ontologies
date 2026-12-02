@@ -74,6 +74,11 @@ relationships:
     from: [product-requirements, decision-record, requirements-set, feature-specification]
     to: [feature-specification, design-spec, task-plan, architecture-document]
     symmetric: false
+  depends-on:
+    description: "An artifact depends on another"
+    from: [feature-specification, architecture-document]
+    to: [architecture-document, architecture-view]
+    symmetric: false
 
 # Discovery — how an agent traverses the graph to find related knowledge.
 discovery:

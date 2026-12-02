@@ -406,6 +406,21 @@
         "mif:entityType/architecture-document"
       ],
       "symmetric": false
+    },
+    "depends-on": {
+      "@id": "mif:relationship/depends-on",
+      "@type": "mif:Relationship",
+      "name": "depends-on",
+      "description": "An artifact depends on another",
+      "from": [
+        "mif:entityType/feature-specification",
+        "mif:entityType/architecture-document"
+      ],
+      "to": [
+        "mif:entityType/architecture-document",
+        "mif:entityType/architecture-view"
+      ],
+      "symmetric": false
     }
   },
   "discovery": {

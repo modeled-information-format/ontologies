@@ -65,13 +65,15 @@ this file tracks the corpus as a whole.
 - `mif-base` 1.0.0 → 1.1.0: `relates_to` is now `relates-to` and `derived_from` is
   now `derived-from`, the kebab-case tokens a document writes in
   `relationships[].type` (SPECIFICATION.md §8.1.1). The schema pattern for that
-  field rejects underscores, so no valid document used the old spellings. Adds an
-  unconstrained `depends-on`, which replaces the two declarations below.
-- `engineering-base` 0.2.0 → 0.3.0: removes `derived_from` (artifact to artifact)
-  and `depends_on` (component to component or technology); both now resolve to the
-  `mif-base` declarations.
-- `mif-docs` 1.0.0 → 1.1.0: removes `relates-to`, `supersedes`, `derived-from`, and
-  `depends-on`, which redeclared `mif-base` names with narrower endpoints. The
+  field rejects underscores, so no valid document used the old spellings. These
+  are the core types `RelatesTo` and `DerivedFrom` (SPECIFICATION.md §8.2).
+- `engineering-base` 0.2.0 → 0.3.0: removes `derived_from` (artifact to artifact),
+  which now resolves to `mif-base` `derived-from`. `depends_on` is now
+  `depends-on-component`, with the same description, `from`, and `to`, so it no
+  longer collides with `mif-docs` `depends-on` in an ontology that extends both.
+- `mif-docs` 1.0.0 → 1.1.0: removes `relates-to`, `supersedes`, and `derived-from`,
+  which redeclared `mif-base` names with narrower endpoints. `depends-on` is
+  unchanged. The
   discovery traversals that follow `supersedes` and `derived-from` resolve to
   `mif-base`.
 - `software-engineering` 0.7.0 → 0.8.0: removes `supersedes`, which redeclared the
