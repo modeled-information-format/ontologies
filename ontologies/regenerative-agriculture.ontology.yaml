@@ -5,11 +5,6 @@
 # full ecosystem coverage: farm operations, supply chain, carbon markets,
 # and certification bodies.
 #
-# Compatible with: mif-base v1.0.0, shared-traits v1.0.0
-#
-# Version: 0.3.0
-# Last Updated: 2026-07-04
-#
 # Sources:
 # - Rodale Institute Regenerative Organic Certified (ROC) Standards
 #   https://rodaleinstitute.org/regenerative-organic-certification/
@@ -26,7 +21,7 @@
 
 ontology:
   id: regenerative-agriculture
-  version: "0.3.0"
+  version: "0.3.1"
   description: "Regenerative agriculture ontology with ecosystem coverage"
   schema_url: >-
     https://mif-spec.dev/schema/ontology/ontology.schema.json

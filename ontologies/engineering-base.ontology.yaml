@@ -16,9 +16,6 @@
 # Upstream: this layer is structured to MIF conformance so it can be submitted to MIF
 # on its own track as a domain extension — WITHOUT dragging engineering vocabulary
 # into the universal generic core.
-#
-# Version: 0.1.0
-# Last Updated: 2026-06-24
 
 ontology:
   id: engineering-base

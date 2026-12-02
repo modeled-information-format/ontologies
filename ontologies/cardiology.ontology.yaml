@@ -13,13 +13,10 @@
 # (pack=cardiology, 19 rows) and finding-cardiology-coverage-audit-v2.json
 # (survived: 23/23 ICD-11 Chapter-11 items + 4/4 code-elsewhere cross-refs +
 # 49/49 SNOMED CT children of 49601007 + 6/6 LOINC cardiology panel members).
-#
-# Version: 0.1.0
-# Last Updated: 2026-07-04
 
 ontology:
   id: cardiology
-  version: "0.1.0"
+  version: "0.1.1"
   description: "Cardiology domain ontology: circulatory disease classification, structured cardiac studies, and functional-status assessment"
   extends:
     - clinical-health-base

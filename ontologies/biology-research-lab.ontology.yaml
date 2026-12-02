@@ -5,11 +5,6 @@
 # full research lifecycle: PI leadership, grants, experiments, samples,
 # publications, and compliance (IRB/IACUC/IBC).
 #
-# Compatible with: mif-base v1.0.0, shared-traits v1.0.0
-#
-# Version: 0.1.0
-# Last Updated: 2026-01-26
-#
 # Sources:
 # - NIH Grants & Funding Policies
 #   https://grants.nih.gov/
@@ -26,7 +21,7 @@
 
 ontology:
   id: biology-research-lab
-  version: "0.1.0"
+  version: "0.1.1"
   description: "Biology research lab ontology with full lifecycle"
   schema_url: >-
     https://mif-spec.dev/schema/ontology/ontology.schema.json

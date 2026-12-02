@@ -67,6 +67,18 @@
       "@type": "@id",
       "@container": "@set"
     },
+    "aliases": {
+      "@id": "skos:altLabel",
+      "@container": "@set"
+    },
+    "exemplars": {
+      "@id": "skos:example",
+      "@container": "@set"
+    },
+    "negative_examples": {
+      "@id": "https://mif-spec.dev/ns/ontology#negativeExample",
+      "@container": "@set"
+    },
     "fields": {
       "@id": "mif:hasField",
       "@container": "@id"
@@ -126,7 +138,7 @@
   "@id": "mif:ontology/platform-engineering",
   "@type": "mif:Ontology",
   "identifier": "platform-engineering",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Platform engineering domain ontology \u2014 internal developer portals, plugins, software templates, golden paths, and typed integrations",
   "namespaces": {
     "_semantic": {

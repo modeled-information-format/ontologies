@@ -39,13 +39,10 @@
 # source_class grounding is historically accurate and citable, but a future
 # depth pass should evaluate adding PhySH codes as a parallel source_class
 # cross-reference.
-#
-# Version: 0.1.0
-# Last Updated: 2026-07-04
 
 ontology:
   id: plasma-physics
-  version: "0.1.0"
+  version: "0.1.1"
   description: "Plasma physics domain ontology: plasma phenomena, confinement devices, diagnostic techniques, and fundamental plasma quantities"
   extends:
     - physical-science-base

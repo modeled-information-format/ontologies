@@ -17,13 +17,10 @@
 # mHealth is in legacy maintenance (last release 2017), explicitly superseded
 # by IEEE 1752.1 per its own README -- the 4 OMH reuse types below inherit
 # this dependency risk.
-#
-# Version: 0.1.0
-# Last Updated: 2026-07-04
 
 ontology:
   id: fitness
-  version: "0.1.0"
+  version: "0.1.1"
   description: "Fitness domain ontology: exercise physiology, physical-activity taxonomy, and wearable-device fitness data"
   extends:
     - clinical-health-base

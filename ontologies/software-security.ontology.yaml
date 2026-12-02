@@ -9,10 +9,6 @@
 # with domain-specific entity types grounded in actively-maintained, standards-
 # body and community security vocabularies.
 #
-# Compatible with: mif-base v1.0.0, shared-traits v1.0.0
-#
-# Version: 0.1.0
-#
 # Provenance: authored from the `domain-ontology-pack-expansion` research session
 # (entity-inventory.json, 16 security `mint` rows; relationship-inventory.json, 12
 # security edges; ontology-build-spec.md §2.1, §3.1, §9.1). This pack mints only
@@ -38,7 +34,7 @@
 
 ontology:
   id: software-security
-  version: "0.4.0"
+  version: "0.4.1"
   description: "Software-security domain ontology — the software-facing slice of security: threats, vulnerabilities, controls, actors, indicators, supply-chain, incidents, frameworks"
   extends:
     - engineering-base

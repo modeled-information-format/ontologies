@@ -67,6 +67,18 @@
       "@type": "@id",
       "@container": "@set"
     },
+    "aliases": {
+      "@id": "skos:altLabel",
+      "@container": "@set"
+    },
+    "exemplars": {
+      "@id": "skos:example",
+      "@container": "@set"
+    },
+    "negative_examples": {
+      "@id": "https://mif-spec.dev/ns/ontology#negativeExample",
+      "@container": "@set"
+    },
     "fields": {
       "@id": "mif:hasField",
       "@container": "@id"
@@ -126,7 +138,7 @@
   "@id": "mif:ontology/cardiology",
   "@type": "mif:Ontology",
   "identifier": "cardiology",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Cardiology domain ontology: circulatory disease classification, structured cardiac studies, and functional-status assessment",
   "namespaces": {
     "semantic": {

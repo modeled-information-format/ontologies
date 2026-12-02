@@ -67,6 +67,18 @@
       "@type": "@id",
       "@container": "@set"
     },
+    "aliases": {
+      "@id": "skos:altLabel",
+      "@container": "@set"
+    },
+    "exemplars": {
+      "@id": "skos:example",
+      "@container": "@set"
+    },
+    "negative_examples": {
+      "@id": "https://mif-spec.dev/ns/ontology#negativeExample",
+      "@container": "@set"
+    },
     "fields": {
       "@id": "mif:hasField",
       "@container": "@id"
@@ -126,7 +138,7 @@
   "@id": "mif:ontology/agriculture",
   "@type": "mif:Ontology",
   "identifier": "agriculture",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Shared farm supertypes \u2014 the MIF-compliant intermediate layer the agriculture domains extend",
   "namespaces": {
     "semantic": {

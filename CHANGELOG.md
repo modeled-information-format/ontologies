@@ -99,6 +99,22 @@ this file tracks the corpus as a whole.
   the EA Practice Starter Kit vendored, named `realized-by-component` as
   `realized-by`; the rename keeps it from colliding with `mif-docs` `realized-by`
   in an ontology that extends both.
+- Removes the `# Compatible with:` header comment from `biology-research-lab`
+  (0.1.0 → 0.1.1), `mif-docs`, `psycholinguistics` (0.2.0 → 0.2.1),
+  `regenerative-agriculture` (0.3.0 → 0.3.1), `regenerative-agriculture-research`,
+  `shared-traits` (1.0.0 → 1.0.1), and `software-security` (0.4.0 → 0.4.1). No
+  tool read these comments, several named versions that no longer existed, and
+  each ontology's `extends` list already records what it builds on. The patch
+  bumps keep each version tied to one `index.json` hash.
+- Removes the `# Version:` and `# Last Updated:` header comments from the 23
+  ontologies that carried them. They repeated the `ontology.version` field and
+  the git history, and most had drifted (for example `software-security` said
+  0.1.0 at 0.4.0). Patch bumps, so each version keeps one `index.json` hash:
+  `agriculture`, `cardiology`, `clinical-health-base`, `cosmology`, `fitness`,
+  `health`, `heliophysics`, `non-ionizing-radiation`, `physical-science-base`,
+  `plasma-physics`, `platform-engineering`, and `research` 0.1.0 → 0.1.1, and
+  `observability` 0.4.0 → 0.4.1. The other ten already change version in this
+  release.
 - Regenerated the JSON-LD projection of each changed ontology with the current MIF
   projector, which also adds the `aliases`, `exemplars`, and `negative_examples`
   context terms, and regenerated `ontologies/index.json`.
