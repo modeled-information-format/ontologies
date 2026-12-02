@@ -1,0 +1,372 @@
+---
+# Enterprise architecture domain ontology: the business capability model, value
+# streams, and the constraints that bind designs. A capability says what the
+# business does, independent of how; a constraint says what every design for that
+# capability must satisfy, in EARS form, with its hardness and authority.
+#
+# Constraints connect to the regulatory-legal corpus through `imposed-by` (the act,
+# contract, or obligation a constraint comes from, or a standard or policy) and to engineering-base through
+# `realized-by-component` and `implemented-by` (the components that realize a capability, and
+# the policies, controls, and decisions that make a constraint operable). A
+# constraint is not a subtype of `obligation`: architectural, temporal, and
+# interoperability constraints have no legal bearer, and every constraint carries a
+# hardness and scope an obligation does not.
+#
+# Attributes live in the document's `entity` block beside `name`, `entity_type`, and
+# `entity_id`; the stable identifier of a capability, value stream, or constraint is
+# its `entity_id`. An organization's practice ontology extends this one and adds only
+# its own: identifier conventions, local record types, and namespaces.
+ontology:
+  id: enterprise-architecture
+  version: "0.2.0"
+  description: "Enterprise architecture domain ontology: business capabilities, value streams, and the constraints that bind designs, stated in EARS form with hardness, authority, and capability scope"
+  schema_url: >-
+    https://mif-spec.dev/schema/ontology/ontology.schema.json
+  extends:
+    - mif-base           # the knowledge triad and core traits
+    - shared-traits      # lifecycle, owned, reviewed, cited, regulated, seasonal
+    - engineering-base   # component, policy, control, architectural-decision
+    - regulatory-legal   # legal-act, obligation, contract, authority
+
+namespaces:
+  semantic:
+    children:
+      business-architecture:
+        description: "The business capability model and the value streams it serves"
+        type_hint: semantic
+        children:
+          capabilities:
+            description: "Business capabilities, by level"
+            type_hint: semantic
+          value-streams:
+            description: "End-to-end value streams and their stages"
+            type_hint: semantic
+      constraints:
+        description: "Constraints on designs, in EARS form, by constraint type"
+        type_hint: semantic
+
+entity_types:
+  - name: business-capability
+    description: "What the business does, independent of how, who, or with which system; owned by business architecture and decomposed by level"
+    base: semantic
+    traits:
+      - lifecycle      # status, status_history
+      - owned          # owner, steward
+      - reviewed       # review and approval chain
+    schema:
+      required:
+        - name
+        - level
+      properties:
+        name:
+          type: string
+          description: "Capability name: a noun phrase for what is done"
+        level:
+          type: integer
+          minimum: 1
+          maximum: 6
+          description: "Decomposition level: 1 for a major capability area, 2 for the working level, 3 and below only where needed"
+        parent_id:
+          type: string
+          description: "Identifier of the parent capability, for level 2 and below"
+        definition:
+          type: string
+          description: "One-sentence definition of what the capability does"
+        outcome:
+          type: string
+          description: "The business outcome the capability produces"
+        tier:
+          type: string
+          enum:
+            - strategic
+            - core
+            - enabling
+          description: "Grouping band for the one-page map; presentation only"
+        strategic_classification:
+          type: string
+          enum:
+            - differentiating
+            - essential
+            - commodity
+          description: "How the capability competes: differentiating, essential to operate, or a commodity"
+        status:
+          type: string
+          enum:
+            - proposed
+            - active
+            - retiring
+          description: "Capability status in the model"
+        maturity_current:
+          type: integer
+          minimum: 1
+          maximum: 5
+          description: "Current maturity on a five-point scale"
+        maturity_target:
+          type: integer
+          minimum: 1
+          maximum: 5
+          description: "Target maturity on the same scale"
+        health:
+          type: object
+          description: "Health rating by dimension, for heat map overlays"
+          properties:
+            people:
+              type: string
+              enum: [green, amber, red]
+            process:
+              type: string
+              enum: [green, amber, red]
+            information:
+              type: string
+              enum: [green, amber, red]
+            technology:
+              type: string
+              enum: [green, amber, red]
+
+  - name: value-stream
+    description: "An end-to-end flow that delivers value to a stakeholder, walked stage by stage across capabilities"
+    base: semantic
+    traits:
+      - owned
+    schema:
+      required:
+        - name
+      properties:
+        name:
+          type: string
+          description: "Value stream name, written as trigger to outcome"
+        stakeholder:
+          type: string
+          description: "The stakeholder who receives the value"
+        trigger:
+          type: string
+          description: "The event that starts the stream"
+        outcome:
+          type: string
+          description: "The value delivered when the stream completes"
+
+  - name: value-stage
+    description: "One stage of a value stream, enabled by one or more capabilities"
+    base: semantic
+    schema:
+      required:
+        - name
+        - value_stream_id
+      properties:
+        name:
+          type: string
+          description: "Stage name"
+        value_stream_id:
+          type: string
+          description: "Identifier of the value stream the stage belongs to"
+        sequence:
+          type: integer
+          minimum: 1
+          description: "Position of the stage in its stream"
+        entrance_criteria:
+          type: string
+        exit_criteria:
+          type: string
+
+  - name: constraint
+    description: "A condition every design for the capabilities in scope must satisfy, stated in EARS form, with type, hardness, authority, and scope"
+    base: semantic
+    traits:
+      - lifecycle      # status, status_history
+      - owned          # constraint owner and steward
+      - reviewed       # confirming role and date
+    schema:
+      required:
+        - name
+        - statements
+        - constraint_type
+        - hardness
+      properties:
+        name:
+          type: string
+          description: "Short constraint name"
+        statements:
+          type: array
+          minItems: 1
+          items:
+            type: string
+          description: "The constraint as EARS sentences using shall, usually one; a constraint with a trigger and a response to its end may need two"
+        ears_patterns:
+          type: array
+          minItems: 1
+          uniqueItems: true
+          items:
+            type: string
+            enum:
+              - ubiquitous
+              - event-driven
+              - state-driven
+              - unwanted-behavior
+              - optional-feature
+              - complex
+          description: "EARS patterns the statement uses"
+        constraint_type:
+          type: string
+          enum:
+            - regulatory
+            - contractual
+            - financial
+            - temporal
+            - organizational
+            - technical-platform
+            - architectural
+            - data
+            - security
+            - accessibility
+            - interoperability
+          description: "What kind of authority the constraint rests on"
+        hardness:
+          type: string
+          enum:
+            - hard
+            - firm
+            - soft
+          description: "Hard: no exception, the design changes. Firm: departure only through a dated, approved exception. Soft: a preference; departure needs a rationale"
+        status:
+          type: string
+          enum:
+            - proposed
+            - active
+            - superseded
+            - retired
+          description: "Register status"
+        scope:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+          description: "Identifiers of the capabilities the constraint binds"
+        authority:
+          type: string
+          description: "The law, contract, policy, decision, or calendar the constraint rests on"
+        exception_path:
+          type: string
+          description: "How a departure is requested and approved, consistent with the hardness"
+        verification:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+          description: "Lifecycle points where conformance is checked, such as design review, procurement, build and release, operations"
+
+  - name: standard
+    description: "An external standard or specification issued by a standards or industry body, such as an accessibility guideline, a payment security standard, an interoperability specification, or an accounting standard"
+    base: semantic
+    traits:
+      - versioned
+    schema:
+      required:
+        - name
+      properties:
+        name:
+          type: string
+          description: "Standard name"
+        issuing_body:
+          type: string
+          description: "The body that issues and maintains the standard"
+        version:
+          type: string
+          description: "The version or edition that binds"
+        reference:
+          type: string
+          description: "Where in the standard the binding text is"
+
+relationships:
+  constrains:
+    description: "A constraint binds a capability, value stream, stage, or component; every design for the target must satisfy it"
+    from:
+      - constraint
+    to:
+      - business-capability
+      - value-stream
+      - value-stage
+      - component
+    symmetric: false
+  constrained-by:
+    description: "Inverse of constrains: the target is bound by the constraint"
+    from:
+      - business-capability
+      - value-stream
+      - value-stage
+      - component
+    to:
+      - constraint
+    symmetric: false
+  part-of:
+    description: "A capability is part of its parent capability; a stage is part of its value stream"
+    from:
+      - business-capability
+      - value-stage
+    to:
+      - business-capability
+      - value-stream
+    symmetric: false
+  has-part:
+    description: "Inverse of part-of: a capability's children, or a value stream's stages"
+    from:
+      - business-capability
+      - value-stream
+    to:
+      - business-capability
+      - value-stage
+    symmetric: false
+  supports:
+    description: "A capability enables a value stream or one of its stages"
+    from:
+      - business-capability
+    to:
+      - value-stream
+      - value-stage
+    symmetric: false
+  realized-by-component:
+    description: "A capability is realized by a component or technology; the mapping layer between business and application architecture"
+    from:
+      - business-capability
+    to:
+      - component
+    symmetric: false
+  imposed-by:
+    description: "A constraint comes from a legal act, regulation, obligation, contract, authority, standard, policy, or architectural decision"
+    from:
+      - constraint
+    to:
+      - legal-act
+      - compliance-regulation
+      - obligation
+      - contract
+      - authority
+      - standard
+      - policy
+      - architectural-decision
+    symmetric: false
+  implemented-by:
+    description: "A constraint is made operable by a policy, control, or architectural decision"
+    from:
+      - constraint
+    to:
+      - policy
+      - control
+      - architectural-decision
+    symmetric: false
+
+discovery:
+  enabled: true
+  confidence_threshold: 0.8
+  patterns:
+    - content_pattern: \b(business capability|capability model|capability map|level [12] capability)\b
+      suggest_entity: business-capability
+      suggest_namespace: _semantic/business-architecture/capabilities
+    - content_pattern: \b(value stream|value stage|order to cash|procure to pay|lead to order)\b
+      suggest_entity: value-stream
+      suggest_namespace: _semantic/business-architecture/value-streams
+    - content_pattern: \b(When|While|If|Where)\b[^.]{0,200}\bshall\b
+      suggest_entity: constraint
+      suggest_namespace: _semantic/constraints
+    - content_pattern: \b(hard constraint|firm constraint|soft constraint|constraint register|binding constraint)\b
+      suggest_entity: constraint
+      suggest_namespace: _semantic/constraints

@@ -138,7 +138,7 @@
   "@id": "mif:ontology/software-engineering",
   "@type": "mif:Ontology",
   "identifier": "software-engineering",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "description": "Software engineering domain ontology \u2014 incidents and SDLC operational procedures",
   "namespaces": {
     "procedural": {
@@ -519,25 +519,6 @@
       ],
       "to": [
         "mif:entityType/incident-report"
-      ],
-      "symmetric": false
-    },
-    "supersedes": {
-      "@id": "mif:relationship/supersedes",
-      "@type": "mif:Relationship",
-      "name": "supersedes",
-      "description": "Newer version supersedes older",
-      "from": [
-        "mif:entityType/architectural-decision",
-        "mif:entityType/component",
-        "mif:entityType/runbook",
-        "mif:entityType/deployment-procedure"
-      ],
-      "to": [
-        "mif:entityType/architectural-decision",
-        "mif:entityType/component",
-        "mif:entityType/runbook",
-        "mif:entityType/deployment-procedure"
       ],
       "symmetric": false
     },

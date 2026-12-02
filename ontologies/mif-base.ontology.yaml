@@ -10,7 +10,7 @@
 
 ontology:
   id: mif-base
-  version: "1.0.0"
+  version: "2.0.0"
   description: "MIF base ontology with the general knowledge triad namespace hierarchy"
   schema_url: >-
     https://mif-spec.dev/schema/ontology/ontology.schema.json
@@ -110,9 +110,13 @@ traits:
         description: "Who captured this record"
 
 # Base relationships
-# Standard relationships that apply across all knowledge types.
+# Standard relationships that apply across all knowledge types, drawn from the
+# MIF core relationship types (SPECIFICATION.md §8.2). Each name is the
+# kebab-case token a document writes in `relationships[].type` (§8.1.1). An empty `from`/`to` admits any entity type. An ontology that extends
+# this one does not redeclare these names; it narrows an endpoint by declaring a
+# subtype (`subtype_of`) or names a distinct relationship.
 relationships:
-  relates_to:
+  relates-to:
     description: "General association between records"
     from: []
     to: []
@@ -124,7 +128,7 @@ relationships:
     to: []
     symmetric: false
 
-  derived_from:
+  derived-from:
     description: "Record was derived from another"
     from: []
     to: []

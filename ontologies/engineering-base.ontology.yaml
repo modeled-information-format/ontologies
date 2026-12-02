@@ -22,7 +22,7 @@
 
 ontology:
   id: engineering-base
-  version: "0.2.0"
+  version: "0.3.0"
   description: "Shared engineering supertypes — the MIF-compliant intermediate layer the engineering domains extend"
   extends:
     - mif-base
@@ -360,7 +360,7 @@ traits:
 # Relationships among the shared supertypes. Domain packs may add their own edges
 # referencing these types (gate_m20 resolves endpoints across the whole registry).
 relationships:
-  depends_on:
+  depends-on-component:
     description: "Component dependency relationship"
     from:
       - component
@@ -392,13 +392,6 @@ relationships:
     description: "A provenance record attests an artifact"
     from:
       - provenance
-    to:
-      - artifact
-    symmetric: false
-  derived_from:
-    description: "Artifact lineage — an artifact is derived from another"
-    from:
-      - artifact
     to:
       - artifact
     symmetric: false

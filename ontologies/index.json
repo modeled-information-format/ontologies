@@ -47,8 +47,8 @@
         "engineering-base"
       ],
       "file": "data-engineering.ontology.yaml",
-      "sha256": "e27c0c6ef54a9c113d82c541d46d92dbe266ca9ed02e07894b668a3dc4cd4c66",
-      "version": "0.4.0"
+      "sha256": "a81588b1f81132e5fc9653a73f015d2f7f4541f76143af6a6cc7647c631cc7c1",
+      "version": "0.5.0"
     },
     "engineering-base": {
       "extends": [
@@ -56,7 +56,18 @@
         "shared-traits"
       ],
       "file": "engineering-base.ontology.yaml",
-      "sha256": "134b99195ee94a7a48e394fa74f7eb197e7f20c692757c243ac2f21deb08b6d4",
+      "sha256": "d723a957091c7d7089b5b857b6d540d0eff4ccb26d195e10d19d1bc100b65f5d",
+      "version": "0.3.0"
+    },
+    "enterprise-architecture": {
+      "extends": [
+        "mif-base",
+        "shared-traits",
+        "engineering-base",
+        "regulatory-legal"
+      ],
+      "file": "enterprise-architecture.ontology.yaml",
+      "sha256": "76610c9b69ac1b6e70c90527d54a46e12d660b0ef6177e120e35b46a5e70a33b",
       "version": "0.2.0"
     },
     "fitness": {
@@ -95,16 +106,16 @@
     "mif-base": {
       "extends": [],
       "file": "mif-base.ontology.yaml",
-      "sha256": "5d514bbebd7f5e395463489ed50c213711e24284e50e41ff0cd2ba8662440774",
-      "version": "1.0.0"
+      "sha256": "9a27b4b0747f77e9e017c60e34488ce1b43fac2093323471bcb0f63517caaa70",
+      "version": "2.0.0"
     },
     "mif-docs": {
       "extends": [
         "mif-base"
       ],
       "file": "mif-docs.ontology.yaml",
-      "sha256": "88199fdc16bc05f5620d828cb7486741fe1f13cc481e1f92a4ea974af803909f",
-      "version": "1.0.0"
+      "sha256": "cf4854e692017cfaf62dcb78066f8f6c7b7a8b8004b29ec2cb2c7ef12e240fb9",
+      "version": "1.1.0"
     },
     "mif-generic": {
       "extends": [
@@ -181,8 +192,8 @@
         "mif-generic"
       ],
       "file": "regenerative-agriculture-research.ontology.yaml",
-      "sha256": "a9ec04efa0819c4d8fa22417f9e4ea70b8378a23a1a69e0c918e668a93adf528",
-      "version": "0.6.0"
+      "sha256": "435c55489a3f5d507c5e397e9c3d446cfe40e3398ce92685b1149a8f9ae318cf",
+      "version": "0.7.0"
     },
     "regulatory-legal": {
       "extends": [
@@ -207,8 +218,8 @@
         "research"
       ],
       "file": "scientific.ontology.yaml",
-      "sha256": "237fbfdb74610535c4508e81857c67f18a7928c32c26feffc56a9a5165be2352",
-      "version": "0.3.0"
+      "sha256": "0ed0654d20050234a9179989e36b2a620fba8f6e48389b5de78cf7dab472164f",
+      "version": "0.4.0"
     },
     "shared-traits": {
       "extends": [
@@ -223,8 +234,8 @@
         "engineering-base"
       ],
       "file": "software-engineering.ontology.yaml",
-      "sha256": "e68f43fb99e87a0de892ac344c36d0494c7b2434ecf69caea85be974eb162e18",
-      "version": "0.7.0"
+      "sha256": "7c0afe27eaf20469070a65d388a9051462abd9a3c8ad2e350b3602edc776aee4",
+      "version": "0.8.0"
     },
     "software-security": {
       "extends": [

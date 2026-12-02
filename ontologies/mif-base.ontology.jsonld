@@ -67,6 +67,18 @@
       "@type": "@id",
       "@container": "@set"
     },
+    "aliases": {
+      "@id": "skos:altLabel",
+      "@container": "@set"
+    },
+    "exemplars": {
+      "@id": "skos:example",
+      "@container": "@set"
+    },
+    "negative_examples": {
+      "@id": "https://mif-spec.dev/ns/ontology#negativeExample",
+      "@container": "@set"
+    },
     "fields": {
       "@id": "mif:hasField",
       "@container": "@id"
@@ -126,7 +138,7 @@
   "@id": "mif:ontology/mif-base",
   "@type": "mif:Ontology",
   "identifier": "mif-base",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "MIF base ontology with the general knowledge triad namespace hierarchy",
   "schema_url": "https://mif-spec.dev/schema/ontology/ontology.schema.json",
   "namespaces": {
@@ -277,10 +289,10 @@
     }
   },
   "relationships": {
-    "relates_to": {
-      "@id": "mif:relationship/relates_to",
+    "relates-to": {
+      "@id": "mif:relationship/relates-to",
       "@type": "mif:Relationship",
-      "name": "relates_to",
+      "name": "relates-to",
       "description": "General association between records",
       "from": [],
       "to": [],
@@ -295,10 +307,10 @@
       "to": [],
       "symmetric": false
     },
-    "derived_from": {
-      "@id": "mif:relationship/derived_from",
+    "derived-from": {
+      "@id": "mif:relationship/derived-from",
       "@type": "mif:Relationship",
-      "name": "derived_from",
+      "name": "derived-from",
       "description": "Record was derived from another",
       "from": [],
       "to": [],

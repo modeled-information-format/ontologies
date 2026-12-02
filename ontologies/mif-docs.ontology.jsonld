@@ -67,6 +67,18 @@
       "@type": "@id",
       "@container": "@set"
     },
+    "aliases": {
+      "@id": "skos:altLabel",
+      "@container": "@set"
+    },
+    "exemplars": {
+      "@id": "skos:example",
+      "@container": "@set"
+    },
+    "negative_examples": {
+      "@id": "https://mif-spec.dev/ns/ontology#negativeExample",
+      "@container": "@set"
+    },
     "fields": {
       "@id": "mif:hasField",
       "@container": "@id"
@@ -126,7 +138,7 @@
   "@id": "mif:ontology/mif-docs",
   "@type": "mif:Ontology",
   "identifier": "mif-docs",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Document genres of the mif-docs suite and the relationships that connect them into a knowledge graph",
   "namespaces": {
     "semantic": {
@@ -395,24 +407,6 @@
       ],
       "symmetric": false
     },
-    "derived-from": {
-      "@id": "mif:relationship/derived-from",
-      "@type": "mif:Relationship",
-      "name": "derived-from",
-      "description": "An artifact is derived from an upstream one",
-      "from": [
-        "mif:entityType/design-spec",
-        "mif:entityType/task-plan",
-        "mif:entityType/decision-record",
-        "mif:entityType/feature-specification"
-      ],
-      "to": [
-        "mif:entityType/requirements-set",
-        "mif:entityType/design-spec",
-        "mif:entityType/product-requirements"
-      ],
-      "symmetric": false
-    },
     "depends-on": {
       "@id": "mif:relationship/depends-on",
       "@type": "mif:Relationship",
@@ -427,34 +421,6 @@
         "mif:entityType/architecture-view"
       ],
       "symmetric": false
-    },
-    "supersedes": {
-      "@id": "mif:relationship/supersedes",
-      "@type": "mif:Relationship",
-      "name": "supersedes",
-      "description": "A newer record supersedes an older one",
-      "from": [
-        "mif:entityType/decision-record",
-        "mif:entityType/enhancement-proposal"
-      ],
-      "to": [
-        "mif:entityType/decision-record",
-        "mif:entityType/enhancement-proposal"
-      ],
-      "symmetric": false
-    },
-    "relates-to": {
-      "@id": "mif:relationship/relates-to",
-      "@type": "mif:Relationship",
-      "name": "relates-to",
-      "description": "A general, non-directional association",
-      "from": [
-        "mif:entityType/*"
-      ],
-      "to": [
-        "mif:entityType/*"
-      ],
-      "symmetric": true
     }
   },
   "discovery": {

@@ -1,7 +1,7 @@
 ---
 ontology:
   id: scientific
-  version: 0.3.0
+  version: 0.4.0
   description: Scientific research domain ontology — studies, methods, data, provenance
   extends:
     - research
@@ -691,13 +691,6 @@ relationships:
     to:
       - dataset
     symmetric: false
-  funded-by:
-    description: A research-investigation is funded by a research-funding grant (schema:funding)
-    from:
-      - research-investigation
-    to:
-      - research-funding
-    symmetric: false
   has-input:
     description: A protocol-application has a sample-organism as input (RO:0002233 has input)
     from:
@@ -756,26 +749,12 @@ relationships:
     to:
       - sample-organism
     symmetric: false
-  produces:
-    description: A method produces a measurement (RO:0002234 has-output)
-    from:
-      - method
-    to:
-      - measurement
-    symmetric: false
   measured_on:
     description: A measurement is taken on a sample
     from:
       - measurement
     to:
       - sample-organism
-    symmetric: false
-  tests:
-    description: An investigation tests a hypothesis
-    from:
-      - research-investigation
-    to:
-      - hypothesis
     symmetric: false
   applies:
     description: An investigation applies a protocol-application
@@ -790,20 +769,6 @@ relationships:
       - protocol-application
     to:
       - research-instrument
-    symmetric: false
-  reports_in:
-    description: An investigation is reported in a publication (IAO:0000136 is-about)
-    from:
-      - research-investigation
-    to:
-      - research-publication
-    symmetric: false
-  funded_by:
-    description: An investigation is funded by a grant (schema:funder)
-    from:
-      - research-investigation
-    to:
-      - research-funding
     symmetric: false
   enrolls:
     description: An investigation enrolls a cohort

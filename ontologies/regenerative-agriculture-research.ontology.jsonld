@@ -138,7 +138,7 @@
   "@id": "mif:ontology/regenerative-agriculture-research",
   "@type": "mif:Ontology",
   "identifier": "regenerative-agriculture-research",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "description": "Agriculture / farm research ontology \u2014 research-oriented entity types for husbandry, agronomy, farm infrastructure, grants, and equipment, organized as an IS-A tree rooted in the inherited generic/engineering supertypes.",
   "schema_url": "https://mif-spec.dev/schema/ontology/ontology.schema.json",
   "namespaces": {
@@ -1302,15 +1302,6 @@
     }
   },
   "relationships": {
-    "relates_to": {
-      "@id": "mif:relationship/relates_to",
-      "@type": "mif:Relationship",
-      "name": "relates_to",
-      "description": "General association",
-      "from": [],
-      "to": [],
-      "symmetric": true
-    },
     "supports": {
       "@id": "mif:relationship/supports",
       "@type": "mif:Relationship",

@@ -46,22 +46,23 @@ column is the YAML `ontology.version` field.
 
 | Ontology id | Version | Path | Description |
 | --- | --- | --- | --- |
-| `mif-base` | 1.0.0 | `ontologies/mif-base.ontology.yaml` | Foundation: the knowledge triad namespaces and core traits. |
+| `mif-base` | 2.0.0 | `ontologies/mif-base.ontology.yaml` | Foundation: the knowledge triad namespaces and core traits. |
 | `shared-traits` | 1.0.0 | `ontologies/shared-traits.ontology.yaml` | Foundation: cross-domain reusable trait mixins. |
-| `engineering-base` | 0.1.0 | `ontologies/engineering-base.ontology.yaml` | Intermediate engineering supertypes (`versioned`, `documented`, `dated`, `cited`) the engineering domains extend. |
+| `engineering-base` | 0.3.0 | `ontologies/engineering-base.ontology.yaml` | Intermediate engineering supertypes (`versioned`, `documented`, `dated`, `cited`) the engineering domains extend. |
 | `mif-generic` | 1.0.0 | `ontologies/mif-generic.ontology.yaml` | Generic built-in entity types, always enabled for all topics. |
 | `biology-research-lab` | 0.1.0 | `ontologies/biology-research-lab.ontology.yaml` | Biology research lab entities with full lifecycle traits. |
-| `data-engineering` | 0.2.0 | `ontologies/data-engineering.ontology.yaml` | Data engineering domain entities. |
+| `data-engineering` | 0.5.0 | `ontologies/data-engineering.ontology.yaml` | Data engineering domain entities. |
+| `enterprise-architecture` | 0.2.0 | `ontologies/enterprise-architecture.ontology.yaml` | Business capabilities, value streams, and the constraints that bind designs, in EARS form with hardness, authority, and capability scope. |
 | `market-research` | 0.1.0 | `ontologies/market-research.ontology.yaml` | Segments, competitors, sizing, forces, and market intelligence. |
-| `mif-docs` | 1.0.0 | `ontologies/mif-docs.ontology.yaml` | Document genres of the mif-docs suite and the relationships connecting them. |
+| `mif-docs` | 1.1.0 | `ontologies/mif-docs.ontology.yaml` | Document genres of the mif-docs suite and the relationships connecting them. |
 | `observability` | 0.1.0 | `ontologies/observability.ontology.yaml` | Services, telemetry signals, ownership registries, and roadmap signals. |
 | `platform-engineering` | 0.1.0 | `ontologies/platform-engineering.ontology.yaml` | Internal developer portals, portal plugins, software templates, golden paths, and typed integrations. |
 | `psycholinguistics` | 0.1.0 | `ontologies/psycholinguistics.ontology.yaml` | Psychological and linguistic constructs, stylometric and psychometric features. |
 | `regenerative-agriculture` | 0.1.0 | `ontologies/regenerative-agriculture.ontology.yaml` | Regenerative agriculture entities with ecosystem coverage. |
-| `regenerative-agriculture-research` | 0.3.1 | `ontologies/regenerative-agriculture-research.ontology.yaml` | Research observations about regenerative farming practices. |
+| `regenerative-agriculture-research` | 0.7.0 | `ontologies/regenerative-agriculture-research.ontology.yaml` | Research observations about regenerative farming practices. |
 | `regulatory-legal` | 0.1.0 | `ontologies/regulatory-legal.ontology.yaml` | Acts, obligations, authorities, jurisdictions, contracts, and sanctions. |
-| `scientific` | 0.1.0 | `ontologies/scientific.ontology.yaml` | Studies, methods, data, and provenance. |
-| `software-engineering` | 0.5.0 | `ontologies/software-engineering.ontology.yaml` | Software incidents and SDLC operational procedures. |
+| `scientific` | 0.4.0 | `ontologies/scientific.ontology.yaml` | Studies, methods, data, and provenance. |
+| `software-engineering` | 0.8.0 | `ontologies/software-engineering.ontology.yaml` | Software incidents and SDLC operational procedures. |
 | `software-security` | 0.1.0 | `ontologies/software-security.ontology.yaml` | Vulnerabilities, weaknesses, controls, threat actors, malware, and indicators of compromise. |
 | `trend-analysis` | 0.1.0 | `ontologies/trend-analysis.ontology.yaml` | Signals, drivers, trends, scenarios, and forecasts. |
 
@@ -234,6 +235,7 @@ The `extends` declared by each domain ontology:
 | --- | --- |
 | `biology-research-lab` | `mif-base`, `shared-traits` |
 | `data-engineering` | `engineering-base` |
+| `enterprise-architecture` | `mif-base`, `shared-traits`, `engineering-base`, `regulatory-legal` |
 | `market-research` | `mif-base`, `shared-traits` |
 | `mif-docs` | `mif-base` |
 | `observability` | `engineering-base`, `mif-generic` |
