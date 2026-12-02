@@ -46,7 +46,7 @@ column is the YAML `ontology.version` field.
 
 | Ontology id | Version | Path | Description |
 | --- | --- | --- | --- |
-| `mif-base` | 1.1.0 | `ontologies/mif-base.ontology.yaml` | Foundation: the knowledge triad namespaces and core traits. |
+| `mif-base` | 2.0.0 | `ontologies/mif-base.ontology.yaml` | Foundation: the knowledge triad namespaces and core traits. |
 | `shared-traits` | 1.0.0 | `ontologies/shared-traits.ontology.yaml` | Foundation: cross-domain reusable trait mixins. |
 | `engineering-base` | 0.3.0 | `ontologies/engineering-base.ontology.yaml` | Intermediate engineering supertypes (`versioned`, `documented`, `dated`, `cited`) the engineering domains extend. |
 | `mif-generic` | 1.0.0 | `ontologies/mif-generic.ontology.yaml` | Generic built-in entity types, always enabled for all topics. |

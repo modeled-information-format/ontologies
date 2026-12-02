@@ -138,7 +138,7 @@
   "@id": "mif:ontology/mif-base",
   "@type": "mif:Ontology",
   "identifier": "mif-base",
-  "version": "1.1.0",
+  "version": "2.0.0",
   "description": "MIF base ontology with the general knowledge triad namespace hierarchy",
   "schema_url": "https://mif-spec.dev/schema/ontology/ontology.schema.json",
   "namespaces": {

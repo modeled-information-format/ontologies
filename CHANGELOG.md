@@ -62,8 +62,10 @@ this file tracks the corpus as a whole.
   hide another (SPECIFICATION.md §10.8.5 lets a later ontology override an earlier
   one). The general relationships live in `mif-base`; an extending ontology narrows
   an endpoint through `subtype_of` or declares a relationship under its own name.
-- `mif-base` 1.0.0 → 1.1.0: `relates_to` is now `relates-to` and `derived_from` is
-  now `derived-from`, the kebab-case tokens a document writes in
+- `mif-base` 1.0.0 → 2.0.0 (breaking: the relationship keys and their JSON-LD IRIs
+  `mif:relationship/relates_to` and `mif:relationship/derived_from` change, so a
+  tool, pin, or ontology outside this corpus keyed on them must update):
+  `relates_to` is now `relates-to` and `derived_from` is now `derived-from`, the kebab-case tokens a document writes in
   `relationships[].type` (SPECIFICATION.md §8.1.1). The schema pattern for that
   field rejects underscores, so no valid document used the old spellings. These
   are the core types `RelatesTo` and `DerivedFrom` (SPECIFICATION.md §8.2).
@@ -80,8 +82,9 @@ this file tracks the corpus as a whole.
   `mif-base` name.
 - `regenerative-agriculture-research` 0.6.0 → 0.7.0: removes `relates_to`, a copy
   of the `mif-base` declaration.
-- `scientific` 0.3.0 → 0.4.0: removes `produces`, `tests`, `funded-by`, `funded_by`,
-  and `reports_in`. Each redeclared a `research` relationship, and every endpoint
+- `scientific` 0.3.0 → 0.4.0: removes `produces`, `tests`, and `funded-by`, which
+  repeated `research` relationships, and `funded_by` and `reports_in`, underscore
+  spellings of `research`'s `funded-by` and `reports-in`. Every endpoint
   type is already a `subtype_of` the `research` endpoint (`method` of
   `research-procedure`, `measurement` of `observation`, `research-investigation`
   of `inquiry`, `hypothesis` of `proposition`, `research-funding` of
@@ -92,9 +95,10 @@ this file tracks the corpus as a whole.
   Their endpoints (`data-platform`, `storage-architecture`, `pipeline-pattern`,
   `data-governance-policy`, `data-product`) are not subtypes of the
   `engineering-base` endpoints, so they keep a name of their own.
-- `enterprise-architecture` 0.1.0 → 0.2.0: `realized-by` is now
-  `realized-by-component`, with the same description, `from`, and `to`, so it no
-  longer collides with `mif-docs` `realized-by` in an ontology that extends both.
+- `enterprise-architecture` is added at 0.2.0. An unreleased 0.1.0 draft, which
+  the EA Practice Starter Kit vendored, named `realized-by-component` as
+  `realized-by`; the rename keeps it from colliding with `mif-docs` `realized-by`
+  in an ontology that extends both.
 - Regenerated the JSON-LD projection of each changed ontology with the current MIF
   projector, which also adds the `aliases`, `exemplars`, and `negative_examples`
   context terms, and regenerated `ontologies/index.json`.
