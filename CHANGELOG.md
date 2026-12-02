@@ -39,20 +39,40 @@ this file tracks the corpus as a whole.
 
 ### Added
 
-- `enterprise-architecture` (0.2.0, `extends: [mif-base, shared-traits,
+- `enterprise-architecture` (0.4.0, `extends: [mif-base, shared-traits,
   engineering-base, regulatory-legal]`): five entity types for the business
   architecture and constraint domain — `business-capability` (level, parent, tier,
   strategic classification, status), `value-stream`, `value-stage`, `standard`
   (an external standard or specification that a constraint rests on), and
   `constraint` (EARS statements with their patterns, constraint type, hardness,
   status, capability scope, authority, exception path, and verification points).
-  Relationships `constrains` / `constrained-by`, `part-of` / `has-part`,
+  Relationships `constrains` / `constrained-by`, `nested-in` / `has-part`,
   `supports`, `realized-by-component` (to `engineering-base` components), `imposed-by` (to
   `regulatory-legal` acts, obligations, contracts, and authorities, to standards, and
   to `engineering-base` policies), and
   `implemented-by` (to policies, controls, and architectural decisions). A
   constraint links to an obligation rather than subtyping it, since architectural,
-  temporal, and interoperability constraints have no legal bearer. Generated the
+  temporal, and interoperability constraints have no legal bearer. The
+  capability record also carries its boundary (`includes`, `excludes`),
+  performance measures, supporting applications and their fit, information,
+  performing organizations, investment, risks, and review; the constraint record
+  carries its consequence, validity, review triggers, per-statement modality, rule
+  kind, scope dimensions, and acceptance criteria. Nine further entity types give
+  the model what it is read against: `stakeholder`, `goal`, `course-of-action`,
+  `resource`, `role`, `organization-unit`, `business-process`,
+  `information-concept`, and `data-object`, in the new namespaces `motivation`,
+  `organization`, `information`, and `processes`. Relationships `performed-by`,
+  `owned-by`, `confirmed-by`, `uses-information`, `represents`, `exercises`,
+  `requires-resource`, `contributes-to`, `changes`, `delivers-value-to`,
+  `concerns`, `conflicts-with-constraint`, `refines`, `bounded-by`, `flows-to`, and
+  `flows-from` connect them to capabilities, value streams, and constraints. Every
+  attribute beyond the core is optional. The content is the EA Practice Starter
+  Kit's vendored 0.3.2 without its header paragraph on version history, and with
+  two relationships renamed so they no longer narrow MIF core types
+  (SPECIFICATION.md §8.2): `part-of` is now `nested-in`, and `conflicts-with` is
+  now `conflicts-with-constraint`, each with the same `from` and `to`. A document
+  that still writes `part-of` or `conflicts-with` stays valid under the core
+  type, without the enterprise-architecture endpoint constraint. Generated the
   matching `.ontology.jsonld` projection and `ontologies/index.json` entry.
 
 ### Changed
@@ -95,7 +115,7 @@ this file tracks the corpus as a whole.
   Their endpoints (`data-platform`, `storage-architecture`, `pipeline-pattern`,
   `data-governance-policy`, `data-product`) are not subtypes of the
   `engineering-base` endpoints, so they keep a name of their own.
-- `enterprise-architecture` is added at 0.2.0. An unreleased 0.1.0 draft, which
+- `enterprise-architecture` is added at 0.4.0. An unreleased 0.1.0 draft, which
   the EA Practice Starter Kit vendored, named `realized-by-component` as
   `realized-by`; the rename keeps it from colliding with `mif-docs` `realized-by`
   in an ontology that extends both.

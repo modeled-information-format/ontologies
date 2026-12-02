@@ -18,8 +18,8 @@
 # its own: identifier conventions, local record types, and namespaces.
 ontology:
   id: enterprise-architecture
-  version: "0.2.0"
-  description: "Enterprise architecture domain ontology: business capabilities, value streams, and the constraints that bind designs, stated in EARS form with hardness, authority, and capability scope"
+  version: "0.4.0"
+  description: "Enterprise architecture domain ontology: business capabilities, value streams, and the constraints that bind designs, stated in EARS form with hardness, authority, modality, validity, and scope; with the stakeholders, goals, courses of action, resources, roles, organization units, processes, and information a capability model is read against"
   schema_url: >-
     https://mif-spec.dev/schema/ontology/ontology.schema.json
   extends:
@@ -41,6 +41,18 @@ namespaces:
           value-streams:
             description: "End-to-end value streams and their stages"
             type_hint: semantic
+          motivation:
+            description: "Stakeholders, goals, and courses of action the capability model is read against"
+            type_hint: semantic
+          organization:
+            description: "Roles and organization units that own or perform capabilities"
+            type_hint: semantic
+          information:
+            description: "Information concepts and the data objects that represent them"
+            type_hint: semantic
+          processes:
+            description: "Business processes mapped to capabilities; never part of the model"
+            type_hint: procedural
       constraints:
         description: "Constraints on designs, in EARS form, by constraint type"
         type_hint: semantic
@@ -122,6 +134,80 @@ entity_types:
             technology:
               type: string
               enum: [green, amber, red]
+        includes:
+          type: array
+          items:
+            type: string
+          description: "What falls inside the capability's boundary, two or three items"
+        excludes:
+          type: array
+          items:
+            type: string
+          description: "What falls outside the boundary, naming the capability that holds it where one does"
+        performance_measures:
+          type: array
+          items:
+            type: string
+          description: "One to three measures the capability owner already tracks"
+        supporting_applications:
+          type: array
+          items:
+            type: object
+            required:
+              - application_id
+            properties:
+              application_id:
+                type: string
+                description: "Identifier in the application inventory"
+              fit:
+                type: string
+                enum:
+                  - good
+                  - adequate
+                  - poor
+                description: "How well the application serves the capability"
+          description: "Applications that support the capability, with fit; the realized-by-component relationship carries the link"
+        information_objects:
+          type: array
+          items:
+            type: object
+            required:
+              - name
+            properties:
+              name:
+                type: string
+              classification:
+                type: string
+                description: "Classification under the company's data classification scheme"
+              regime:
+                type: string
+                description: "Law or regime the information falls under, such as a student privacy law"
+          description: "Key information created or used, with classification; the uses-information relationship carries the link"
+        performing_organizations:
+          type: array
+          items:
+            type: string
+          description: "Organization units that perform the capability; several is normal"
+        active_initiatives:
+          type: array
+          items:
+            type: string
+          description: "Initiatives changing the capability"
+        investment:
+          type: string
+          description: "Approximate investment in the capability, with its period"
+        risk_ids:
+          type: array
+          items:
+            type: string
+          description: "Risk and technical debt register ids affecting the capability"
+        last_reviewed:
+          type: string
+          format: date
+          description: "Date of the last review"
+        reviewed_by:
+          type: string
+          description: "Role that last reviewed the record"
 
   - name: value-stream
     description: "An end-to-end flow that delivers value to a stakeholder, walked stage by stage across capabilities"
@@ -253,6 +339,76 @@ entity_types:
           items:
             type: string
           description: "Lifecycle points where conformance is checked, such as design review, procurement, build and release, operations"
+        modalities:
+          type: array
+          items:
+            type: string
+            enum:
+              - obligation
+              - prohibition
+              - permission
+          description: "Modality of each statement, in the order of statements: obligation for a shall response, prohibition for shall not or a response that excludes something, permission where a sentence allows a response"
+        rule_kind:
+          type: string
+          enum:
+            - behavioral
+            - definitional
+          description: "Behavioral: can be violated, so it carries a hardness. Definitional: true by definition, and belongs in the ontology rather than the register"
+        changed_by:
+          type: string
+          description: "Who can change the constraint: the authority, or the role that approves a change"
+        consequence:
+          type: string
+          description: "What happens if a design or operation violates the constraint"
+        valid_from:
+          type: string
+          format: date
+          description: "Date the constraint became binding"
+        valid_until:
+          type: string
+          description: "Date it stops binding, such as a contract end date, or open"
+        review_period:
+          type: string
+          description: "How often the constraint is reviewed"
+        review_triggers:
+          type: array
+          items:
+            type: string
+          description: "Events that cause a review, such as a change in the law, a contract renewal, or an audit finding"
+        scope_dimensions:
+          type: object
+          description: "Scope beyond capabilities, where it narrows or widens the constraint"
+          properties:
+            value_streams:
+              type: array
+              items:
+                type: string
+            data_classes:
+              type: array
+              items:
+                type: string
+            systems:
+              type: array
+              items:
+                type: string
+            geography:
+              type: string
+        acceptance_criteria:
+          type: array
+          items:
+            type: object
+            required:
+              - id
+              - criterion
+            properties:
+              id:
+                type: string
+              criterion:
+                type: string
+                description: "An EARS sentence a reviewer marks met or not met from evidence"
+              verified_by:
+                type: string
+          description: "Acceptance criteria a reviewer checks conformance against"
 
   - name: standard
     description: "An external standard or specification issued by a standards or industry body, such as an accessibility guideline, a payment security standard, an interoperability specification, or an accounting standard"
@@ -276,6 +432,171 @@ entity_types:
           type: string
           description: "Where in the standard the binding text is"
 
+  - name: stakeholder
+    description: "A party with concerns the architecture must answer, such as an executive group, a customer segment, or a constraint authority; recorded as a role or group, never a person"
+    base: semantic
+    schema:
+      required:
+        - name
+      properties:
+        name:
+          type: string
+        concerns:
+          type: array
+          items:
+            type: string
+          description: "Questions the stakeholder needs the model to answer"
+
+  - name: goal
+    description: "An end state the business intends to reach, or an outcome it measures; capabilities and courses of action contribute to it"
+    base: semantic
+    traits:
+      - owned
+    schema:
+      required:
+        - name
+      properties:
+        name:
+          type: string
+        kind:
+          type: string
+          enum:
+            - goal
+            - objective
+            - outcome
+          description: "Goal: a direction. Objective: a goal with a measure and date. Outcome: a result produced or observed"
+        measure:
+          type: string
+        target_date:
+          type: string
+          format: date
+
+  - name: course-of-action
+    description: "An approach the business has chosen to reach a goal, such as a strategy or program, which enhances or creates capabilities"
+    base: semantic
+    traits:
+      - lifecycle
+      - owned
+    schema:
+      required:
+        - name
+      properties:
+        name:
+          type: string
+        horizon:
+          type: string
+          description: "Period over which the course of action runs"
+
+  - name: resource
+    description: "An asset a capability needs, such as people with a skill, content, a brand, data, funding, or a facility"
+    base: semantic
+    traits:
+      - owned
+    schema:
+      required:
+        - name
+      properties:
+        name:
+          type: string
+        resource_type:
+          type: string
+          enum:
+            - human
+            - information
+            - financial
+            - physical
+            - intellectual
+            - relationship
+          description: "Kind of resource"
+
+  - name: role
+    description: "A responsibility a person or organization unit takes, such as capability owner, steward, or confirming authority; records name roles, not people"
+    base: semantic
+    schema:
+      required:
+        - name
+      properties:
+        name:
+          type: string
+        responsibilities:
+          type: array
+          items:
+            type: string
+
+  - name: organization-unit
+    description: "A unit of the organization that performs or owns capabilities; it changes with reorganization while the capabilities do not"
+    base: semantic
+    traits:
+      - owned
+    schema:
+      required:
+        - name
+      properties:
+        name:
+          type: string
+        parent_unit:
+          type: string
+          description: "Identifier of the unit this one reports into"
+        aliases:
+          type: array
+          items:
+            type: string
+          description: "The aliases the notes record for an organization unit"
+        streams:
+          type: array
+          items:
+            type: string
+          description: "The streams the notes record for an organization unit"
+
+  - name: business-process
+    description: "A sequence of activities that produces a result; mapped to the capabilities it exercises, never part of the capability model"
+    base: procedural
+    traits:
+      - owned
+    schema:
+      required:
+        - name
+      properties:
+        name:
+          type: string
+        trigger:
+          type: string
+        result:
+          type: string
+
+  - name: information-concept
+    description: "A business information concept the capability model governs, such as Student, Order, or Contract, with its classification"
+    base: semantic
+    traits:
+      - owned
+    schema:
+      required:
+        - name
+      properties:
+        name:
+          type: string
+        definition:
+          type: string
+        classification:
+          type: string
+          description: "Classification under the company's data classification scheme"
+        regime:
+          type: string
+          description: "Law or regime the information falls under"
+
+  - name: data-object
+    description: "A concrete data structure that represents an information concept in an application or data store"
+    base: semantic
+    schema:
+      required:
+        - name
+      properties:
+        name:
+          type: string
+        system:
+          type: string
+          description: "Application or store that holds it"
+
 relationships:
   constrains:
     description: "A constraint binds a capability, value stream, stage, or component; every design for the target must satisfy it"
@@ -297,8 +618,8 @@ relationships:
     to:
       - constraint
     symmetric: false
-  part-of:
-    description: "A capability is part of its parent capability; a stage is part of its value stream"
+  nested-in:
+    description: "A capability is nested in its parent capability; a stage is nested in its value stream. Named apart from the MIF core part-of, which any document may use between any two concepts"
     from:
       - business-capability
       - value-stage
@@ -307,7 +628,7 @@ relationships:
       - value-stream
     symmetric: false
   has-part:
-    description: "Inverse of part-of: a capability's children, or a value stream's stages"
+    description: "Inverse of nested-in: a capability's children, or a value stream's stages"
     from:
       - business-capability
       - value-stream
@@ -324,7 +645,7 @@ relationships:
       - value-stage
     symmetric: false
   realized-by-component:
-    description: "A capability is realized by a component or technology; the mapping layer between business and application architecture"
+    description: "A capability is realized by a component or technology; the mapping layer between business and application architecture. Named apart from mif-docs realized-by, which links requirements to the specifications and plans that realize them"
     from:
       - business-capability
     to:
@@ -352,6 +673,129 @@ relationships:
       - policy
       - control
       - architectural-decision
+    symmetric: false
+  performed-by:
+    description: "A capability or business process is performed by an organization unit; several units is normal"
+    from:
+      - business-capability
+      - business-process
+    to:
+      - organization-unit
+    symmetric: false
+  owned-by:
+    description: "A capability, value stream, constraint, goal, or information concept is owned by a role"
+    from:
+      - business-capability
+      - value-stream
+      - constraint
+      - goal
+      - information-concept
+    to:
+      - role
+    symmetric: false
+  confirmed-by:
+    description: "A capability or constraint record is confirmed by a role, the one that moves it past proposed"
+    from:
+      - business-capability
+      - constraint
+    to:
+      - role
+    symmetric: false
+  uses-information:
+    description: "A capability creates or uses an information concept"
+    from:
+      - business-capability
+      - business-process
+    to:
+      - information-concept
+    symmetric: false
+  represents:
+    description: "A data object represents an information concept in a system"
+    from:
+      - data-object
+    to:
+      - information-concept
+    symmetric: false
+  exercises:
+    description: "A business process exercises a capability; the mapping between how and what"
+    from:
+      - business-process
+    to:
+      - business-capability
+    symmetric: false
+  requires-resource:
+    description: "A capability needs a resource"
+    from:
+      - business-capability
+    to:
+      - resource
+    symmetric: false
+  contributes-to:
+    description: "A capability, value stream, or course of action contributes to a goal"
+    from:
+      - business-capability
+      - value-stream
+      - course-of-action
+    to:
+      - goal
+    symmetric: false
+  changes:
+    description: "A course of action creates, enhances, or retires a capability or value stream"
+    from:
+      - course-of-action
+    to:
+      - business-capability
+      - value-stream
+    symmetric: false
+  delivers-value-to:
+    description: "A value stream delivers value to a stakeholder"
+    from:
+      - value-stream
+    to:
+      - stakeholder
+    symmetric: false
+  concerns:
+    description: "A goal or constraint answers a stakeholder's concern"
+    from:
+      - goal
+      - constraint
+    to:
+      - stakeholder
+    symmetric: false
+  conflicts-with-constraint:
+    description: "Two constraints cannot both be satisfied for some design in their shared scope; the pair needs a precedence decision. Named apart from the MIF core conflicts-with, which any document may use between any two concepts"
+    from:
+      - constraint
+    to:
+      - constraint
+    symmetric: true
+  refines:
+    description: "A constraint narrows a broader constraint for part of its scope"
+    from:
+      - constraint
+    to:
+      - constraint
+    symmetric: false
+  bounded-by:
+    description: "A capability leaves part of its scope to another capability, which owns it"
+    from:
+      - business-capability
+    to:
+      - business-capability
+    symmetric: false
+  flows-to:
+    description: "An output of one capability is an input of another, as a capability record's Completeness check states; after the ArchiMate flow relationship between business behaviors"
+    from:
+      - business-capability
+    to:
+      - business-capability
+    symmetric: false
+  flows-from:
+    description: "Inverse of flows-to: an input of the capability comes from the target capability, as its Completeness check states"
+    from:
+      - business-capability
+    to:
+      - business-capability
     symmetric: false
 
 discovery:
