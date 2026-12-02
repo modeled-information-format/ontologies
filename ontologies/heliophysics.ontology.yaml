@@ -23,13 +23,10 @@
 # geomagnetically induced currents in power grids; NOAA SWPC's G/S/R space
 # weather severity scales; and the NOAA SWPC OVATION aurora forecast model plus
 # the Aurorasaurus citizen-science aurora-sighting reporting platform.
-#
-# Version: 0.1.0
-# Last Updated: 2026-07-04
 
 ontology:
   id: heliophysics
-  version: "0.1.0"
+  version: "0.1.1"
   description: "Heliophysics domain ontology: space-weather phenomena (geomagnetic storms, solar flares, coronal mass ejections), their named indices and grid impacts, auroral observations, NOAA severity-scale alerts, and monitoring platforms"
   extends:
     - physical-science-base

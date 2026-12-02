@@ -31,13 +31,10 @@
 #     exclusion applies here (contrast plasma-physics's plasma-heating-method).
 #     astrophysical-process-concept is EXCLUDED: its source is UAT, not PACS,
 #     and its uat_concept_id schema field does not match the PACS-code shape.
-#
-# Version: 0.1.0
-# Last Updated: 2026-07-04
 
 ontology:
   id: cosmology
-  version: "0.1.0"
+  version: "0.1.1"
   description: "Cosmology domain ontology: astronomical object/data classification (IVOA), IAU nomenclature, and cosmological theory/observation"
   extends:
     - physical-science-base

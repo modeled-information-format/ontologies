@@ -17,13 +17,10 @@
 # Cataloged present-but-NOT-core (core=false): never bound to a topic directly.
 #
 # See docs/decisions/0003-research-and-agriculture-base-layers.md.
-#
-# Version: 0.1.0
-# Last Updated: 2026-06-30
 
 ontology:
   id: agriculture
-  version: "0.1.0"
+  version: "0.1.1"
   description: "Shared farm supertypes — the MIF-compliant intermediate layer the agriculture domains extend"
   extends:
     - mif-base

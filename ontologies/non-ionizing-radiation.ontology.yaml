@@ -29,13 +29,10 @@
 # the Identification of Carcinogenic Hazards to Humans -- Volume 102 (2013,
 # evaluated 2011: radiofrequency EMF, Group 2B "possibly carcinogenic to
 # humans") and Volume 80 (2002: extremely low-frequency (ELF) EMF, Group 2B).
-#
-# Version: 0.1.0
-# Last Updated: 2026-07-04
 
 ontology:
   id: non-ionizing-radiation
-  version: "0.1.0"
+  version: "0.1.1"
   description: "Non-ionizing radiation domain ontology: power-frequency and RF/microwave EMF exposure sources and quantities, regulatory exposure limits, IARC carcinogenicity classifications, and exposure/health-outcome findings"
   extends:
     - physical-science-base

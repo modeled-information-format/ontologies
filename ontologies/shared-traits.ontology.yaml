@@ -4,9 +4,6 @@
 # Reusable traits for domain-specific ontologies.
 # These extend mif-base traits with industry-agnostic patterns.
 #
-# Version: 1.0.0
-# Last Updated: 2026-06-18
-#
 # Sources:
 # - ISO 9001:2015 Quality Management Systems
 # - ISO 14001:2015 Environmental Management Systems

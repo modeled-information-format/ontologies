@@ -25,13 +25,10 @@
 # [research]` and does not chain through a sibling domain pack (scientific) to
 # get there. See health-physics-ontology-domains research session
 # (finding-intermediary-layering-spec.json) for the entity-shape grounding.
-#
-# Version: 0.1.0
-# Last Updated: 2026-07-04
 
 ontology:
   id: clinical-health-base
-  version: "0.1.0"
+  version: "0.1.1"
   description: "Shared clinical supertypes — the MIF-compliant intermediate layer cardiology, health, and fitness extend"
   extends:
     - research

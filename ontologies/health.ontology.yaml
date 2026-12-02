@@ -14,13 +14,10 @@
 # 2 ICD-11 classes + 4 ICF components + 7 FHIR resources mapped; ICF's
 # "Personal Factors" component explicitly excluded since the standard itself
 # declines to classify or code it).
-#
-# Version: 0.1.0
-# Last Updated: 2026-07-04
 
 ontology:
   id: health
-  version: "0.1.0"
+  version: "0.1.1"
   description: "Health domain ontology: general clinical-record data (HL7 FHIR core resources) and functioning classification (WHO ICF)"
   extends:
     - clinical-health-base

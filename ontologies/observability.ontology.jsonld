@@ -138,7 +138,7 @@
   "@id": "mif:ontology/observability",
   "@type": "mif:Ontology",
   "identifier": "observability",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "description": "Observability-platform domain ontology \u2014 services, telemetry signals, capability comparisons, service-ownership registries, migration patterns, market positioning, and roadmap signals, organized as an IS-A tree rooted in generic types",
   "schema_url": "https://mif-spec.dev/schema/ontology/ontology.schema.json",
   "namespaces": {

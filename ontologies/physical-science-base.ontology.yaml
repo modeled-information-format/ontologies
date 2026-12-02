@@ -20,13 +20,10 @@
 # specific target. Extending [research] mirrors scientific.ontology.yaml's own
 # one-hop `extends: [research]` and does not chain through a sibling domain
 # pack (scientific) to get there.
-#
-# Version: 0.1.0
-# Last Updated: 2026-07-04
 
 ontology:
   id: physical-science-base
-  version: "0.1.0"
+  version: "0.1.1"
   description: "Shared physics/astrophysics supertypes — the MIF-compliant intermediate layer plasma-physics and cosmology extend"
   extends:
     - research

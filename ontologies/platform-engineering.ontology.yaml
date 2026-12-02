@@ -18,13 +18,10 @@
 # Cataloged present-but-NOT-core (core=false): bound to a topic only when that topic
 # concerns an internal developer platform/portal. A topic resolves these types by
 # binding this pack (whose `extends` chain reaches engineering-base -> mif-base).
-#
-# Version: 0.1.0
-# Last Updated: 2026-06-30
 
 ontology:
   id: platform-engineering
-  version: "0.1.0"
+  version: "0.1.1"
   description: "Platform engineering domain ontology — internal developer portals, plugins, software templates, golden paths, and typed integrations"
   extends:
     - engineering-base

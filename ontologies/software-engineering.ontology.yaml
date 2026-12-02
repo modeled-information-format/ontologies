@@ -9,9 +9,6 @@
 # pack; regulation moved to regulatory-legal. What remains here is genuinely
 # software-engineering-specific: incidents and operational procedures.
 #
-# Version: 0.5.0
-# Last Updated: 2026-06-24
-#
 # 0.5.0 (ontology-spine-relayering): re-parented onto engineering-base; shed the shared
 # engineering supertypes (now inherited), the generic `technology` (mif-generic), the
 # security types (-> software-security), `compliance-regulation` (-> regulatory-legal,

@@ -2,7 +2,7 @@
 id: reference-ontology-corpus
 type: semantic
 created: '2026-06-30T12:00:00Z'
-modified: '2026-10-08T00:00:00Z'
+modified: '2026-12-02T00:00:00Z'
 namespace: reference/ontology-corpus
 title: Ontology Corpus Reference
 tags:
@@ -55,8 +55,8 @@ column is the YAML `ontology.version` field.
 | `enterprise-architecture` | 0.2.0 | `ontologies/enterprise-architecture.ontology.yaml` | Business capabilities, value streams, and the constraints that bind designs, in EARS form with hardness, authority, and capability scope. |
 | `market-research` | 0.1.0 | `ontologies/market-research.ontology.yaml` | Segments, competitors, sizing, forces, and market intelligence. |
 | `mif-docs` | 1.1.0 | `ontologies/mif-docs.ontology.yaml` | Document genres of the mif-docs suite and the relationships connecting them. |
-| `observability` | 0.1.0 | `ontologies/observability.ontology.yaml` | Services, telemetry signals, ownership registries, and roadmap signals. |
-| `platform-engineering` | 0.1.0 | `ontologies/platform-engineering.ontology.yaml` | Internal developer portals, portal plugins, software templates, golden paths, and typed integrations. |
+| `observability` | 0.4.1 | `ontologies/observability.ontology.yaml` | Services, telemetry signals, ownership registries, and roadmap signals. |
+| `platform-engineering` | 0.1.1 | `ontologies/platform-engineering.ontology.yaml` | Internal developer portals, portal plugins, software templates, golden paths, and typed integrations. |
 | `psycholinguistics` | 0.2.1 | `ontologies/psycholinguistics.ontology.yaml` | Psychological and linguistic constructs, stylometric and psychometric features. |
 | `regenerative-agriculture` | 0.3.1 | `ontologies/regenerative-agriculture.ontology.yaml` | Regenerative agriculture entities with ecosystem coverage. |
 | `regenerative-agriculture-research` | 0.7.0 | `ontologies/regenerative-agriculture-research.ontology.yaml` | Research observations about regenerative farming practices. |

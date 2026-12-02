@@ -4,9 +4,6 @@
 # This ontology defines the hierarchical namespace structure based on a
 # general knowledge taxonomy: semantic (declarative knowledge), episodic
 # (time-bound records), and procedural (how-to knowledge).
-#
-# Version: 1.0.0
-# Last Updated: 2026-06-18
 
 ontology:
   id: mif-base

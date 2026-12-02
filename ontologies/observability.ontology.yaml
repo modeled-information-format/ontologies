@@ -16,13 +16,10 @@
 # Extends BOTH engineering-base (component, delivery-metric, design-pattern, …) and
 # mif-generic (technology, concept, organization) so every subtype_of / relationship
 # endpoint resolves through the extends chain at concordance time.
-#
-# Version: 0.1.0
-# Last Updated: 2026-06-26
 
 ontology:
   id: observability
-  version: "0.4.0"
+  version: "0.4.1"
   description: "Observability-platform domain ontology — services, telemetry signals, capability comparisons, service-ownership registries, migration patterns, market positioning, and roadmap signals, organized as an IS-A tree rooted in generic types"
   schema_url: >-
     https://mif-spec.dev/schema/ontology/ontology.schema.json
