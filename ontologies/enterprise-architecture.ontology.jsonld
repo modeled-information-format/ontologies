@@ -138,7 +138,7 @@
   "@id": "mif:ontology/enterprise-architecture",
   "@type": "mif:Ontology",
   "identifier": "enterprise-architecture",
-  "version": "0.3.3",
+  "version": "0.4.0",
   "description": "Enterprise architecture domain ontology: business capabilities, value streams, and the constraints that bind designs, stated in EARS form with hardness, authority, modality, validity, and scope; with the stakeholders, goals, courses of action, resources, roles, organization units, processes, and information a capability model is read against",
   "schema_url": "https://mif-spec.dev/schema/ontology/ontology.schema.json",
   "namespaces": {
@@ -1030,11 +1030,11 @@
       ],
       "symmetric": false
     },
-    "part-of": {
-      "@id": "mif:relationship/part-of",
+    "nested-in": {
+      "@id": "mif:relationship/nested-in",
       "@type": "mif:Relationship",
-      "name": "part-of",
-      "description": "A capability is part of its parent capability; a stage is part of its value stream",
+      "name": "nested-in",
+      "description": "A capability is nested in its parent capability; a stage is nested in its value stream. Named apart from the MIF core part-of, which any document may use between any two concepts",
       "from": [
         "mif:entityType/business-capability",
         "mif:entityType/value-stage"
@@ -1049,7 +1049,7 @@
       "@id": "mif:relationship/has-part",
       "@type": "mif:Relationship",
       "name": "has-part",
-      "description": "Inverse of part-of: a capability's children, or a value stream's stages",
+      "description": "Inverse of nested-in: a capability's children, or a value stream's stages",
       "from": [
         "mif:entityType/business-capability",
         "mif:entityType/value-stream"
@@ -1276,11 +1276,11 @@
       ],
       "symmetric": false
     },
-    "conflicts-with": {
-      "@id": "mif:relationship/conflicts-with",
+    "conflicts-with-constraint": {
+      "@id": "mif:relationship/conflicts-with-constraint",
       "@type": "mif:Relationship",
-      "name": "conflicts-with",
-      "description": "Two constraints cannot both be satisfied for some design in their shared scope; the pair needs a precedence decision",
+      "name": "conflicts-with-constraint",
+      "description": "Two constraints cannot both be satisfied for some design in their shared scope; the pair needs a precedence decision. Named apart from the MIF core conflicts-with, which any document may use between any two concepts",
       "from": [
         "mif:entityType/constraint"
       ],

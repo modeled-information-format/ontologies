@@ -18,7 +18,7 @@
 # its own: identifier conventions, local record types, and namespaces.
 ontology:
   id: enterprise-architecture
-  version: "0.3.3"
+  version: "0.4.0"
   description: "Enterprise architecture domain ontology: business capabilities, value streams, and the constraints that bind designs, stated in EARS form with hardness, authority, modality, validity, and scope; with the stakeholders, goals, courses of action, resources, roles, organization units, processes, and information a capability model is read against"
   schema_url: >-
     https://mif-spec.dev/schema/ontology/ontology.schema.json
@@ -618,8 +618,8 @@ relationships:
     to:
       - constraint
     symmetric: false
-  part-of:
-    description: "A capability is part of its parent capability; a stage is part of its value stream"
+  nested-in:
+    description: "A capability is nested in its parent capability; a stage is nested in its value stream. Named apart from the MIF core part-of, which any document may use between any two concepts"
     from:
       - business-capability
       - value-stage
@@ -628,7 +628,7 @@ relationships:
       - value-stream
     symmetric: false
   has-part:
-    description: "Inverse of part-of: a capability's children, or a value stream's stages"
+    description: "Inverse of nested-in: a capability's children, or a value stream's stages"
     from:
       - business-capability
       - value-stream
@@ -762,8 +762,8 @@ relationships:
     to:
       - stakeholder
     symmetric: false
-  conflicts-with:
-    description: "Two constraints cannot both be satisfied for some design in their shared scope; the pair needs a precedence decision"
+  conflicts-with-constraint:
+    description: "Two constraints cannot both be satisfied for some design in their shared scope; the pair needs a precedence decision. Named apart from the MIF core conflicts-with, which any document may use between any two concepts"
     from:
       - constraint
     to:
