@@ -138,8 +138,8 @@
   "@id": "mif:ontology/enterprise-architecture",
   "@type": "mif:Ontology",
   "identifier": "enterprise-architecture",
-  "version": "0.2.0",
-  "description": "Enterprise architecture domain ontology: business capabilities, value streams, and the constraints that bind designs, stated in EARS form with hardness, authority, and capability scope",
+  "version": "0.3.2",
+  "description": "Enterprise architecture domain ontology: business capabilities, value streams, and the constraints that bind designs, stated in EARS form with hardness, authority, modality, validity, and scope; with the stakeholders, goals, courses of action, resources, roles, organization units, processes, and information a capability model is read against",
   "schema_url": "https://mif-spec.dev/schema/ontology/ontology.schema.json",
   "namespaces": {
     "semantic": {
@@ -167,6 +167,34 @@
               "name": "value-streams",
               "description": "End-to-end value streams and their stages",
               "type_hint": "semantic"
+            },
+            "motivation": {
+              "@id": "mif:namespace/semantic/business-architecture/motivation",
+              "@type": "mif:Namespace",
+              "name": "motivation",
+              "description": "Stakeholders, goals, and courses of action the capability model is read against",
+              "type_hint": "semantic"
+            },
+            "organization": {
+              "@id": "mif:namespace/semantic/business-architecture/organization",
+              "@type": "mif:Namespace",
+              "name": "organization",
+              "description": "Roles and organization units that own or perform capabilities",
+              "type_hint": "semantic"
+            },
+            "information": {
+              "@id": "mif:namespace/semantic/business-architecture/information",
+              "@type": "mif:Namespace",
+              "name": "information",
+              "description": "Information concepts and the data objects that represent them",
+              "type_hint": "semantic"
+            },
+            "processes": {
+              "@id": "mif:namespace/semantic/business-architecture/processes",
+              "@type": "mif:Namespace",
+              "name": "processes",
+              "description": "Business processes mapped to capabilities; never part of the model",
+              "type_hint": "procedural"
             }
           }
         },
@@ -296,6 +324,109 @@
                 ]
               }
             }
+          },
+          "includes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "What falls inside the capability's boundary, two or three items"
+          },
+          "excludes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "What falls outside the boundary, naming the capability that holds it where one does"
+          },
+          "performance_measures": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "One to three measures the capability owner already tracks"
+          },
+          "supporting_applications": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "application_id"
+              ],
+              "properties": {
+                "application_id": {
+                  "type": "string",
+                  "description": "Identifier in the application inventory"
+                },
+                "fit": {
+                  "type": "string",
+                  "enum": [
+                    "good",
+                    "adequate",
+                    "poor"
+                  ],
+                  "description": "How well the application serves the capability"
+                }
+              }
+            },
+            "description": "Applications that support the capability, with fit; the realized-by-component relationship carries the link"
+          },
+          "information_objects": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "name"
+              ],
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "classification": {
+                  "type": "string",
+                  "description": "Classification under the company's data classification scheme"
+                },
+                "regime": {
+                  "type": "string",
+                  "description": "Law or regime the information falls under, such as a student privacy law"
+                }
+              }
+            },
+            "description": "Key information created or used, with classification; the uses-information relationship carries the link"
+          },
+          "performing_organizations": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Organization units that perform the capability; several is normal"
+          },
+          "active_initiatives": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Initiatives changing the capability"
+          },
+          "investment": {
+            "type": "string",
+            "description": "Approximate investment in the capability, with its period"
+          },
+          "risk_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Risk and technical debt register ids affecting the capability"
+          },
+          "last_reviewed": {
+            "type": "string",
+            "format": "date",
+            "description": "Date of the last review"
+          },
+          "reviewed_by": {
+            "type": "string",
+            "description": "Role that last reviewed the record"
           }
         }
       }
@@ -474,6 +605,104 @@
               "type": "string"
             },
             "description": "Lifecycle points where conformance is checked, such as design review, procurement, build and release, operations"
+          },
+          "modalities": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "obligation",
+                "prohibition",
+                "permission"
+              ]
+            },
+            "description": "Modality of each statement, in the order of statements: obligation for a shall response, prohibition for shall not or a response that excludes something, permission where a sentence allows a response"
+          },
+          "rule_kind": {
+            "type": "string",
+            "enum": [
+              "behavioral",
+              "definitional"
+            ],
+            "description": "Behavioral: can be violated, so it carries a hardness. Definitional: true by definition, and belongs in the ontology rather than the register"
+          },
+          "changed_by": {
+            "type": "string",
+            "description": "Who can change the constraint: the authority, or the role that approves a change"
+          },
+          "consequence": {
+            "type": "string",
+            "description": "What happens if a design or operation violates the constraint"
+          },
+          "valid_from": {
+            "type": "string",
+            "format": "date",
+            "description": "Date the constraint became binding"
+          },
+          "valid_until": {
+            "type": "string",
+            "description": "Date it stops binding, such as a contract end date, or open"
+          },
+          "review_period": {
+            "type": "string",
+            "description": "How often the constraint is reviewed"
+          },
+          "review_triggers": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Events that cause a review, such as a change in the law, a contract renewal, or an audit finding"
+          },
+          "scope_dimensions": {
+            "type": "object",
+            "description": "Scope beyond capabilities, where it narrows or widens the constraint",
+            "properties": {
+              "value_streams": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "data_classes": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "systems": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "geography": {
+                "type": "string"
+              }
+            }
+          },
+          "acceptance_criteria": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "id",
+                "criterion"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "criterion": {
+                  "type": "string",
+                  "description": "An EARS sentence a reviewer marks met or not met from evidence"
+                },
+                "verified_by": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "Acceptance criteria a reviewer checks conformance against"
           }
         }
       }
@@ -507,6 +736,262 @@
           "reference": {
             "type": "string",
             "description": "Where in the standard the binding text is"
+          }
+        }
+      }
+    },
+    {
+      "@id": "mif:entityType/stakeholder",
+      "@type": "mif:EntityType",
+      "name": "stakeholder",
+      "base": "semantic",
+      "description": "A party with concerns the architecture must answer, such as an executive group, a customer segment, or a constraint authority; recorded as a role or group, never a person",
+      "schema": {
+        "required": [
+          "name"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "concerns": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Questions the stakeholder needs the model to answer"
+          }
+        }
+      }
+    },
+    {
+      "@id": "mif:entityType/goal",
+      "@type": "mif:EntityType",
+      "name": "goal",
+      "base": "semantic",
+      "description": "An end state the business intends to reach, or an outcome it measures; capabilities and courses of action contribute to it",
+      "traits": [
+        "mif:trait/owned"
+      ],
+      "schema": {
+        "required": [
+          "name"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "goal",
+              "objective",
+              "outcome"
+            ],
+            "description": "Goal: a direction. Objective: a goal with a measure and date. Outcome: a result produced or observed"
+          },
+          "measure": {
+            "type": "string"
+          },
+          "target_date": {
+            "type": "string",
+            "format": "date"
+          }
+        }
+      }
+    },
+    {
+      "@id": "mif:entityType/course-of-action",
+      "@type": "mif:EntityType",
+      "name": "course-of-action",
+      "base": "semantic",
+      "description": "An approach the business has chosen to reach a goal, such as a strategy or program, which enhances or creates capabilities",
+      "traits": [
+        "mif:trait/lifecycle",
+        "mif:trait/owned"
+      ],
+      "schema": {
+        "required": [
+          "name"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "horizon": {
+            "type": "string",
+            "description": "Period over which the course of action runs"
+          }
+        }
+      }
+    },
+    {
+      "@id": "mif:entityType/resource",
+      "@type": "mif:EntityType",
+      "name": "resource",
+      "base": "semantic",
+      "description": "An asset a capability needs, such as people with a skill, content, a brand, data, funding, or a facility",
+      "traits": [
+        "mif:trait/owned"
+      ],
+      "schema": {
+        "required": [
+          "name"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "resource_type": {
+            "type": "string",
+            "enum": [
+              "human",
+              "information",
+              "financial",
+              "physical",
+              "intellectual",
+              "relationship"
+            ],
+            "description": "Kind of resource"
+          }
+        }
+      }
+    },
+    {
+      "@id": "mif:entityType/role",
+      "@type": "mif:EntityType",
+      "name": "role",
+      "base": "semantic",
+      "description": "A responsibility a person or organization unit takes, such as capability owner, steward, or confirming authority; records name roles, not people",
+      "schema": {
+        "required": [
+          "name"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "responsibilities": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    {
+      "@id": "mif:entityType/organization-unit",
+      "@type": "mif:EntityType",
+      "name": "organization-unit",
+      "base": "semantic",
+      "description": "A unit of the organization that performs or owns capabilities; it changes with reorganization while the capabilities do not",
+      "traits": [
+        "mif:trait/owned"
+      ],
+      "schema": {
+        "required": [
+          "name"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "parent_unit": {
+            "type": "string",
+            "description": "Identifier of the unit this one reports into"
+          },
+          "aliases": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The aliases the notes record for an organization unit"
+          },
+          "streams": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The streams the notes record for an organization unit"
+          }
+        }
+      }
+    },
+    {
+      "@id": "mif:entityType/business-process",
+      "@type": "mif:EntityType",
+      "name": "business-process",
+      "base": "procedural",
+      "description": "A sequence of activities that produces a result; mapped to the capabilities it exercises, never part of the capability model",
+      "traits": [
+        "mif:trait/owned"
+      ],
+      "schema": {
+        "required": [
+          "name"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "trigger": {
+            "type": "string"
+          },
+          "result": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "@id": "mif:entityType/information-concept",
+      "@type": "mif:EntityType",
+      "name": "information-concept",
+      "base": "semantic",
+      "description": "A business information concept the capability model governs, such as Student, Order, or Contract, with its classification",
+      "traits": [
+        "mif:trait/owned"
+      ],
+      "schema": {
+        "required": [
+          "name"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "definition": {
+            "type": "string"
+          },
+          "classification": {
+            "type": "string",
+            "description": "Classification under the company's data classification scheme"
+          },
+          "regime": {
+            "type": "string",
+            "description": "Law or regime the information falls under"
+          }
+        }
+      }
+    },
+    {
+      "@id": "mif:entityType/data-object",
+      "@type": "mif:EntityType",
+      "name": "data-object",
+      "base": "semantic",
+      "description": "A concrete data structure that represents an information concept in an application or data store",
+      "schema": {
+        "required": [
+          "name"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "system": {
+            "type": "string",
+            "description": "Application or store that holds it"
           }
         }
       }
@@ -593,7 +1078,7 @@
       "@id": "mif:relationship/realized-by-component",
       "@type": "mif:Relationship",
       "name": "realized-by-component",
-      "description": "A capability is realized by a component or technology; the mapping layer between business and application architecture",
+      "description": "A capability is realized by a component or technology; the mapping layer between business and application architecture. Named apart from mif-docs realized-by, which links requirements to the specifications and plans that realize them",
       "from": [
         "mif:entityType/business-capability"
       ],
@@ -634,6 +1119,225 @@
         "mif:entityType/policy",
         "mif:entityType/control",
         "mif:entityType/architectural-decision"
+      ],
+      "symmetric": false
+    },
+    "performed-by": {
+      "@id": "mif:relationship/performed-by",
+      "@type": "mif:Relationship",
+      "name": "performed-by",
+      "description": "A capability or business process is performed by an organization unit; several units is normal",
+      "from": [
+        "mif:entityType/business-capability",
+        "mif:entityType/business-process"
+      ],
+      "to": [
+        "mif:entityType/organization-unit"
+      ],
+      "symmetric": false
+    },
+    "owned-by": {
+      "@id": "mif:relationship/owned-by",
+      "@type": "mif:Relationship",
+      "name": "owned-by",
+      "description": "A capability, value stream, constraint, goal, or information concept is owned by a role",
+      "from": [
+        "mif:entityType/business-capability",
+        "mif:entityType/value-stream",
+        "mif:entityType/constraint",
+        "mif:entityType/goal",
+        "mif:entityType/information-concept"
+      ],
+      "to": [
+        "mif:entityType/role"
+      ],
+      "symmetric": false
+    },
+    "confirmed-by": {
+      "@id": "mif:relationship/confirmed-by",
+      "@type": "mif:Relationship",
+      "name": "confirmed-by",
+      "description": "A capability or constraint record is confirmed by a role, the one that moves it past proposed",
+      "from": [
+        "mif:entityType/business-capability",
+        "mif:entityType/constraint"
+      ],
+      "to": [
+        "mif:entityType/role"
+      ],
+      "symmetric": false
+    },
+    "uses-information": {
+      "@id": "mif:relationship/uses-information",
+      "@type": "mif:Relationship",
+      "name": "uses-information",
+      "description": "A capability creates or uses an information concept",
+      "from": [
+        "mif:entityType/business-capability",
+        "mif:entityType/business-process"
+      ],
+      "to": [
+        "mif:entityType/information-concept"
+      ],
+      "symmetric": false
+    },
+    "represents": {
+      "@id": "mif:relationship/represents",
+      "@type": "mif:Relationship",
+      "name": "represents",
+      "description": "A data object represents an information concept in a system",
+      "from": [
+        "mif:entityType/data-object"
+      ],
+      "to": [
+        "mif:entityType/information-concept"
+      ],
+      "symmetric": false
+    },
+    "exercises": {
+      "@id": "mif:relationship/exercises",
+      "@type": "mif:Relationship",
+      "name": "exercises",
+      "description": "A business process exercises a capability; the mapping between how and what",
+      "from": [
+        "mif:entityType/business-process"
+      ],
+      "to": [
+        "mif:entityType/business-capability"
+      ],
+      "symmetric": false
+    },
+    "requires-resource": {
+      "@id": "mif:relationship/requires-resource",
+      "@type": "mif:Relationship",
+      "name": "requires-resource",
+      "description": "A capability needs a resource",
+      "from": [
+        "mif:entityType/business-capability"
+      ],
+      "to": [
+        "mif:entityType/resource"
+      ],
+      "symmetric": false
+    },
+    "contributes-to": {
+      "@id": "mif:relationship/contributes-to",
+      "@type": "mif:Relationship",
+      "name": "contributes-to",
+      "description": "A capability, value stream, or course of action contributes to a goal",
+      "from": [
+        "mif:entityType/business-capability",
+        "mif:entityType/value-stream",
+        "mif:entityType/course-of-action"
+      ],
+      "to": [
+        "mif:entityType/goal"
+      ],
+      "symmetric": false
+    },
+    "changes": {
+      "@id": "mif:relationship/changes",
+      "@type": "mif:Relationship",
+      "name": "changes",
+      "description": "A course of action creates, enhances, or retires a capability or value stream",
+      "from": [
+        "mif:entityType/course-of-action"
+      ],
+      "to": [
+        "mif:entityType/business-capability",
+        "mif:entityType/value-stream"
+      ],
+      "symmetric": false
+    },
+    "delivers-value-to": {
+      "@id": "mif:relationship/delivers-value-to",
+      "@type": "mif:Relationship",
+      "name": "delivers-value-to",
+      "description": "A value stream delivers value to a stakeholder",
+      "from": [
+        "mif:entityType/value-stream"
+      ],
+      "to": [
+        "mif:entityType/stakeholder"
+      ],
+      "symmetric": false
+    },
+    "concerns": {
+      "@id": "mif:relationship/concerns",
+      "@type": "mif:Relationship",
+      "name": "concerns",
+      "description": "A goal or constraint answers a stakeholder's concern",
+      "from": [
+        "mif:entityType/goal",
+        "mif:entityType/constraint"
+      ],
+      "to": [
+        "mif:entityType/stakeholder"
+      ],
+      "symmetric": false
+    },
+    "conflicts-with": {
+      "@id": "mif:relationship/conflicts-with",
+      "@type": "mif:Relationship",
+      "name": "conflicts-with",
+      "description": "Two constraints cannot both be satisfied for some design in their shared scope; the pair needs a precedence decision",
+      "from": [
+        "mif:entityType/constraint"
+      ],
+      "to": [
+        "mif:entityType/constraint"
+      ],
+      "symmetric": true
+    },
+    "refines": {
+      "@id": "mif:relationship/refines",
+      "@type": "mif:Relationship",
+      "name": "refines",
+      "description": "A constraint narrows a broader constraint for part of its scope",
+      "from": [
+        "mif:entityType/constraint"
+      ],
+      "to": [
+        "mif:entityType/constraint"
+      ],
+      "symmetric": false
+    },
+    "bounded-by": {
+      "@id": "mif:relationship/bounded-by",
+      "@type": "mif:Relationship",
+      "name": "bounded-by",
+      "description": "A capability leaves part of its scope to another capability, which owns it",
+      "from": [
+        "mif:entityType/business-capability"
+      ],
+      "to": [
+        "mif:entityType/business-capability"
+      ],
+      "symmetric": false
+    },
+    "flows-to": {
+      "@id": "mif:relationship/flows-to",
+      "@type": "mif:Relationship",
+      "name": "flows-to",
+      "description": "An output of one capability is an input of another, as a capability record's Completeness check states; after the ArchiMate flow relationship between business behaviors",
+      "from": [
+        "mif:entityType/business-capability"
+      ],
+      "to": [
+        "mif:entityType/business-capability"
+      ],
+      "symmetric": false
+    },
+    "flows-from": {
+      "@id": "mif:relationship/flows-from",
+      "@type": "mif:Relationship",
+      "name": "flows-from",
+      "description": "Inverse of flows-to: an input of the capability comes from the target capability, as its Completeness check states",
+      "from": [
+        "mif:entityType/business-capability"
+      ],
+      "to": [
+        "mif:entityType/business-capability"
       ],
       "symmetric": false
     }
