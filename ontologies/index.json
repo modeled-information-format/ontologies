@@ -15,8 +15,8 @@
         "shared-traits"
       ],
       "file": "biology-research-lab.ontology.yaml",
-      "sha256": "67b895be6d46c1ff60619cc77adcd08f57b6d7bb834fa5f1b92d15484b9233dd",
-      "version": "0.1.0"
+      "sha256": "b5f0c0c934adba57068e8d7812bbb9b8d33ba1daab131afb84ae8f9ceaa25ac5",
+      "version": "0.1.1"
     },
     "cardiology": {
       "extends": [
@@ -114,7 +114,7 @@
         "mif-base"
       ],
       "file": "mif-docs.ontology.yaml",
-      "sha256": "cf4854e692017cfaf62dcb78066f8f6c7b7a8b8004b29ec2cb2c7ef12e240fb9",
+      "sha256": "99c68413b85d1928b3dbc5ddd9cef942d0593a46136ed806daf7b88dea9984c5",
       "version": "1.1.0"
     },
     "mif-generic": {
@@ -173,16 +173,16 @@
         "mif-generic"
       ],
       "file": "psycholinguistics.ontology.yaml",
-      "sha256": "a0d456f46b5561b4d78b212395d782196f29f4d7de78f99c3fc22a463464513f",
-      "version": "0.2.0"
+      "sha256": "a08c68deb10346e92387aa417d21c631f1d3977a3be790e0377fb8e36dc4a076",
+      "version": "0.2.1"
     },
     "regenerative-agriculture": {
       "extends": [
         "agriculture"
       ],
       "file": "regenerative-agriculture.ontology.yaml",
-      "sha256": "04ac3f7daf0b8015f32d4c9707ea55530b0de6b792dd85f2436e997adf6439f9",
-      "version": "0.3.0"
+      "sha256": "f716a6537e34d0403db8091f008e56fb07d411a61fec1fa9d11173ae67fe2067",
+      "version": "0.3.1"
     },
     "regenerative-agriculture-research": {
       "extends": [
@@ -192,7 +192,7 @@
         "mif-generic"
       ],
       "file": "regenerative-agriculture-research.ontology.yaml",
-      "sha256": "435c55489a3f5d507c5e397e9c3d446cfe40e3398ce92685b1149a8f9ae318cf",
+      "sha256": "217b8662bb0feeb7f240c36eb5f8a56cb45404cd2edd0ba24b685971c2a51849",
       "version": "0.7.0"
     },
     "regulatory-legal": {
@@ -226,8 +226,8 @@
         "mif-base"
       ],
       "file": "shared-traits.ontology.yaml",
-      "sha256": "c73ad92ab6bb4e3fabb303f7253c4e6f1870bc2be9c9e9086b6bc0b8d696a02c",
-      "version": "1.0.0"
+      "sha256": "d775542c2ec00085811759b79c1dd2af2f217d7f1e5e5f7d54f51dbbb04e9c1c",
+      "version": "1.0.1"
     },
     "software-engineering": {
       "extends": [
@@ -242,8 +242,8 @@
         "engineering-base"
       ],
       "file": "software-security.ontology.yaml",
-      "sha256": "efae535fc6b516a8e1183315c7bb4564c812083d9af841e07d1a8e09752f6056",
-      "version": "0.4.0"
+      "sha256": "49be8b141b4e78c2ecc603ceafb7dc320984a1c35e163a78c58f3ce03efd3160",
+      "version": "0.4.1"
     },
     "trend-analysis": {
       "extends": [

@@ -99,6 +99,13 @@ this file tracks the corpus as a whole.
   the EA Practice Starter Kit vendored, named `realized-by-component` as
   `realized-by`; the rename keeps it from colliding with `mif-docs` `realized-by`
   in an ontology that extends both.
+- Removes the `# Compatible with:` header comment from `biology-research-lab`
+  (0.1.0 → 0.1.1), `mif-docs`, `psycholinguistics` (0.2.0 → 0.2.1),
+  `regenerative-agriculture` (0.3.0 → 0.3.1), `regenerative-agriculture-research`,
+  `shared-traits` (1.0.0 → 1.0.1), and `software-security` (0.4.0 → 0.4.1). No
+  tool read these comments, several named versions that no longer existed, and
+  each ontology's `extends` list already records what it builds on. The patch
+  bumps keep each version tied to one `index.json` hash.
 - Regenerated the JSON-LD projection of each changed ontology with the current MIF
   projector, which also adds the `aliases`, `exemplars`, and `negative_examples`
   context terms, and regenerated `ontologies/index.json`.

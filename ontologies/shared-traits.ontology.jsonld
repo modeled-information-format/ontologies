@@ -67,6 +67,18 @@
       "@type": "@id",
       "@container": "@set"
     },
+    "aliases": {
+      "@id": "skos:altLabel",
+      "@container": "@set"
+    },
+    "exemplars": {
+      "@id": "skos:example",
+      "@container": "@set"
+    },
+    "negative_examples": {
+      "@id": "https://mif-spec.dev/ns/ontology#negativeExample",
+      "@container": "@set"
+    },
     "fields": {
       "@id": "mif:hasField",
       "@container": "@id"
@@ -126,7 +138,7 @@
   "@id": "mif:ontology/shared-traits",
   "@type": "mif:Ontology",
   "identifier": "shared-traits",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Cross-domain reusable traits for industry ontologies",
   "traits": {
     "lifecycle": {

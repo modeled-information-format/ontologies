@@ -5,8 +5,6 @@
 # declares how those documents connect, so an agent can traverse from one MIF doc
 # to related knowledge (the decision a spec realizes, the runbook a playbook
 # coordinates, the requirements a design derives from) rather than re-reading prose.
-#
-# Compatible with: mif-base (cognitive triad: semantic | episodic | procedural)
 
 ontology:
   id: mif-docs
