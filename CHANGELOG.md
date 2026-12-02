@@ -37,6 +37,12 @@ this file tracks the corpus as a whole.
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-02
+
+Breaking: `mif-base` 2.0.0 changes the relationship keys `relates_to` and
+`derived_from` (and their JSON-LD IRIs), and several domain ontologies rename or
+remove relationships; see Changed.
+
 ### Added
 
 - `enterprise-architecture` (0.4.0, `extends: [mif-base, shared-traits,
@@ -282,7 +288,8 @@ no functional changes from 0.2.0. See [0.2.0] below for the full release notes.
 
 - Relicensed the repository under MIT.
 
-[Unreleased]: https://github.com/modeled-information-format/ontologies/compare/v0.4.0...HEAD
+[Unreleased]: https://github.com/modeled-information-format/ontologies/compare/v0.5.0...HEAD
+[0.5.0]: https://github.com/modeled-information-format/ontologies/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/modeled-information-format/ontologies/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/modeled-information-format/ontologies/compare/v0.2.2...v0.3.0
 [0.2.2]: https://github.com/modeled-information-format/ontologies/compare/v0.2.1...v0.2.2
