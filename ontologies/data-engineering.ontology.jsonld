@@ -138,7 +138,7 @@
   "@id": "mif:ontology/data-engineering",
   "@type": "mif:Ontology",
   "identifier": "data-engineering",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "Data engineering domain ontology",
   "namespaces": {
     "semantic": {
@@ -568,10 +568,10 @@
       ],
       "symmetric": false
     },
-    "governs": {
-      "@id": "mif:relationship/governs",
+    "governs-data": {
+      "@id": "mif:relationship/governs-data",
       "@type": "mif:Relationship",
-      "name": "governs",
+      "name": "governs-data",
       "description": "A policy or platform governs a data product or architecture",
       "from": [
         "mif:entityType/data-governance-policy",
@@ -583,10 +583,10 @@
       ],
       "symmetric": false
     },
-    "implements": {
-      "@id": "mif:relationship/implements",
+    "implements-data-design": {
+      "@id": "mif:relationship/implements-data-design",
       "@type": "mif:Relationship",
-      "name": "implements",
+      "name": "implements-data-design",
       "description": "A platform or architecture implements a pattern or decision",
       "from": [
         "mif:entityType/data-platform",

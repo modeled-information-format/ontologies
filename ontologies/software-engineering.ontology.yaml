@@ -20,7 +20,7 @@
 
 ontology:
   id: software-engineering
-  version: "0.7.0"
+  version: "0.8.0"
   description: "Software engineering domain ontology — incidents and SDLC operational procedures"
   extends:
     - engineering-base
@@ -272,19 +272,6 @@ relationships:
       - architectural-decision
     to:
       - incident-report
-    symmetric: false
-  supersedes:
-    description: "Newer version supersedes older"
-    from:
-      - architectural-decision
-      - component
-      - runbook
-      - deployment-procedure
-    to:
-      - architectural-decision
-      - component
-      - runbook
-      - deployment-procedure
     symmetric: false
   documents:
     description: "Procedure documents how to work with entity"

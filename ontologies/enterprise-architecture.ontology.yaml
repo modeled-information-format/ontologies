@@ -6,7 +6,7 @@
 #
 # Constraints connect to the regulatory-legal corpus through `imposed-by` (the act,
 # contract, or obligation a constraint comes from, or a standard or policy) and to engineering-base through
-# `realized-by` and `implemented-by` (the components that realize a capability, and
+# `realized-by-component` and `implemented-by` (the components that realize a capability, and
 # the policies, controls, and decisions that make a constraint operable). A
 # constraint is not a subtype of `obligation`: architectural, temporal, and
 # interoperability constraints have no legal bearer, and every constraint carries a
@@ -18,7 +18,7 @@
 # its own: identifier conventions, local record types, and namespaces.
 ontology:
   id: enterprise-architecture
-  version: "0.1.0"
+  version: "0.2.0"
   description: "Enterprise architecture domain ontology: business capabilities, value streams, and the constraints that bind designs, stated in EARS form with hardness, authority, and capability scope"
   schema_url: >-
     https://mif-spec.dev/schema/ontology/ontology.schema.json
@@ -323,7 +323,7 @@ relationships:
       - value-stream
       - value-stage
     symmetric: false
-  realized-by:
+  realized-by-component:
     description: "A capability is realized by a component or technology; the mapping layer between business and application architecture"
     from:
       - business-capability

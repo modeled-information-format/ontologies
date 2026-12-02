@@ -138,7 +138,7 @@
   "@id": "mif:ontology/engineering-base",
   "@type": "mif:Ontology",
   "identifier": "engineering-base",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Shared engineering supertypes \u2014 the MIF-compliant intermediate layer the engineering domains extend",
   "namespaces": {
     "semantic": {
@@ -636,20 +636,6 @@
     }
   },
   "relationships": {
-    "depends_on": {
-      "@id": "mif:relationship/depends_on",
-      "@type": "mif:Relationship",
-      "name": "depends_on",
-      "description": "Component dependency relationship",
-      "from": [
-        "mif:entityType/component"
-      ],
-      "to": [
-        "mif:entityType/component",
-        "mif:entityType/technology"
-      ],
-      "symmetric": false
-    },
     "implements": {
       "@id": "mif:relationship/implements",
       "@type": "mif:Relationship",
@@ -686,19 +672,6 @@
       "description": "A provenance record attests an artifact",
       "from": [
         "mif:entityType/provenance"
-      ],
-      "to": [
-        "mif:entityType/artifact"
-      ],
-      "symmetric": false
-    },
-    "derived_from": {
-      "@id": "mif:relationship/derived_from",
-      "@type": "mif:Relationship",
-      "name": "derived_from",
-      "description": "Artifact lineage \u2014 an artifact is derived from another",
-      "from": [
-        "mif:entityType/artifact"
       ],
       "to": [
         "mif:entityType/artifact"

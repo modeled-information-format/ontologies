@@ -67,6 +67,18 @@
       "@type": "@id",
       "@container": "@set"
     },
+    "aliases": {
+      "@id": "skos:altLabel",
+      "@container": "@set"
+    },
+    "exemplars": {
+      "@id": "skos:example",
+      "@container": "@set"
+    },
+    "negative_examples": {
+      "@id": "https://mif-spec.dev/ns/ontology#negativeExample",
+      "@container": "@set"
+    },
     "fields": {
       "@id": "mif:hasField",
       "@container": "@id"
@@ -126,7 +138,7 @@
   "@id": "mif:ontology/scientific",
   "@type": "mif:Ontology",
   "identifier": "scientific",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Scientific research domain ontology \u2014 studies, methods, data, provenance",
   "namespaces": {
     "semantic": {
@@ -1098,19 +1110,6 @@
       ],
       "symmetric": false
     },
-    "funded-by": {
-      "@id": "mif:relationship/funded-by",
-      "@type": "mif:Relationship",
-      "name": "funded-by",
-      "description": "A research-investigation is funded by a research-funding grant (schema:funding)",
-      "from": [
-        "mif:entityType/research-investigation"
-      ],
-      "to": [
-        "mif:entityType/research-funding"
-      ],
-      "symmetric": false
-    },
     "has-input": {
       "@id": "mif:relationship/has-input",
       "@type": "mif:Relationship",
@@ -1217,19 +1216,6 @@
       ],
       "symmetric": false
     },
-    "produces": {
-      "@id": "mif:relationship/produces",
-      "@type": "mif:Relationship",
-      "name": "produces",
-      "description": "A method produces a measurement (RO:0002234 has-output)",
-      "from": [
-        "mif:entityType/method"
-      ],
-      "to": [
-        "mif:entityType/measurement"
-      ],
-      "symmetric": false
-    },
     "measured_on": {
       "@id": "mif:relationship/measured_on",
       "@type": "mif:Relationship",
@@ -1240,19 +1226,6 @@
       ],
       "to": [
         "mif:entityType/sample-organism"
-      ],
-      "symmetric": false
-    },
-    "tests": {
-      "@id": "mif:relationship/tests",
-      "@type": "mif:Relationship",
-      "name": "tests",
-      "description": "An investigation tests a hypothesis",
-      "from": [
-        "mif:entityType/research-investigation"
-      ],
-      "to": [
-        "mif:entityType/hypothesis"
       ],
       "symmetric": false
     },
@@ -1279,32 +1252,6 @@
       ],
       "to": [
         "mif:entityType/research-instrument"
-      ],
-      "symmetric": false
-    },
-    "reports_in": {
-      "@id": "mif:relationship/reports_in",
-      "@type": "mif:Relationship",
-      "name": "reports_in",
-      "description": "An investigation is reported in a publication (IAO:0000136 is-about)",
-      "from": [
-        "mif:entityType/research-investigation"
-      ],
-      "to": [
-        "mif:entityType/research-publication"
-      ],
-      "symmetric": false
-    },
-    "funded_by": {
-      "@id": "mif:relationship/funded_by",
-      "@type": "mif:Relationship",
-      "name": "funded_by",
-      "description": "An investigation is funded by a grant (schema:funder)",
-      "from": [
-        "mif:entityType/research-investigation"
-      ],
-      "to": [
-        "mif:entityType/research-funding"
       ],
       "symmetric": false
     },

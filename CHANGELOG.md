@@ -2,7 +2,7 @@
 id: changelog-ontology-corpus
 type: episodic
 created: '2026-06-30T12:00:00Z'
-modified: '2026-07-06T00:00:00Z'
+modified: '2026-12-02T00:00:00Z'
 namespace: changelog/ontology-corpus
 title: Changelog
 tags:
@@ -39,7 +39,7 @@ this file tracks the corpus as a whole.
 
 ### Added
 
-- `enterprise-architecture` (0.1.0, `extends: [mif-base, shared-traits,
+- `enterprise-architecture` (0.2.0, `extends: [mif-base, shared-traits,
   engineering-base, regulatory-legal]`): five entity types for the business
   architecture and constraint domain — `business-capability` (level, parent, tier,
   strategic classification, status), `value-stream`, `value-stage`, `standard`
@@ -47,13 +47,55 @@ this file tracks the corpus as a whole.
   `constraint` (EARS statements with their patterns, constraint type, hardness,
   status, capability scope, authority, exception path, and verification points).
   Relationships `constrains` / `constrained-by`, `part-of` / `has-part`,
-  `supports`, `realized-by` (to `engineering-base` components), `imposed-by` (to
+  `supports`, `realized-by-component` (to `engineering-base` components), `imposed-by` (to
   `regulatory-legal` acts, obligations, contracts, and authorities, to standards, and
   to `engineering-base` policies), and
   `implemented-by` (to policies, controls, and architectural decisions). A
   constraint links to an obligation rather than subtyping it, since architectural,
   temporal, and interoperability constraints have no legal bearer. Generated the
   matching `.ontology.jsonld` projection and `ontologies/index.json` entry.
+
+### Changed
+
+- Each relationship name is now declared once across any `extends` chain, so an
+  ontology that extends several others no longer has one declaration of a name
+  hide another (SPECIFICATION.md §10.8.5 lets a later ontology override an earlier
+  one). The general relationships live in `mif-base`; an extending ontology narrows
+  an endpoint through `subtype_of` or declares a relationship under its own name.
+- `mif-base` 1.0.0 → 1.1.0: `relates_to` is now `relates-to` and `derived_from` is
+  now `derived-from`, the kebab-case tokens a document writes in
+  `relationships[].type` (SPECIFICATION.md §8.1.1). The schema pattern for that
+  field rejects underscores, so no valid document used the old spellings. Adds an
+  unconstrained `depends-on`, which replaces the two declarations below.
+- `engineering-base` 0.2.0 → 0.3.0: removes `derived_from` (artifact to artifact)
+  and `depends_on` (component to component or technology); both now resolve to the
+  `mif-base` declarations.
+- `mif-docs` 1.0.0 → 1.1.0: removes `relates-to`, `supersedes`, `derived-from`, and
+  `depends-on`, which redeclared `mif-base` names with narrower endpoints. The
+  discovery traversals that follow `supersedes` and `derived-from` resolve to
+  `mif-base`.
+- `software-engineering` 0.7.0 → 0.8.0: removes `supersedes`, which redeclared the
+  `mif-base` name.
+- `regenerative-agriculture-research` 0.6.0 → 0.7.0: removes `relates_to`, a copy
+  of the `mif-base` declaration.
+- `scientific` 0.3.0 → 0.4.0: removes `produces`, `tests`, `funded-by`, `funded_by`,
+  and `reports_in`. Each redeclared a `research` relationship, and every endpoint
+  type is already a `subtype_of` the `research` endpoint (`method` of
+  `research-procedure`, `measurement` of `observation`, `research-investigation`
+  of `inquiry`, `hypothesis` of `proposition`, `research-funding` of
+  `funding-instrument`, `research-publication` of `scholarly-output`), so the same
+  edges stay valid.
+- `data-engineering` 0.4.0 → 0.5.0: `implements` is now `implements-data-design`
+  and `governs` is now `governs-data`, with the same description, `from`, and `to`.
+  Their endpoints (`data-platform`, `storage-architecture`, `pipeline-pattern`,
+  `data-governance-policy`, `data-product`) are not subtypes of the
+  `engineering-base` endpoints, so they keep a name of their own.
+- `enterprise-architecture` 0.1.0 → 0.2.0: `realized-by` is now
+  `realized-by-component`, with the same description, `from`, and `to`, so it no
+  longer collides with `mif-docs` `realized-by` in an ontology that extends both.
+- Regenerated the JSON-LD projection of each changed ontology with the current MIF
+  projector, which also adds the `aliases`, `exemplars`, and `negative_examples`
+  context terms, and regenerated `ontologies/index.json`.
 
 ## [0.4.0] - 2026-07-06
 

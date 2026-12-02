@@ -10,7 +10,7 @@
 
 ontology:
   id: mif-docs
-  version: "1.0.0"
+  version: "1.1.0"
   description: "Document genres of the mif-docs suite and the relationships that connect them into a knowledge graph"
   extends:
     - mif-base
@@ -74,26 +74,6 @@ relationships:
     from: [product-requirements, decision-record, requirements-set, feature-specification]
     to: [feature-specification, design-spec, task-plan, architecture-document]
     symmetric: false
-  derived-from:
-    description: "An artifact is derived from an upstream one"
-    from: [design-spec, task-plan, decision-record, feature-specification]
-    to: [requirements-set, design-spec, product-requirements]
-    symmetric: false
-  depends-on:
-    description: "An artifact depends on another"
-    from: [feature-specification, architecture-document]
-    to: [architecture-document, architecture-view]
-    symmetric: false
-  supersedes:
-    description: "A newer record supersedes an older one"
-    from: [decision-record, enhancement-proposal]
-    to: [decision-record, enhancement-proposal]
-    symmetric: false
-  relates-to:
-    description: "A general, non-directional association"
-    from: ["*"]
-    to: ["*"]
-    symmetric: true
 
 # Discovery — how an agent traverses the graph to find related knowledge.
 discovery:

@@ -20,7 +20,7 @@
 
 ontology:
   id: data-engineering
-  version: "0.4.0"
+  version: "0.5.0"
   description: "Data engineering domain ontology"
   extends:
     - engineering-base
@@ -317,7 +317,7 @@ relationships:
     to:
       - data-quality-rule
     symmetric: false
-  governs:
+  governs-data:
     description: "A policy or platform governs a data product or architecture"
     from:
       - data-governance-policy
@@ -326,7 +326,7 @@ relationships:
       - data-product
       - storage-architecture
     symmetric: false
-  implements:
+  implements-data-design:
     description: "A platform or architecture implements a pattern or decision"
     from:
       - data-platform
