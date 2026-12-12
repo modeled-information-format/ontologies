@@ -33,7 +33,7 @@ jobs:
   # version. Guarded to tag pushes; a branch workflow_dispatch passes empty (skip).
   # ---------------------------------------------------------------------------
   changelog-check:
-    uses: modeled-information-format/.github/.github/workflows/reusable-changelog-check.yml@2b830628985b935875a8d954740f10758868c9ee
+    uses: modeled-information-format/.github/.github/workflows/reusable-changelog-check.yml@ce96285029d0da7308e6d3c1e39a6922a99bf374
     with:
       version: ${{ github.ref_type == 'tag' && github.ref_name || '' }}
 
