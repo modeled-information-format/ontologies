@@ -37,6 +37,15 @@ this file tracks the corpus as a whole.
 
 ## [Unreleased]
 
+### Changed
+
+- `enterprise-architecture` 0.4.0 → 0.4.1: `ears_patterns` on `constraint` no
+  longer carries `uniqueItems: true`. It holds the EARS pattern of each
+  statement, in the order of `statements`, as `modalities` beside it holds each
+  statement's modality, so a constraint with two statements of the same pattern
+  repeats the value. Its description now says so. A record that was valid under
+  0.4.0 is valid under 0.4.1. Regenerated `ontologies/index.json`.
+
 ## [0.5.0] - 2026-12-02
 
 Breaking: `mif-base` 2.0.0 changes the relationship keys `relates_to` and

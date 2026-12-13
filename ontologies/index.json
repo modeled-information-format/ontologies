@@ -67,8 +67,8 @@
         "regulatory-legal"
       ],
       "file": "enterprise-architecture.ontology.yaml",
-      "sha256": "645c0b81ef46f33b6aae610852dcd7a0875591ef967a69e2dfea36d76c946d60",
-      "version": "0.4.0"
+      "sha256": "972a6f01010bf3377996d89216acc7fe607843d498ef4ac3de7f0f3f9eaa3adf",
+      "version": "0.4.1"
     },
     "fitness": {
       "extends": [
