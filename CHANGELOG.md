@@ -37,7 +37,9 @@ this file tracks the corpus as a whole.
 
 ## [Unreleased]
 
-### Changed
+## [0.5.1] - 2026-12-12
+
+### Fixed
 
 - `enterprise-architecture` 0.4.0 → 0.4.1: `ears_patterns` on `constraint` no
   longer carries `uniqueItems: true`. It holds the EARS pattern of each
@@ -45,6 +47,8 @@ this file tracks the corpus as a whole.
   statement's modality, so a constraint with two statements of the same pattern
   repeats the value. Its description now says so. A record that was valid under
   0.4.0 is valid under 0.4.1. Regenerated `ontologies/index.json`.
+  0.4.1 also carries the corrected header comment, which names the document
+  `id` as the stable identifier of a record.
 
 ## [0.5.0] - 2026-12-02
 
@@ -297,7 +301,8 @@ no functional changes from 0.2.0. See [0.2.0] below for the full release notes.
 
 - Relicensed the repository under MIT.
 
-[Unreleased]: https://github.com/modeled-information-format/ontologies/compare/v0.5.0...HEAD
+[Unreleased]: https://github.com/modeled-information-format/ontologies/compare/v0.5.1...HEAD
+[0.5.1]: https://github.com/modeled-information-format/ontologies/compare/v0.5.0...v0.5.1
 [0.5.0]: https://github.com/modeled-information-format/ontologies/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/modeled-information-format/ontologies/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/modeled-information-format/ontologies/compare/v0.2.2...v0.3.0
