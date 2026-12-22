@@ -105,7 +105,7 @@ jobs:
       contents: read
     # modeled-information-format/.github main @ c72b3fa (re-pinned 2026-11-24)
     uses: >-
-      modeled-information-format/.github/.github/workflows/reusable-zap.yml@c72b3fae829318990ba3da9b9d5ea0671ac5151f
+      modeled-information-format/.github/.github/workflows/reusable-zap.yml@0d1d922afecafee20f87cd6784ed708c58c82c29
     with:
       target: ${{ inputs.target }}
       fail-action: false
