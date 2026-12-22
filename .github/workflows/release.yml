@@ -135,7 +135,7 @@ jobs:
       # -----------------------------------------------------------------------
       - name: Attest build provenance
         # v2.4.0
-        uses: actions/attest-build-provenance@0f67c3f4856b2e3261c31976d6725780e5e4c373
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8
         with:
           subject-path: dist/*
 
@@ -462,7 +462,7 @@ jobs:
       # the org Actions allow-list cannot block publication.
       - name: Mint release app token (publish identity)
         id: release_token
-        uses: actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1 # v3.2.0
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
         with:
           client-id: ${{ vars.RELEASE_CLIENT_APP_ID }}
           private-key: ${{ secrets.RELEASE_CLIENT_APP_PRIVATE_KEY }}
@@ -512,7 +512,7 @@ jobs:
       - name: Mint a token scoped to the MIF repo
         id: app-token
         # v3.2.0
-        uses: actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e
         with:
           client-id: ${{ vars.PAGES_CLIENT_APP_ID }}
           private-key: ${{ secrets.PAGES_CLIENT_APP_PRIVATE_KEY }}
