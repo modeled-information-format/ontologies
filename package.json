@@ -16,7 +16,7 @@
   "overrides": {
     "esbuild": "0.28.1",
     "starlight-llms-txt": {
-      "astro": "7.5.2"
+      "astro": "$astro"
     },
     "katex": "^0.18.2",
     "postcss-selector-parser": "^7.1.6",
