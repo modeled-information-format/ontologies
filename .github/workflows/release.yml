@@ -33,7 +33,7 @@ jobs:
   # version. Guarded to tag pushes; a branch workflow_dispatch passes empty (skip).
   # ---------------------------------------------------------------------------
   changelog-check:
-    uses: modeled-information-format/.github/.github/workflows/reusable-changelog-check.yml@0d1d922afecafee20f87cd6784ed708c58c82c29
+    uses: modeled-information-format/.github/.github/workflows/reusable-changelog-check.yml@a3adc33ab363cb153693639a4129d2d294a57e4d
     with:
       version: ${{ github.ref_type == 'tag' && github.ref_name || '' }}
 
@@ -222,7 +222,7 @@ jobs:
       packages: read   # reusable's analyze job declares it (CodeQL pkg resolution)
     # modeled-information-format/.github main @ c72b3fa (re-pinned 2026-11-24)
     uses: >-
-      modeled-information-format/.github/.github/workflows/reusable-sast-codeql.yml@c72b3fae829318990ba3da9b9d5ea0671ac5151f
+      modeled-information-format/.github/.github/workflows/reusable-sast-codeql.yml@a3adc33ab363cb153693639a4129d2d294a57e4d
     with:
       languages: actions
       build-mode: none
@@ -236,7 +236,7 @@ jobs:
       contents: read
     # modeled-information-format/.github main @ c72b3fa (re-pinned 2026-11-24)
     uses: >-
-      modeled-information-format/.github/.github/workflows/reusable-attest-scan.yml@2b830628985b935875a8d954740f10758868c9ee
+      modeled-information-format/.github/.github/workflows/reusable-attest-scan.yml@a3adc33ab363cb153693639a4129d2d294a57e4d
     with:
       subject-name: ${{ needs.build.outputs.subject-name }}
       subject-digest: ${{ needs.build.outputs.subject-digest }}
@@ -258,7 +258,7 @@ jobs:
       pull-requests: write   # reusable's (skipped) dependency-review job declares it
     # modeled-information-format/.github main @ c72b3fa (re-pinned 2026-11-24)
     uses: >-
-      modeled-information-format/.github/.github/workflows/reusable-sca-osv.yml@ce96285029d0da7308e6d3c1e39a6922a99bf374
+      modeled-information-format/.github/.github/workflows/reusable-sca-osv.yml@a3adc33ab363cb153693639a4129d2d294a57e4d
     with:
       fail-on-severity: high
 
@@ -271,7 +271,7 @@ jobs:
       contents: read
     # modeled-information-format/.github main @ c72b3fa (re-pinned 2026-11-24)
     uses: >-
-      modeled-information-format/.github/.github/workflows/reusable-attest-scan.yml@2b830628985b935875a8d954740f10758868c9ee
+      modeled-information-format/.github/.github/workflows/reusable-attest-scan.yml@a3adc33ab363cb153693639a4129d2d294a57e4d
     with:
       subject-name: ${{ needs.build.outputs.subject-name }}
       subject-digest: ${{ needs.build.outputs.subject-digest }}
@@ -292,7 +292,7 @@ jobs:
       packages: read   # reusable's (skipped) image job declares it
     # modeled-information-format/.github main @ c72b3fa (re-pinned 2026-11-24)
     uses: >-
-      modeled-information-format/.github/.github/workflows/reusable-trivy.yml@c72b3fae829318990ba3da9b9d5ea0671ac5151f
+      modeled-information-format/.github/.github/workflows/reusable-trivy.yml@a3adc33ab363cb153693639a4129d2d294a57e4d
     with:
       scan-iac: true
 
@@ -305,7 +305,7 @@ jobs:
       contents: read
     # modeled-information-format/.github main @ c72b3fa (re-pinned 2026-11-24)
     uses: >-
-      modeled-information-format/.github/.github/workflows/reusable-attest-scan.yml@2b830628985b935875a8d954740f10758868c9ee
+      modeled-information-format/.github/.github/workflows/reusable-attest-scan.yml@a3adc33ab363cb153693639a4129d2d294a57e4d
     with:
       subject-name: ${{ needs.build.outputs.subject-name }}
       subject-digest: ${{ needs.build.outputs.subject-digest }}
@@ -327,7 +327,7 @@ jobs:
       contents: read
     # modeled-information-format/.github main @ c72b3fa (re-pinned 2026-11-24)
     uses: >-
-      modeled-information-format/.github/.github/workflows/reusable-vex.yml@0d1d922afecafee20f87cd6784ed708c58c82c29
+      modeled-information-format/.github/.github/workflows/reusable-vex.yml@a3adc33ab363cb153693639a4129d2d294a57e4d
     with:
       subject-name: ${{ needs.build.outputs.subject-name }}
       subject-digest: ${{ needs.build.outputs.subject-digest }}
