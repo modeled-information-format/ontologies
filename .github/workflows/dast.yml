@@ -103,7 +103,6 @@ jobs:
     needs: [meta]
     permissions:
       contents: read
-    # modeled-information-format/.github main @ c72b3fa (re-pinned 2026-11-24)
     uses: >-
       modeled-information-format/.github/.github/workflows/reusable-zap.yml@a3adc33ab363cb153693639a4129d2d294a57e4d
     with:
@@ -118,7 +117,6 @@ jobs:
       id-token: write
       attestations: write
       contents: read
-    # modeled-information-format/.github main @ c72b3fa (re-pinned 2026-11-24)
     uses: >-
       modeled-information-format/.github/.github/workflows/reusable-attest-scan.yml@a3adc33ab363cb153693639a4129d2d294a57e4d
     with:

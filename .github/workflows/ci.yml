@@ -28,7 +28,6 @@ jobs:
   # central `pin-check.yml` reusable, not an inline re-implementation. The
   # reusable is itself pinned by the central `.github` repo's commit SHA.
   # ---------------------------------------------------------------------------
-  # modeled-information-format/.github main @ c72b3fa (re-pinned 2026-11-24)
   pin-check:
     permissions:
       contents: read

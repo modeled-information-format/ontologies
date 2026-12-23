@@ -220,7 +220,6 @@ jobs:
       contents: read
       actions: read
       packages: read   # reusable's analyze job declares it (CodeQL pkg resolution)
-    # modeled-information-format/.github main @ c72b3fa (re-pinned 2026-11-24)
     uses: >-
       modeled-information-format/.github/.github/workflows/reusable-sast-codeql.yml@a3adc33ab363cb153693639a4129d2d294a57e4d
     with:
@@ -234,7 +233,6 @@ jobs:
       id-token: write
       attestations: write
       contents: read
-    # modeled-information-format/.github main @ c72b3fa (re-pinned 2026-11-24)
     uses: >-
       modeled-information-format/.github/.github/workflows/reusable-attest-scan.yml@a3adc33ab363cb153693639a4129d2d294a57e4d
     with:
@@ -256,7 +254,6 @@ jobs:
       contents: read
       security-events: write
       pull-requests: write   # reusable's (skipped) dependency-review job declares it
-    # modeled-information-format/.github main @ c72b3fa (re-pinned 2026-11-24)
     uses: >-
       modeled-information-format/.github/.github/workflows/reusable-sca-osv.yml@a3adc33ab363cb153693639a4129d2d294a57e4d
     with:
@@ -269,7 +266,6 @@ jobs:
       id-token: write
       attestations: write
       contents: read
-    # modeled-information-format/.github main @ c72b3fa (re-pinned 2026-11-24)
     uses: >-
       modeled-information-format/.github/.github/workflows/reusable-attest-scan.yml@a3adc33ab363cb153693639a4129d2d294a57e4d
     with:
@@ -290,7 +286,6 @@ jobs:
       security-events: write
       actions: read
       packages: read   # reusable's (skipped) image job declares it
-    # modeled-information-format/.github main @ c72b3fa (re-pinned 2026-11-24)
     uses: >-
       modeled-information-format/.github/.github/workflows/reusable-trivy.yml@a3adc33ab363cb153693639a4129d2d294a57e4d
     with:
@@ -303,7 +298,6 @@ jobs:
       id-token: write
       attestations: write
       contents: read
-    # modeled-information-format/.github main @ c72b3fa (re-pinned 2026-11-24)
     uses: >-
       modeled-information-format/.github/.github/workflows/reusable-attest-scan.yml@a3adc33ab363cb153693639a4129d2d294a57e4d
     with:
@@ -325,7 +319,6 @@ jobs:
       id-token: write
       attestations: write
       contents: read
-    # modeled-information-format/.github main @ c72b3fa (re-pinned 2026-11-24)
     uses: >-
       modeled-information-format/.github/.github/workflows/reusable-vex.yml@a3adc33ab363cb153693639a4129d2d294a57e4d
     with:

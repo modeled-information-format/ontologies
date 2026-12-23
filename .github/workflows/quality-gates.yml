@@ -37,7 +37,6 @@ jobs:
       contents: read
       actions: read
       packages: read
-    # modeled-information-format/.github main @ c72b3fa (re-pinned 2026-11-24)
     uses: >-
       modeled-information-format/.github/.github/workflows/reusable-sast-codeql.yml@a3adc33ab363cb153693639a4129d2d294a57e4d
     with:
@@ -50,7 +49,6 @@ jobs:
       contents: read
       security-events: write
       pull-requests: write
-    # modeled-information-format/.github main @ c72b3fa (re-pinned 2026-11-24)
     uses: >-
       modeled-information-format/.github/.github/workflows/reusable-sca-osv.yml@a3adc33ab363cb153693639a4129d2d294a57e4d
     with:
@@ -63,7 +61,6 @@ jobs:
       id-token: write
       contents: read
       actions: read
-    # modeled-information-format/.github main @ c72b3fa (reads vars.CI_CLIENT_APP_ID)
     uses: >-
       modeled-information-format/.github/.github/workflows/reusable-scorecard.yml@a3adc33ab363cb153693639a4129d2d294a57e4d
     with:
@@ -79,7 +76,6 @@ jobs:
       security-events: write
       actions: read
       packages: read
-    # modeled-information-format/.github main @ c72b3fa (re-pinned 2026-11-24)
     uses: >-
       modeled-information-format/.github/.github/workflows/reusable-trivy.yml@a3adc33ab363cb153693639a4129d2d294a57e4d
     with:
