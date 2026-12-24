@@ -16,11 +16,11 @@
 #
 # Cataloged present-but-NOT-core (core=false): never bound to a topic directly.
 #
-# See docs/decisions/0003-research-and-agriculture-base-layers.md.
+# See docs/adr/ADR-003-research-and-agriculture-base-layers.md.
 
 ontology:
   id: research
-  version: "0.1.1"
+  version: "0.1.2"
   description: "Shared research-methodology supertypes — the MIF-compliant intermediate layer the research domains extend"
   extends:
     - mif-base

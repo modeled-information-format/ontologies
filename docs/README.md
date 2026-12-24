@@ -43,7 +43,7 @@ Learning-oriented. Start here if you are new to authoring ontologies.
 
 | Tutorial | Summary |
 |---|---|
-| [Author your first ontology](https://modeled-information-format.github.io/ontologies/tutorial/author-your-first-ontology/) | Write a small domain ontology by hand that extends `mif-base` and `shared-traits`, declares a namespace, and composes inherited traits into one entity type |
+| [Author your first ontology](https://modeled-information-format.github.io/ontologies/tutorials/author-your-first-ontology/) | Write a small domain ontology by hand that extends `mif-base` and `shared-traits`, declares a namespace, and composes inherited traits into one entity type |
 
 ## How-to guides
 
@@ -86,7 +86,7 @@ Operational procedures for maintainers.
 
 | ADR | Summary |
 |---|---|
-| [ADR 0001: underscore-prefixed base namespaces](https://modeled-information-format.github.io/ontologies/decisions/0001-underscore-prefixed-base-namespaces/) | Why `_semantic`, `_episodic`, and `_procedural` carry a leading underscore |
+| [ADR-001: underscore-prefixed base namespaces](https://modeled-information-format.github.io/ontologies/adr/adr-001-underscore-prefixed-base-namespaces/) | Why `_semantic`, `_episodic`, and `_procedural` carry a leading underscore |
 
 ---
 

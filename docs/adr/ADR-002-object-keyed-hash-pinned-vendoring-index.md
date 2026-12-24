@@ -19,7 +19,7 @@ relationships:
   - type: relates-to
     target: ../reference/ontology-corpus.md
   - type: relates-to
-    target: 0001-underscore-prefixed-base-namespaces.md
+    target: ADR-001-underscore-prefixed-base-namespaces.md
 ontology:
   '@type': OntologyReference
   id: mif-docs
@@ -30,7 +30,7 @@ entity:
   entity_type: decision-record
 ---
 
-# ADR-0002: Object-Keyed, Hash-Pinned Ontology Vendoring Index
+# ADR-002: Object-Keyed, Hash-Pinned Ontology Vendoring Index
 
 ## Status
 
@@ -213,7 +213,7 @@ harness to fetch on demand.
 
 ## Related Decisions
 
-- [ADR-0001: Underscore-Prefixed Base-Type Namespaces](https://modeled-information-format.github.io/ontologies/decisions/0001-underscore-prefixed-base-namespaces/)
+- [ADR-001: Underscore-Prefixed Base-Type Namespaces](https://modeled-information-format.github.io/ontologies/adr/adr-001-underscore-prefixed-base-namespaces/)
   — the prior corpus decision.
 - `research-harness-template` ADR-0012 (on-demand vendoring) — the consumer-side
   decision this index contract serves.

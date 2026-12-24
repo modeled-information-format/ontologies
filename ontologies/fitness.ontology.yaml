@@ -20,7 +20,7 @@
 
 ontology:
   id: fitness
-  version: "0.1.1"
+  version: "0.1.2"
   description: "Fitness domain ontology: exercise physiology, physical-activity taxonomy, and wearable-device fitness data"
   extends:
     - clinical-health-base
@@ -168,7 +168,7 @@ entity_types:
         variable: { type: string, description: "The measured variable's name (i.e. 'MET value'); no prior equivalent field existed on met-value" }
     source_vocab: "Compendium of Physical Activities"
     source_class: "MET (metabolic equivalent of task) value field"
-    prior_art: "extend research.ontology.yaml `observation` (\"A measured or observed datum produced by a procedure\") -- a MET value is a specialized energy-expenditure measurement datum; entity-inventory.json originally cited scientific.ontology.yaml `measurement`, which is unreachable once fitness extends clinical-health-base instead of scientific directly -- research's observation is the reachable, ADR-0003-intended generic equivalent"
+    prior_art: "extend research.ontology.yaml `observation` (\"A measured or observed datum produced by a procedure\") -- a MET value is a specialized energy-expenditure measurement datum; entity-inventory.json originally cited scientific.ontology.yaml `measurement`, which is unreachable once fitness extends clinical-health-base instead of scientific directly -- research's observation is the reachable, ADR-003-intended generic equivalent"
     disposition: extend
     subtype_of: [observation]
 

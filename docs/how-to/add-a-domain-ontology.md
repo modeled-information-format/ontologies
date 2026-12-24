@@ -18,7 +18,7 @@ relationships:
   - type: relates-to
     target: ../reference/ontology-corpus.md
   - type: relates-to
-    target: ../tutorial/author-your-first-ontology.md
+    target: ../tutorials/author-your-first-ontology.md
   - type: relates-to
     target: ./submit-an-ontology.md
 ontology:
@@ -48,8 +48,11 @@ Format.
 
 - A working clone of `modeled-information-format/ontologies` (this repo).
 - A clone of the sibling `modeled-information-format/MIF` spec repo, which holds
-  the projector and validators this repo does not vendor. Its Python deps:
+  the projector this repo does not vendor. Its Python deps:
   `pip install pyyaml jsonschema`.
+- Python 3 and Node.js, with this repo's dependencies installed, for the
+  validators in this repo's `scripts/` directory:
+  `pip install --require-hashes -r scripts/requirements.txt` and `npm ci`.
 - Familiarity with the base model: the knowledge triad (`_semantic`,
   `_episodic`, `_procedural`), core traits, and trait inheritance via `extends`.
   See [the ontology model](https://modeled-information-format.github.io/ontologies/explanation/ontology-model/) if you need it.
@@ -193,24 +196,27 @@ and the JSON-LD; every ontology in the corpus carries its committed projection.
 
 ## 4. Validate against the ontology schema
 
-The validators live in the MIF spec repo (`scripts/validate-ontologies.py` and
-`scripts/validate-namespaces.py`), since MIF owns `ontology.schema.json`. MIF
-authors no ontology content of its own (ADR-018), so both take a `--path <dir>`
-argument pointing at the corpus to check, rather than scanning a tree inside
-the MIF checkout. Point `--path` at this repo's own `ontologies/` directory so
-your new file validates against the real `mif-base` and `shared-traits`
-parents:
+The validators are in this repo's `scripts/` directory
+(`scripts/validate-ontologies.py` and `scripts/validate-namespaces.py`). They
+check every `ontologies/*.ontology.yaml`, so your new file validates against
+the real `mif-base` and `shared-traits` parents. MIF owns
+`ontology.schema.json`, and the schema is not kept in this repo: fetch it from
+its `$id` first, as CI does. Run from the root of this repo:
 
 ```bash
-cd /path/to/MIF
-python scripts/validate-ontologies.py --path /path/to/ontologies/ontologies
-python scripts/validate-namespaces.py --path /path/to/ontologies/ontologies
+curl -fsSL -o /tmp/ontology.schema.json \
+  https://mif-spec.dev/schema/ontology/ontology.schema.json
+
+ONTOLOGY_SCHEMA_PATH=/tmp/ontology.schema.json python3 scripts/validate-ontologies.py
+python3 scripts/validate-namespaces.py
 ```
 
 A clean exit from both means the ontology is schema-conformant (`$id`
-`https://mif-spec.dev/schema/ontology/ontology.schema.json`), its namespaces
-resolve, and its entity-type subsumption (`subtype_of`) holds across the
-`extends` chain.
+`https://mif-spec.dev/schema/ontology/ontology.schema.json`), its namespace
+trees are consistent across the `extends` chain, and its entity-type
+subsumption (`subtype_of`) holds across that chain. This repo's CI runs the
+same two validators on every pull request (the `validate-ontologies` job in
+`ci.yml`).
 
 Your ontology is complete. To propose it for inclusion in the published corpus,
 follow [Submit an ontology](https://modeled-information-format.github.io/ontologies/how-to/submit-an-ontology/).
@@ -219,7 +225,7 @@ follow [Submit an ontology](https://modeled-information-format.github.io/ontolog
 
 - [Ontology corpus reference](https://modeled-information-format.github.io/ontologies/reference/ontology-corpus/): the catalog of
   ontologies, foundations, and shared traits.
-- [Author your first ontology](https://modeled-information-format.github.io/ontologies/tutorial/author-your-first-ontology/): the
+- [Author your first ontology](https://modeled-information-format.github.io/ontologies/tutorials/author-your-first-ontology/): the
   learning-oriented walkthrough.
 - [Submit an ontology](https://modeled-information-format.github.io/ontologies/how-to/submit-an-ontology/): open an ontology for inclusion
   in the corpus.

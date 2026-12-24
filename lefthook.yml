@@ -9,7 +9,7 @@ pre-commit:
       glob: "*.md"
       run: npx markdownlint-cli2 {staged_files}
       fail_text: |
-        Markdown lint failed (see .markdownlint-cli2.jsonc for this repo's rules).
+        Markdown lint failed (see .markdownlint.json for the rules).
         Fix the reported issues, or bypass with: git commit --no-verify
 
     ontology-index-drift:

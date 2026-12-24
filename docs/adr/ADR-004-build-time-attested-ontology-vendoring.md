@@ -18,7 +18,7 @@ temporal:
   recordedAt: '2026-06-30T22:00:00Z'
 relationships:
   - type: relates-to
-    target: 0002-object-keyed-hash-pinned-vendoring-index.md
+    target: ADR-002-object-keyed-hash-pinned-vendoring-index.md
   - type: relates-to
     target: ../reference/ontology-corpus.md
 ontology:
@@ -31,7 +31,7 @@ entity:
   entity_type: decision-record
 ---
 
-# ADR-0004: Build-Time, Attestation-Verified Ontology Vendoring
+# ADR-004: Build-Time, Attestation-Verified Ontology Vendoring
 
 ## Status
 
@@ -42,7 +42,7 @@ implemented
 ### Background and Problem Statement
 
 `https://mif-spec.dev/ontologies/*` is served by the `MIF` repo, which is the sole
-publisher of the apex domain and the signer of the served catalog. Under ADR-0002
+publisher of the apex domain and the signer of the served catalog. Under ADR-002
 the served catalog is materialized by committing a **vendored snapshot** of this
 corpus into `MIF/public/ontologies/` and regenerating `index.json` with
 `MIF/scripts/snapshot-ontology-version.py`. That snapshot is refreshed by a human
@@ -83,7 +83,7 @@ capstone of the project.
 
 ### Secondary Decision Drivers
 
-- Keep one `index.json` contract end to end (ADR-0002) — the publisher enriches,
+- Keep one `index.json` contract end to end (ADR-002) — the publisher enriches,
   never recomputes, the attested `{version, file, sha256, extends[]}` core.
 - Preserve the single-publisher, single-signer, single-apex-domain invariant.
 
@@ -124,7 +124,7 @@ the publisher. MIF must remain the assembler/signer.
 
 Adopt **Option 2**. Vendoring becomes a build-time **fetch → `gh attestation
 verify` → untar** of the per-version signed corpus tarball, replacing the
-committed snapshot as the materialization mechanism of ADR-0002's index contract.
+committed snapshot as the materialization mechanism of ADR-002's index contract.
 
 - **Vendoring unit:** the signed, SLSA-attested `${NAME}-${VERSION}.tar.gz`, with
   the byte-stable `index.json` (from `gen-ontology-index.sh`) **packaged inside**
@@ -170,7 +170,7 @@ committed snapshot as the materialization mechanism of ADR-0002's index contract
 
 ### Neutral
 
-- The `index.json` contract (ADR-0002) is unchanged; only *who materializes it and
+- The `index.json` contract (ADR-002) is unchanged; only *who materializes it and
   when* changes. Discovery fields and per-ontology `version` semantics are as-is.
 - `engineering-base` and `research` remain domain-side family bases within this
   repo, unaffected by this decision.
@@ -191,11 +191,11 @@ expense.
 
 ## Related Decisions
 
-- [ADR-0002: Object-Keyed, Hash-Pinned Ontology Vendoring Index](https://modeled-information-format.github.io/ontologies/decisions/0002-object-keyed-hash-pinned-vendoring-index/)
+- [ADR-002: Object-Keyed, Hash-Pinned Ontology Vendoring Index](https://modeled-information-format.github.io/ontologies/adr/adr-002-object-keyed-hash-pinned-vendoring-index/)
   — the index contract whose **materialization mechanism** this decision replaces
-  (committed snapshot → build-time verified vendoring). ADR-0002's shape stands;
+  (committed snapshot → build-time verified vendoring). ADR-002's shape stands;
   its `snapshot-ontology-version.py` commit step is superseded here.
-- [ADR-0003: Research and Agriculture Base Layers](https://modeled-information-format.github.io/ontologies/decisions/0003-research-and-agriculture-base-layers/)
+- [ADR-003: Research and Agriculture Base Layers](https://modeled-information-format.github.io/ontologies/adr/adr-003-research-and-agriculture-base-layers/)
   — the domain-side family bases that remain in this repo, unaffected by this
   decision.
 - `research-harness-template` ADR-0012 (on-demand vendoring) — the consumer whose

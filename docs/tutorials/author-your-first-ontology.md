@@ -182,9 +182,10 @@ right. Neither is a translation of the other.
 - The YAML a person reads and the JSON-LD a parser resolves are the same model.
 
 You wrote a valid `garden-sensors` ontology and can read both halves of it. The
-corpus is authored by hand here; the canonical schema check and the
-markdown-to-JSON-LD generation live in the MIF spec repo's `scripts/` and run in
-that repo's CI.
+corpus is authored by hand here. The schema check is `scripts/validate-ontologies.py`
+in this repo, and this repo's CI runs it on every pull request. The YAML-to-JSON-LD
+generator, `scripts/yaml2jsonld.py`, lives in the MIF spec repo, which also
+publishes the schema.
 
 Next:
 

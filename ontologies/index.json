@@ -6,8 +6,8 @@
         "shared-traits"
       ],
       "file": "agriculture.ontology.yaml",
-      "sha256": "d538aaa019536b5c93f2f0d77492dc211ffc772e9cccfd47d5c8bde380f4b2ae",
-      "version": "0.1.1"
+      "sha256": "a8a62294d78655edb4bd33d1160f6a85457e4e607d053c384963413bbc0117ce",
+      "version": "0.1.2"
     },
     "biology-research-lab": {
       "extends": [
@@ -23,16 +23,16 @@
         "clinical-health-base"
       ],
       "file": "cardiology.ontology.yaml",
-      "sha256": "dc55bb88af07bcbca4bb0d74f32e8752ddda07caa5aca1dc5ab2ea18b9cc1638",
-      "version": "0.1.1"
+      "sha256": "e23ae182b51ed49e5bc5eb66dfadf2407ecded95c634cec095baf75779a016fb",
+      "version": "0.1.2"
     },
     "clinical-health-base": {
       "extends": [
         "research"
       ],
       "file": "clinical-health-base.ontology.yaml",
-      "sha256": "ca046e42f7aaadd59e3c0c8da15a51ee856f502d2f42b705c83506397e3f1a38",
-      "version": "0.1.1"
+      "sha256": "a06cba95596ccf8e4f2c140d98c9ff0b74d47e80010f967a2db332dbbe910ad1",
+      "version": "0.1.2"
     },
     "cosmology": {
       "extends": [
@@ -75,8 +75,8 @@
         "clinical-health-base"
       ],
       "file": "fitness.ontology.yaml",
-      "sha256": "487ecd2ecdbad4e2194c8c1c9d0a68f6a9843710bcd7856cc7d07abe405612c3",
-      "version": "0.1.1"
+      "sha256": "bf638d949ea7e0caaf2adaa65505df4794494a81d14d0d717ca30942638257e6",
+      "version": "0.1.2"
     },
     "health": {
       "extends": [
@@ -148,8 +148,8 @@
         "research"
       ],
       "file": "physical-science-base.ontology.yaml",
-      "sha256": "8f89e913c1aff93b2cb801ac68848d4dd45e230d26425c932d2785b9e70488aa",
-      "version": "0.1.1"
+      "sha256": "f9f8b162c6ce72562ba80511f1b8472c71befe304065289945139aed5b1f3d5f",
+      "version": "0.1.2"
     },
     "plasma-physics": {
       "extends": [
@@ -210,8 +210,8 @@
         "shared-traits"
       ],
       "file": "research.ontology.yaml",
-      "sha256": "1ee05af93f93148377a5f8345232e5b1ac6261a3d691b8ef7d8d3e191eebf915",
-      "version": "0.1.1"
+      "sha256": "d9fb74ccecb9ac8f7487c7b9b04bcf9052c78ac2a01bf9cc8c53fa941b6bf537",
+      "version": "0.1.2"
     },
     "scientific": {
       "extends": [

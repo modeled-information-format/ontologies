@@ -37,6 +37,43 @@ this file tracks the corpus as a whole.
 
 ## [Unreleased]
 
+### Changed
+
+- The repository follows the org
+  [style guide](https://github.com/modeled-information-format/.github/blob/main/STYLE-GUIDE.md).
+  Decision records moved from `docs/decisions/NNNN-*.md` to
+  `docs/adr/ADR-NNN-*.md`: ADR-0001 to ADR-0004 are now ADR-001 to ADR-004, and
+  each keeps its number. `docs/tutorial/` is now `docs/tutorials/`. The site
+  redirects each old page address to the new one. Earlier entries below keep the
+  four-digit numbers they were written with.
+- The site is built with Astro 7.5.3 and Starlight 0.43.4, and its stylesheet
+  is the org's canonical `mif-brand.css`, held as a locked copy. The home page
+  mark follows the light and dark themes.
+- `agriculture`, `cardiology`, `clinical-health-base`, `fitness`,
+  `physical-science-base` and `research` 0.1.1 → 0.1.2: references to the
+  moved decision record now read `docs/adr/ADR-003-research-and-agriculture-base-layers.md`
+  and "ADR-003". The change is in header comments, in two `prior_art` notes
+  (`cardiology`, `fitness`) and in one field description
+  (`physical-science-base`, also in its JSON-LD). No type, trait, field or
+  relationship changed: a record that was valid under 0.1.1 is valid under
+  0.1.2. Regenerated the six JSON-LD files and `ontologies/index.json`.
+
+### Fixed
+
+- `docs/how-to/submit-an-ontology.md` and `docs/runbooks/release-the-corpus.md`
+  said CI does not validate ontologies and that the validators are not in this
+  repo. CI runs them (`validate-ontologies` in `ci.yml`), and they are in
+  `scripts/`. Both pages now say what is run from where.
+  `docs/how-to/add-a-domain-ontology.md`, `docs/explanation/ontology-model.md`
+  and `docs/tutorials/author-your-first-ontology.md` repeated the claim and are
+  corrected the same way. The explanation also said MIF mirrors this corpus; it
+  vendors a released corpus at deploy time and keeps no committed mirror.
+
+### Added
+
+- `CONTRIBUTING.md`, `.editorconfig`, the org's canonical `.markdownlint.json`,
+  the site favicon, and the `style-gate` check on pull requests.
+
 ## [0.5.1] - 2026-12-12
 
 ### Fixed

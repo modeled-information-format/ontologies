@@ -16,7 +16,7 @@
 
 ontology:
   id: cardiology
-  version: "0.1.1"
+  version: "0.1.2"
   description: "Cardiology domain ontology: circulatory disease classification, structured cardiac studies, and functional-status assessment"
   extends:
     - clinical-health-base
@@ -315,7 +315,7 @@ entity_types:
         name: { type: string, description: "The procedure's name (e.g. 'Cardiac catheterization'), matching research-procedure's field name directly (no prior equivalent field existed)" }
     source_vocab: "LOINC"
     source_class: "18745-0 Cardiac catheterization study"
-    prior_art: "extend research.ontology.yaml `research-procedure` (\"A method, protocol, or procedure applied in research, and its executions\") -- a catheterization study is the execution of an invasive diagnostic protocol; entity-inventory.json originally cited scientific.ontology.yaml `protocol-application`, which is unreachable once cardiology extends clinical-health-base instead of scientific directly -- research-procedure is the reachable, ADR-0003-intended generic equivalent"
+    prior_art: "extend research.ontology.yaml `research-procedure` (\"A method, protocol, or procedure applied in research, and its executions\") -- a catheterization study is the execution of an invasive diagnostic protocol; entity-inventory.json originally cited scientific.ontology.yaml `protocol-application`, which is unreachable once cardiology extends clinical-health-base instead of scientific directly -- research-procedure is the reachable, ADR-003-intended generic equivalent"
     disposition: extend
     subtype_of: [research-procedure]
 

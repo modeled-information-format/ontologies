@@ -18,9 +18,9 @@ relationships:
   - type: relates-to
     target: ../reference/ontology-corpus.md
   - type: relates-to
-    target: ../tutorial/author-your-first-ontology.md
+    target: ../tutorials/author-your-first-ontology.md
   - type: relates-to
-    target: ../decisions/0001-underscore-prefixed-base-namespaces.md
+    target: ../adr/ADR-001-underscore-prefixed-base-namespaces.md
 ontology:
   '@type': OntologyReference
   id: mif-docs
@@ -46,7 +46,7 @@ behind the three choices that shape every ontology in it: the knowledge triad,
 trait composition, and the underscore-prefixed base namespaces. For the catalog
 of what the corpus currently holds, see the
 [ontology corpus reference](https://modeled-information-format.github.io/ontologies/reference/ontology-corpus/); to add to it, start
-with the [tutorial](https://modeled-information-format.github.io/ontologies/tutorial/author-your-first-ontology/).
+with the [tutorial](https://modeled-information-format.github.io/ontologies/tutorials/author-your-first-ontology/).
 
 ## One vocabulary, not many
 
@@ -125,14 +125,17 @@ projection of the YAML, not a re-authoring of it.
 
 In this corpus the YAML is the source of record. The `.ontology.jsonld` files are
 committed next to it so the machine reading is versioned and reviewable alongside
-the human one. The generator that derives the projection, the validators that
-check round-trip fidelity, and the canonical
+the human one. The validators are in this repo's `scripts/` directory, and this
+repo's CI runs them on every pull request (the `validate-ontologies` job in
+`ci.yml`). The generator that derives the projection lives in the sibling MIF
+spec repository, which also publishes the canonical
 [`ontology.schema.json`](https://mif-spec.dev/schema/ontology/ontology.schema.json)
-they validate against live in the sibling MIF spec repository, which mirrors this
-corpus and runs that validation in its pipeline. The split matters: the corpus is
-where the vocabulary is authored and reviewed; the spec repo is where it is
-mechanically checked. What you read here and what a tool resolves are the same
-model.
+the validators check against. MIF keeps no committed mirror of this corpus: its
+deploy fetches a released corpus tarball, verifies its attestation, and serves
+it (MIF ADR-019). The split matters: the corpus is where the vocabulary is
+authored, reviewed, and mechanically checked; the spec repo owns the schema and
+serves the released corpus. What you read here and what a tool resolves are the
+same model.
 
 ## Three kinds of knowledge
 
@@ -232,7 +235,7 @@ adds its own namespaces without a prefix (`livestock`, `entities`, `features`)
 and the underscore keeps the base type triad from ever colliding with or being
 mistaken for domain vocabulary. The decision and the alternatives weighed are
 recorded in
-[ADR 0001, Underscore-Prefixed Base Namespaces](https://modeled-information-format.github.io/ontologies/decisions/0001-underscore-prefixed-base-namespaces/);
+[ADR-001, Underscore-Prefixed Base Namespaces](https://modeled-information-format.github.io/ontologies/adr/adr-001-underscore-prefixed-base-namespaces/);
 this is the short version of why the convention is worth the small ugliness of a
 leading underscore.
 
@@ -266,5 +269,5 @@ drift.
 ## Related
 
 - [Ontology corpus reference](https://modeled-information-format.github.io/ontologies/reference/ontology-corpus/): the catalog of base ontologies, shared traits, and domain ontologies.
-- [Author your first ontology](https://modeled-information-format.github.io/ontologies/tutorial/author-your-first-ontology/): a hands-on path from empty file to a working domain ontology.
-- [ADR 0001: Underscore-Prefixed Base Namespaces](https://modeled-information-format.github.io/ontologies/decisions/0001-underscore-prefixed-base-namespaces/): the decision record behind the namespace convention.
+- [Author your first ontology](https://modeled-information-format.github.io/ontologies/tutorials/author-your-first-ontology/): a hands-on path from empty file to a working domain ontology.
+- [ADR-001: Underscore-Prefixed Base Namespaces](https://modeled-information-format.github.io/ontologies/adr/adr-001-underscore-prefixed-base-namespaces/): the decision record behind the namespace convention.

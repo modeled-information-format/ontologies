@@ -138,7 +138,7 @@
   "@id": "mif:ontology/fitness",
   "@type": "mif:Ontology",
   "identifier": "fitness",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Fitness domain ontology: exercise physiology, physical-activity taxonomy, and wearable-device fitness data",
   "namespaces": {
     "semantic": {

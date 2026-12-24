@@ -17,9 +17,9 @@ temporal:
   recordedAt: '2026-06-30T18:00:00Z'
 relationships:
   - type: relates-to
-    target: 0001-underscore-prefixed-base-namespaces.md
+    target: ADR-001-underscore-prefixed-base-namespaces.md
   - type: relates-to
-    target: 0002-object-keyed-hash-pinned-vendoring-index.md
+    target: ADR-002-object-keyed-hash-pinned-vendoring-index.md
   - type: relates-to
     target: ../reference/ontology-corpus.md
 ontology:
@@ -32,7 +32,7 @@ entity:
   entity_type: decision-record
 ---
 
-# ADR-0003: Research and Agriculture Base Layers in the Ontology Spine
+# ADR-003: Research and Agriculture Base Layers in the Ontology Spine
 
 ## Status
 
@@ -141,7 +141,7 @@ previously minted become specializations.
   uniform with the engineering lineage.
 - **Con:** A migration: re-parenting changes `extends` closures and the vendoring
   index `extends` fields, and every affected finding's type must still resolve.
-  It also supersedes the just-completed ADR-0002 promotion of `scientific` (its
+  It also supersedes the just-completed ADR-002 promotion of `scientific` (its
   `extends` changes), so the registry promotion must be re-run on the layered
   packs before deploy.
 
@@ -150,7 +150,7 @@ previously minted become specializations.
 - *Technical:* Medium — supertype extraction + `subtype_of` wiring must validate;
   `resolve-ontology` must still type the corpus.
 - *Schedule:* Medium — adds a base-authoring + re-parent + re-promote pass before
-  the ADR-0002 deploy.
+  the ADR-002 deploy.
 - *Ecosystem:* Low once landed; the spine becomes consistent and extensible.
 
 ### Option 3: Rename `scientific` to `research` (no agriculture layer)
@@ -179,7 +179,7 @@ declare `subtype_of` against the new supertypes; the generic types they minted
 become specializations.
 
 **Sequencing (load-bearing):** because this changes `scientific`'s (and the
-agriculture packs') `extends`, it **supersedes the ADR-0002 promotion of those
+agriculture packs') `extends`, it **supersedes the ADR-002 promotion of those
 packs**. Land this layering — bases + re-parent + re-merge + re-run the registry
 promotion + regenerate the object+sha index — **before** the `mif-spec.dev`
 deploy, so the deploy publishes the final layered closure once, not twice.
@@ -196,7 +196,7 @@ deploy, so the deploy publishes the final layered closure once, not twice.
 ### Negative
 
 - A real migration: `extends` closures, vendoring-index `extends` fields, and
-  finding type-resolution all move; the ADR-0002 promotion must be re-run on the
+  finding type-resolution all move; the ADR-002 promotion must be re-run on the
   re-parented packs before deploy (extra pass, and the Phase-A `scientific`/
   agriculture commits are superseded).
 - Two new published base ontologies to maintain and version.
@@ -216,13 +216,13 @@ packs sit under `research` and agriculture packs under `agriculture`, ending the
 engineering-lineage miscategorization (driver three). The bases mirror
 `engineering-base` (secondary one) and the re-parenting is a migration that keeps
 findings resolving (secondary two). The residual cost — a re-promote pass that
-supersedes part of the ADR-0002 work — is mitigated by sequencing the layering
+supersedes part of the ADR-002 work — is mitigated by sequencing the layering
 before the single `mif-spec.dev` deploy.
 
 ## Related Decisions
 
-- [ADR-0001: Underscore-Prefixed Base-Type Namespaces](https://modeled-information-format.github.io/ontologies/decisions/0001-underscore-prefixed-base-namespaces/)
-- [ADR-0002: Object-Keyed, Hash-Pinned Ontology Vendoring Index](https://modeled-information-format.github.io/ontologies/decisions/0002-object-keyed-hash-pinned-vendoring-index/)
+- [ADR-001: Underscore-Prefixed Base-Type Namespaces](https://modeled-information-format.github.io/ontologies/adr/adr-001-underscore-prefixed-base-namespaces/)
+- [ADR-002: Object-Keyed, Hash-Pinned Ontology Vendoring Index](https://modeled-information-format.github.io/ontologies/adr/adr-002-object-keyed-hash-pinned-vendoring-index/)
   — its promotion of `scientific`/agriculture packs is superseded by this re-parenting and must be re-run before deploy.
 
 ## Links
