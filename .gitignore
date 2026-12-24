@@ -1,5 +1,7 @@
 node_modules
 dist
+.corpus
+.corpus-staging
 .astro
 .DS_Store
 __pycache__/

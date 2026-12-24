@@ -87,6 +87,7 @@ Operational procedures for maintainers.
 | ADR | Summary |
 |---|---|
 | [ADR-001: underscore-prefixed base namespaces](https://modeled-information-format.github.io/ontologies/adr/adr-001-underscore-prefixed-base-namespaces/) | Why `_semantic`, `_episodic`, and `_procedural` carry a leading underscore |
+| [ADR-005: the ontologies site publishes the corpus](https://modeled-information-format.github.io/ontologies/adr/adr-005-ontologies-site-publishes-the-corpus/) | Why this repository's site, not MIF, publishes the corpus files at `/ontologies/…`; amends ADR-004 |
 
 ---
 

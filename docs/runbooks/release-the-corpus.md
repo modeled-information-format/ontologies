@@ -2,7 +2,7 @@
 id: runbook-release-the-corpus
 type: procedural
 created: '2026-06-30T12:00:00Z'
-modified: '2026-06-30T12:00:00Z'
+modified: '2026-12-24T00:00:00Z'
 namespace: runbook/ontology-corpus
 title: Release the Ontology Corpus
 tags:
@@ -170,19 +170,40 @@ The job graph, in dependency order:
 | `verify` | **Fail-closed** `gh attestation verify` of all six predicates |
 | `publish` | Creates the GitHub Release with checksums; **tag-gated, runs only after `verify` passes** |
 | `notify-mif` | Mints a `pages` App token and fires a `repository_dispatch` (`ontology-corpus-released`) at `modeled-information-format/MIF`, carrying the tag and version; tag-gated, runs only after `publish` succeeds |
+| `republish-site` | Starts this repository's `deploy.yml` on `main` (`workflow_dispatch`, carrying the tag), so the site republishes the corpus files with the new release; tag-gated, skipped for a pre-release tag, runs only after `publish` succeeds |
 
 `publish` declares `needs: [meta, verify]` and `if: startsWith(github.ref,
 'refs/tags/')`. If `verify` fails, `publish` never runs and nothing is released.
 A tag publishes nothing unattested.
 
-`notify-mif` is what makes the release show up at `mif-spec.dev/ontologies/`
-without a manual step (ADR-019): the dispatch triggers MIF's own
-`deploy.yml`, which fetches this release's tarball, fail-closed
-`gh attestation verify`s it the same way `verify` above does, and vendors the
-corpus into its Pages build. If `notify-mif` fails, the release itself has
-already published successfully; MIF's scheduled backstop deploy will pick up
-the new tag on its own within 24 hours, or trigger `deploy.yml` manually via
-`workflow_dispatch` in the meantime.
+Two jobs carry a release to the addresses under `/ontologies/`, and which one
+matters depends on which site answers at the address you are reading:
+
+- `republish-site` starts this repository's own `deploy.yml`. This repository's
+  site publishes the corpus files under its `/ontologies/` path (see
+  [Published addresses](https://modeled-information-format.github.io/ontologies/reference/ontology-corpus/#published-addresses)),
+  and serves them wherever GitHub routes that path to this site. The job passes
+  the tag, and the deploy fails unless that release is among those it
+  publishes. The job is skipped for a pre-release tag (`vX.Y.Z-…`): the site
+  publishes no pre-release.
+- `notify-mif` dispatches to the MIF repository's `deploy.yml` (MIF ADR-019),
+  which fetches this release's tarball, verifies it with
+  `gh attestation verify` the same way `verify` above does, and vendors the
+  corpus into the MIF Pages build. That build is what answers at
+  `mif-spec.dev/ontologies/` for as long as `mif-spec.dev` is the MIF
+  repository's domain.
+
+Both read the same release tarballs and make the same checks, so the bytes are
+the same at either site (ADR-005). If either job fails, the release itself has
+already published. For this repository's site, start the deploy by hand; the
+next push to `main` also deploys it:
+
+```bash
+gh workflow run deploy.yml --repo modeled-information-format/ontologies --ref main
+```
+
+For MIF, its scheduled backstop deploy picks the new tag up within 24 hours, or
+trigger its `deploy.yml` by `workflow_dispatch` in the meantime.
 
 ---
 

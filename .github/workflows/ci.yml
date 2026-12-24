@@ -95,6 +95,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
+      attestations: read
     steps:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
@@ -108,8 +109,18 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      # The three steps of `npm run build`, run apart so that only the corpus
+      # step (scripts/vendor-corpus.py, which calls `gh`) holds the token.
+      - name: Stage the released corpus (download, verify attestations)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: npm run corpus
+
       - name: Build
-        run: npm run build
+        run: npx astro build
+
+      - name: Check that dist holds every corpus file the index names
+        run: npm run check:corpus
 
   validate-ontologies:
     runs-on: ubuntu-latest
@@ -143,7 +154,9 @@ jobs:
             https://mif-spec.dev/schema/ontology/ontology.schema.json
 
       - name: Run regression tests
-        run: python3 scripts/tests/test_ontology_validation.py -v
+        run: |
+          python3 scripts/tests/test_ontology_validation.py -v
+          python3 scripts/tests/test_corpus_site.py -v
 
       - name: Validate ontology files (schema + subtype_of integrity)
         env:

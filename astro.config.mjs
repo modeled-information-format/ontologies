@@ -2,6 +2,48 @@ import { defineConfig } from "astro/config";
 import starlight from "@astrojs/starlight";
 import starlightLlmsTxt from "starlight-llms-txt";
 import astroMermaid from "astro-mermaid";
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+// The released corpus files (index.json, *.ontology.{yaml,jsonld}, the
+// version and alias folders) are staged in .corpus/ by
+// scripts/vendor-corpus.py and copied into the build output here, so the site
+// serves them at /ontologies/<file>. The build fails if nothing is staged, and
+// if a corpus file or folder would land on something the site itself built.
+function corpusFiles() {
+  const staged = fileURLToPath(new URL("./.corpus/", import.meta.url));
+  return {
+    name: "corpus-files",
+    hooks: {
+      "astro:build:done": ({ dir, logger }) => {
+        const out = fileURLToPath(dir);
+        if (!fs.existsSync(path.join(staged, "index.json"))) {
+          throw new Error(
+            "corpus-files: .corpus/index.json is missing. Run `npm run corpus` (scripts/vendor-corpus.py) before `astro build`, or use `npm run build`, which does both.",
+          );
+        }
+        const entries = fs.readdirSync(staged, { withFileTypes: true });
+        const clashes = entries
+          .map((e) => e.name)
+          .filter((name) => fs.existsSync(path.join(out, name)));
+        if (clashes.length > 0) {
+          throw new Error(
+            `corpus-files: these corpus paths are already taken by the site build and would be overwritten: ${clashes.join(", ")}`,
+          );
+        }
+        for (const e of entries) {
+          fs.cpSync(path.join(staged, e.name), path.join(out, e.name), {
+            recursive: true,
+            force: false,
+            errorOnExist: true,
+          });
+        }
+        logger.info(`copied ${entries.length} corpus entries from .corpus/ into the build output`);
+      },
+    },
+  };
+}
 
 // MIF Ontology Corpus documentation site — Astro + Starlight, modeled on the
 // org's doc-site (same versions, same llms.txt + Mermaid + mif-brand wiring).
@@ -26,6 +68,7 @@ export default defineConfig({
       "/ontologies/tutorials/author-your-first-ontology/",
   },
   integrations: [
+    corpusFiles(),
     astroMermaid(),
     starlight({
       plugins: [starlightLlmsTxt()],

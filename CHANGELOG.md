@@ -2,7 +2,7 @@
 id: changelog-ontology-corpus
 type: episodic
 created: '2026-06-30T12:00:00Z'
-modified: '2026-12-02T00:00:00Z'
+modified: '2026-12-24T00:00:00Z'
 namespace: changelog/ontology-corpus
 title: Changelog
 tags:
@@ -36,6 +36,22 @@ Individual ontologies carry their own `version` in their YAML `ontology:` block;
 this file tracks the corpus as a whole.
 
 ## [Unreleased]
+
+### Added
+
+- The site publishes the released corpus files under its `/ontologies/` path,
+  at the same paths and with the same bytes as `https://mif-spec.dev/ontologies/`:
+  `index.json`, each `<name>.ontology.yaml` and `<name>.ontology.jsonld`, one
+  folder per corpus release, the `latest/` and `v0/` aliases, and `README.md`.
+  The files come from this repository's releases, each verified with
+  `gh attestation verify` at build time (`scripts/vendor-corpus.py`). Drafts
+  and pre-releases are not published. The build fails if a corpus file is
+  missing or would replace a page of the site (`scripts/check-corpus-dist.py`,
+  run in CI and before each deploy). No ontology changed. The decision is
+  ADR-005, which replaces the single-publisher part of ADR-004.
+- `release.yml` has a `republish-site` job: after a release is published it
+  starts `deploy.yml` with the tag, so the site serves the new release.
+- `npm run build` needs the `gh` command, signed in, and Python 3.12 or later.
 
 ### Changed
 
