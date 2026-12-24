@@ -85,6 +85,9 @@ hero:
     - text: Browse the corpus
       link: reference/ontology-corpus/
       variant: minimal
+    - text: Ontology registry
+      link: reference/ontology-corpus/#catalog
+      variant: minimal
     - text: MIF home
       link: https://modeled-information-format.github.io/
       icon: external
@@ -115,3 +118,16 @@ Each ontology is one pair of files: the `*.ontology.yaml` a person reads and the
 generated `*.ontology.jsonld` a parser resolves. Start with
 [the ontology model](explanation/ontology-model/) for the why, then
 [author your first ontology](tutorials/author-your-first-ontology/) for the how.
+
+## Registry
+
+The registry is the released corpus, published as files that documents and
+tools resolve.
+
+- [Catalog](reference/ontology-corpus/#catalog): every released ontology with
+  its version, what it extends, and links to its files.
+- [`https://mif-spec.dev/ontologies/index.json`](https://mif-spec.dev/ontologies/index.json):
+  the machine-readable index that runtimes read.
+
+Each ontology is published at `https://mif-spec.dev/ontologies/<name>.ontology.jsonld`
+and `https://mif-spec.dev/ontologies/<name>.ontology.yaml`.

@@ -17,7 +17,7 @@ temporal:
   recordedAt: '2026-06-30T16:00:00Z'
 relationships:
   - type: relates-to
-    target: ../reference/ontology-corpus.md
+    target: ../reference/ontology-corpus.mdx
   - type: relates-to
     target: ADR-001-underscore-prefixed-base-namespaces.md
 ontology:

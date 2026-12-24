@@ -29,6 +29,8 @@ entity:
   entity_type: reference-document
 ---
 
+import CorpusCatalog from '../../src/components/CorpusCatalog.astro';
+
 # Ontology Corpus Reference
 
 The MIF (Modeled Information Format) ontology corpus is the set of ontologies
@@ -40,31 +42,20 @@ examples tree.
 
 ## Catalog
 
-Four base ontologies (`mif-base`, `shared-traits`, `engineering-base`,
-`mif-generic`) plus fourteen domain ontologies, eighteen in all. The `version`
-column is the YAML `ontology.version` field.
+The list and table below are generated when the site is built, from the
+`index.json` of the released corpus, so they always match the published files.
+There is one row per released ontology. The `Version` column is the ontology's
+own `ontology.version`, which is independent of the corpus release number. Each
+link goes to the file at its canonical address under
+`https://mif-spec.dev/ontologies/`. An ontology merged to `main` appears here
+after the next corpus release.
 
-| Ontology id | Version | Path | Description |
-| --- | --- | --- | --- |
-| `mif-base` | 2.0.0 | `ontologies/mif-base.ontology.yaml` | Foundation: the knowledge triad namespaces and core traits. |
-| `shared-traits` | 1.0.1 | `ontologies/shared-traits.ontology.yaml` | Foundation: cross-domain reusable trait mixins. |
-| `engineering-base` | 0.3.0 | `ontologies/engineering-base.ontology.yaml` | Intermediate engineering supertypes (`versioned`, `documented`, `dated`, `cited`) the engineering domains extend. |
-| `mif-generic` | 1.0.0 | `ontologies/mif-generic.ontology.yaml` | Generic built-in entity types, always enabled for all topics. |
-| `biology-research-lab` | 0.1.1 | `ontologies/biology-research-lab.ontology.yaml` | Biology research lab entities with full lifecycle traits. |
-| `data-engineering` | 0.5.0 | `ontologies/data-engineering.ontology.yaml` | Data engineering domain entities. |
-| `enterprise-architecture` | 0.4.1 | `ontologies/enterprise-architecture.ontology.yaml` | Business capabilities, value streams, and the constraints that bind designs, in EARS form with hardness, authority, modality, validity, and scope; with the stakeholders, goals, roles, organization units, processes, and information a capability model is read against. |
-| `market-research` | 0.1.0 | `ontologies/market-research.ontology.yaml` | Segments, competitors, sizing, forces, and market intelligence. |
-| `mif-docs` | 1.1.0 | `ontologies/mif-docs.ontology.yaml` | Document genres of the mif-docs suite and the relationships connecting them. |
-| `observability` | 0.4.1 | `ontologies/observability.ontology.yaml` | Services, telemetry signals, ownership registries, and roadmap signals. |
-| `platform-engineering` | 0.1.1 | `ontologies/platform-engineering.ontology.yaml` | Internal developer portals, portal plugins, software templates, golden paths, and typed integrations. |
-| `psycholinguistics` | 0.2.1 | `ontologies/psycholinguistics.ontology.yaml` | Psychological and linguistic constructs, stylometric and psychometric features. |
-| `regenerative-agriculture` | 0.3.1 | `ontologies/regenerative-agriculture.ontology.yaml` | Regenerative agriculture entities with ecosystem coverage. |
-| `regenerative-agriculture-research` | 0.7.0 | `ontologies/regenerative-agriculture-research.ontology.yaml` | Research observations about regenerative farming practices. |
-| `regulatory-legal` | 0.1.0 | `ontologies/regulatory-legal.ontology.yaml` | Acts, obligations, authorities, jurisdictions, contracts, and sanctions. |
-| `scientific` | 0.4.0 | `ontologies/scientific.ontology.yaml` | Studies, methods, data, and provenance. |
-| `software-engineering` | 0.8.0 | `ontologies/software-engineering.ontology.yaml` | Software incidents and SDLC operational procedures. |
-| `software-security` | 0.4.1 | `ontologies/software-security.ontology.yaml` | Vulnerabilities, weaknesses, controls, threat actors, malware, and indicators of compromise. |
-| `trend-analysis` | 0.1.0 | `ontologies/trend-analysis.ontology.yaml` | Signals, drivers, trends, scenarios, and forecasts. |
+<CorpusCatalog />
+
+The `Extends` column names the ontologies each one builds on directly. A domain
+ontology extends a base ontology (`mif-base`, `shared-traits`,
+`engineering-base`, `mif-generic`) or an intermediate layer such as
+`clinical-health-base`.
 
 ## Namespace triad
 
@@ -216,7 +207,7 @@ discovery:
 
 `extends` names one or more parent ontology ids. The base ontologies are
 `mif-base` (the root), `shared-traits`, `engineering-base`, and `mif-generic`;
-the thirteen domain ontologies build on these.
+the domain ontologies build on these.
 
 | Inherited through `extends` | Not inherited |
 | --- | --- |
@@ -229,28 +220,8 @@ Each ontology declares its own `entity_types`, composing inherited traits. When
 multiple parents are listed, a later `extends` entry overrides an earlier one on
 conflict.
 
-The `extends` declared by each domain ontology:
-
-| Ontology | `extends` |
-| --- | --- |
-| `biology-research-lab` | `mif-base`, `shared-traits` |
-| `data-engineering` | `engineering-base` |
-| `enterprise-architecture` | `mif-base`, `shared-traits`, `engineering-base`, `regulatory-legal` |
-| `market-research` | `mif-base`, `shared-traits` |
-| `mif-docs` | `mif-base` |
-| `observability` | `engineering-base`, `mif-generic` |
-| `platform-engineering` | `engineering-base` |
-| `psycholinguistics` | `engineering-base`, `mif-generic` |
-| `regenerative-agriculture` | `mif-base`, `shared-traits` |
-| `regenerative-agriculture-research` | `engineering-base`, `mif-generic` |
-| `regulatory-legal` | `mif-base`, `shared-traits` |
-| `scientific` | `mif-base`, `shared-traits` |
-| `software-engineering` | `engineering-base` |
-| `software-security` | `mif-base`, `shared-traits` |
-| `trend-analysis` | `mif-base`, `shared-traits` |
-
-`shared-traits` and `mif-generic` extend `mif-base`; `engineering-base` extends
-`mif-base` and `shared-traits`; `mif-base` declares no `extends`.
+The `extends` each released ontology declares is in the `Extends` column of the
+[Catalog](#catalog). `mif-base` declares no `extends`.
 
 ## Declaring conformance in a concept
 
