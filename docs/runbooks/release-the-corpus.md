@@ -169,41 +169,27 @@ The job graph, in dependency order:
 | `vex` | OpenVEX disposition from `.vex/openvex.json`, self-signed |
 | `verify` | **Fail-closed** `gh attestation verify` of all six predicates |
 | `publish` | Creates the GitHub Release with checksums; **tag-gated, runs only after `verify` passes** |
-| `notify-mif` | Mints a `pages` App token and fires a `repository_dispatch` (`ontology-corpus-released`) at `modeled-information-format/MIF`, carrying the tag and version; tag-gated, runs only after `publish` succeeds |
 | `republish-site` | Starts this repository's `deploy.yml` on `main` (`workflow_dispatch`, carrying the tag), so the site republishes the corpus files with the new release; tag-gated, skipped for a pre-release tag, runs only after `publish` succeeds |
 
 `publish` declares `needs: [meta, verify]` and `if: startsWith(github.ref,
 'refs/tags/')`. If `verify` fails, `publish` never runs and nothing is released.
 A tag publishes nothing unattested.
 
-Two jobs carry a release to the addresses under `/ontologies/`, and which one
-matters depends on which site answers at the address you are reading:
+`republish-site` carries a release to the addresses under `/ontologies/`. It
+starts this repository's own `deploy.yml`. This repository's site publishes the
+corpus files under its `/ontologies/` path (see
+[Published addresses](https://mif-spec.dev/ontologies/reference/ontology-corpus/#published-addresses)),
+and it is the site that answers at `https://mif-spec.dev/ontologies/` (ADR-005).
+The job passes the tag, and the deploy fails unless that release is among those
+it publishes. The job is skipped for a pre-release tag (`vX.Y.Z-…`): the site
+publishes no pre-release.
 
-- `republish-site` starts this repository's own `deploy.yml`. This repository's
-  site publishes the corpus files under its `/ontologies/` path (see
-  [Published addresses](https://modeled-information-format.github.io/ontologies/reference/ontology-corpus/#published-addresses)),
-  and serves them wherever GitHub routes that path to this site. The job passes
-  the tag, and the deploy fails unless that release is among those it
-  publishes. The job is skipped for a pre-release tag (`vX.Y.Z-…`): the site
-  publishes no pre-release.
-- `notify-mif` dispatches to the MIF repository's `deploy.yml` (MIF ADR-019),
-  which fetches this release's tarball, verifies it with
-  `gh attestation verify` the same way `verify` above does, and vendors the
-  corpus into the MIF Pages build. That build is what answers at
-  `mif-spec.dev/ontologies/` for as long as `mif-spec.dev` is the MIF
-  repository's domain.
-
-Both read the same release tarballs and make the same checks, so the bytes are
-the same at either site (ADR-005). If either job fails, the release itself has
-already published. For this repository's site, start the deploy by hand; the
-next push to `main` also deploys it:
+If the job fails, the release itself has already published. Start the deploy by
+hand; the next push to `main` also deploys it:
 
 ```bash
 gh workflow run deploy.yml --repo modeled-information-format/ontologies --ref main
 ```
-
-For MIF, its scheduled backstop deploy picks the new tag up within 24 hours, or
-trigger its `deploy.yml` by `workflow_dispatch` in the meantime.
 
 ---
 

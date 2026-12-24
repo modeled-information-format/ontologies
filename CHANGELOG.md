@@ -65,6 +65,11 @@ this file tracks the corpus as a whole.
 
 ### Changed
 
+- **Release workflow**: the `notify-mif` job is removed. It sent the MIF
+  repository an `ontology-corpus-released` event for a deploy that MIF no
+  longer has (MIF #392). This repository's site publishes the corpus files at
+  `https://mif-spec.dev/ontologies/`, through the `republish-site` job.
+
 - `docs/reference/ontology-corpus.md` is now `ontology-corpus.mdx`, so that it
   can hold the generated catalog. Its page address is unchanged. Links and
   `relationships` targets that named the file now name the `.mdx` file. The
