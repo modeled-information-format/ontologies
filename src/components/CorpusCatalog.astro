@@ -47,8 +47,7 @@ const indexUrl = `${index.canonicalBase}index.json`;
       <th>Ontology</th>
       <th>Version</th>
       <th>Extends</th>
-      <th>YAML</th>
-      <th>JSON-LD</th>
+      <th>Files</th>
     </tr>
   </thead>
   <tbody>
@@ -61,8 +60,11 @@ const indexUrl = `${index.canonicalBase}index.json`;
             ? "none"
             : row.extends.map((parent, i) => <>{i > 0 && ", "}<code>{parent}</code></>)}
         </td>
-        <td><a href={row.yaml}>{row.name}.ontology.yaml</a></td>
-        <td><a href={row.canonical}>{row.name}.ontology.jsonld</a></td>
+        <td>
+          <a href={row.yaml} aria-label={`${row.name}.ontology.yaml`}>YAML</a>
+          {" · "}
+          <a href={row.canonical} aria-label={`${row.name}.ontology.jsonld`}>JSON-LD</a>
+        </td>
       </tr>
     ))}
   </tbody>

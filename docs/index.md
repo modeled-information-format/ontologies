@@ -82,9 +82,6 @@ hero:
     - text: Author your first ontology
       link: tutorials/author-your-first-ontology/
       variant: minimal
-    - text: Browse the corpus
-      link: reference/ontology-corpus/
-      variant: minimal
     - text: Ontology registry
       link: reference/ontology-corpus/#catalog
       variant: minimal
