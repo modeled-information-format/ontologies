@@ -39,6 +39,12 @@ a parser resolves.
 The full catalog, with every ontology, version, namespace, and trait, is the
 [corpus reference](docs/reference/ontology-corpus.md).
 
+Each release is published as files at `https://mif-spec.dev/ontologies/`:
+`index.json`, every `<name>.ontology.yaml` and `<name>.ontology.jsonld`, and one
+folder per release. This repository's site publishes the same files; the
+[published addresses](docs/reference/ontology-corpus.md#published-addresses)
+are listed in the corpus reference.
+
 ## How the model fits together
 
 A domain ontology declares what it builds on, then defines its own entity types

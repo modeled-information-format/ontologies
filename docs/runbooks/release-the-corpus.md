@@ -2,7 +2,7 @@
 id: runbook-release-the-corpus
 type: procedural
 created: '2026-06-30T12:00:00Z'
-modified: '2026-06-30T12:00:00Z'
+modified: '2026-12-24T00:00:00Z'
 namespace: runbook/ontology-corpus
 title: Release the Ontology Corpus
 tags:
@@ -170,6 +170,7 @@ The job graph, in dependency order:
 | `verify` | **Fail-closed** `gh attestation verify` of all six predicates |
 | `publish` | Creates the GitHub Release with checksums; **tag-gated, runs only after `verify` passes** |
 | `notify-mif` | Mints a `pages` App token and fires a `repository_dispatch` (`ontology-corpus-released`) at `modeled-information-format/MIF`, carrying the tag and version; tag-gated, runs only after `publish` succeeds |
+| `republish-site` | Starts this repository's `deploy.yml` on `main` (`workflow_dispatch`), so the site republishes the corpus files from the new release; tag-gated, runs only after `publish` succeeds |
 
 `publish` declares `needs: [meta, verify]` and `if: startsWith(github.ref,
 'refs/tags/')`. If `verify` fails, `publish` never runs and nothing is released.
@@ -183,6 +184,17 @@ corpus into its Pages build. If `notify-mif` fails, the release itself has
 already published successfully; MIF's scheduled backstop deploy will pick up
 the new tag on its own within 24 hours, or trigger `deploy.yml` manually via
 `workflow_dispatch` in the meantime.
+
+`republish-site` does the same for this repository's own site, which publishes
+the corpus files under its `/ontologies/` path (see
+[Published addresses](https://modeled-information-format.github.io/ontologies/reference/ontology-corpus/#published-addresses)).
+The site build reads the latest release, so it must run again once the release
+exists. If `republish-site` fails, the release has still published; the site's
+daily scheduled deploy picks the new release up, or run `deploy.yml` by hand:
+
+```bash
+gh workflow run deploy.yml --repo modeled-information-format/ontologies --ref main
+```
 
 ---
 

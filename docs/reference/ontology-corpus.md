@@ -2,7 +2,7 @@
 id: reference-ontology-corpus
 type: semantic
 created: '2026-06-30T12:00:00Z'
-modified: '2026-12-02T00:00:00Z'
+modified: '2026-12-24T00:00:00Z'
 namespace: reference/ontology-corpus
 title: Ontology Corpus Reference
 tags:
@@ -268,6 +268,30 @@ namespace: _semantic/decisions
 
 The `namespace` value is one of the triad child paths (or a domain namespace) the
 declared ontology defines.
+
+## Published addresses
+
+The released corpus is published as files that documents and tools resolve. The
+canonical base is `https://mif-spec.dev/ontologies/`. This repository's site
+publishes the same files, byte for byte, under its own `/ontologies/` path.
+
+| Address under `/ontologies/` | What it is |
+| --- | --- |
+| `index.json` | The machine catalog: every ontology with its version, `sha256`, `extends`, and its canonical and versioned addresses; the corpus `versions` and the `aliases`. |
+| `<name>.ontology.yaml`, `<name>.ontology.jsonld` | The latest release of each ontology. These addresses do not change between releases. |
+| `<X.Y.Z>/<name>.ontology.{yaml,jsonld}` | One folder per corpus release. A release folder does not change once published. |
+| `latest/`, `v<MAJOR>/` | Aliases: the newest release, and the newest release of a major version. |
+| `README.md` | The corpus README of the latest release. |
+
+The files come from the **releases** of this repository, not from `main`: a
+change merged to `main` reaches these addresses when the next corpus release is
+published. At build time `scripts/vendor-corpus.py` downloads every release
+tarball, verifies its attestations (the checks the release pipeline's `verify`
+job runs) and stages the files; `astro build` copies them into the site, and
+`scripts/check-corpus-dist.py` fails the build if a file the index names is
+missing. The build also fails if a corpus file would replace a page of the
+site. `npm run build` runs all three steps and needs the `gh` command, signed
+in.
 
 ## Tooling and schema pointers
 

@@ -5,7 +5,8 @@ name: Release
 #
 # Flow: build tarball → attest-build-provenance → generate + attest CycloneDX SBOM
 #       → fail-closed verify (gh attestation verify) → tag-gated publish
-#       → notify MIF's ontology-vendoring deploy (ADR-004/ADR-019).
+#       → notify MIF's ontology-vendoring deploy (ADR-004/ADR-019)
+#       → republish this repository's site, which serves the corpus files.
 #
 # The invariant: an artifact reaches consumers ONLY if it is byte-identical to
 # what was validated, carries SLSA provenance + SBOM attestations that re-verify
@@ -524,3 +525,25 @@ jobs:
             -f event_type=ontology-corpus-released \
             -F "client_payload[ref]=${GITHUB_REF_NAME}" \
             -F "client_payload[version]=${VERSION}"
+
+  # ---------------------------------------------------------------------------
+  # Republish the site: this repository's Pages site serves the released
+  # corpus files at /ontologies/<file> (scripts/vendor-corpus.py), so it must
+  # be rebuilt once the new release exists. Starts deploy.yml on main with the
+  # run's own token; a workflow_dispatch is one of the events that token may
+  # start. If this job fails the release is already published: deploy.yml's
+  # daily run picks the release up, or start it by hand.
+  # ---------------------------------------------------------------------------
+  republish-site:
+    name: Republish the site (corpus files)
+    if: startsWith(github.ref, 'refs/tags/')
+    needs: [publish]
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - name: Start deploy.yml on main
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh workflow run deploy.yml --repo "${GITHUB_REPOSITORY}" --ref main

@@ -39,7 +39,8 @@ python3 scripts/validate-namespaces.py
 # The index matches the ontology files.
 bash scripts/gen-ontology-index.sh --check
 
-# Markdown lint, and the site builds.
+# Markdown lint, and the site builds. The build downloads and verifies the
+# released corpus files it publishes, so it needs `gh`, signed in.
 npx markdownlint-cli2 "**/*.md"
 npm run build
 ```

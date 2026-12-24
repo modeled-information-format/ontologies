@@ -4,7 +4,9 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "corpus": "python3 scripts/vendor-corpus.py",
+    "check:corpus": "python3 scripts/check-corpus-dist.py",
+    "build": "npm run corpus && astro build && npm run check:corpus",
     "preview": "astro preview",
     "prepare": "lefthook install || true"
   },

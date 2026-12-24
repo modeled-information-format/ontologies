@@ -6,15 +6,28 @@ name: Deploy to GitHub Pages
 # because it nests pnpm/action-setup, which is not allow-listed; this uses only
 # GitHub-owned + allow-listed actions (setup-node), all SHA-pinned.
 
+# The build also publishes the released corpus files (index.json,
+# *.ontology.{yaml,jsonld}, the version and alias folders) at /ontologies/<file>:
+# scripts/vendor-corpus.py downloads every release tarball of this repository,
+# verifies each one fail-closed with `gh attestation verify`, and `astro build`
+# copies the result into dist/. On any failure the job stops before the upload,
+# so the site already published stays as it is.
+
 "on":
   push:
     branches: [main]
+  # Also started by release.yml's republish-site job after a release is
+  # published, so the corpus addresses move to the new release.
   workflow_dispatch:
+  # Backstop: republish even if that start was ever missed.
+  schedule:
+    - cron: '23 5 * * *'
 
 permissions:
   contents: read
   pages: write
   id-token: write
+  attestations: read
 
 concurrency:
   group: pages
@@ -30,7 +43,12 @@ jobs:
           node-version: '24'
           cache: npm
       - run: npm ci
-      - run: npm run build
+      - name: Build (stage the released corpus, build the site, check dist)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: npm run build
+      - name: Check that dist holds every corpus file the index names
+        run: npm run check:corpus
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
