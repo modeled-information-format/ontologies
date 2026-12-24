@@ -40,7 +40,8 @@ python3 scripts/validate-namespaces.py
 bash scripts/gen-ontology-index.sh --check
 
 # Markdown lint, and the site builds. The build downloads and verifies the
-# released corpus files it publishes, so it needs `gh`, signed in.
+# released corpus files it publishes, so it needs `gh`, signed in, and
+# Python 3.12 or later.
 npx markdownlint-cli2 "**/*.md"
 npm run build
 ```

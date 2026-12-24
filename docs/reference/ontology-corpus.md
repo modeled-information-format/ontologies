@@ -285,13 +285,15 @@ publishes the same files, byte for byte, under its own `/ontologies/` path.
 
 The files come from the **releases** of this repository, not from `main`: a
 change merged to `main` reaches these addresses when the next corpus release is
-published. At build time `scripts/vendor-corpus.py` downloads every release
+published. Drafts and pre-releases are not published. The unversioned addresses
+and `latest/` carry the highest released version. At build time `scripts/vendor-corpus.py` downloads every release
 tarball, verifies its attestations (the checks the release pipeline's `verify`
 job runs) and stages the files; `astro build` copies them into the site, and
 `scripts/check-corpus-dist.py` fails the build if a file the index names is
 missing. The build also fails if a corpus file would replace a page of the
 site. `npm run build` runs all three steps and needs the `gh` command, signed
-in.
+in, and Python 3.12 or later. The decision to publish here is
+[ADR-005](https://modeled-information-format.github.io/ontologies/adr/adr-005-ontologies-site-publishes-the-corpus/).
 
 ## Tooling and schema pointers
 

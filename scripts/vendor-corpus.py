@@ -11,26 +11,49 @@ fail-closed with `gh attestation verify` (the same six checks `release.yml`'s
 copies `.corpus/` into `dist/` (see `astro.config.mjs`), and
 `scripts/check-corpus-dist.py` checks the result.
 
-The steps and the output are those of `scripts/vendor-ontologies.py` in the
-MIF repository, which serves the same addresses from `mif-spec.dev`: the same
-release list in, the same bytes out. The one difference is that no
-`index.html` is written, because the site has its own home page at
-`/ontologies/`.
+This script began as a port of `scripts/vendor-ontologies.py` in the MIF
+repository, which serves the same addresses from `mif-spec.dev`. For the
+releases published so far the two write the same bytes. They differ in these
+ways:
 
-On any failure the script exits non-zero and leaves `.corpus/` as it was.
+- No `index.html` is written: the site has its own home page at `/ontologies/`.
+- Output goes to `.corpus/` (copied into `dist/` by the build), not `public/`.
+- Drafts, pre-releases and tags with a pre-release suffix (`v0.6.0-rc.1`) are
+  left out. MIF's script stops on such a tag.
+- With no `ref`, the release published at the unversioned addresses is the
+  highest version, not the most recently created release.
+- Every `vMAJOR` alias the index lists gets a folder, filled from that major's
+  newest release. MIF's script creates only the target's.
+- `latest/` and each `vMAJOR/` are filled from the release the index says the
+  alias names, also when `ref` picks an older target.
+- The release list fails the build if it reaches RELEASE_LIMIT; MIF's is cut
+  at 100 without notice.
+- `CORPUS_RELEASE_TAG` (below) has no counterpart in MIF's script.
+
+On any failure or interrupt the script exits non-zero, removes its staging
+folder and leaves `.corpus/` as it was.
 
 Usage:
     python3 scripts/vendor-corpus.py [ref]
         ref: a release tag (v0.5.1) or bare version (0.5.1) to publish at the
-             unversioned addresses. Defaults to the latest release.
+             unversioned addresses. Defaults to the highest released version.
 
-Requires `gh`, signed in (in CI: `GH_TOKEN`).
+Environment:
+    CORPUS_RELEASE_TAG  a release tag (vX.Y.Z) that must be among the staged
+                        releases; the build fails if it is not. Set by
+                        deploy.yml when a release starts the deploy, so a
+                        build that does not yet see that release cannot
+                        publish. It does not choose the target.
+
+Requires `gh`, signed in (in CI: `GH_TOKEN`), and Python 3.12 or later.
 """
 from __future__ import annotations
 
 import json
+import os
 import re
 import shutil
+import signal
 import subprocess
 import sys
 import tarfile
@@ -48,7 +71,11 @@ CANONICAL_BASE = "https://mif-spec.dev/ontologies/"
 SEAM_WORKFLOW = f"{OWNER}/.github/.github/workflows/reusable-attest-scan.yml"
 VEX_SIGNER_WORKFLOW = f"{OWNER}/.github/.github/workflows/reusable-vex.yml"
 
-SEMVER = re.compile(r"^\d+\.\d+\.\d+$")
+RELEASE_TAG = re.compile(r"^v\d+\.\d+\.\d+$")
+PRERELEASE_TAG = re.compile(r"^v\d+\.\d+\.\d+-")
+# `gh release list` is asked for this many releases. A list that long may have
+# been cut, so the build stops instead of publishing an incomplete corpus.
+RELEASE_LIMIT = 1000
 
 # Kept word for word with MIF's vendor-ontologies.py: this text is part of the
 # served index.json, and its bytes must not change.
@@ -92,22 +119,48 @@ def gh_json(*args: str):
     return json.loads(run("gh", *args))
 
 
-def resolve_tag(ref: str | None) -> str:
-    if ref:
-        return ref if ref.startswith("v") else f"v{ref}"
+def release_tags() -> list[str]:
+    """Tags of the published releases, highest version first. Drafts,
+    pre-releases and tags with a pre-release suffix are left out."""
     releases = gh_json(
-        "release", "list", "--repo", REPO, "--json", "tagName,isDraft", "--limit", "1"
+        "release", "list", "--repo", REPO,
+        "--json", "tagName,isDraft,isPrerelease", "--limit", str(RELEASE_LIMIT),
     )
-    if not releases:
-        raise fail(f"no releases found in {REPO}")
-    return releases[0]["tagName"]
+    if len(releases) >= RELEASE_LIMIT:
+        raise fail(f"the release list reached the limit of {RELEASE_LIMIT}; "
+                   "it may be incomplete. Raise RELEASE_LIMIT.")
+    tags = []
+    for r in releases:
+        tag = r["tagName"]
+        if r.get("isDraft") or r.get("isPrerelease") or PRERELEASE_TAG.match(tag):
+            continue
+        if not RELEASE_TAG.match(tag):
+            raise fail(f"release tag {tag} is not vX.Y.Z")
+        tags.append(tag)
+    if not tags:
+        raise fail(f"no published releases found in {REPO}")
+    return sorted(tags, key=lambda t: _semver_key(t[1:]), reverse=True)
 
 
-def all_release_tags() -> list[str]:
-    releases = gh_json(
-        "release", "list", "--repo", REPO, "--json", "tagName,isDraft", "--limit", "100"
-    )
-    return [r["tagName"] for r in releases if not r["isDraft"]]
+def resolve_tag(ref: str | None, tags: list[str]) -> str:
+    """The release published at the unversioned addresses: `ref` when given,
+    else the highest version."""
+    if not ref:
+        return tags[0]
+    tag = ref if ref.startswith("v") else f"v{ref}"
+    if not RELEASE_TAG.match(tag):
+        raise fail(f"ref {ref!r} is not a release tag (vX.Y.Z) or version (X.Y.Z)")
+    if tag not in tags:
+        raise fail(f"release {tag} not found among the published releases: {tags}")
+    return tag
+
+
+def require_release(required: str, tags: list[str]) -> None:
+    """Stop unless the release a deploy was started for is among `tags`."""
+    if not RELEASE_TAG.match(required):
+        raise fail(f"CORPUS_RELEASE_TAG {required!r} is not a release tag (vX.Y.Z)")
+    if required not in tags:
+        raise fail(f"CORPUS_RELEASE_TAG {required} is not among the published releases: {tags}")
 
 
 def verify_attestations(tarball: Path) -> None:
@@ -170,22 +223,27 @@ def _canonical_names() -> list[str]:
     return names
 
 
+def compute_aliases(versions: list[str]) -> dict[str, str]:
+    """`latest` and one `vMAJOR` per major, each naming its newest version."""
+    versions = sorted(set(versions), key=_semver_key)
+    aliases = {"latest": versions[-1]}
+    for m in sorted({v.split(".")[0] for v in versions}, key=int):
+        aliases[f"v{m}"] = max((v for v in versions if v.split(".")[0] == m), key=_semver_key)
+    return aliases
+
+
 def build_index(attested_core: dict, versions: list[str]) -> dict:
     """Add the discovery addresses to the attested {version, file, sha256,
     extends} entries. Those four fields come unchanged from the tarball's own
     index.json and are never recomputed here."""
     versions = sorted(set(versions), key=_semver_key)
-    newest = versions[-1]
-    majors = sorted({v.split(".")[0] for v in versions}, key=int)
-    aliases = {"latest": newest}
-    for m in majors:
-        aliases[f"v{m}"] = max((v for v in versions if v.split(".")[0] == m), key=_semver_key)
+    aliases = compute_aliases(versions)
 
     ontologies = {}
     for name in _canonical_names():
         core = attested_core.get(name, {})
         versioned = {}
-        for alias in (*versions, "latest", *(f"v{m}" for m in majors)):
+        for alias in (*versions, *aliases):
             if (ROOT / alias / f"{name}.ontology.jsonld").is_file():
                 versioned[alias] = f"{CANONICAL_BASE}{alias}/{name}.ontology.jsonld"
         ontologies[name] = {
@@ -198,12 +256,17 @@ def build_index(attested_core: dict, versions: list[str]) -> dict:
     return {**INDEX_META, "versions": versions, "aliases": aliases, "ontologies": ontologies}
 
 
+def _ontology_pairs(folder: Path) -> list[Path]:
+    return [
+        p for p in folder.iterdir()
+        if p.is_file() and (p.name.endswith(".ontology.yaml") or p.name.endswith(".ontology.jsonld"))
+    ]
+
+
 def _build(tag: str, all_tags: list[str]) -> dict:
     fetched_index_by_tag: dict[str, dict] = {}
     for t in all_tags:
         version = t.lstrip("v")
-        if not SEMVER.match(version):
-            raise fail(f"release tag {t} is not vX.Y.Z")
         dest = ROOT / version if t != tag else ROOT
         fetch_and_verify(t, dest)
         idx_path = dest / "index.json"
@@ -217,23 +280,24 @@ def _build(tag: str, all_tags: list[str]) -> dict:
             continue
         fetched_index_by_tag[version] = json.loads(idx_path.read_text())
 
-    # <target version>/, latest/ and vMAJOR/ hold the target release's
-    # *.ontology.{yaml,jsonld} pairs and nothing else.
+    # <target version>/ holds the target release's *.ontology.{yaml,jsonld}
+    # pairs and nothing else. So do latest/ and every vMAJOR/ the index lists,
+    # each filled from the release its alias names: the target's pairs are in
+    # ROOT, any other release's are in its <version>/ folder.
     latest_version = tag.lstrip("v")
-    canonical_files = [
-        p for p in ROOT.iterdir()
-        if p.is_file() and (p.name.endswith(".ontology.yaml") or p.name.endswith(".ontology.jsonld"))
-    ]
-    for alias_dir in (latest_version, "latest", f"v{latest_version.split('.')[0]}"):
-        dst = ROOT / alias_dir
+    versions = list(fetched_index_by_tag.keys())
+    pairs_of = {v: _ontology_pairs(ROOT if v == latest_version else ROOT / v) for v in versions}
+    folders = {latest_version: latest_version, **compute_aliases(versions)}
+    for folder, version in folders.items():
+        dst = ROOT / folder
         if dst.exists():
             shutil.rmtree(dst)
         dst.mkdir(parents=True)
-        for f in canonical_files:
+        for f in pairs_of[version]:
             shutil.copy2(f, dst / f.name)
 
     attested_core = fetched_index_by_tag[latest_version]["ontologies"]
-    index = build_index(attested_core, list(fetched_index_by_tag.keys()))
+    index = build_index(attested_core, versions)
     (ROOT / "index.json").write_text(json.dumps(index, indent=2) + "\n")
     return index
 
@@ -241,13 +305,16 @@ def _build(tag: str, all_tags: list[str]) -> dict:
 def main() -> int:
     global ROOT
     ref = sys.argv[1] if len(sys.argv) > 1 and sys.argv[1] else None
+    required = os.environ.get("CORPUS_RELEASE_TAG", "").strip()
 
-    tag = resolve_tag(ref)
-    all_tags = all_release_tags()
-    if tag not in all_tags:
-        print(f"vendor-corpus: resolved tag {tag} not found among releases: {all_tags}", file=sys.stderr)
-        return 1
-    print(f"vendor-corpus: {len(all_tags)} release tag(s) to stage: {all_tags}")
+    # Check what was passed in before any call to GitHub.
+    if required and not RELEASE_TAG.match(required):
+        raise fail(f"CORPUS_RELEASE_TAG {required!r} is not a release tag (vX.Y.Z)")
+    all_tags = release_tags()
+    if required:
+        require_release(required, all_tags)
+    tag = resolve_tag(ref, all_tags)
+    print(f"vendor-corpus: {len(all_tags)} release tag(s) to stage, target {tag}: {all_tags}")
 
     staging = FINAL_ROOT.parent / ".corpus-staging"
     if staging.exists():
@@ -255,18 +322,16 @@ def main() -> int:
     ROOT = staging
     try:
         index = _build(tag, all_tags)
-    except SystemExit:
-        shutil.rmtree(staging, ignore_errors=True)
-        raise
+        if FINAL_ROOT.exists():
+            shutil.rmtree(FINAL_ROOT)
+        staging.rename(FINAL_ROOT)
     except Exception as exc:  # noqa: BLE001 -- any unexpected error also stops the build
         print(f"vendor-corpus: unexpected error, staged build discarded: {exc}", file=sys.stderr)
-        shutil.rmtree(staging, ignore_errors=True)
         return 1
-
-    if FINAL_ROOT.exists():
-        shutil.rmtree(FINAL_ROOT)
-    staging.rename(FINAL_ROOT)
-    ROOT = FINAL_ROOT
+    finally:
+        # Also reached on SystemExit and on an interrupt (Ctrl-C, SIGTERM).
+        shutil.rmtree(staging, ignore_errors=True)
+        ROOT = FINAL_ROOT
 
     files = sum(1 for p in FINAL_ROOT.rglob("*") if p.is_file())
     print(f"vendor-corpus: staged {len(index['ontologies'])} ontologies at {tag}, "
@@ -274,5 +339,10 @@ def main() -> int:
     return 0
 
 
+def _terminated(signum, _frame):
+    raise SystemExit(128 + signum)
+
+
 if __name__ == "__main__":
+    signal.signal(signal.SIGTERM, _terminated)
     raise SystemExit(main())

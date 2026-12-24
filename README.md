@@ -95,7 +95,7 @@ understanding.
 | Reference | [Ontology corpus reference](docs/reference/ontology-corpus.md) |
 | Explanation | [The ontology model](docs/explanation/ontology-model.md) |
 | Runbooks | [Release the corpus](docs/runbooks/release-the-corpus.md) · [Diagnose a CI gate failure](docs/runbooks/ci-gate-failure.md) |
-| Decisions | [ADR-001: underscore-prefixed base namespaces](docs/adr/ADR-001-underscore-prefixed-base-namespaces.md) |
+| Decisions | [ADR-001: underscore-prefixed base namespaces](docs/adr/ADR-001-underscore-prefixed-base-namespaces.md) · [ADR-005: the ontologies site publishes the corpus](docs/adr/ADR-005-ontologies-site-publishes-the-corpus.md) |
 
 ## Contributing
 

@@ -19,15 +19,19 @@ name: Deploy to GitHub Pages
   # Also started by release.yml's republish-site job after a release is
   # published, so the corpus addresses move to the new release.
   workflow_dispatch:
-  # Backstop: republish even if that start was ever missed.
-  schedule:
-    - cron: '23 5 * * *'
+    inputs:
+      release_tag:
+        description: >-
+          A release tag (vX.Y.Z) that must be among the releases this build
+          publishes. Set by release.yml; leave empty for a run by hand.
+        required: false
+        type: string
+        default: ''
 
 permissions:
   contents: read
   pages: write
   id-token: write
-  attestations: read
 
 concurrency:
   group: pages
@@ -36,6 +40,13 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    # The workflow's permissions, plus attestations: read for the corpus step's
+    # `gh attestation verify`. The deploy job does not get it.
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+      attestations: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
@@ -43,10 +54,15 @@ jobs:
           node-version: '24'
           cache: npm
       - run: npm ci
-      - name: Build (stage the released corpus, build the site, check dist)
+      # The three steps of `npm run build`, run apart so that only the corpus
+      # step holds the token.
+      - name: Stage the released corpus (download, verify attestations)
         env:
           GH_TOKEN: ${{ github.token }}
-        run: npm run build
+          CORPUS_RELEASE_TAG: ${{ inputs.release_tag }}
+        run: npm run corpus
+      - name: Build the site
+        run: npx astro build
       - name: Check that dist holds every corpus file the index names
         run: npm run check:corpus
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0

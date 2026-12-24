@@ -2,7 +2,7 @@
 id: adr-0004-build-time-attested-ontology-vendoring
 type: semantic
 created: '2026-06-30T22:00:00Z'
-modified: '2026-07-02T00:54:46Z'
+modified: '2026-12-24T00:00:00Z'
 namespace: decisions/ontology-corpus
 title: Build-Time, Attestation-Verified Ontology Vendoring
 tags:
@@ -36,6 +36,14 @@ entity:
 ## Status
 
 implemented
+
+> **Amended 2026-12-24 by [ADR-005](https://modeled-information-format.github.io/ontologies/adr/adr-005-ontologies-site-publishes-the-corpus/).** ADR-005 replaces who publishes
+> the corpus: this repository's site publishes `/ontologies/…`, and the
+> rejection of Option 3 below, "MIF must remain the assembler/signer" and the
+> single-publisher invariant as stated here no longer apply. The attested
+> release as the only source, the verifications, fail-closed admission and
+> the `index.json` contract stand. The text below is unchanged and is the
+> record of the decision as made.
 
 ## Context
 
@@ -254,3 +262,9 @@ violated.
   "served at `https://mif-spec.dev/ontologies/index.json`" — stayed unmet
   until this work landed, even though #5 had already delivered the local
   `index.json` and `gen-ontology-index.sh` half; closed on this evidence.
+- 2026-12-24: **Amended by ADR-005.** The owner decided that this
+  repository's site publishes the corpus at `/ontologies/…`, because
+  `mif-spec.dev` becomes the org site's domain and GitHub serves this
+  repository's project site at that path. See
+  [ADR-005](https://modeled-information-format.github.io/ontologies/adr/adr-005-ontologies-site-publishes-the-corpus/) for what is replaced and what stands. No text of this
+  record's Context, Options, Decision or Consequences was changed.

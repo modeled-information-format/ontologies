@@ -9,8 +9,10 @@ It reads `dist/index.json` (served at `/ontologies/index.json`) and fails if:
 - a served `<name>.ontology.yaml` does not hash to the `sha256` its index
   entry pins;
 - an alias or version the index lists has no folder in `dist/`;
-- a file staged in `.corpus/` is missing from `dist/` or differs from it
-  (checked when `.corpus/` is present, as it is in every build);
+- an entry's `file` is missing from `dist/`;
+- `.corpus/` is absent or holds no file: the staged corpus is what `dist/` is
+  compared with, so without it nothing was checked;
+- a file staged in `.corpus/` is missing from `dist/` or differs from it;
 - the site's own home page, `dist/index.html`, is missing.
 
 Usage:
@@ -57,7 +59,9 @@ def main() -> int:
             if not (dist / rel).is_file():
                 errors.append(f"{name}: {rel} is named by index.json and missing from dist")
         yaml_file = dist / entry["file"]
-        if yaml_file.is_file() and sha256(yaml_file) != entry["sha256"]:
+        if not yaml_file.is_file():
+            errors.append(f"{name}: {entry['file']} is the entry's file and missing from dist")
+        elif sha256(yaml_file) != entry["sha256"]:
             errors.append(f"{name}: {entry['file']} does not match the sha256 in index.json")
 
     for folder in (*index["versions"], *index["aliases"]):
@@ -65,7 +69,9 @@ def main() -> int:
             errors.append(f"{folder}/ is listed by index.json and missing from dist")
 
     staged = 0
-    if STAGED.is_dir():
+    if not STAGED.is_dir():
+        errors.append(f"{STAGED.name}/ is absent: run scripts/vendor-corpus.py and build again")
+    else:
         for src in sorted(p for p in STAGED.rglob("*") if p.is_file()):
             staged += 1
             rel = src.relative_to(STAGED)
@@ -74,6 +80,9 @@ def main() -> int:
                 errors.append(f"{rel} is staged in .corpus and missing from dist")
             elif dst.read_bytes() != src.read_bytes():
                 errors.append(f"{rel} in dist differs from the staged corpus file")
+
+        if staged == 0:
+            errors.append(f"{STAGED.name}/ holds no staged file: nothing was compared with dist")
 
     if not (dist / "index.html").is_file():
         errors.append("index.html (the site home page) is missing from dist")

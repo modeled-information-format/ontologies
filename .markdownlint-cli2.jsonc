@@ -6,6 +6,7 @@
     "node_modules/**",
     // Released corpus files staged for the site build; never edited here.
     ".corpus/**",
+    ".corpus-staging/**",
     "**/node_modules/**"
   ]
 }
