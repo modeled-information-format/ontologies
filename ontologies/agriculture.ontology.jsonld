@@ -138,7 +138,7 @@
   "@id": "mif:ontology/agriculture",
   "@type": "mif:Ontology",
   "identifier": "agriculture",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Shared farm supertypes \u2014 the MIF-compliant intermediate layer the agriculture domains extend",
   "namespaces": {
     "semantic": {

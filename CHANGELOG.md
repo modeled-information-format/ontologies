@@ -50,6 +50,15 @@ this file tracks the corpus as a whole.
   is the org's canonical `mif-brand.css`, held as a locked copy. The home page
   mark follows the light and dark themes.
 
+- `agriculture`, `cardiology`, `clinical-health-base`, `fitness`,
+  `physical-science-base` and `research` 0.1.1 → 0.1.2: references to the
+  moved decision record now read `docs/adr/ADR-003-research-and-agriculture-base-layers.md`
+  and "ADR-003". The change is in header comments, in two `prior_art` notes
+  (`cardiology`, `fitness`) and in one field description
+  (`physical-science-base`, also in its JSON-LD). No type, trait, field or
+  relationship changed: a record that was valid under 0.1.1 is valid under
+  0.1.2. Regenerated the six JSON-LD files and `ontologies/index.json`.
+
 ### Added
 
 - `CONTRIBUTING.md`, `.editorconfig`, the org's canonical `.markdownlint.json`,

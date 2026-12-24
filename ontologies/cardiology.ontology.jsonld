@@ -138,7 +138,7 @@
   "@id": "mif:ontology/cardiology",
   "@type": "mif:Ontology",
   "identifier": "cardiology",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Cardiology domain ontology: circulatory disease classification, structured cardiac studies, and functional-status assessment",
   "namespaces": {
     "semantic": {

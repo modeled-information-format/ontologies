@@ -20,7 +20,7 @@
 # transitively and defines its own generic `research-procedure` ("A method,
 # protocol, or procedure applied in research, and its executions") and
 # `observation` ("A measured or observed datum produced by a procedure")
-# types -- exactly the ADR-0003-intended non-bio-specific targets. Extending
+# types -- exactly the ADR-003-intended non-bio-specific targets. Extending
 # [research] mirrors scientific.ontology.yaml's own one-hop `extends:
 # [research]` and does not chain through a sibling domain pack (scientific) to
 # get there. See health-physics-ontology-domains research session
@@ -28,7 +28,7 @@
 
 ontology:
   id: clinical-health-base
-  version: "0.1.1"
+  version: "0.1.2"
   description: "Shared clinical supertypes — the MIF-compliant intermediate layer cardiology, health, and fitness extend"
   extends:
     - research
@@ -184,7 +184,7 @@ entity_types:
 # Discovery disabled: this is a base layer, not directly instantiated by
 # findings; only its leaf-pack specializations are (matching the precedent
 # research.ontology.yaml sets for a newly-minted base layer with more than one
-# consumer, per ADR-0003).
+# consumer, per ADR-003).
 discovery:
   enabled: false
   confidence_threshold: 0.8
