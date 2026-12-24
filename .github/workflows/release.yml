@@ -5,7 +5,6 @@ name: Release
 #
 # Flow: build tarball → attest-build-provenance → generate + attest CycloneDX SBOM
 #       → fail-closed verify (gh attestation verify) → tag-gated publish
-#       → notify MIF's ontology-vendoring deploy (ADR-004/ADR-019)
 #       → republish this repository's site, which serves the corpus files.
 #
 # The invariant: an artifact reaches consumers ONLY if it is byte-identical to
@@ -481,50 +480,6 @@ jobs:
             --title "Release ${VERSION}" \
             --generate-notes \
             "${PRERELEASE[@]}"
-
-  # ---------------------------------------------------------------------------
-  # Notify MIF: after a real publish, tell the MIF repo's deploy to fetch,
-  # verify, and vendor this release (ADR-004 / MIF ADR-019 — build-time
-  # attested ontology vendoring). Mirrors the exact cross-repo dispatch
-  # pattern research-harness-template/.github/workflows/docs.yml uses to
-  # notify the org Pages site, reusing the same `pages` App (already
-  # installed org-wide).
-  # ---------------------------------------------------------------------------
-  notify-mif:
-    name: Notify MIF (ontology corpus released)
-    # Explicit, matching publish's own gate: never fire on workflow_dispatch
-    # (dry-run) or a non-tag push, even though a skipped `publish` already
-    # skips this via `needs`.
-    if: startsWith(github.ref, 'refs/tags/')
-    needs: [meta, publish]
-    runs-on: ubuntu-latest
-    # Explicit, matching every other job in this file: this job never touches
-    # the default GITHUB_TOKEN, only the minted App token below, so it needs
-    # none of the automatic token's permissions.
-    permissions: {}
-    steps:
-      - name: Mint a token scoped to the MIF repo
-        id: app-token
-        # v3.2.0
-        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e
-        with:
-          client-id: ${{ vars.PAGES_CLIENT_APP_ID }}
-          private-key: ${{ secrets.PAGES_CLIENT_APP_PRIVATE_KEY }}
-          owner: ${{ github.repository_owner }}
-          repositories: MIF
-          # Down-scope the minted token: the repository_dispatch only needs contents:write.
-          permission-contents: write
-
-      - name: Trigger MIF's ontology-vendoring deploy
-        env:
-          GH_TOKEN: ${{ steps.app-token.outputs.token }}
-          VERSION: ${{ needs.meta.outputs.version }}
-        run: |
-          gh api --method POST \
-            "repos/${{ github.repository_owner }}/MIF/dispatches" \
-            -f event_type=ontology-corpus-released \
-            -F "client_payload[ref]=${GITHUB_REF_NAME}" \
-            -F "client_payload[version]=${VERSION}"
 
   # ---------------------------------------------------------------------------
   # Republish the site: this repository's Pages site serves the released

@@ -311,3 +311,11 @@ tarball contains, this decision has been violated.
   status, content type and bytes. Open: the domain move itself, MIF retiring
   its vendoring step and its `notify-mif` receiver, and the amendment of MIF
   ADR-018 and ADR-019.
+- 2026-12-24: **Live.** The owner moved `mif-spec.dev` to the organization
+  site, so this repository's site answers at
+  `https://mif-spec.dev/ontologies/…`. After the move, 550 corpus data files
+  were fetched from that address and each was identical to the staged file.
+  MIF removed its own Pages deploy (MIF #392), which was the receiver of the
+  `ontology-corpus-released` event, so `release.yml`'s `notify-mif` job is
+  removed here, as the Neutral consequence above foresaw. Open: the amendment
+  of MIF ADR-018 and ADR-019.
