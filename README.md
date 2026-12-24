@@ -5,6 +5,11 @@
 
 # MIF Ontology Corpus
 
+[![CI](https://github.com/modeled-information-format/ontologies/actions/workflows/ci.yml/badge.svg)](https://github.com/modeled-information-format/ontologies/actions/workflows/ci.yml)
+[![Quality gates](https://github.com/modeled-information-format/ontologies/actions/workflows/quality-gates.yml/badge.svg)](https://github.com/modeled-information-format/ontologies/actions/workflows/quality-gates.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Docs](https://img.shields.io/badge/docs-ontology%20corpus-blue.svg)](https://modeled-information-format.github.io/ontologies/)
+
 The central, growing corpus of ontologies for the **Modeled Information Format
 (MIF)**. An ontology here is one model read two ways: the `*.ontology.yaml` a
 person reads and the `*.ontology.jsonld` a parser resolves. It types MIF
@@ -15,7 +20,7 @@ A domain does not invent its own vocabulary. It `extends` a shared base and adds
 only what is its own.
 
 **New here?** Start with [the ontology model](docs/explanation/ontology-model.md)
-for the why, then [author your first ontology](docs/tutorial/author-your-first-ontology.md)
+for the why, then [author your first ontology](docs/tutorials/author-your-first-ontology.md)
 for the how.
 
 ## What's in the corpus
@@ -60,7 +65,7 @@ entity_types:
 Traits, namespaces, relationships, and discovery patterns are inherited; entity
 types are not, so each ontology defines its own. See
 [the ontology model](docs/explanation/ontology-model.md) for the reasoning, and
-[ADR 0001](docs/decisions/0001-underscore-prefixed-base-namespaces.md) for why
+[ADR-001](docs/adr/ADR-001-underscore-prefixed-base-namespaces.md) for why
 base-type namespaces carry the `_` prefix.
 
 A MIF concept then names the ontology it conforms to:
@@ -79,18 +84,20 @@ understanding.
 
 | Mode | Document |
 | --- | --- |
-| Tutorial | [Author your first ontology](docs/tutorial/author-your-first-ontology.md) |
+| Tutorial | [Author your first ontology](docs/tutorials/author-your-first-ontology.md) |
 | How-to | [Add a domain ontology](docs/how-to/add-a-domain-ontology.md) · [Submit an ontology](docs/how-to/submit-an-ontology.md) |
 | Reference | [Ontology corpus reference](docs/reference/ontology-corpus.md) |
 | Explanation | [The ontology model](docs/explanation/ontology-model.md) |
 | Runbooks | [Release the corpus](docs/runbooks/release-the-corpus.md) · [Diagnose a CI gate failure](docs/runbooks/ci-gate-failure.md) |
-| Decisions | [ADR 0001: underscore-prefixed base namespaces](docs/decisions/0001-underscore-prefixed-base-namespaces.md) |
+| Decisions | [ADR-001: underscore-prefixed base namespaces](docs/adr/ADR-001-underscore-prefixed-base-namespaces.md) |
 
 ## Contributing
 
 New ontologies and improvements are welcome. The
 [submission guide](docs/how-to/submit-an-ontology.md) walks the full path: author,
 validate, open a PR, pass the gates, and release.
+[CONTRIBUTING.md](CONTRIBUTING.md) lists what to change where and the checks to
+run before you open a pull request.
 
 ## CI backbone
 

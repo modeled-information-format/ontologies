@@ -18,9 +18,9 @@ relationships:
   - type: relates-to
     target: ../reference/ontology-corpus.md
   - type: relates-to
-    target: ../tutorial/author-your-first-ontology.md
+    target: ../tutorials/author-your-first-ontology.md
   - type: relates-to
-    target: ../decisions/0001-underscore-prefixed-base-namespaces.md
+    target: ../adr/ADR-001-underscore-prefixed-base-namespaces.md
 ontology:
   '@type': OntologyReference
   id: mif-docs
@@ -46,7 +46,7 @@ behind the three choices that shape every ontology in it: the knowledge triad,
 trait composition, and the underscore-prefixed base namespaces. For the catalog
 of what the corpus currently holds, see the
 [ontology corpus reference](https://modeled-information-format.github.io/ontologies/reference/ontology-corpus/); to add to it, start
-with the [tutorial](https://modeled-information-format.github.io/ontologies/tutorial/author-your-first-ontology/).
+with the [tutorial](https://modeled-information-format.github.io/ontologies/tutorials/author-your-first-ontology/).
 
 ## One vocabulary, not many
 
@@ -232,7 +232,7 @@ adds its own namespaces without a prefix (`livestock`, `entities`, `features`)
 and the underscore keeps the base type triad from ever colliding with or being
 mistaken for domain vocabulary. The decision and the alternatives weighed are
 recorded in
-[ADR 0001, Underscore-Prefixed Base Namespaces](https://modeled-information-format.github.io/ontologies/decisions/0001-underscore-prefixed-base-namespaces/);
+[ADR-001, Underscore-Prefixed Base Namespaces](https://modeled-information-format.github.io/ontologies/adr/adr-001-underscore-prefixed-base-namespaces/);
 this is the short version of why the convention is worth the small ugliness of a
 leading underscore.
 
@@ -266,5 +266,5 @@ drift.
 ## Related
 
 - [Ontology corpus reference](https://modeled-information-format.github.io/ontologies/reference/ontology-corpus/): the catalog of base ontologies, shared traits, and domain ontologies.
-- [Author your first ontology](https://modeled-information-format.github.io/ontologies/tutorial/author-your-first-ontology/): a hands-on path from empty file to a working domain ontology.
-- [ADR 0001: Underscore-Prefixed Base Namespaces](https://modeled-information-format.github.io/ontologies/decisions/0001-underscore-prefixed-base-namespaces/): the decision record behind the namespace convention.
+- [Author your first ontology](https://modeled-information-format.github.io/ontologies/tutorials/author-your-first-ontology/): a hands-on path from empty file to a working domain ontology.
+- [ADR-001: Underscore-Prefixed Base Namespaces](https://modeled-information-format.github.io/ontologies/adr/adr-001-underscore-prefixed-base-namespaces/): the decision record behind the namespace convention.

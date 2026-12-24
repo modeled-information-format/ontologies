@@ -37,6 +37,24 @@ this file tracks the corpus as a whole.
 
 ## [Unreleased]
 
+### Changed
+
+- The repository follows the org
+  [style guide](https://github.com/modeled-information-format/.github/blob/main/STYLE-GUIDE.md).
+  Decision records moved from `docs/decisions/NNNN-*.md` to
+  `docs/adr/ADR-NNN-*.md`: ADR-0001 to ADR-0004 are now ADR-001 to ADR-004, and
+  each keeps its number. `docs/tutorial/` is now `docs/tutorials/`. The site
+  redirects each old page address to the new one. Earlier entries below keep the
+  four-digit numbers they were written with.
+- The site is built with Astro 7.5.3 and Starlight 0.43.4, and its stylesheet
+  is the org's canonical `mif-brand.css`, held as a locked copy. The home page
+  mark follows the light and dark themes.
+
+### Added
+
+- `CONTRIBUTING.md`, `.editorconfig`, the org's canonical `.markdownlint.json`,
+  the site favicon, and the `style-gate` check on pull requests.
+
 ## [0.5.1] - 2026-12-12
 
 ### Fixed

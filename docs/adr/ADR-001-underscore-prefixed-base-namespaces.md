@@ -29,7 +29,7 @@ entity:
   entity_type: decision-record
 ---
 
-# ADR-0001: Underscore-Prefixed Base-Type Namespaces
+# ADR-001: Underscore-Prefixed Base-Type Namespaces
 
 ## Status
 

@@ -18,7 +18,7 @@ relationships:
   - type: relates-to
     target: ../reference/ontology-corpus.md
   - type: relates-to
-    target: ../tutorial/author-your-first-ontology.md
+    target: ../tutorials/author-your-first-ontology.md
   - type: relates-to
     target: ./submit-an-ontology.md
 ontology:
@@ -219,7 +219,7 @@ follow [Submit an ontology](https://modeled-information-format.github.io/ontolog
 
 - [Ontology corpus reference](https://modeled-information-format.github.io/ontologies/reference/ontology-corpus/): the catalog of
   ontologies, foundations, and shared traits.
-- [Author your first ontology](https://modeled-information-format.github.io/ontologies/tutorial/author-your-first-ontology/): the
+- [Author your first ontology](https://modeled-information-format.github.io/ontologies/tutorials/author-your-first-ontology/): the
   learning-oriented walkthrough.
 - [Submit an ontology](https://modeled-information-format.github.io/ontologies/how-to/submit-an-ontology/): open an ontology for inclusion
   in the corpus.

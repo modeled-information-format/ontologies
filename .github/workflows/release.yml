@@ -5,7 +5,7 @@ name: Release
 #
 # Flow: build tarball → attest-build-provenance → generate + attest CycloneDX SBOM
 #       → fail-closed verify (gh attestation verify) → tag-gated publish
-#       → notify MIF's ontology-vendoring deploy (ADR-0004/ADR-019).
+#       → notify MIF's ontology-vendoring deploy (ADR-004/ADR-019).
 #
 # The invariant: an artifact reaches consumers ONLY if it is byte-identical to
 # what was validated, carries SLSA provenance + SBOM attestations that re-verify
@@ -483,7 +483,7 @@ jobs:
 
   # ---------------------------------------------------------------------------
   # Notify MIF: after a real publish, tell the MIF repo's deploy to fetch,
-  # verify, and vendor this release (ADR-0004 / MIF ADR-019 — build-time
+  # verify, and vendor this release (ADR-004 / MIF ADR-019 — build-time
   # attested ontology vendoring). Mirrors the exact cross-repo dispatch
   # pattern research-harness-template/.github/workflows/docs.yml uses to
   # notify the org Pages site, reusing the same `pages` App (already

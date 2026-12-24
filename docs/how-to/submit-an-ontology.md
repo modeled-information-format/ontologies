@@ -20,7 +20,7 @@ relationships:
   - type: relates-to
     target: ../reference/ontology-corpus.md
   - type: relates-to
-    target: ../decisions/0001-underscore-prefixed-base-namespaces.md
+    target: ../adr/ADR-001-underscore-prefixed-base-namespaces.md
   - type: relates-to
     target: ../runbooks/release-the-corpus.md
 ontology:
@@ -199,7 +199,7 @@ projection, reviewed, merged, and released.
 - [ ] Namespace references are underscore-correct: base-type namespaces carry the
       `_` prefix (`_semantic`, `_episodic`, `_procedural`); domain namespaces do
       not. See
-      [Underscore-prefixed base namespaces](https://modeled-information-format.github.io/ontologies/decisions/0001-underscore-prefixed-base-namespaces/).
+      [Underscore-prefixed base namespaces](https://modeled-information-format.github.io/ontologies/adr/adr-001-underscore-prefixed-base-namespaces/).
 - [ ] `ontologies/<your-domain>.ontology.jsonld` is regenerated and committed
       beside the YAML.
 - [ ] No `pack.json`, no per-ontology directory, and no per-ontology README; the
@@ -214,7 +214,7 @@ projection, reviewed, merged, and released.
   the ontology you submit here.
 - [Ontology corpus](https://modeled-information-format.github.io/ontologies/reference/ontology-corpus/): what the corpus contains and
   how its ontologies are organized.
-- [Underscore-prefixed base namespaces](https://modeled-information-format.github.io/ontologies/decisions/0001-underscore-prefixed-base-namespaces/):
+- [Underscore-prefixed base namespaces](https://modeled-information-format.github.io/ontologies/adr/adr-001-underscore-prefixed-base-namespaces/):
   the decision behind the `_` prefix on base-type namespaces.
 - [Release the corpus](https://modeled-information-format.github.io/ontologies/runbooks/release-the-corpus/): cutting the `vX.Y.Z`
   tag that publishes a merged submission.

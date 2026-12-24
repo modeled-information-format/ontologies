@@ -10,6 +10,21 @@ import astroMermaid from "astro-mermaid";
 export default defineConfig({
   site: "https://modeled-information-format.github.io",
   base: "/ontologies",
+  // The decision records moved from decisions/NNNN-* to adr/ADR-NNN-* and the
+  // tutorial folder became tutorials (org style guide, sections 5 and 6). Each
+  // old route redirects to its new one; a destination carries the base path.
+  redirects: {
+    "/decisions/0001-underscore-prefixed-base-namespaces":
+      "/ontologies/adr/adr-001-underscore-prefixed-base-namespaces/",
+    "/decisions/0002-object-keyed-hash-pinned-vendoring-index":
+      "/ontologies/adr/adr-002-object-keyed-hash-pinned-vendoring-index/",
+    "/decisions/0003-research-and-agriculture-base-layers":
+      "/ontologies/adr/adr-003-research-and-agriculture-base-layers/",
+    "/decisions/0004-build-time-attested-ontology-vendoring":
+      "/ontologies/adr/adr-004-build-time-attested-ontology-vendoring/",
+    "/tutorial/author-your-first-ontology":
+      "/ontologies/tutorials/author-your-first-ontology/",
+  },
   integrations: [
     astroMermaid(),
     starlight({
@@ -29,25 +44,24 @@ export default defineConfig({
         },
       ],
       sidebar: [
-        { label: "Tutorial", items: [{ autogenerate: { directory: "tutorial" } }] },
+        { label: "Tutorials", items: [{ autogenerate: { directory: "tutorials" } }] },
         { label: "How-to guides", items: [{ autogenerate: { directory: "how-to" } }] },
         { label: "Reference", items: [{ autogenerate: { directory: "reference" } }] },
         { label: "Explanation", items: [{ autogenerate: { directory: "explanation" } }] },
-        { label: "Decisions (ADRs)", items: [{ autogenerate: { directory: "decisions" } }] },
+        { label: "Decisions (ADRs)", items: [{ autogenerate: { directory: "adr" } }] },
         { label: "Runbooks", items: [{ autogenerate: { directory: "runbooks" } }] },
         {
           label: "MIF ecosystem",
           items: [
             { label: "MIF home", link: "https://modeled-information-format.github.io/" },
             { label: "Ecosystem docs", link: "https://modeled-information-format.github.io/docs/" },
-            { label: "Research harness", link: "https://modeled-information-format.github.io/research-harness-template/" },
-            { label: "mif-docs plugin", link: "https://modeled-information-format.github.io/mif-docs-plugin/" },
-            { label: "Plugin marketplace", link: "https://modeled-information-format.github.io/claude-code-plugins/" },
             { label: "mif-rs", link: "https://modeled-information-format.github.io/mif-rs/" },
             { label: "mif-release", link: "https://modeled-information-format.github.io/mif-release/" },
             { label: "mif-retrieval", link: "https://modeled-information-format.github.io/mif-retrieval/" },
-            { label: "Structured MADR", link: "https://smadr.dev" },
-            { label: "Specification (mif-spec.dev)", link: "https://mif-spec.dev" },
+            { label: "mif-docs", link: "https://modeled-information-format.github.io/mif-docs-plugin/" },
+            { label: "Plugin marketplace", link: "https://modeled-information-format.github.io/claude-code-plugins/" },
+            { label: "Structured MADR", link: "https://smadr.dev/" },
+            { label: "Specification (mif-spec.dev)", link: "https://mif-spec.dev/" },
             { label: "Ontology registry (mif-spec.dev)", link: "https://mif-spec.dev/ontologies/" },
           ],
         },
