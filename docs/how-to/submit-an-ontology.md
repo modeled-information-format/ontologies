@@ -18,7 +18,7 @@ relationships:
   - type: relates-to
     target: ./add-a-domain-ontology.md
   - type: relates-to
-    target: ../reference/ontology-corpus.md
+    target: ../reference/ontology-corpus.mdx
   - type: relates-to
     target: ../adr/ADR-001-underscore-prefixed-base-namespaces.md
   - type: relates-to

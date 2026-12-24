@@ -16,7 +16,7 @@ temporal:
   ttl: P1Y
 relationships:
   - type: relates-to
-    target: ../reference/ontology-corpus.md
+    target: ../reference/ontology-corpus.mdx
   - type: relates-to
     target: ../tutorials/author-your-first-ontology.md
   - type: relates-to

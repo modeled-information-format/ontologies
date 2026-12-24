@@ -1,0 +1,71 @@
+---
+// The Catalog on the corpus reference page: the release list and one table
+// row per ontology, read at build time from the staged .corpus/index.json,
+// the file the site publishes as index.json. scripts/vendor-corpus.py stages
+// it (`npm run corpus`). The build fails if it is absent or names no
+// ontologies.
+const found = import.meta.glob("../../.corpus/index.json", { eager: true, import: "default" });
+const index = Object.values(found)[0];
+if (!index) {
+  throw new Error(
+    "CorpusCatalog: .corpus/index.json is missing. Run `npm run corpus` (scripts/vendor-corpus.py) first, or use `npm run build`.",
+  );
+}
+const names = Object.keys(index.ontologies ?? {});
+if (names.length === 0 || !index.canonicalBase) {
+  throw new Error("CorpusCatalog: .corpus/index.json names no ontologies or has no canonicalBase.");
+}
+const rows = names.map((name) => {
+  const entry = index.ontologies[name];
+  for (const field of ["version", "yaml", "canonical"]) {
+    if (!entry[field]) {
+      throw new Error(`CorpusCatalog: ${name} has no ${field} in .corpus/index.json`);
+    }
+  }
+  return { name, ...entry, extends: entry.extends ?? [] };
+});
+const versions = index.versions ?? [];
+const aliases = Object.entries(index.aliases ?? {});
+const indexUrl = `${index.canonicalBase}index.json`;
+---
+
+<ul>
+  <li>
+    Corpus releases: {versions.map((v, i) => <>{i > 0 && ", "}<code>{v}</code></>)}.
+  </li>
+  <li>
+    Aliases: {aliases.map(([alias, version], i) => <>{i > 0 && ", "}<code>{alias}/</code> is release {version}</>)}.
+  </li>
+  <li>
+    Machine-readable index: <a href={indexUrl}>{indexUrl}</a> ({rows.length} ontologies).
+  </li>
+</ul>
+
+<table>
+  <thead>
+    <tr>
+      <th>Ontology</th>
+      <th>Version</th>
+      <th>Extends</th>
+      <th>Files</th>
+    </tr>
+  </thead>
+  <tbody>
+    {rows.map((row) => (
+      <tr>
+        <td><code>{row.name}</code></td>
+        <td>{row.version}</td>
+        <td>
+          {row.extends.length === 0
+            ? "none"
+            : row.extends.map((parent, i) => <>{i > 0 && ", "}<code>{parent}</code></>)}
+        </td>
+        <td>
+          <a href={row.yaml} aria-label={`${row.name}.ontology.yaml`}>YAML</a>
+          {" · "}
+          <a href={row.canonical} aria-label={`${row.name}.ontology.jsonld`}>JSON-LD</a>
+        </td>
+      </tr>
+    ))}
+  </tbody>
+</table>

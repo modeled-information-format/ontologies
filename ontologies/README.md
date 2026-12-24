@@ -16,7 +16,7 @@ temporal:
   ttl: P1Y
 relationships:
   - type: relates-to
-    target: ../docs/reference/ontology-corpus.md
+    target: ../docs/reference/ontology-corpus.mdx
 ontology:
   '@type': OntologyReference
   id: mif-docs
@@ -240,7 +240,7 @@ Domain ontologies are flat `ontologies/<name>.ontology.yaml` files beside the ba
 ontologies (`mif-base`, `shared-traits`, `engineering-base`, `mif-generic`), each
 with a committed `.ontology.jsonld` projection. For the full catalog with versions,
 namespaces, and traits, see the
-[ontology corpus reference](../docs/reference/ontology-corpus.md).
+[ontology corpus reference](../docs/reference/ontology-corpus.mdx).
 
 ## Creating Custom Ontologies
 

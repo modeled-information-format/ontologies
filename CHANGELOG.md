@@ -15,7 +15,7 @@ temporal:
   recordedAt: '2026-06-30T12:00:00Z'
 relationships:
   - type: relates-to
-    target: docs/reference/ontology-corpus.md
+    target: docs/reference/ontology-corpus.mdx
 ontology:
   '@type': OntologyReference
   id: mif-docs
@@ -52,9 +52,24 @@ this file tracks the corpus as a whole.
 - `release.yml` has a `republish-site` job: after a release is published it
   starts `deploy.yml` with the tag, so the site serves the new release.
 - `npm run build` needs the `gh` command, signed in, and Python 3.12 or later.
+- The home page links to the ontology registry: an "Ontology registry" action
+  beside "MIF home" and "Specification", and a "Registry" section with links
+  to the catalog and to `https://mif-spec.dev/ontologies/index.json`, and the
+  address pattern of the ontology files.
+- The catalog on the corpus reference page is generated at build time from the
+  released `index.json`: the corpus releases and aliases, and one row per
+  released ontology (30 at corpus release 0.5.1) with its version, what it
+  extends, and links to its `.yaml` and `.jsonld` files at
+  `https://mif-spec.dev/ontologies/`. It replaces a hand-written table that
+  listed 18 ontologies. The build fails if the index is not staged.
 
 ### Changed
 
+- `docs/reference/ontology-corpus.md` is now `ontology-corpus.mdx`, so that it
+  can hold the generated catalog. Its page address is unchanged. Links and
+  `relationships` targets that named the file now name the `.mdx` file. The
+  hand-written `extends` table on that page is removed: the catalog has an
+  `Extends` column.
 - The repository follows the org
   [style guide](https://github.com/modeled-information-format/.github/blob/main/STYLE-GUIDE.md).
   Decision records moved from `docs/decisions/NNNN-*.md` to

@@ -22,7 +22,7 @@ relationships:
   - type: relates-to
     target: ADR-002-object-keyed-hash-pinned-vendoring-index.md
   - type: relates-to
-    target: ../reference/ontology-corpus.md
+    target: ../reference/ontology-corpus.mdx
 ontology:
   '@type': OntologyReference
   id: mif-docs

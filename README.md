@@ -37,12 +37,12 @@ a parser resolves.
 | Domain ontologies | [`ontologies/*.ontology.yaml`](ontologies/) | 13 domain ontologies, including `software-security`, `scientific`, `regenerative-agriculture`, `regulatory-legal`, and `trend-analysis` |
 
 The full catalog, with every ontology, version, namespace, and trait, is the
-[corpus reference](docs/reference/ontology-corpus.md).
+[corpus reference](docs/reference/ontology-corpus.mdx).
 
 Each release is published as files at `https://mif-spec.dev/ontologies/`:
 `index.json`, every `<name>.ontology.yaml` and `<name>.ontology.jsonld`, and one
 folder per release. This repository's site publishes the same files; the
-[published addresses](docs/reference/ontology-corpus.md#published-addresses)
+[published addresses](docs/reference/ontology-corpus.mdx#published-addresses)
 are listed in the corpus reference.
 
 ## How the model fits together
@@ -92,7 +92,7 @@ understanding.
 | --- | --- |
 | Tutorial | [Author your first ontology](docs/tutorials/author-your-first-ontology.md) |
 | How-to | [Add a domain ontology](docs/how-to/add-a-domain-ontology.md) · [Submit an ontology](docs/how-to/submit-an-ontology.md) |
-| Reference | [Ontology corpus reference](docs/reference/ontology-corpus.md) |
+| Reference | [Ontology corpus reference](docs/reference/ontology-corpus.mdx) |
 | Explanation | [The ontology model](docs/explanation/ontology-model.md) |
 | Runbooks | [Release the corpus](docs/runbooks/release-the-corpus.md) · [Diagnose a CI gate failure](docs/runbooks/ci-gate-failure.md) |
 | Decisions | [ADR-001: underscore-prefixed base namespaces](docs/adr/ADR-001-underscore-prefixed-base-namespaces.md) · [ADR-005: the ontologies site publishes the corpus](docs/adr/ADR-005-ontologies-site-publishes-the-corpus.md) |

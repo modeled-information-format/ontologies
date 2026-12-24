@@ -18,7 +18,7 @@ relationships:
   - type: relates-to
     target: ../explanation/ontology-model.md
   - type: relates-to
-    target: ../reference/ontology-corpus.md
+    target: ../reference/ontology-corpus.mdx
 ontology:
   '@type': OntologyReference
   id: mif-docs
