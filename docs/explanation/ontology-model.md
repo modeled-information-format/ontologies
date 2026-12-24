@@ -125,14 +125,17 @@ projection of the YAML, not a re-authoring of it.
 
 In this corpus the YAML is the source of record. The `.ontology.jsonld` files are
 committed next to it so the machine reading is versioned and reviewable alongside
-the human one. The generator that derives the projection, the validators that
-check round-trip fidelity, and the canonical
+the human one. The validators are in this repo's `scripts/` directory, and this
+repo's CI runs them on every pull request (the `validate-ontologies` job in
+`ci.yml`). The generator that derives the projection lives in the sibling MIF
+spec repository, which also publishes the canonical
 [`ontology.schema.json`](https://mif-spec.dev/schema/ontology/ontology.schema.json)
-they validate against live in the sibling MIF spec repository, which mirrors this
-corpus and runs that validation in its pipeline. The split matters: the corpus is
-where the vocabulary is authored and reviewed; the spec repo is where it is
-mechanically checked. What you read here and what a tool resolves are the same
-model.
+the validators check against. MIF keeps no committed mirror of this corpus: its
+deploy fetches a released corpus tarball, verifies its attestation, and serves
+it (MIF ADR-019). The split matters: the corpus is where the vocabulary is
+authored, reviewed, and mechanically checked; the spec repo owns the schema and
+serves the released corpus. What you read here and what a tool resolves are the
+same model.
 
 ## Three kinds of knowledge
 

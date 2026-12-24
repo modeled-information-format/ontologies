@@ -64,6 +64,10 @@ this file tracks the corpus as a whole.
   said CI does not validate ontologies and that the validators are not in this
   repo. CI runs them (`validate-ontologies` in `ci.yml`), and they are in
   `scripts/`. Both pages now say what is run from where.
+  `docs/how-to/add-a-domain-ontology.md`, `docs/explanation/ontology-model.md`
+  and `docs/tutorials/author-your-first-ontology.md` repeated the claim and are
+  corrected the same way. The explanation also said MIF mirrors this corpus; it
+  vendors a released corpus at deploy time and keeps no committed mirror.
 
 ### Added
 
