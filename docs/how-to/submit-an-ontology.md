@@ -59,11 +59,10 @@ is generated from it and committed beside it.
 - A GitHub account and a fork of `modeled-information-format/ontologies`, or
   write access to a branch.
 - A local checkout of the MIF spec repo (`modeled-information-format/MIF`) beside
-  your corpus checkout. The `yaml2jsonld.py` projector, the validators, and the
-  canonical `ontology.schema.json` all live there. This corpus repo has no
-  `scripts/` directory of its own.
-- The MIF repo's CI dependencies installed (`PyYAML` and `ajv-cli`); the MIF repo
-  documents the exact pinned setup.
+  your corpus checkout, for the `yaml2jsonld.py` projector, which lives there.
+  The validators are in this repo's `scripts/` directory.
+- Python 3 and Node.js, with this repo's dependencies installed:
+  `pip install --require-hashes -r scripts/requirements.txt` and `npm ci`.
 - A finished `<your-domain>.ontology.yaml` with its `id`, `version`, `extends`,
   namespaces, traits, and entity types decided. If you do not have one yet, start
   with [Add a domain ontology](https://modeled-information-format.github.io/ontologies/how-to/add-a-domain-ontology/).
@@ -109,34 +108,36 @@ commit both.
 
 ### 4. Validate locally
 
-This is your conformance gate. The corpus repo's own CI runs supply-chain
-security gates, not ontology validation (see step 6), so local validation against
-the schema is what proves your ontology conforms.
+Validate before you open the pull request. The corpus repo's CI runs the same
+validators on every pull request (the `validate-ontologies` job in `ci.yml`, see
+step 6), so a failure you do not catch here fails the pull request there.
 
-MIF authors no ontology content of its own (ADR-018), so the validators take a
-`--path <dir>` argument pointing at the corpus to check, rather than scanning a
-tree inside the MIF checkout itself. Point `--path` at this repo's own
-`ontologies/` directory so your new file validates against the real `mif-base`
-and `shared-traits` parents:
+The validators are in this repo's `scripts/` directory and check every
+`ontologies/*.ontology.yaml`, so your new file validates against the real
+`mif-base` and `shared-traits` parents. The schema is not kept in this repo:
+fetch it from its `$id` first, as CI does. Run from the root of this repo:
 
 ```bash
-cd /path/to/MIF
+curl -fsSL -o /tmp/ontology.schema.json \
+  https://mif-spec.dev/schema/ontology/ontology.schema.json
 
-python scripts/validate-ontologies.py --path /path/to/ontologies/ontologies
-python scripts/validate-namespaces.py --path /path/to/ontologies/ontologies
+ONTOLOGY_SCHEMA_PATH=/tmp/ontology.schema.json python3 scripts/validate-ontologies.py
+python3 scripts/validate-namespaces.py
 ```
 
 `validate-ontologies.py` checks each `*.ontology.yaml` against
 `ontology.schema.json` (resolvable `$id`
 `https://mif-spec.dev/schema/ontology/ontology.schema.json`), plus `subtype_of`
-subsumption integrity across the whole corpus. `validate-namespaces.py`
-confirms every namespace your entity types reference exists in the declared
-ontologies. Each validator prints a success line and exits `0` when clean. Fix
-anything they report before you open the pull request.
+subsumption integrity across the whole corpus. `validate-namespaces.py` checks
+the namespace trees: no duplicate namespace key within an ontology, the same
+`type_hint` for a namespace path declared by an ontology and by one of its
+`extends` ancestors, and no `replaces` reference to an undeclared path. Each
+validator prints a success line and exits `0` when clean. Fix anything they
+report before you open the pull request.
 
-(`scripts/test_subtype_of.py` also lives in MIF, but only exercises the
-`subtype_of` resolver against its own hardcoded fixtures; it does not check
-your submission and does not take a `--path` argument.)
+(`scripts/tests/test_ontology_validation.py` holds the regression tests for the
+two validators. It runs them against its own broken fixtures; it does not check
+your submission.)
 
 ### 5. Commit the YAML and the JSON-LD together
 
@@ -158,15 +159,17 @@ git push origin add-<your-domain>-ontology
 Open a pull request against `main`. Describe the domain, the `id` and `version`,
 and which parent ontologies it extends.
 
-The corpus pipeline is the org's attested release architecture: supply-chain
-security gating, not ontology validation. On a pull request to `main` these gates
-run:
+The corpus pipeline is the org's attested release architecture. On a pull
+request to `main` it validates the ontologies, builds the site and runs the
+supply-chain security gates:
 
 | Gate (job) | Workflow | What it checks |
 | --- | --- | --- |
 | `pin-check` | `ci.yml` | Every `uses:` is pinned to a full 40-character commit SHA |
 | `lint` | `ci.yml` | Repository hygiene (TODO/FIXME marker scan) |
 | `validate-workflows` | `ci.yml` | Workflow YAML is well-formed (`actionlint`) |
+| `validate-ontologies` | `ci.yml` | The validators' regression tests, then `validate-ontologies.py` and `validate-namespaces.py` from step 4, against every `ontologies/*.ontology.yaml` |
+| `build` | `ci.yml` | The documentation site builds |
 | `sast` | `quality-gates.yml` | Static analysis (CodeQL) |
 | `sca` | `quality-gates.yml` | Dependency vulnerabilities (OSV) |
 | `trivy` | `quality-gates.yml` | IaC and license scan (Trivy) |
@@ -174,8 +177,8 @@ run:
 The `posture` gate (Scorecard, in `quality-gates.yml`) runs on push to `main` and
 weekly, not on the pull request. Every action these workflows call is SHA-pinned,
 and `pin-check` fails the build if any reference is a tag or branch instead of a
-commit SHA. None of these gates inspect your ontology. That is why step 4 is the
-conformance gate.
+commit SHA. Of these gates, `validate-ontologies` is the one that inspects your
+ontology. It runs the validators from step 4, so run them locally first.
 
 ### 7. Review and merge
 

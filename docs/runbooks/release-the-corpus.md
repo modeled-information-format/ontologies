@@ -64,14 +64,14 @@ Run every item before tagging. The release pipeline does **not** validate
 ontologies: it ships security attestations, so a malformed ontology will release
 cleanly. Validation is your job, here, first.
 
-The ontology validators are **not vendored in this repo**. They live in the
-sibling `modeled-information-format/MIF` spec repo under `scripts/`, since MIF
-owns `ontology.schema.json`. MIF authors no ontology content of its own
-(ADR-018) and no longer keeps a committed mirror of this corpus (ADR-019
-replaced that with deploy-time vendoring), so its own CI has nothing local to
-run these against. This pre-flight checklist is the only place they run
-against your actual changes before release — run them from a MIF checkout,
-pointed at this repo with `--path`:
+The ontology validators are in this repo's `scripts/` directory, and the
+`validate-ontologies` job in `ci.yml` runs them on every push and pull request
+to `main`. Run them from this repo. Two things are not kept here and come from
+the sibling `modeled-information-format/MIF` spec repo: the `yaml2jsonld.py`
+projector, which you run from a MIF checkout, and `ontology.schema.json`, which
+you fetch from its `$id`. MIF authors no ontology content of its own (ADR-018)
+and no longer keeps a committed mirror of this corpus (ADR-019 replaced that
+with deploy-time vendoring), so its own CI does not check this corpus.
 
 1. **Regenerate JSON-LD projections for any changed YAML.** The
    `.ontology.jsonld` files are committed beside their `.ontology.yaml` source;
@@ -92,14 +92,17 @@ pointed at this repo with `--path`:
 2. **Validate the corpus.** Both must pass:
 
    ```bash
-   # from a modeled-information-format/MIF checkout
-   python scripts/validate-ontologies.py --path /path/to/ontologies/ontologies   # schema conformance + subtype_of integrity
-   python scripts/validate-namespaces.py --path /path/to/ontologies/ontologies   # declared namespaces resolve
+   # from the root of this repo, after
+   #   pip install --require-hashes -r scripts/requirements.txt && npm ci
+   curl -fsSL -o /tmp/ontology.schema.json \
+     https://mif-spec.dev/schema/ontology/ontology.schema.json
+   ONTOLOGY_SCHEMA_PATH=/tmp/ontology.schema.json python3 scripts/validate-ontologies.py   # schema conformance + subtype_of integrity
+   python3 scripts/validate-namespaces.py                                                  # namespace trees agree across extends
    ```
 
-   (`scripts/test_subtype_of.py`, also in MIF, only exercises the `subtype_of`
-   resolver against its own hardcoded fixtures. It is a regression test for
-   that logic, not a check of this corpus, and does not take `--path`.)
+   (`scripts/tests/test_ontology_validation.py` holds the regression tests for
+   the two validators. It runs them against its own broken fixtures, not this
+   corpus.)
 
 3. **Bump the version of every ontology you changed.** In each changed
    `<name>.ontology.yaml`, bump the `version:` under its `ontology:` block.

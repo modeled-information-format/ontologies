@@ -49,7 +49,6 @@ this file tracks the corpus as a whole.
 - The site is built with Astro 7.5.3 and Starlight 0.43.4, and its stylesheet
   is the org's canonical `mif-brand.css`, held as a locked copy. The home page
   mark follows the light and dark themes.
-
 - `agriculture`, `cardiology`, `clinical-health-base`, `fitness`,
   `physical-science-base` and `research` 0.1.1 → 0.1.2: references to the
   moved decision record now read `docs/adr/ADR-003-research-and-agriculture-base-layers.md`
@@ -58,6 +57,13 @@ this file tracks the corpus as a whole.
   (`physical-science-base`, also in its JSON-LD). No type, trait, field or
   relationship changed: a record that was valid under 0.1.1 is valid under
   0.1.2. Regenerated the six JSON-LD files and `ontologies/index.json`.
+
+### Fixed
+
+- `docs/how-to/submit-an-ontology.md` and `docs/runbooks/release-the-corpus.md`
+  said CI does not validate ontologies and that the validators are not in this
+  repo. CI runs them (`validate-ontologies` in `ci.yml`), and they are in
+  `scripts/`. Both pages now say what is run from where.
 
 ### Added
 
