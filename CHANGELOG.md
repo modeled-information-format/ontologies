@@ -43,6 +43,11 @@ this file tracks the corpus as a whole.
   from and to any type. The MIF specification lists `ConflictsWith` among its
   core relationship types, and the base ontology did not declare it, so a
   bundle that used it had no declaration to validate against.
+  An ontology that extends `mif-base` and declares a `conflicts-with` of its
+  own now redeclares a base name: its declaration overrides the base one for
+  its chain (specification section 10.8.5), which narrows the core type to its
+  endpoints. Rename it, as `enterprise-architecture` did with
+  `conflicts-with-constraint`. No ontology in this corpus is affected.
 - The site publishes the released corpus files under its `/ontologies/` path,
   at the same paths and with the same bytes as `https://mif-spec.dev/ontologies/`:
   `index.json`, each `<name>.ontology.yaml` and `<name>.ontology.jsonld`, one
