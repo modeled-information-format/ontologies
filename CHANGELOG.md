@@ -2,7 +2,7 @@
 id: changelog-ontology-corpus
 type: episodic
 created: '2026-06-30T12:00:00Z'
-modified: '2026-12-24T00:00:00Z'
+modified: '2026-12-25T00:00:00Z'
 namespace: changelog/ontology-corpus
 title: Changelog
 tags:
@@ -36,6 +36,8 @@ Individual ontologies carry their own `version` in their YAML `ontology:` block;
 this file tracks the corpus as a whole.
 
 ## [Unreleased]
+
+## [0.6.0] - 2026-12-25
 
 ### Changed
 
@@ -398,7 +400,8 @@ no functional changes from 0.2.0. See [0.2.0] below for the full release notes.
 
 - Relicensed the repository under MIT.
 
-[Unreleased]: https://github.com/modeled-information-format/ontologies/compare/v0.5.1...HEAD
+[Unreleased]: https://github.com/modeled-information-format/ontologies/compare/v0.6.0...HEAD
+[0.6.0]: https://github.com/modeled-information-format/ontologies/compare/v0.5.1...v0.6.0
 [0.5.1]: https://github.com/modeled-information-format/ontologies/compare/v0.5.0...v0.5.1
 [0.5.0]: https://github.com/modeled-information-format/ontologies/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/modeled-information-format/ontologies/compare/v0.3.0...v0.4.0
