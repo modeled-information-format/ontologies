@@ -39,6 +39,10 @@ this file tracks the corpus as a whole.
 
 ### Added
 
+- **`mif-base` 2.1.0** declares the relationship `conflicts-with`: symmetric,
+  from and to any type. The MIF specification lists `ConflictsWith` among its
+  core relationship types, and the base ontology did not declare it, so a
+  bundle that used it had no declaration to validate against.
 - The site publishes the released corpus files under its `/ontologies/` path,
   at the same paths and with the same bytes as `https://mif-spec.dev/ontologies/`:
   `index.json`, each `<name>.ontology.yaml` and `<name>.ontology.jsonld`, one

@@ -106,8 +106,8 @@
     "mif-base": {
       "extends": [],
       "file": "mif-base.ontology.yaml",
-      "sha256": "4e8207e576699ad31daf266b9473ee8b96bb183409fd66ddaff7c71561af1ce9",
-      "version": "2.0.0"
+      "sha256": "adf3aab144137269a342e94e7b90c9c8c04296456a2227eb336e006062a09ba9",
+      "version": "2.1.0"
     },
     "mif-docs": {
       "extends": [
