@@ -68,7 +68,7 @@ ontology:
 ```
 
 The `extends:` list is doing the work. Your ontology now inherits every namespace,
-trait, and relationship those two define. `mif-base` brings the `provenance`
+trait, relationship, and entity type those two define. `mif-base` brings the `provenance`
 trait; `shared-traits` brings `measured` and `located`. You will compose all
 three in Step 3 without copying a single field.
 
@@ -102,9 +102,10 @@ sensor.
 
 ## Step 3: Define one entity type that composes inherited traits
 
-Entity types are the one thing `extends:` does *not* hand you, each ontology
-defines its own. That is the point of this step: you declare `soil-sensor` and
-list the inherited traits it should carry. Append this:
+`extends:` hands you the entity types of its parents too (MIF 1.6.0, §10.8.7),
+but neither parent here has a soil sensor, so you add one. That is the point of
+this step: you declare `soil-sensor` and list the inherited traits it should
+carry. Append this:
 
 ```yaml
 entity_types:
@@ -173,12 +174,12 @@ right. Neither is a translation of the other.
 ## What you learned
 
 - An ontology declares itself with `ontology: { id, version, extends }`, and
-  `extends:` pulls in the namespaces, traits, and relationships of the ontologies
-  it names.
+  `extends:` pulls in the namespaces, traits, relationships, and entity types of
+  the ontologies it names.
 - Namespaces give a record its filing path; you added `_semantic/sensors` without
   touching the inherited triad.
-- Entity types are *not* inherited, you define your own and compose inherited
-  traits (`measured`, `located`, `provenance`) by name instead of copying fields.
+- You define the entity types your domain adds and compose inherited traits (`measured`, `located`, `provenance`) by name instead
+  of copying fields.
 - The YAML a person reads and the JSON-LD a parser resolves are the same model.
 
 You wrote a valid `garden-sensors` ontology and can read both halves of it. The
@@ -192,8 +193,8 @@ Next:
 - Add another ontology to the corpus as a flat `ontologies/<name>.ontology.yaml`
   file (and its generated `.ontology.jsonld`): see
   [Add a domain ontology](https://modeled-information-format.github.io/ontologies/how-to/add-a-domain-ontology/).
-- Understand *why* the model is shaped this way (the triad, `extends:`, and why
-  entity types stay local) in [The ontology model](https://modeled-information-format.github.io/ontologies/explanation/ontology-model/).
+- Understand *why* the model is shaped this way (the triad, `extends:`, and what
+  it inherits) in [The ontology model](https://modeled-information-format.github.io/ontologies/explanation/ontology-model/).
 
 ## Related
 

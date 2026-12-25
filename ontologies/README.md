@@ -122,12 +122,12 @@ When an ontology declares `extends`, the following inheritance rules apply:
 3. **Namespaces**: Parent namespace hierarchies are inherited. Child ontologies can:
    - Add sibling namespaces at any level
    - Add child namespaces to inherited parents
-   - Override `description` or `type_hint` for inherited namespaces
+   - Override `description` for inherited namespaces; the `type_hint` of a namespace path must be the one its ancestors declare (`scripts/validate-namespaces.py` fails the corpus otherwise)
    - Cannot remove or rename inherited namespaces
 
 4. **Discovery Patterns**: Parent discovery patterns are inherited and merged with child patterns. When patterns conflict (same pattern string), the child pattern takes precedence.
 
-5. **Entity Types**: Entity types are NOT inherited automatically. Child ontologies must explicitly define their own entity types, but can reference inherited traits.
+5. **Entity Types**: Entity types are inherited (MIF 1.6.0, §10.8.7). A child ontology can use an entity type that an ontology in its `extends` chain declares, without declaring it again. An entity type the child declares under the same name replaces the inherited one as a whole; their fields are not merged. A chain of `extends` may be any depth. In this corpus, give an incompatible type a name of its own instead: the JSON-LD projection gives every entity type the id `mif:entityType/<name>`, so two definitions of one name collide there (`health` names its type `fhir-observation` for this reason).
 
 #### Inheritance Order
 
