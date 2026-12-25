@@ -199,13 +199,13 @@ ontology:
     - shared-traits
 ```
 
-Everything the parents declare flows down through `extends`: entity types,
-traits, relationship types, namespaces, and discovery patterns all become
-available to the child. Since MIF 1.6.0 (§10.8.7) that includes entity types: a
-child can use one its parents declare without declaring it again, and one it
-declares under the same name replaces the inherited one as a whole. A domain
-still defines the entity types that are its own, composing the inherited traits
-into them:
+What the parents declare flows down through `extends`. MIF 1.6.0 (§10.8.7)
+says so for entity types, traits, and relationship types: a child can use an
+entity type its parents declare without declaring it again, and one it declares
+under the same name replaces the inherited one as a whole. This corpus inherits
+namespaces and discovery patterns as well, which that section leaves open. A
+domain still defines the entity types that are its own, composing the inherited
+traits into them:
 
 ```yaml
 entity_types:
@@ -221,8 +221,11 @@ A `soil-profile` is meaningful only inside the regenerative-agriculture domain,
 so it is declared there and reaches only the ontologies that extend that
 domain; an observability ontology never sees it. An entity type that several
 domains share belongs in an ontology they all extend, so each of them inherits
-one definition. Before MIF 1.6.0 entity types were not inherited, and each
-ontology had to declare every type it used. When more than one parent is listed, they are
+one definition: `physical-science-base` builds its `physical-quantity` on the
+`observation` that its ancestor `research` declares. A type that is not
+compatible with an inherited one takes a name of its own, as `health` does with
+`fhir-observation`, because the JSON-LD projection gives every entity type the
+id `mif:entityType/<name>`. When more than one parent is listed, they are
 applied in order (`mif-base` first, then `shared-traits`) and a later entry
 overrides an earlier one on conflict, so `shared-traits` can refine what
 `mif-base` established. The layering is intentional: `mif-base` carries the triad

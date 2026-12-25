@@ -68,10 +68,10 @@ entity_types:
         acres: { type: number }
 ```
 
-Entity types, traits, namespaces, relationships, and discovery patterns are
-inherited through `extends` (MIF 1.6.0, §10.8.7). An ontology can use an entity
-type its parents declare, and one it declares under the same name replaces the
-inherited one. See
+Entity types, traits, and relationships are inherited through `extends` (MIF
+1.6.0, §10.8.7): an ontology can use an entity type its parents declare. This
+corpus also inherits namespaces and discovery patterns, which that section
+leaves open. See
 [the ontology model](docs/explanation/ontology-model.md) for the reasoning, and
 [ADR-001](docs/adr/ADR-001-underscore-prefixed-base-namespaces.md) for why
 base-type namespaces carry the `_` prefix.

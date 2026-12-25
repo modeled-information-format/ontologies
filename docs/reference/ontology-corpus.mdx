@@ -211,14 +211,17 @@ the domain ontologies build on these.
 
 | Inherited through `extends` | How a child's own definition combines |
 | --- | --- |
-| `entity_types` | One of the same name replaces the inherited one as a whole (MIF 1.6.0, §10.8.7). |
+| `entity_types` | One of the same name replaces the inherited one as a whole (MIF 1.6.0, §10.8.7). In this corpus, use a name no ancestor uses: see below. |
 | `traits` | Fields combine (MIF §10.8.6). |
 | `relationships` | The child can extend the `from`/`to` constraints. |
-| `namespaces` | The child can add namespaces and override a description or type hint. |
-| `discovery` patterns | The child's pattern wins when the pattern string is the same. |
+| `namespaces` | The child can add namespaces and override a description. The `type_hint` of a path must be the one its ancestors declare. This corpus's rule; §10.8.7 leaves it open. |
+| `discovery` patterns | The child's pattern wins when the pattern string is the same. This corpus's rule; §10.8.7 leaves it open. |
 
 An ontology can use an entity type that any ontology in its `extends` chain
 declares, and declares the ones its own domain adds. A chain may be any depth.
+The JSON-LD projection gives every entity type the id `mif:entityType/<name>`,
+so an incompatible type needs a name of its own: `health` declares
+`fhir-observation` because its ancestor `research` declares `observation`.
 When
 multiple parents are listed, a later `extends` entry overrides an earlier one on
 conflict.

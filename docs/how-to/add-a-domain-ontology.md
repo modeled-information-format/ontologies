@@ -101,7 +101,8 @@ namespaces:
         type_hint: episodic
 # Entity types: domain-specific. Each names its base type and composes
 # inherited traits. Entity types of the parents are inherited too (MIF 1.6.0,
-# section 10.8.7); define here the ones your domain adds or replaces.
+# section 10.8.7); define here the ones your domain adds. Give a type a name
+# no ancestor uses: the JSON-LD projection ids are global (mif:entityType/<name>).
 entity_types:
   - name: known-issue
     description: "A recurring product defect with a documented workaround"

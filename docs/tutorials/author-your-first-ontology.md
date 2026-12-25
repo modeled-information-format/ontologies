@@ -68,7 +68,7 @@ ontology:
 ```
 
 The `extends:` list is doing the work. Your ontology now inherits every namespace,
-trait, and relationship those two define. `mif-base` brings the `provenance`
+trait, relationship, and entity type those two define. `mif-base` brings the `provenance`
 trait; `shared-traits` brings `measured` and `located`. You will compose all
 three in Step 3 without copying a single field.
 
@@ -174,12 +174,11 @@ right. Neither is a translation of the other.
 ## What you learned
 
 - An ontology declares itself with `ontology: { id, version, extends }`, and
-  `extends:` pulls in the namespaces, traits, and relationships of the ontologies
-  it names.
+  `extends:` pulls in the namespaces, traits, relationships, and entity types of
+  the ontologies it names.
 - Namespaces give a record its filing path; you added `_semantic/sensors` without
   touching the inherited triad.
-- Entity types are inherited as well. You define the ones your domain adds and
-  compose inherited traits (`measured`, `located`, `provenance`) by name instead
+- You define the entity types your domain adds and compose inherited traits (`measured`, `located`, `provenance`) by name instead
   of copying fields.
 - The YAML a person reads and the JSON-LD a parser resolves are the same model.
 
