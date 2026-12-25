@@ -7,7 +7,7 @@
 
 ontology:
   id: mif-base
-  version: "2.0.0"
+  version: "2.1.0"
   description: "MIF base ontology with the general knowledge triad namespace hierarchy"
   schema_url: >-
     https://mif-spec.dev/schema/ontology/ontology.schema.json
@@ -130,6 +130,12 @@ relationships:
     from: []
     to: []
     symmetric: false
+
+  conflicts-with:
+    description: "Record contradicts another"
+    from: []
+    to: []
+    symmetric: true
 
 # Discovery patterns for automatic namespace suggestion
 discovery:
