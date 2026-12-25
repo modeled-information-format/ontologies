@@ -37,6 +37,18 @@ this file tracks the corpus as a whole.
 
 ## [Unreleased]
 
+### Changed
+
+- The documentation states the MIF 1.6.0 rule on `extends` (specification
+  section 10.8.7): an ontology inherits the entity types of every ontology in
+  its chain, as well as their traits and relationships; an entity type it
+  declares under the same name replaces the inherited one as a whole; and a
+  chain may be any depth. The corpus README, the repository README, the
+  ontology model, the corpus reference, the how-to and the tutorial said that
+  entity types are not inherited
+  ([#151](https://github.com/modeled-information-format/ontologies/issues/151)).
+  No ontology changed.
+
 ### Added
 
 - **`mif-base` 2.1.0** declares the relationship `conflicts-with`: symmetric,

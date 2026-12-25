@@ -100,7 +100,8 @@ namespaces:
         description: "Support tickets and their handling history"
         type_hint: episodic
 # Entity types: domain-specific. Each names its base type and composes
-# inherited traits. Entity types are NOT inherited, so define your own.
+# inherited traits. Entity types of the parents are inherited too (MIF 1.6.0,
+# section 10.8.7); define here the ones your domain adds or replaces.
 entity_types:
   - name: known-issue
     description: "A recurring product defect with a documented workaround"

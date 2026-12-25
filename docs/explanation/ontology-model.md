@@ -187,7 +187,7 @@ answer is always the specific list of traits it composed. For a vocabulary that
 spans thirteen-plus domains and keeps growing, that flexibility is worth more than
 the tidy tree.
 
-This is also why **entity types are not inherited**. An ontology declares what it
+Composition also shapes what `extends` does. An ontology declares what it
 builds on with `extends`:
 
 ```yaml
@@ -199,10 +199,13 @@ ontology:
     - shared-traits
 ```
 
-What flows down through `extends` is the reusable material: traits, relationship
-types, namespaces, and discovery patterns all become available to the child. The
-entity types do not. A domain must define its own entity types explicitly,
-composing the inherited traits into them:
+Everything the parents declare flows down through `extends`: entity types,
+traits, relationship types, namespaces, and discovery patterns all become
+available to the child. Since MIF 1.6.0 (§10.8.7) that includes entity types: a
+child can use one its parents declare without declaring it again, and one it
+declares under the same name replaces the inherited one as a whole. A domain
+still defines the entity types that are its own, composing the inherited traits
+into them:
 
 ```yaml
 entity_types:
@@ -214,10 +217,12 @@ entity_types:
       - provenance    # from mif-base
 ```
 
-The reasoning is that a `soil-profile` is meaningful only inside the
-regenerative-agriculture domain; inheriting it into an observability ontology
-would be noise. Traits are the genuinely shared currency and flow freely; entity
-types are local and stay local. When more than one parent is listed, they are
+A `soil-profile` is meaningful only inside the regenerative-agriculture domain,
+so it is declared there and reaches only the ontologies that extend that
+domain; an observability ontology never sees it. An entity type that several
+domains share belongs in an ontology they all extend, so each of them inherits
+one definition. Before MIF 1.6.0 entity types were not inherited, and each
+ontology had to declare every type it used. When more than one parent is listed, they are
 applied in order (`mif-base` first, then `shared-traits`) and a later entry
 overrides an earlier one on conflict, so `shared-traits` can refine what
 `mif-base` established. The layering is intentional: `mif-base` carries the triad
