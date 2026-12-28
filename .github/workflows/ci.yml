@@ -32,7 +32,7 @@ jobs:
     permissions:
       contents: read
     uses: >-
-      modeled-information-format/.github/.github/workflows/pin-check.yml@a3adc33ab363cb153693639a4129d2d294a57e4d
+      modeled-information-format/.github/.github/workflows/pin-check.yml@4541f4e633aefa059d32972929176d47585636b5
 
   # ---------------------------------------------------------------------------
   # Lint: basic shell/YAML linting placeholder.
@@ -67,7 +67,7 @@ jobs:
     permissions:
       contents: read
     uses: >-
-      modeled-information-format/.github/.github/workflows/reusable-actionlint.yml@a3adc33ab363cb153693639a4129d2d294a57e4d
+      modeled-information-format/.github/.github/workflows/reusable-actionlint.yml@4541f4e633aefa059d32972929176d47585636b5
 
   # ---------------------------------------------------------------------------
   # Validate ontology content: schema conformance + subtype_of integrity +
