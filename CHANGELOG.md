@@ -66,8 +66,9 @@ this file tracks the corpus as a whole.
     instead of a decimal.
   - A discovery pattern's identifier now holds the ontology's id, as in
     `mif:pattern/agriculture/0`. Before, all ontologies shared the same ones.
-  - The files now also carry `extends`, and `mif-base` its `content_patterns` and
-    `file_patterns`.
+  - The files now also carry `extends`, as an ordered list under `mif:extends`, and
+    `mif-base` its `content_patterns` and `file_patterns`, as one JSON value each
+    under `mif:contentPatterns` and `mif:filePatterns`.
   - `enterprise-architecture`, which strict JSON-LD processors rejected, is now valid
     for them too.
 

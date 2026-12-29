@@ -48,8 +48,9 @@ Format.
 
 - A working clone of `modeled-information-format/ontologies` (this repo).
 - A clone of the sibling `modeled-information-format/MIF` spec repo, which holds
-  the projector this repo does not vendor. It has to contain commit `6a4c58e`: an
-  older projector leaves out keys such as `extends`, and CI then rejects the file.
+  the projector this repo does not vendor. Use an up-to-date `main`: the
+  projector of MIF 1.6.0 and before leaves out keys such as `extends`, and CI then
+  rejects the file.
   Update it with `git -C /path/to/MIF pull`. Its Python deps:
   `pip install pyyaml jsonschema`.
 - Python 3 and Node.js, with this repo's dependencies installed, for the

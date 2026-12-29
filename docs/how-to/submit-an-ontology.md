@@ -60,8 +60,8 @@ is generated from it and committed beside it.
 - A GitHub account and a fork of `modeled-information-format/ontologies`, or
   write access to a branch.
 - A local checkout of the MIF spec repo (`modeled-information-format/MIF`) beside
-  your corpus checkout, for the `yaml2jsonld.py` projector, which lives there. It
-  has to contain commit `6a4c58e`: an older projector leaves out keys such as
+  your corpus checkout, for the `yaml2jsonld.py` projector, which lives there. Use
+  an up-to-date `main`: the projector of MIF 1.6.0 and before leaves out keys such as
   `extends`, and CI then rejects the file. Update it with
   `git -C /path/to/MIF pull`. The validators are in this repo's `scripts/` directory.
 - Python 3 and Node.js, with this repo's dependencies installed:

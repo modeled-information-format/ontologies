@@ -279,7 +279,8 @@ namespaces, and traits, see the
 Each `*.ontology.yaml` has a committed `*.ontology.jsonld` projection beside it for
 semantic-web interoperability. The projections are generated from the YAML by the
 `modeled-information-format/MIF` spec repo's generator, not by tooling in this
-repository. The MIF checkout has to contain commit `6a4c58e`. From the root of this
+repository. Use an up-to-date `main` of MIF: the generator of MIF 1.6.0 and
+before leaves out keys such as `extends`. From the root of this
 repository:
 
 ```bash

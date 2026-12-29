@@ -149,12 +149,14 @@ Otherwise the log names the failing file and the specific error(s):
   `namespaces:` block named in the error. A `duplicate key '...'` can be in any part of
   the file: search for that key, and remove one of the two.
 - **JSON-LD error** (from `check-jsonld.py`) — a `.ontology.jsonld` file is missing,
-  has no YAML, or does not say what its YAML says. Update your MIF checkout to its
+  has no YAML, or does not say what its YAML says. If the YAML was renamed or removed,
+  delete the old `.ontology.jsonld`. Otherwise update your MIF checkout to its
   `main` branch, because an older generator leaves out keys such as `extends`. Then
   generate the file again with `scripts/yaml2jsonld.py` from that checkout; do not
   edit it by hand. Only if a key is still missing, the generator does not know it:
   correct it in the YAML. `cannot be compared` means that one of the two files cannot
-  be read; correct the YAML first.
+  be read: a `YAML` or `Parser` error is in the YAML; for a `JSONDecodeError`,
+  generate the JSON-LD again.
 - **Index error** (from `gen-ontology-index.sh --check`) — run
   `bash scripts/gen-ontology-index.sh` and commit `ontologies/index.json`. The script
   needs [`yq` version 4 by mikefarah](https://github.com/mikefarah/yq) and `jq`.
