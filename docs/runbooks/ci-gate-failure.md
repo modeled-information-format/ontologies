@@ -35,7 +35,7 @@ A gate just went red on the Modeled Information Format (MIF) ontology corpus. Th
 runbook takes you from the red check to a fix. Most gates here are **supply-chain
 security gates** (pinning, code, dependency, IaC, posture, attestation); one,
 `validate-ontologies`, validates the ontology content itself (schema conformance,
-`subtype_of` integrity, namespace consistency) — see its own remediation section
+`subtype_of` integrity, undefined names, namespace consistency) — see its own remediation section
 below.
 
 Scope: one red gate, one path to green. Set the repo once:
@@ -74,7 +74,7 @@ Filter by `.tool.name`: `CodeQL`, `OSV-Scanner`, or `Trivy`.
 |---|---|---|---|
 | `pin-check` | `ci.yml` | A `uses:` references an action by tag/branch, not a 40-char SHA | `gh run view <run-id> --repo "$REPO" --log-failed` |
 | `validate-workflows` | `ci.yml` | `actionlint` found a workflow-YAML error | `gh run view <run-id> --repo "$REPO" --log-failed` |
-| `validate-ontologies` | `ci.yml` | An `ontologies/*.ontology.yaml` file fails schema conformance, `subtype_of` integrity, or namespace consistency | `gh run view <run-id> --repo "$REPO" --log-failed` |
+| `validate-ontologies` | `ci.yml` | An `ontologies/*.ontology.yaml` file fails schema conformance, `subtype_of` integrity, or namespace consistency, or uses a name that its `extends` chain does not define | `gh run view <run-id> --repo "$REPO" --log-failed` |
 | `sast` (CodeQL) | `quality-gates.yml`, `gate-sast` in `release.yml` | SAST finding on the workflows/source (`languages: actions`) | Security tab → Code scanning → `tool=CodeQL`; or the `gh api` query above |
 | `sca` (OSV-Scanner) | `quality-gates.yml`, `gate-sca` in `release.yml` | A dependency advisory at severity `high` or above | Security tab → `tool=OSV-Scanner` |
 | `trivy` (IaC/license) | `quality-gates.yml`, `gate-trivy` in `release.yml` | Trivy filesystem scan flagged IaC misconfig or a license | Security tab → `tool=Trivy` |
@@ -107,10 +107,16 @@ re-runs on the PR.
 
 The log points at the file and line. Fix the YAML/expression, push, re-run.
 
-### `validate-ontologies`: schema, `subtype_of`, or namespace error
+### `validate-ontologies`: schema, `subtype_of`, undefined name, or namespace error
 
-The log names the failing file and the specific error(s):
+If the log stops at an installation or at the download of the schema, no ontology was
+checked: run the job again. If `mif-spec.dev` still does not answer, tell a maintainer.
+Otherwise the log names the failing file and the specific error(s):
 
+- **YAML parse error** — the file is not valid YAML. Correct this first: the other
+  errors of that file follow from it, and so do errors in ontologies that extend it.
+- **No file** (`no *.ontology.yaml file found`) — the `ontologies/` folder is missing
+  or empty. Restore it.
 - **Schema error** (`- schema: ...`) — the ontology YAML doesn't conform to
   `ontology.schema.json` (fetched fresh each run from its canonical `$id`,
   `https://mif-spec.dev/schema/ontology/ontology.schema.json`). Fix the
@@ -119,11 +125,29 @@ The log names the failing file and the specific error(s):
   the ontology or anything it `extends`, a missing required-field
   substitutability, or a cycle. Fix the `subtype_of`/`schema.required` values
   named in the error.
+- **Undefined name** (`... is not defined in this ontology or any it extends`) — an
+  entity type uses a trait, a trait extends one, or a relationship (`from`, `to`) or a
+  discovery pattern (`suggest_entity`) names an entity type, that the `extends` chain
+  does not define. Correct the name, define it, or extend the ontology that defines it.
+- **Unknown parent** (`extends '...', but no ontology in the corpus has that id`) —
+  correct the name under `extends`. If the name is right, look at that ontology's file:
+  its name must end in `.ontology.yaml`, the `id` in it must be the same name, and its
+  YAML must be valid.
+- **Circle** (`extends: the chain leads back to ...`) — ontologies extend each other
+  in a circle. Take one of the `extends` entries out.
+- **Shared id** (`id '...' is also the id of ...`) — two files declare the same
+  `ontology.id`. Give one of them another id.
+- **File name** (`id '...' needs the file name ...`) — rename the file, or correct the
+  `id` in it.
+- **Settled name** (`... is no longer undefined`) — a use listed in
+  `scripts/pending-undefined-names.json` is now defined. Remove it from the list.
+  The list holds only uses that were there before the check; do not add to it.
 - **Namespace error** (from `validate-namespaces.py`) — a duplicate namespace
   key within one ontology's own tree, a `type_hint` that conflicts with an
   ontology this one `extends`, or a `replaces` reference that doesn't resolve
   to any namespace declared by this ontology or its ancestors. Fix the
-  `namespaces:` block named in the error.
+  `namespaces:` block named in the error. A `duplicate key '...'` can be in any part of
+  the file: search for that key, and remove one of the two.
 
 Reproduce locally before pushing:
 

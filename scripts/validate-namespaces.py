@@ -67,6 +67,12 @@ _UniqueKeyLoader.add_constructor(
 )
 
 
+# A date without quotes is read as text, as validate-ontologies.py reads it. A date that
+# does not exist, such as 2026-02-30, would otherwise stop the script.
+_UniqueKeyLoader.add_constructor(
+    "tag:yaml.org,2002:timestamp", lambda loader, node: loader.construct_scalar(node))
+
+
 def load_yaml_strict(yaml_path: Path) -> Any:
     with open(yaml_path) as f:
         return yaml.load(f, Loader=_UniqueKeyLoader)

@@ -37,6 +37,20 @@ this file tracks the corpus as a whole.
 
 ## [Unreleased]
 
+### Added
+
+- `scripts/validate-ontologies.py` reports a trait, an entity type at an end of a
+  relationship, or one that a discovery pattern suggests, that neither the ontology
+  nor one it extends defines. It also reports a parent under `extends` that is not
+  in the corpus, ontologies that extend each other in a circle, and an id that two
+  files share. The 24
+  uses that were there before are listed in `scripts/pending-undefined-names.json`:
+  `documented` and `versioned` in `mif-docs`, and `technology` in
+  `engineering-base`, `platform-engineering`, and `software-engineering`. A listed
+  use that is now defined fails until it is taken off the list. A missing or empty
+  `ontologies/` folder now fails too
+  ([#155](https://github.com/modeled-information-format/ontologies/issues/155)).
+
 ## [0.6.0] - 2026-12-25
 
 ### Changed

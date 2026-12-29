@@ -28,7 +28,8 @@ npm ci
 # The validators' regression tests.
 python3 scripts/tests/test_ontology_validation.py -v
 
-# Every ontology conforms to the schema, and each subtype_of resolves.
+# Every ontology conforms to the schema, and each name in it resolves: extends,
+# subtype_of, traits, link ends, and suggested types.
 curl -fsSL -o /tmp/ontology.schema.json \
   https://mif-spec.dev/schema/ontology/ontology.schema.json
 ONTOLOGY_SCHEMA_PATH=/tmp/ontology.schema.json python3 scripts/validate-ontologies.py
