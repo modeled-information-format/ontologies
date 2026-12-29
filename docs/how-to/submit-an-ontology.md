@@ -52,7 +52,8 @@ ontologies/<your-domain>.ontology.jsonld   # the projection a parser resolves
 
 Ontologies are flat files. There is no per-ontology directory, no manifest
 file, and no per-ontology README. The YAML is the source of record; the JSON-LD
-is generated from it and committed beside it.
+is generated from it and committed beside it. The pull request also carries the
+regenerated `ontologies/index.json`, which lists every ontology.
 
 ## Prerequisites
 
@@ -103,8 +104,15 @@ python /path/to/MIF/scripts/yaml2jsonld.py \
   ontologies/<your-domain>.ontology.yaml
 ```
 
-This writes `ontologies/<your-domain>.ontology.jsonld` beside the YAML. You will
-commit both.
+This writes `ontologies/<your-domain>.ontology.jsonld` beside the YAML. Then list
+your ontology in `ontologies/index.json`, which needs `yq` and `jq`:
+
+```bash
+bash scripts/gen-ontology-index.sh
+```
+
+You will commit all three files. Run both commands again after each change to the
+YAML.
 
 ### 4. Validate locally
 
@@ -124,6 +132,7 @@ curl -fsSL -o /tmp/ontology.schema.json \
 ONTOLOGY_SCHEMA_PATH=/tmp/ontology.schema.json python3 scripts/validate-ontologies.py
 python3 scripts/validate-namespaces.py
 python3 scripts/check-jsonld.py
+bash scripts/gen-ontology-index.sh --check
 ```
 
 `validate-ontologies.py` checks each `*.ontology.yaml` against
@@ -137,7 +146,8 @@ that a relationship names in `from` or `to`, or a discovery pattern in
 the namespace trees: no duplicate namespace key within an ontology, the same
 `type_hint` for a namespace path declared by an ontology and by one of its
 `extends` ancestors, and no `replaces` reference to an undeclared path.
-`check-jsonld.py` checks that each `.ontology.jsonld` says what its YAML says. Each
+`check-jsonld.py` checks that each `.ontology.jsonld` says what its YAML says, and
+`gen-ontology-index.sh --check` that `ontologies/index.json` is up to date. Each
 validator prints a success line and exits `0` when clean. Fix anything they
 report before you open the pull request.
 
@@ -145,16 +155,18 @@ report before you open the pull request.
 three scripts. It runs them against its own broken fixtures; it does not check
 your submission.)
 
-### 5. Commit the YAML and the JSON-LD together
+### 5. Commit the three files together
 
 ```bash
 git add ontologies/<your-domain>.ontology.yaml \
-        ontologies/<your-domain>.ontology.jsonld
+        ontologies/<your-domain>.ontology.jsonld \
+        ontologies/index.json
 git commit -m "Add <your-domain> ontology"
 ```
 
-Commit both files in one change. The YAML and the JSON-LD are the same model read
-two ways; a pull request that commits one without the other is incomplete.
+Commit all three in one change. The YAML and the JSON-LD are the same model read
+two ways, and the index lists them; CI rejects a pull request where one is missing
+or out of date.
 
 ### 6. Open a pull request
 
@@ -211,10 +223,11 @@ projection, reviewed, merged, and released.
       [Underscore-prefixed base namespaces](https://modeled-information-format.github.io/ontologies/adr/adr-001-underscore-prefixed-base-namespaces/).
 - [ ] `ontologies/<your-domain>.ontology.jsonld` is regenerated and committed
       beside the YAML.
+- [ ] `ontologies/index.json` is regenerated and committed too.
 - [ ] No `pack.json`, no per-ontology directory, and no per-ontology README; the
-      submission is the two flat files only.
-- [ ] `validate-ontologies.py`, `validate-namespaces.py` and `check-jsonld.py` pass against your
-      ontology.
+      submission is the two flat files and the index only.
+- [ ] `validate-ontologies.py`, `validate-namespaces.py`, `check-jsonld.py` and
+      `gen-ontology-index.sh --check` pass.
 - [ ] Pull request gates are green.
 
 ## Related
