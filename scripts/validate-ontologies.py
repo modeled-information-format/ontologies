@@ -40,10 +40,18 @@ PENDING_FILE = Path("scripts") / "pending-undefined-names.json"
 Use = tuple[str, str, str]
 
 
+class _TextDateLoader(yaml.SafeLoader):
+    """Reads a date without quotes as text, so that every check sees what JSON has."""
+
+
+_TextDateLoader.add_constructor(
+    "tag:yaml.org,2002:timestamp", lambda loader, node: loader.construct_scalar(node))
+
+
 def load_yaml(yaml_path: Path) -> Any:
     """Load YAML file."""
     with open(yaml_path) as f:
-        return yaml.safe_load(f)
+        return yaml.load(f, Loader=_TextDateLoader)  # noqa: S506 -- a SafeLoader
 
 
 def _ajv_validate(data: dict, schema_path: Path) -> list[str]:
@@ -57,8 +65,7 @@ def _ajv_validate(data: dict, schema_path: Path) -> list[str]:
     fd, tmp = tempfile.mkstemp(suffix=".json")
     try:
         with os.fdopen(fd, "w") as f:
-            # A date without quotes is a date in YAML and text in JSON, with Z for UTC.
-            json.dump(data, f, default=lambda value: value.isoformat().replace("+00:00", "Z"))
+            json.dump(data, f)
         proc = subprocess.run(
             ["node", str(validator), "--schema", str(schema_path), "--data", tmp],
             capture_output=True, text=True,

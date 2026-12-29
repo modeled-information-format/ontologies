@@ -10,7 +10,6 @@ this avoids introducing one just to cover two small scripts. Run directly:
     python3 scripts/tests/test_ontology_validation.py
 """
 
-import datetime
 import importlib.util
 import json
 import shutil
@@ -175,6 +174,17 @@ class UndefinedNameTests(unittest.TestCase):
                     f"  - discovery.{key}.1: suggested type 'ghost' is not defined in this ontology "
                     "or any it extends"]})
 
+    def test_a_date_without_quotes_is_read_as_text(self):
+        (self.root / "ontologies" / "solo.ontology.yaml").write_text(
+            "ontology: {id: solo}\n"
+            "entity_types: [{name: report, traits: [2026-01-02], subtype_of: [2026-01-02]}]\n"
+            "traits: {signed: {fields: {signed_on: {default: 2026-01-02}}}}\n"
+            "relationships: {cites: {from: [2026-01-02]}}\n"
+            "discovery: {patterns: [{suggest_entity: 2026-01-02}]}\n")
+        errors = self.check()["ontologies/solo.ontology.yaml"]
+        self.assertEqual(len(errors), 4, errors)
+        self.assertTrue(all("'2026-01-02' is not " in e for e in errors), errors)
+
     def test_a_parent_that_is_not_in_the_corpus_fails_closed(self):
         self.write("solo", extends=["shared-trait"])
         self.assertEqual(self.check(), {"ontologies/solo.ontology.yaml": [
@@ -261,10 +271,6 @@ class AjvWrapperTests(unittest.TestCase):
     def test_invalid_id_pattern_fails_closed(self):
         errors = validate_ontologies._ajv_validate({"ontology": {"id": "Not_Valid"}}, self.schema_path)
         self.assertTrue(errors, "expected ajv wrapper to reject a bad id pattern")
-
-    def test_a_date_without_quotes_passes(self):
-        document = {"ontology": {"id": "valid-id"}, "default": datetime.date(2026, 1, 2)}
-        self.assertEqual(validate_ontologies._ajv_validate(document, self.schema_path), [])
 
     def test_valid_document_passes(self):
         errors = validate_ontologies._ajv_validate({"ontology": {"id": "valid-id"}}, self.schema_path)
