@@ -133,7 +133,7 @@ with deploy-time vendoring), so its own CI does not check this corpus.
 
 4. **Update `CHANGELOG.md`** at the repo root: add an entry for `vX.Y.Z` under a
    dated heading, grouped Added / Changed / Fixed. The tag version and the
-   changelog heading must match.
+   changelog heading must match: the release stops without that entry.
 
 5. **Confirm `main` is green.** `ci.yml` and `quality-gates.yml` must be passing
    on the commit you are about to tag.
@@ -183,6 +183,7 @@ The job graph, in dependency order:
 
 | Job | What it does |
 |---|---|
+| `changelog-check` | Fails if `CHANGELOG.md` has no entry for the version of the tag |
 | `meta` | Resolves artifact name and version from the tag |
 | `build` | Packs the source tarball into `dist/`; attests SLSA build provenance |
 | `sbom` | Generates a CycloneDX SBOM and attests it to the artifact |

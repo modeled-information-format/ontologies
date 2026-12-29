@@ -2,7 +2,7 @@
 id: 82533e0a-a310-5dd4-9b1d-418e7d4f6e58
 type: semantic
 created: '2026-06-30T12:00:00Z'
-modified: '2026-10-08T00:00:00Z'
+modified: '2026-12-29T00:00:00Z'
 namespace: explanation/ontology-corpus
 title: The Ontology Model
 tags:
@@ -130,11 +130,11 @@ repo's CI runs them on every pull request (the `validate-ontologies` job in
 `ci.yml`). The generator that derives the projection lives in the sibling MIF
 spec repository, which also publishes the canonical
 [`ontology.schema.json`](https://mif-spec.dev/schema/ontology/ontology.schema.json)
-the validators check against. MIF keeps no committed mirror of this corpus: its
-deploy fetches a released corpus tarball, verifies its attestation, and serves
-it (MIF ADR-019). The split matters: the corpus is where the vocabulary is
-authored, reviewed, and mechanically checked; the spec repo owns the schema and
-serves the released corpus. What you read here and what a tool resolves are the
+the validators check against. This repository's own site publishes the released
+corpus: its build downloads each release and verifies its attestations
+([ADR-005](https://modeled-information-format.github.io/ontologies/adr/adr-005-ontologies-site-publishes-the-corpus/)).
+The split matters: the corpus is where the vocabulary is authored, checked, and
+published; the spec repo owns the schema and the generator. What you read here and what a tool resolves are the
 same model.
 
 ## Three kinds of knowledge
@@ -268,8 +268,8 @@ and a `namespace` path such as `_semantic/decisions`. That declaration works the
 same way in YAML frontmatter and in JSON-LD, the same two readings the ontologies
 themselves carry. The schema that defines a valid ontology,
 [`ontology.schema.json`](https://mif-spec.dev/schema/ontology/ontology.schema.json),
-is published under the canonical `mif-spec.dev` domain and is what the MIF repo
-validates this corpus against. The spec says how a concept is shaped and how it
+is published under the canonical `mif-spec.dev` domain and is what this repo's CI
+validates the corpus against. The spec says how a concept is shaped and how it
 points at its ontology; the corpus says what the ontologies are. Together they
 make one model that a person and a parser read the same way, no translation, no
 drift.

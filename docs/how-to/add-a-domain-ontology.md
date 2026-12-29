@@ -94,12 +94,14 @@ ontology:
     - shared-traits   # cross-domain mixins: lifecycle, owned, scored, tagged, reviewed, and more
 # Domain namespaces (added under the inherited base-type triad).
 namespaces:
-  semantic:
+  _semantic:
+    type_hint: semantic
     children:
       known_issues:
         description: "Known product defects and workarounds"
         type_hint: semantic
-  episodic:
+  _episodic:
+    type_hint: episodic
     children:
       tickets:
         description: "Support tickets and their handling history"
@@ -173,7 +175,7 @@ entity_types:
                 type: string
 # Relationships and discovery patterns are optional; inherited ones still apply.
 relationships:
-  resolved_by:
+  resolved-by:
     description: "A ticket is resolved by following a runbook"
     from:
       - support-ticket
@@ -184,6 +186,8 @@ relationships:
 
 The `base` of each entity type is unprefixed (`semantic`, `episodic`,
 `procedural`); namespace paths keep the underscore prefix (`_semantic/...`).
+Write the name of a relationship in lowercase with hyphens: MIF rejects a document
+that uses a relationship type with an underscore.
 Every name under `traits:` must resolve to a trait defined here or inherited
 through the `extends` chain.
 

@@ -100,7 +100,7 @@ Traits are reusable field mixins composed into entity types. Core traits come fr
 
 ### Shared traits (`shared-traits`)
 
-Twenty traits, grouped as they are in the source file.
+The traits are grouped as they are in the source file.
 
 | Group | Trait | Key fields | Description |
 | --- | --- | --- | --- |
@@ -125,6 +125,13 @@ Twenty traits, grouped as they are in the source file.
 | Asset | `maintainable` | `maintenance_schedule`, `last_maintenance`, `next_maintenance`, `maintenance_log[]` | Maintenance scheduling. |
 | Quality | `reviewed` | `review_status`, `reviewer`, `review_date`, `review_notes`, `approval_chain[]` | Review and approval workflow. |
 | Quality | `quality_controlled` | `qc_status`, `qc_checkpoints[]` | Quality control checkpoints. |
+| Provenance | `cited` | none; requires `citations` | Citations or sources are required. |
+| Provenance | `dated` | `decision_date`, `review_date` | Date of a decision or event. |
+| Provenance | `versioned` | `version`, `changelog[]` | Version tracking. |
+| Provenance | `documented` | `documentation_url`, `readme_path` | Reference to documentation. |
+| Provenance | `timeline` | `timeline[]` | Timeline of events. |
+| Provenance | `stakeholders` | `stakeholders[]` | Stakeholder tracking. |
+| Provenance | `attributed` | `attributed_to[]` | Attribution to an agent or source. |
 
 Domain ontologies define additional traits of their own and compose any of the
 above into their entity types.
@@ -238,7 +245,7 @@ YAML frontmatter and in the JSON-LD projection.
 ```yaml
 ontology:
   id: mif-base
-  version: "1.0.0"
+  version: "2.1.0"
   uri: https://mif-spec.dev/ontologies/mif-base.ontology.yaml
 namespace: _semantic/decisions
 ```

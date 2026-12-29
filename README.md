@@ -34,7 +34,7 @@ a parser resolves.
 | Base | [`mif-base.ontology.yaml`](ontologies/mif-base.ontology.yaml) | The knowledge triad (`_semantic`, `_episodic`, `_procedural`) and the core traits `timestamped`, `confidence`, `provenance` |
 | Shared traits | [`shared-traits.ontology.yaml`](ontologies/shared-traits.ontology.yaml) | Cross-domain trait mixins (`located`, `measured`, `auditable`, `lifecycle`, and more) every domain can compose |
 | Intermediate bases | [`engineering-base`](ontologies/engineering-base.ontology.yaml), [`mif-generic`](ontologies/mif-generic.ontology.yaml) | `engineering-base` adds shared engineering supertypes; `mif-generic` adds always-on generic entity types |
-| Domain ontologies | [`ontologies/*.ontology.yaml`](ontologies/) | 13 domain ontologies, including `software-security`, `scientific`, `regenerative-agriculture`, `regulatory-legal`, and `trend-analysis` |
+| Domain ontologies | [`ontologies/*.ontology.yaml`](ontologies/) | The domain ontologies, including `software-security`, `scientific`, `regenerative-agriculture`, `regulatory-legal`, and `trend-analysis` |
 
 The full catalog, with every ontology, version, namespace, and trait, is the
 [corpus reference](docs/reference/ontology-corpus.mdx).
@@ -52,7 +52,7 @@ by composing inherited traits:
 
 ```yaml
 ontology:
-  id: regenerative-agriculture
+  id: my-farm
   version: "0.1.0"
   extends:
     - mif-base        # the namespace triad + core traits
@@ -80,7 +80,7 @@ A MIF concept then names the ontology it conforms to:
 
 ```yaml
 ontology:
-  id: regenerative-agriculture
+  id: my-farm
   version: "0.1.0"
 namespace: _semantic/entities
 ```

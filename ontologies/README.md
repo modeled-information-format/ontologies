@@ -95,6 +95,7 @@ Cross-domain reusable traits for industry ontologies:
 | Classification | `categorized`, `tagged` |
 | Asset | `inventoried`, `maintainable` |
 | Quality | `reviewed`, `quality_controlled` |
+| Provenance | `cited`, `dated`, `versioned`, `documented`, `timeline`, `stakeholders`, `attributed` |
 
 Domain ontologies compose these traits into entity types:
 
@@ -192,7 +193,7 @@ type: semantic
 created: 2026-01-26T10:00:00Z
 ontology:
   id: regenerative-agriculture
-  version: "0.3.0"
+  version: "0.3.1"
   uri: https://mif-spec.dev/ontologies/regenerative-agriculture.ontology.yaml
 namespace: _semantic/entities
 ---
@@ -211,7 +212,7 @@ namespace: _semantic/entities
   "ontology": {
     "@type": "OntologyReference",
     "id": "regenerative-agriculture",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "uri": "https://mif-spec.dev/ontologies/regenerative-agriculture.ontology.yaml"
   },
   "namespace": "_semantic/entities",

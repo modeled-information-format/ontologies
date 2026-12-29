@@ -163,18 +163,21 @@ report before you open the pull request.
 three scripts. It runs them against its own broken fixtures; it does not check
 your submission.)
 
-### 5. Commit the three files together
+### 5. Commit the files together
+
+Add a line for your ontology to `CHANGELOG.md` under `[Unreleased]`. Then commit
+everything in one change:
 
 ```bash
 git add ontologies/<your-domain>.ontology.yaml \
         ontologies/<your-domain>.ontology.jsonld \
-        ontologies/index.json
+        ontologies/index.json \
+        CHANGELOG.md
 git commit -m "Add <your-domain> ontology"
 ```
 
-Commit all three in one change. The YAML and the JSON-LD are the same model read
-two ways, and the index lists them; CI rejects a pull request where one is missing
-or out of date.
+The YAML and the JSON-LD are the same model read two ways, and the index lists them;
+CI rejects a pull request where one of the three is missing or out of date.
 
 ### 6. Open a pull request
 
@@ -196,8 +199,9 @@ supply-chain security gates:
 | `pin-check` | `ci.yml` | Every `uses:` is pinned to a full 40-character commit SHA |
 | `lint` | `ci.yml` | Repository hygiene (TODO/FIXME marker scan) |
 | `validate-workflows` | `ci.yml` | Workflow YAML is well-formed (`actionlint`) |
-| `validate-ontologies` | `ci.yml` | The validators' regression tests, then `validate-ontologies.py`, `validate-namespaces.py` and `check-jsonld.py` from step 4, against every `ontologies/*.ontology.yaml`, and the check of `ontologies/index.json` |
+| `validate-ontologies` | `ci.yml` | The regression tests of the scripts and of the site, then `validate-ontologies.py`, `validate-namespaces.py` and `check-jsonld.py` from step 4, against every `ontologies/*.ontology.yaml`, and the check of `ontologies/index.json` |
 | `build` | `ci.yml` | The documentation site builds |
+| `style-gate` | `style-gate.yml` | The organization's style guide |
 | `sast` | `quality-gates.yml` | Static analysis (CodeQL) |
 | `sca` | `quality-gates.yml` | Dependency vulnerabilities (OSV) |
 | `trivy` | `quality-gates.yml` | IaC and license scan (Trivy) |
@@ -234,8 +238,9 @@ projection, reviewed, merged, and released.
 - [ ] `ontologies/<your-domain>.ontology.jsonld` is regenerated and committed
       beside the YAML.
 - [ ] `ontologies/index.json` is regenerated and committed too.
+- [ ] `CHANGELOG.md` has a line for your ontology under `[Unreleased]`.
 - [ ] No `pack.json`, no per-ontology directory, and no per-ontology README; the
-      submission is the two flat files and the index only.
+      submission is the two flat files, the index, and the changelog line only.
 - [ ] `validate-ontologies.py`, `validate-namespaces.py`, `check-jsonld.py` and
       `gen-ontology-index.sh --check` pass.
 - [ ] Pull request gates are green.

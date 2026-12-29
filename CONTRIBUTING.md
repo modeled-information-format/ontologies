@@ -25,8 +25,9 @@ add a line to [CHANGELOG.md](CHANGELOG.md) under `[Unreleased]`.
 pip install --require-hashes -r scripts/requirements.txt
 npm ci
 
-# The validators' regression tests.
+# The regression tests of the validators and of the site's scripts.
 python3 scripts/tests/test_ontology_validation.py -v
+python3 scripts/tests/test_corpus_site.py -v
 
 # Every ontology conforms to the schema, and each name in it resolves: extends,
 # subtype_of, traits, link ends, and suggested types.

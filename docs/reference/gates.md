@@ -44,8 +44,10 @@ entity:
 
 # Quality gates and workflows
 
-This page lists every workflow in `.github/workflows/` exactly as shipped.
-Predicate types, job names, and signing identities are normative.
+This page describes the workflows that check, scan, and release this repository.
+Three others in `.github/workflows/` are not gates: `deploy.yml` publishes the site,
+`label-sync.yml` keeps the labels in step, and `dependabot-automerge.yml` merges
+dependency updates. Predicate types, job names, and signing identities are normative.
 
 ---
 
@@ -58,7 +60,26 @@ Trigger: every push and pull request to `main`; `workflow_dispatch`.
 | `pin-check` | Thin caller of `pin-check.yml`; fails closed if any `uses:` references an action by tag or branch instead of a full 40-char SHA |
 | `lint` | Counts TODO/FIXME/HACK/XXX markers in YAML, shell, and Markdown (informational; never fails) |
 | `validate-workflows` | Thin caller of `reusable-actionlint.yml`; validates workflow YAML syntax |
-| `validate-ontologies` | Runs `scripts/tests/test_ontology_validation.py` (regression tests), `scripts/validate-ontologies.py` (schema conformance against `ontology.schema.json`'s canonical, unversioned `$id`, fetched fresh each run, plus cross-ontology `subtype_of` integrity, every `extends` parent in the corpus, no `extends` chain that leads back to itself, and every trait, link end, and suggested type defined by the ontology or one it `extends`), `scripts/validate-namespaces.py` (namespace-tree consistency across the `extends` graph), and `scripts/check-jsonld.py` (each `.ontology.jsonld` says what its YAML says) against every `ontologies/*.ontology.yaml`; then `scripts/gen-ontology-index.sh --check` (`ontologies/index.json` matches the files) |
+| `build` | Stages the released corpus files, builds the site, and checks that the site holds each file that the index names |
+| `validate-ontologies` | Checks the ontologies and their generated files, as listed below |
+
+`validate-ontologies` runs these scripts in order, and stops at the first that fails:
+
+| Script | What it checks |
+|---|---|
+| `scripts/tests/test_ontology_validation.py`, `scripts/tests/test_corpus_site.py` | The scripts themselves, against their own fixtures |
+| `scripts/validate-ontologies.py` | Each `ontologies/*.ontology.yaml` conforms to `ontology.schema.json`, fetched fresh from its canonical, unversioned `$id`. Each `extends` parent is in the corpus, and no `extends` chain leads back to itself. Each `subtype_of` parent, trait, link end, and suggested type is defined by the ontology or one it `extends` |
+| `scripts/validate-namespaces.py` | The namespace trees agree across the `extends` graph |
+| `scripts/check-jsonld.py` | Each `.ontology.jsonld` says what its YAML says |
+| `scripts/gen-ontology-index.sh --check` | `ontologies/index.json` matches the files |
+
+---
+
+## `style-gate.yml` — Organization style
+
+Trigger: every pull request. Its one job, `style-gate`, is a thin caller of
+`reusable-style-gate.yml`. It checks the pull request against the organization's
+[style guide](https://github.com/modeled-information-format/.github/blob/main/STYLE-GUIDE.md).
 
 ---
 
@@ -87,7 +108,8 @@ The invariant: `build → attest-provenance → generate+attest-SBOM → fail-cl
 
 | Job | Depends on | Key permissions | What it produces |
 |---|---|---|---|
-| `meta` | — | `contents: read` | Artifact name and version outputs |
+| `changelog-check` | — | `contents: read` | Fails a tag that has no entry in `CHANGELOG.md` |
+| `meta` | `changelog-check` | `contents: read` | Artifact name and version outputs |
 | `build` | `meta` | `id-token: write`, `attestations: write` | Tarball in `dist/`; SLSA build provenance attestation; subject digest output |
 | `sbom` | `meta`, `build` | `id-token: write`, `attestations: write` | CycloneDX SBOM (Syft via `anchore/sbom-action`); SBOM attestation bound to `dist/*` |
 | `gate-sast` | `meta` | `security-events: write` | CodeQL SARIF for `languages: actions` |
@@ -99,6 +121,7 @@ The invariant: `build → attest-provenance → generate+attest-SBOM → fail-cl
 | `vex` | `meta`, `build` | `id-token: write`, `attestations: write` | OpenVEX disposition, self-signed by `reusable-vex.yml`, predicate `openvex.dev/ns/v0.2.0`, bound to subject digest |
 | `verify` | `meta`, `build`, `sbom`, `attest-sast`, `attest-sca`, `attest-iac-license`, `vex` | `attestations: read` | Fail-closed `gh attestation verify` for all six predicates; job failure blocks `publish` |
 | `publish` | `meta`, `verify` (tag-gated) | `contents: write` | GitHub Release with checksums; skipped on `workflow_dispatch` |
+| `republish-site` | `publish` (tag-gated) | `actions: write` | Starts `deploy.yml`, so that the site serves the new release; skipped for a pre-release tag |
 
 ### Predicate types produced by `release.yml`
 
