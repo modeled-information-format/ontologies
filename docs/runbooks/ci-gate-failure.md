@@ -109,7 +109,9 @@ The log points at the file and line. Fix the YAML/expression, push, re-run.
 
 ### `validate-ontologies`: schema, `subtype_of`, undefined name, or namespace error
 
-The log names the failing file and the specific error(s):
+If the log stops at an installation or at the download of the schema, no ontology was
+checked: run the job again. If `mif-spec.dev` still does not answer, tell a maintainer.
+Otherwise the log names the failing file and the specific error(s):
 
 - **YAML parse error** — the file is not valid YAML. Correct this first: the other
   errors of that file follow from it, and so do errors in ontologies that extend it.
@@ -128,8 +130,9 @@ The log names the failing file and the specific error(s):
   discovery pattern (`suggest_entity`) names an entity type, that the `extends` chain
   does not define. Correct the name, define it, or extend the ontology that defines it.
 - **Unknown parent** (`extends '...', but no ontology in the corpus has that id`) —
-  correct the name under `extends`. If the name is right, that ontology's file cannot
-  be read: correct its YAML.
+  correct the name under `extends`. If the name is right, look at that ontology's file:
+  its name must end in `.ontology.yaml`, the `id` in it must be the same name, and its
+  YAML must be valid.
 - **Circle** (`extends: the chain leads back to ...`) — ontologies extend each other
   in a circle. Take one of the `extends` entries out.
 - **Shared id** (`id '...' is also the id of ...`) — two files declare the same
@@ -141,7 +144,8 @@ The log names the failing file and the specific error(s):
   key within one ontology's own tree, a `type_hint` that conflicts with an
   ontology this one `extends`, or a `replaces` reference that doesn't resolve
   to any namespace declared by this ontology or its ancestors. Fix the
-  `namespaces:` block named in the error.
+  `namespaces:` block named in the error. A `duplicate key '...'` can be in any part of
+  the file: search for that key, and remove one of the two.
 
 Reproduce locally before pushing:
 
