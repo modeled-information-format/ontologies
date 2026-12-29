@@ -120,9 +120,13 @@ The log names the failing file and the specific error(s):
   substitutability, or a cycle. Fix the `subtype_of`/`schema.required` values
   named in the error.
 - **Undefined name** (`... is not defined in this ontology or any it extends`) — an
-  entity type uses a trait, or a relationship names an entity type in `from` or
-  `to`, that the `extends` chain does not define. Correct the name, define it, or
-  extend the ontology that defines it.
+  entity type uses a trait, or a relationship (`from`, `to`) or a discovery pattern
+  (`suggest_entity`) names an entity type, that the `extends` chain does not
+  define. Correct the name, define it, or extend the ontology that defines it.
+- **Unknown parent** (`extends '...', but no ontology in the corpus has that id`) —
+  correct the name under `extends`.
+- **Shared id** (`id '...' is also the id of ...`) — two files declare the same
+  `ontology.id`. Give one of them another id.
 - **Settled name** (`... is no longer undefined`) — a use listed in
   `scripts/pending-undefined-names.json` is now defined. Remove it from the list.
   The list holds only uses that were there before the check; do not add to it.

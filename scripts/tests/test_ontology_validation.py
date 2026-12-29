@@ -131,13 +131,14 @@ class UndefinedNameTests(unittest.TestCase):
         self.schema_path = self.root / "schema.json"
         self.schema_path.write_text('{"type": "object"}')
 
-    def write(self, oid, extends=(), types=None, traits=None, relationships=None):
+    def write(self, oid, extends=(), types=None, traits=None, relationships=None, patterns=(), file=None):
         # JSON is YAML, so the fixtures need no YAML writer.
-        (self.root / "ontologies" / f"{oid}.ontology.yaml").write_text(json.dumps({
+        (self.root / "ontologies" / f"{file or oid}.ontology.yaml").write_text(json.dumps({
             "ontology": {"id": oid, "version": "1.0.0", "extends": list(extends)},
             "entity_types": [{"name": n, "traits": t} for n, t in (types or {}).items()],
             "traits": traits or {},
             "relationships": relationships or {},
+            "discovery": {"patterns": list(patterns)},
         }))
 
     def write_pending(self, *entries):
@@ -164,10 +165,22 @@ class UndefinedNameTests(unittest.TestCase):
         self.assertEqual(self.check(), {"ontologies/solo.ontology.yaml": [
             "  - trait 'signed': extends trait 'dated' is not defined in this ontology or any it extends"]})
 
+    def test_undefined_suggested_type_fails_closed(self):
+        self.write("solo", types={"report": []},
+                   patterns=[{"suggest_entity": "report"}, {"suggest_entity": "ghost"}])
+        self.assertEqual(self.check(), {"ontologies/solo.ontology.yaml": [
+            "  - discovery pattern 1: suggested type 'ghost' is not defined in this ontology or any it extends"]})
+
     def test_a_parent_that_is_not_in_the_corpus_fails_closed(self):
         self.write("solo", extends=["shared-trait"])
         self.assertEqual(self.check(), {"ontologies/solo.ontology.yaml": [
             "  - extends 'shared-trait', but no ontology in the corpus has that id"]})
+
+    def test_two_files_with_one_id_fail_closed(self):
+        self.write("same", types={"report": ["reviewed"]}, file="a")
+        self.write("same", file="b")
+        self.assertEqual(self.check(), {"ontologies/a.ontology.yaml": [
+            "  - id 'same' is also the id of b.ontology.yaml"]})
 
     def test_names_inherited_through_the_chain_pass(self):
         self.write("root", types={"source": []}, traits={"reviewed": {}})

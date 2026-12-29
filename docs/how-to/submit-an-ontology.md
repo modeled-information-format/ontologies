@@ -128,9 +128,10 @@ python3 scripts/validate-namespaces.py
 `validate-ontologies.py` checks each `*.ontology.yaml` against
 `ontology.schema.json` (resolvable `$id`
 `https://mif-spec.dev/schema/ontology/ontology.schema.json`), plus `subtype_of`
-subsumption integrity across the whole corpus. It also checks that your ontology,
-or one it `extends`, defines each trait that it uses and each entity type that a
-relationship names in `from` or `to`. `validate-namespaces.py` checks
+subsumption integrity across the whole corpus. It also checks that each ontology
+in `extends` is in the corpus, and that your ontology, or one it `extends`,
+defines each trait that it uses and each entity type that a relationship names in
+`from` or `to`, or a discovery pattern in `suggest_entity`. `validate-namespaces.py` checks
 the namespace trees: no duplicate namespace key within an ontology, the same
 `type_hint` for a namespace path declared by an ontology and by one of its
 `extends` ancestors, and no `replaces` reference to an undeclared path. Each

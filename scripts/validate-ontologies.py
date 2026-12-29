@@ -2,8 +2,9 @@
 """Validate ontology YAML files: schema conformance via ajv (the repo's JSON Schema
 tool, matching MIF's own JSON-LD validation job), plus entity-type subsumption
 integrity (cross-ontology `subtype_of` resolution, acyclicity, substitutability) and
-undefined names (a trait or link end that the `extends` chain does not define) — graph
-checks no JSON Schema validator can express.
+undefined names (a trait, link end, or suggested type that the `extends` chain does not
+define, or a parent ontology that is not in the corpus) — graph checks no JSON Schema
+validator can express.
 
 A use of an undefined name that is known and not yet corrected is listed in
 scripts/pending-undefined-names.json. It passes. A listed use that is no longer undefined
@@ -130,7 +131,7 @@ def load_ontology_corpus(repo_root: Path) -> dict[str, dict]:
     ontology_dir = repo_root / "ontologies"
     if not ontology_dir.exists():
         return corpus
-    for f in ontology_dir.glob("*.ontology.yaml"):
+    for f in sorted(ontology_dir.glob("*.ontology.yaml")):
         try:
             data = load_yaml(f)
         except Exception:
@@ -199,6 +200,11 @@ def undefined_names(repo_root: Path) -> list[Use]:
             for end in ("from", "to"):
                 found |= {(oid, f"relationship '{name}': '{end}' type", t)
                           for t in _names(relationship, end) if t not in types}
+        patterns = _mapping(entry["data"], "discovery").get("patterns")
+        for i, pattern in enumerate(patterns if isinstance(patterns, list) else []):
+            suggested = pattern.get("suggest_entity") if isinstance(pattern, dict) else None
+            if isinstance(suggested, str) and suggested not in types:
+                found.add((oid, f"discovery pattern {i}: suggested type", suggested))
     return sorted(found)
 
 
@@ -277,6 +283,10 @@ def validate_ontology(ontology_path: Path, schema_path: Path, corpus: dict[str, 
         errors.extend(check_subtype_of(ontology, visible))
         errors.extend(f"  - extends '{parent}', but no ontology in the corpus has that id"
                       for parent in _names(ob, "extends") if parent not in corpus)
+        # The corpus keeps one file for each id, so the names in the other are not checked.
+        loaded = corpus.get(oid) if isinstance(oid, str) else None
+        if loaded and loaded["file"] != ontology_path.name:
+            errors.append(f"  - id '{oid}' is also the id of {loaded['file']}")
     except yaml.YAMLError as e:
         errors.append(f"  - YAML parse error: {e}")
     except Exception as e:
