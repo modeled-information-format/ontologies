@@ -286,5 +286,13 @@ repository:
 python scripts/yaml2jsonld.py ontologies/<name>.ontology.yaml
 ```
 
-Commit the regenerated `.jsonld` alongside any `.yaml` change so the two stay in
-sync.
+Then regenerate the index, from the root of this repository:
+
+```bash
+bash scripts/gen-ontology-index.sh
+```
+
+Commit the regenerated `.jsonld` and `index.json` alongside any `.yaml` change. CI
+rejects a pull request where one of them is out of date.
+[Submit an ontology](https://modeled-information-format.github.io/ontologies/how-to/submit-an-ontology/)
+has every step.

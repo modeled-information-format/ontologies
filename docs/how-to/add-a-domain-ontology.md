@@ -53,6 +53,8 @@ Format.
 - Python 3 and Node.js, with this repo's dependencies installed, for the
   validators in this repo's `scripts/` directory:
   `pip install --require-hashes -r scripts/requirements.txt` and `npm ci`.
+- [`yq` version 4 by mikefarah](https://github.com/mikefarah/yq) and `jq`,
+  for the index of the corpus.
 - Familiarity with the base model: the knowledge triad (`_semantic`,
   `_episodic`, `_procedural`), core traits, and trait inheritance via `extends`.
   See [the ontology model](https://modeled-information-format.github.io/ontologies/explanation/ontology-model/) if you need it.
@@ -194,7 +196,7 @@ python /path/to/MIF/scripts/yaml2jsonld.py ontologies/customer-support.ontology.
 ```
 
 This writes `ontologies/customer-support.ontology.jsonld`. Then list the ontology in
-`ontologies/index.json`, which needs `yq` and `jq`:
+`ontologies/index.json`:
 
 ```bash
 bash scripts/gen-ontology-index.sh

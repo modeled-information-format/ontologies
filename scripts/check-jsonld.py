@@ -108,7 +108,9 @@ def _comparable(document: dict) -> dict:
         by_name: dict[str, Any] = {}
         for et in result["entity_types"]:
             name = et["name"]
-            by_name[f"{name} (again)" if name in by_name else name] = et
+            while name in by_name:
+                name += " (again)"
+            by_name[name] = et
         result["entity_types"] = by_name
     return result
 
@@ -179,6 +181,8 @@ def main():
     all_errors = check_repository(Path(__file__).parent.parent)
     if all_errors:
         print("JSON-LD check FAILED: generate the files again with MIF's scripts/yaml2jsonld.py.")
+        print("If a key is still missing after that, the generator does not know it: correct or "
+              "remove it in the YAML.")
         for file_path, errors in all_errors.items():
             print(f"\n{file_path}:")
             for error in errors:

@@ -92,7 +92,8 @@ with deploy-time vendoring), so its own CI does not check this corpus.
    python scripts/yaml2jsonld.py --all --path /path/to/ontologies/ontologies
    ```
 
-   Then regenerate the index, from the root of this repo. It needs `yq` and `jq`:
+   Then regenerate the index, from the root of this repo. It needs
+   [`yq` version 4 by mikefarah](https://github.com/mikefarah/yq) and `jq`:
 
    ```bash
    bash scripts/gen-ontology-index.sh

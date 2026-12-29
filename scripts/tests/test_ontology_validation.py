@@ -351,9 +351,10 @@ discovery:
                 self.document = {k: v for k, v in self.JSONLD.items() if k != section}
                 errors = self.check()["ontologies/demo.ontology.jsonld"]
                 self.assertTrue(errors[0].startswith(f"  - {section}: missing"), errors)
-        self.document = {**self.JSONLD, "entity_types": self.JSONLD["entity_types"] * 2}
+        self.document = {**self.JSONLD, "entity_types": self.JSONLD["entity_types"] * 3}
         self.assertEqual(self.check(), {"ontologies/demo.ontology.jsonld": [
-            "  - entity_types.report (again): not expected from the YAML"]})
+            "  - entity_types.report (again): not expected from the YAML",
+            "  - entity_types.report (again) (again): not expected from the YAML"]})
 
     def test_a_yaml_key_that_the_generator_drops_is_reported(self):
         # Only the keys in NOT_CARRIED may be missing.

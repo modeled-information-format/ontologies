@@ -150,9 +150,12 @@ Otherwise the log names the failing file and the specific error(s):
   the file: search for that key, and remove one of the two.
 - **JSON-LD error** (from `check-jsonld.py`) — a `.ontology.jsonld` file is missing,
   has no YAML, or does not say what its YAML says. Generate it again with
-  `scripts/yaml2jsonld.py` from a MIF checkout; do not edit it by hand.
+  `scripts/yaml2jsonld.py` from a MIF checkout; do not edit it by hand. If a key is
+  still missing after that, the generator does not know it: correct or remove it in
+  the YAML.
 - **Index error** (from `gen-ontology-index.sh --check`) — run
-  `bash scripts/gen-ontology-index.sh` and commit `ontologies/index.json`.
+  `bash scripts/gen-ontology-index.sh` and commit `ontologies/index.json`. The script
+  needs [`yq` version 4 by mikefarah](https://github.com/mikefarah/yq) and `jq`.
 
 Reproduce locally before pushing:
 

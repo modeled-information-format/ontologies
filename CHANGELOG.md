@@ -65,7 +65,8 @@ this file tracks the corpus as a whole.
   `mif:pattern/agriculture/0`; before, all ontologies shared the same ones. The
   files now also carry `extends`, and `mif-base` its `content_patterns` and
   `file_patterns`. `enterprise-architecture`, which could not be read as RDF, now
-  can.
+  can. This raises no ontology's `version`, because the YAML files stay the same: the
+  version of the corpus tells the two forms apart.
 
 ## [0.6.0] - 2026-12-25
 

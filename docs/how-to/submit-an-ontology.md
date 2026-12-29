@@ -43,17 +43,17 @@ trait composition, entity types, and how `extends` resolves) live in
 [Add a domain ontology](https://modeled-information-format.github.io/ontologies/how-to/add-a-domain-ontology/); follow that recipe, then
 return here to submit.
 
-The deliverable is two files, side by side, directly under `ontologies/`:
+The deliverable is three files, directly under `ontologies/`:
 
 ```text
 ontologies/<your-domain>.ontology.yaml     # the source you author by hand
 ontologies/<your-domain>.ontology.jsonld   # the projection a parser resolves
+ontologies/index.json                      # the list of every ontology, regenerated
 ```
 
 Ontologies are flat files. There is no per-ontology directory, no manifest
 file, and no per-ontology README. The YAML is the source of record; the JSON-LD
-is generated from it and committed beside it. The pull request also carries the
-regenerated `ontologies/index.json`, which lists every ontology.
+is generated from it and committed beside it.
 
 ## Prerequisites
 
@@ -64,6 +64,8 @@ regenerated `ontologies/index.json`, which lists every ontology.
   The validators are in this repo's `scripts/` directory.
 - Python 3 and Node.js, with this repo's dependencies installed:
   `pip install --require-hashes -r scripts/requirements.txt` and `npm ci`.
+- [`yq` version 4 by mikefarah](https://github.com/mikefarah/yq) and `jq`,
+  for the index of the corpus.
 - A finished `<your-domain>.ontology.yaml` with its `id`, `version`, `extends`,
   namespaces, traits, and entity types decided. If you do not have one yet, start
   with [Add a domain ontology](https://modeled-information-format.github.io/ontologies/how-to/add-a-domain-ontology/).
@@ -107,7 +109,7 @@ python /path/to/MIF/scripts/yaml2jsonld.py \
 ```
 
 This writes `ontologies/<your-domain>.ontology.jsonld` beside the YAML. Then list
-your ontology in `ontologies/index.json`, which needs `yq` and `jq`:
+your ontology in `ontologies/index.json`:
 
 ```bash
 bash scripts/gen-ontology-index.sh

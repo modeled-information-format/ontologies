@@ -40,7 +40,8 @@ python3 scripts/validate-namespaces.py
 # Each JSON-LD file matches its YAML.
 python3 scripts/check-jsonld.py
 
-# The index matches the ontology files.
+# The index matches the ontology files. This needs `jq`, and `yq` version 4 from
+# https://github.com/mikefarah/yq.
 bash scripts/gen-ontology-index.sh --check
 
 # Markdown lint, and the site builds. The build downloads and verifies the
