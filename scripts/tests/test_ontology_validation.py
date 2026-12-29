@@ -361,6 +361,21 @@ discovery:
         self.assertEqual(self.check(), {"ontologies/demo.ontology.jsonld": [
             '  - entity_types.report.colour: missing; the YAML has "not carried"']})
 
+    def test_a_date_and_time_in_utc_passes(self):
+        (self.folder / "demo.ontology.yaml").write_text(
+            self.YAML.replace("default: 2026-01-02}", "default: 2026-01-02T03:04:05Z}"))
+        self.document["traits"]["reviewed"]["fields"]["reviewed_on"]["default"] = "2026-01-02T03:04:05Z"
+        self.assertEqual(self.check(), {})
+
+    def test_empty_values_that_the_generator_leaves_out_pass(self):
+        yaml, _, _ = self.YAML.partition("discovery:")
+        (self.folder / "demo.ontology.yaml").write_text(
+            yaml.replace("extends: [base]", "extends: []").replace("extends: [dated]", "extends: []")
+            + "discovery: {}\n")
+        del self.document["extends"], self.document["traits"]["reviewed"]["extends"]
+        self.document["discovery"] = {"enabled": False, "confidence_threshold": 0.8}
+        self.assertEqual(self.check(), {})
+
     def test_a_missing_or_extra_or_broken_file_fails_closed(self):
         self.assertEqual(check_jsonld.check_repository(self.root),
                          {"ontologies/demo.ontology.jsonld": ["  - missing; generate it from the YAML"]})

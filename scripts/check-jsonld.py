@@ -67,8 +67,9 @@ def expected_jsonld(data: dict) -> dict:
     oid = meta.pop("id")
     result = {**meta, "@id": f"mif:ontology/{oid}", "@type": "mif:Ontology",
               "identifier": oid, "version": str(meta["version"])}
-    if meta.get("extends"):
-        result["extends"] = _identifier("ontology", meta["extends"])
+    # The generator leaves out an `extends` that names nothing.
+    if parents := result.pop("extends", None):
+        result["extends"] = _identifier("ontology", parents)
 
     result["namespaces"] = _namespaces(data.get("namespaces") or {})
     result["entity_types"] = [
@@ -76,23 +77,26 @@ def expected_jsonld(data: dict) -> dict:
         for et in data.get("entity_types") or []
     ]
     result["traits"] = {
-        name: _node("trait", "Trait", name, {**(trait or {}), "name": name})
+        name: _node("trait", "Trait", name, {
+            **{k: v for k, v in (trait or {}).items() if v or k != "extends"}, "name": name})
         for name, trait in (data.get("traits") or {}).items()
     }
     result["relationships"] = {
         name: _node("relationship", "Relationship", name, {**(relationship or {}), "name": name})
         for name, relationship in (data.get("relationships") or {}).items()
     }
-    if data.get("discovery"):
-        discovery = {"enabled": False, "confidence_threshold": 0.8, **data["discovery"]}
+    if data.get("discovery") is not None:
+        discovery = {"enabled": False, "confidence_threshold": 0.8,
+                     **{k: v for k, v in data["discovery"].items() if v is not None}}
         result["discovery"] = {k: v for k, v in discovery.items() if k not in NOT_CARRIED["discovery"]}
         if "patterns" in discovery:
             result["discovery"]["patterns"] = [
                 _node("pattern", "DiscoveryPattern", f"{oid}/{i}", pattern)
                 for i, pattern in enumerate(discovery["patterns"])
             ]
-    # A date without quotes is a date in YAML and text in JSON.
-    return json.loads(json.dumps(result, default=lambda value: value.isoformat()))
+    # A date without quotes is a date in YAML and text in JSON, with Z for UTC.
+    return json.loads(json.dumps(
+        result, default=lambda value: value.isoformat().replace("+00:00", "Z")))
 
 
 def _comparable(document: dict) -> dict:
