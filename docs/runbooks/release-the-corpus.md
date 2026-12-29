@@ -1,5 +1,5 @@
 ---
-id: runbook-release-the-corpus
+id: 8c1b06e5-0b7d-54e3-b6ea-4979ec8592fd
 type: procedural
 created: '2026-06-30T12:00:00Z'
 modified: '2026-12-24T00:00:00Z'

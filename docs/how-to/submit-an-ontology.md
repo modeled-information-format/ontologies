@@ -1,5 +1,5 @@
 ---
-id: how-to-submit-an-ontology
+id: eff55f6b-2664-54db-a34d-d6ba14b37ad8
 type: procedural
 created: '2026-06-30T12:00:00Z'
 modified: '2026-06-30T12:00:00Z'

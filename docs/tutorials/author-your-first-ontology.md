@@ -1,5 +1,5 @@
 ---
-id: tutorial-author-your-first-ontology
+id: a875e4c1-bfb3-5690-86da-5c9703aaedc6
 type: procedural
 created: '2026-06-30T12:00:00Z'
 modified: '2026-06-30T12:00:00Z'

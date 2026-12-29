@@ -1,5 +1,5 @@
 ---
-id: reference-quality-gates
+id: e7e7dd86-9a7b-56d3-8e17-32dbd57e505c
 type: semantic
 created: '2026-06-30T12:00:00Z'
 modified: '2026-06-30T12:00:00Z'
