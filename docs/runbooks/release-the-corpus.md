@@ -32,7 +32,7 @@ entity:
 # Release the ontology corpus
 
 Cut a versioned release of the Modeled Information Format (MIF) ontology corpus
-through the attested pipeline. A pushed `vX.Y.Z` tag is the only trigger: it
+through the attested pipeline. Only a pushed `vX.Y.Z` tag publishes: it
 builds a tarball, attests provenance and an SBOM, runs the security gates, and
 publishes a GitHub Release **only** if a fail-closed verify step passes first.
 
@@ -54,6 +54,9 @@ Do not release for docs-only or CI-only changes.
 
 - You can push tags to `modeled-information-format/ontologies`.
 - `gh` is authenticated as an org member (not a work account that lacks org access).
+- Python 3.12 or later and Node.js, with this repo's dependencies installed:
+  `pip install --require-hashes -r scripts/requirements.txt` and `npm ci`.
+- [`yq` version 4 by mikefarah](https://github.com/mikefarah/yq) and `jq`.
 - The version follows [SemVer](https://semver.org/): breaking ontology change → major; additive → minor; fix → patch.
 
 ---
@@ -73,9 +76,19 @@ you fetch from its `$id`. MIF authors no ontology content of its own (ADR-018)
 and no longer keeps a committed mirror of this corpus (ADR-019 replaced that
 with deploy-time vendoring), so its own CI does not check this corpus.
 
-1. **Bump the version of every ontology you changed.** In each changed
-   `<name>.ontology.yaml`, bump the `version:` under its `ontology:` block.
-   Unchanged ontologies keep their version.
+1. **Check that every changed ontology has a new version.** The pull request that
+   changed it should have raised the `version:` under its `ontology:` block. This
+   lists the ontologies that changed since the last release, with the version at that
+   release and the version now:
+
+   ```bash
+   LAST=$(git describe --tags --abbrev=0)
+   for f in $(git diff --name-only "$LAST" -- 'ontologies/*.yaml'); do
+     echo "$f: $(git show "$LAST:$f" 2>/dev/null | yq '.ontology.version') -> $(yq '.ontology.version' "$f")"
+   done
+   ```
+
+   Raise a version that is the same on both sides. Unchanged ontologies keep theirs.
    Do this first: the generated files hold the version.
 
 2. **Regenerate JSON-LD projections for any changed YAML.** The
@@ -96,8 +109,7 @@ with deploy-time vendoring), so its own CI does not check this corpus.
    python scripts/yaml2jsonld.py --all --path /path/to/ontologies/ontologies
    ```
 
-   Then regenerate the index, from the root of this repo. It needs
-   [`yq` version 4 by mikefarah](https://github.com/mikefarah/yq) and `jq`:
+   Then regenerate the index, from the root of this repo:
 
    ```bash
    bash scripts/gen-ontology-index.sh
@@ -117,8 +129,7 @@ with deploy-time vendoring), so its own CI does not check this corpus.
 3. **Validate the corpus.** All must pass:
 
    ```bash
-   # from the root of this repo, after
-   #   pip install --require-hashes -r scripts/requirements.txt && npm ci
+   # from the root of this repo
    curl -fsSL -o /tmp/ontology.schema.json \
      https://mif-spec.dev/schema/ontology/ontology.schema.json
    ONTOLOGY_SCHEMA_PATH=/tmp/ontology.schema.json python3 scripts/validate-ontologies.py   # schema conformance, subtype_of integrity, undefined names
@@ -131,9 +142,11 @@ with deploy-time vendoring), so its own CI does not check this corpus.
    the three scripts. It runs them against its own broken fixtures, not this
    corpus.)
 
-4. **Update `CHANGELOG.md`** at the repo root: add an entry for `vX.Y.Z` under a
-   dated heading, grouped Added / Changed / Fixed. The tag version and the
-   changelog heading must match: the release stops without that entry.
+4. **Update `CHANGELOG.md`** at the repo root. Under `## [Unreleased]`, add the heading
+   `## [X.Y.Z] - YYYY-MM-DD`, without a `v`, so that the entries below it belong to
+   the release and `[Unreleased]` is empty. Update the links at the end of the file.
+   The release stops if no heading has the version of the tag. A pre-release tag
+   needs a heading of its own.
 
 5. **Confirm `main` is green.** `ci.yml` and `quality-gates.yml` must be passing
    on the commit you are about to tag.
@@ -149,8 +162,8 @@ already on `main` and already green.
 
 ## Cut the release
 
-Tag the green `main` commit with a SemVer tag and push it. The tag, and nothing
-else, triggers `release.yml`.
+Tag the green `main` commit with a SemVer tag and push it. Only the tag
+publishes a release.
 
 ```bash
 git checkout main && git pull

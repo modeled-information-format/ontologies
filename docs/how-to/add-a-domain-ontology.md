@@ -53,7 +53,7 @@ Format.
   rejects the file.
   Update it with `git -C /path/to/MIF pull`. Its Python deps:
   `pip install pyyaml jsonschema`.
-- Python 3 and Node.js, with this repo's dependencies installed, for the
+- Python 3.12 or later and Node.js, with this repo's dependencies installed, for the
   validators in this repo's `scripts/` directory:
   `pip install --require-hashes -r scripts/requirements.txt` and `npm ci`.
 - [`yq` version 4 by mikefarah](https://github.com/mikefarah/yq) and `jq`,
@@ -187,7 +187,8 @@ relationships:
 The `base` of each entity type is unprefixed (`semantic`, `episodic`,
 `procedural`); namespace paths keep the underscore prefix (`_semantic/...`).
 Write the name of a relationship in lowercase with hyphens: MIF rejects a document
-that uses a relationship type with an underscore.
+that uses a relationship type with an underscore. Some ontologies in the corpus still
+have such names; do not copy that form.
 Every name under `traits:` must resolve to a trait defined here or inherited
 through the `extends` chain.
 

@@ -32,8 +32,8 @@ entity:
 # MIF ontology corpus, documentation
 
 Documentation for the `modeled-information-format/ontologies` corpus, organized by
-[Diátaxis](https://diataxis.fr/) type. The first four sections cover the ontologies
-themselves; the last two cover the attested release pipeline that ships them.
+[Diátaxis](https://diataxis.fr/) type. It covers the ontologies themselves and the
+attested release pipeline that ships them.
 
 ---
 
@@ -62,7 +62,7 @@ Information-oriented. Consult these for exact facts.
 | Reference | Summary |
 |---|---|
 | [Ontology corpus reference](https://modeled-information-format.github.io/ontologies/reference/ontology-corpus/) | The full catalog of ontologies, the namespace triad, the trait catalog, the ontology file schema, and conformance rules |
-| [Quality gates and workflows](https://modeled-information-format.github.io/ontologies/reference/gates/) | Every workflow (`ci.yml`, `quality-gates.yml`, `release.yml`, `dast.yml`): jobs, triggers, predicate types, and verification commands |
+| [Quality gates and workflows](https://modeled-information-format.github.io/ontologies/reference/gates/) | The workflows that check and release (`ci.yml`, `style-gate.yml`, `quality-gates.yml`, `release.yml`, `dast.yml`): jobs, triggers, predicate types, and verification commands |
 
 ## Explanation
 

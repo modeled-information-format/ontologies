@@ -43,7 +43,8 @@ trait composition, entity types, and how `extends` resolves) live in
 [Add a domain ontology](https://modeled-information-format.github.io/ontologies/how-to/add-a-domain-ontology/); follow that recipe, then
 return here to submit.
 
-The deliverable is three files, directly under `ontologies/`:
+The deliverable is three files, directly under `ontologies/`, and a line in
+`CHANGELOG.md`:
 
 ```text
 ontologies/<your-domain>.ontology.yaml     # the source you author by hand

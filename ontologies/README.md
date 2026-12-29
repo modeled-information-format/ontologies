@@ -43,6 +43,7 @@ The base ontology defines the namespace hierarchy for the three base knowledge t
 _semantic/             # Facts, concepts, relationships
 ├── decisions/         # Architectural choices, rationale
 ├── knowledge/         # APIs, context, learnings, security
+├── preferences/       # Settings and preferences
 └── entities/          # Entity definitions
 
 _episodic/             # Events, experiences, timelines
@@ -118,7 +119,7 @@ When an ontology declares `extends`, the following inheritance rules apply:
 
 1. **Traits**: All traits from parent ontologies become available to entity types in the child ontology. Traits are inherited by reference and merged additively.
 
-2. **Relationships**: Relationship type definitions are inherited. Child ontologies can extend the `from`/`to` constraints to include additional entity types.
+2. **Relationships**: Relationship type definitions are inherited. Use a name that no ancestor uses: the specification (§10.8.7) does not say how two definitions of one relationship combine.
 
 3. **Namespaces**: Parent namespace hierarchies are inherited. Child ontologies can:
    - Add sibling namespaces at any level
@@ -239,8 +240,7 @@ UUID, the frontmatter `type` surfaces as `conceptType`, and `timestamp` mirrors
 
 Domain ontologies are flat `ontologies/<name>.ontology.yaml` files beside the base
 ontologies (`mif-base`, `shared-traits`, `engineering-base`, `mif-generic`), each
-with a committed `.ontology.jsonld` projection. For the full catalog with versions,
-namespaces, and traits, see the
+with a committed `.ontology.jsonld` projection. For the full catalog, see the
 [ontology corpus reference](../docs/reference/ontology-corpus.mdx).
 
 ## Creating Custom Ontologies

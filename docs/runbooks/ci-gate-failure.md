@@ -48,7 +48,7 @@ REPO=modeled-information-format/ontologies
 
 | You see | Where | What it is |
 |---|---|---|
-| A red ✗ on a PR or commit | **Checks** tab / `gh pr checks` | A job in `ci.yml`, `quality-gates.yml`, or `release.yml` exited non-zero |
+| A red ✗ on a PR or commit | **Checks** tab / `gh pr checks` | A job in `ci.yml`, `quality-gates.yml`, `style-gate.yml`, or `release.yml` exited non-zero |
 | A new code-scanning alert | **Security** tab → Code scanning | A SARIF gate (`sast`, `sca`, `trivy`, `posture`, DAST) recorded a finding |
 | A failed workflow run | **Actions** tab / `gh run view` | The run log, including which job in the `needs:` graph stopped the pipeline |
 
@@ -74,6 +74,9 @@ Filter by `.tool.name`: `CodeQL`, `OSV-Scanner`, or `Trivy`.
 |---|---|---|---|
 | `pin-check` | `ci.yml` | A `uses:` references an action by tag/branch, not a 40-char SHA | `gh run view <run-id> --repo "$REPO" --log-failed` |
 | `validate-workflows` | `ci.yml` | `actionlint` found a workflow-YAML error | `gh run view <run-id> --repo "$REPO" --log-failed` |
+| `build` | `ci.yml` | The site does not build, or a released corpus file is missing or fails its attestation | `gh run view <run-id> --repo "$REPO" --log-failed`; then `npm run build` locally |
+| `style-gate` | `style-gate.yml` | The change breaks the organization's [style guide](https://github.com/modeled-information-format/.github/blob/main/STYLE-GUIDE.md) | `gh run view <run-id> --repo "$REPO" --log-failed` |
+| `changelog-check` | `release.yml` | `CHANGELOG.md` has no `## [X.Y.Z]` heading for the tag | `gh run view <run-id> --repo "$REPO" --log-failed` |
 | `validate-ontologies` | `ci.yml` | An `ontologies/*.ontology.yaml` file fails schema conformance, `subtype_of` integrity, or namespace consistency, or uses a name that its `extends` chain does not define; or its `.ontology.jsonld` or `index.json` is out of date | `gh run view <run-id> --repo "$REPO" --log-failed` |
 | `sast` (CodeQL) | `quality-gates.yml`, `gate-sast` in `release.yml` | SAST finding on the workflows/source (`languages: actions`) | Security tab → Code scanning → `tool=CodeQL`; or the `gh api` query above |
 | `sca` (OSV-Scanner) | `quality-gates.yml`, `gate-sca` in `release.yml` | A dependency advisory at severity `high` or above | Security tab → `tool=OSV-Scanner` |
@@ -158,7 +161,7 @@ Otherwise the log names the failing file and the specific error(s):
   `bash scripts/gen-ontology-index.sh` and commit `ontologies/index.json`. The script
   needs [`yq` version 4 by mikefarah](https://github.com/mikefarah/yq) and `jq`.
 
-Reproduce locally before pushing:
+Reproduce locally before pushing, with Python 3.12 or later:
 
 ```bash
 curl -fsSL -o /tmp/ontology.schema.json \

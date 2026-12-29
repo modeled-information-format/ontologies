@@ -120,7 +120,7 @@ The invariant: `build → attest-provenance → generate+attest-SBOM → fail-cl
 | `attest-iac-license` | `meta`, `build`, `gate-trivy` | `attestations: write` | Seam-signed attestation, predicate `iac-license/v1`, bound to subject digest |
 | `vex` | `meta`, `build` | `id-token: write`, `attestations: write` | OpenVEX disposition, self-signed by `reusable-vex.yml`, predicate `openvex.dev/ns/v0.2.0`, bound to subject digest |
 | `verify` | `meta`, `build`, `sbom`, `attest-sast`, `attest-sca`, `attest-iac-license`, `vex` | `attestations: read` | Fail-closed `gh attestation verify` for all six predicates; job failure blocks `publish` |
-| `publish` | `meta`, `verify` (tag-gated) | `contents: write` | GitHub Release with checksums; skipped on `workflow_dispatch` |
+| `publish` | `meta`, `verify` (tag-gated) | `contents: read`; the token of the `release` App creates the release | GitHub Release with checksums; skipped on `workflow_dispatch` |
 | `republish-site` | `publish` (tag-gated) | `actions: write` | Starts `deploy.yml`, so that the site serves the new release; skipped for a pre-release tag |
 
 ### Predicate types produced by `release.yml`

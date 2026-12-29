@@ -118,7 +118,8 @@ The YAML carries the meaning a person needs: a named trait, a description, a
 field with a type and a range. The JSON-LD carries the structure a machine needs:
 a resolvable `@id`, an `@type` that ties the node to the MIF ontology
 vocabulary, the same fields under the same names. Neither is a summary of the
-other. The description a person reads is the description a parser stores; the
+other, although the JSON-LD leaves out
+[a few keys](https://modeled-information-format.github.io/ontologies/how-to/submit-an-ontology/#3-generate-the-json-ld-projection). The description a person reads is the description a parser stores; the
 field a person sees is the field a parser validates. There is no second
 translation step where the two could drift apart, because the JSON-LD is a
 projection of the YAML, not a re-authoring of it.
