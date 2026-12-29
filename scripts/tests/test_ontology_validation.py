@@ -298,6 +298,14 @@ class NamespaceConsistencyTests(unittest.TestCase):
         finally:
             shutil.rmtree(tmpdir, ignore_errors=True)
 
+    def test_a_date_that_does_not_exist_does_not_stop_the_script(self):
+        with tempfile.TemporaryDirectory() as folder:
+            (Path(folder) / "ontologies").mkdir()
+            (Path(folder) / "ontologies" / "solo.ontology.yaml").write_text(
+                "ontology: {id: solo}\nreviewed: 2026-02-30\n")
+            self.assertEqual(validate_namespaces.check_duplicate_keys(Path(folder)), {})
+            self.assertIn("solo", validate_namespaces.load_corpus(Path(folder)))
+
     def test_duplicate_namespace_key_fails_closed(self):
         text = """
 namespaces:

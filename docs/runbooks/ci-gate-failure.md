@@ -112,7 +112,7 @@ The log points at the file and line. Fix the YAML/expression, push, re-run.
 The log names the failing file and the specific error(s):
 
 - **YAML parse error** — the file is not valid YAML. Correct this first: the other
-  errors of that file follow from it.
+  errors of that file follow from it, and so do errors in ontologies that extend it.
 - **No file** (`no *.ontology.yaml file found`) — the `ontologies/` folder is missing
   or empty. Restore it.
 - **Schema error** (`- schema: ...`) — the ontology YAML doesn't conform to
@@ -128,7 +128,8 @@ The log names the failing file and the specific error(s):
   discovery pattern (`suggest_entity`) names an entity type, that the `extends` chain
   does not define. Correct the name, define it, or extend the ontology that defines it.
 - **Unknown parent** (`extends '...', but no ontology in the corpus has that id`) —
-  correct the name under `extends`.
+  correct the name under `extends`. If the name is right, that ontology's file cannot
+  be read: correct its YAML.
 - **Circle** (`extends: the chain leads back to ...`) — ontologies extend each other
   in a circle. Take one of the `extends` entries out.
 - **Shared id** (`id '...' is also the id of ...`) — two files declare the same
