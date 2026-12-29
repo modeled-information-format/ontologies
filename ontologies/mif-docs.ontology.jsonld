@@ -126,10 +126,11 @@
   "@id": "mif:ontology/mif-docs",
   "@type": "mif:Ontology",
   "identifier": "mif-docs",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Document genres of the mif-docs suite and the relationships that connect them into a knowledge graph",
   "extends": [
-    "mif:ontology/mif-base"
+    "mif:ontology/mif-base",
+    "mif:ontology/shared-traits"
   ],
   "namespaces": {
     "semantic": {

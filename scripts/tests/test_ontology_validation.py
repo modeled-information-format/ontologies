@@ -247,7 +247,7 @@ class UndefinedNameTests(unittest.TestCase):
     def test_the_corpus_has_exactly_the_pending_uses(self):
         used = validate_ontologies.undefined_names(self.REPO_ROOT)
         pending = validate_ontologies.load_pending(self.REPO_ROOT)
-        self.assertEqual(len(pending), 24)
+        self.assertEqual(len(pending), 4)
         self.assertEqual(sorted(used), sorted(pending))
 
 

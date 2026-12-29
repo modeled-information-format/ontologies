@@ -43,10 +43,10 @@ this file tracks the corpus as a whole.
   relationship, or one that a discovery pattern suggests, that neither the ontology
   nor one it extends defines. It also reports a parent under `extends` that is not
   in the corpus, ontologies that extend each other in a circle, and an id that two
-  files share. The 24
-  uses that were there before are listed in `scripts/pending-undefined-names.json`:
-  `documented` and `versioned` in `mif-docs`, and `technology` in
-  `engineering-base`, `platform-engineering`, and `software-engineering`. A listed
+  files share. The
+  uses that are not corrected yet are listed in
+  `scripts/pending-undefined-names.json`: `technology` in `engineering-base`,
+  `platform-engineering`, and `software-engineering`. A listed
   use that is now defined fails until it is taken off the list. A missing or empty
   `ontologies/` folder now fails too
   ([#155](https://github.com/modeled-information-format/ontologies/issues/155)).
@@ -56,6 +56,10 @@ this file tracks the corpus as a whole.
 
 ### Changed
 
+- **`mif-docs` 1.2.0** extends `shared-traits`, which defines the `versioned` and
+  `documented` traits that 17 of its document types use. Documents of those types
+  may now carry `version`, `changelog`, `documentation_url`, and `readme_path`. All
+  four are optional.
 - **The RDF form of every ontology changes.** All 30 `.ontology.jsonld` files are
   generated again, with MIF commit `6a4c58e`. This is breaking for RDF queries:
   - The `schema` of an entity type and the `fields` of a trait are now one JSON value

@@ -111,11 +111,12 @@
     },
     "mif-docs": {
       "extends": [
-        "mif-base"
+        "mif-base",
+        "shared-traits"
       ],
       "file": "mif-docs.ontology.yaml",
-      "sha256": "99c68413b85d1928b3dbc5ddd9cef942d0593a46136ed806daf7b88dea9984c5",
-      "version": "1.1.0"
+      "sha256": "df4216fe021cea3cfa61cc141d1c2330956eb3d7cda1ec571cb6b5c58ef6c1df",
+      "version": "1.2.0"
     },
     "mif-generic": {
       "extends": [
