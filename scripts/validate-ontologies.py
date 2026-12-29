@@ -309,6 +309,9 @@ def validate_ontology(ontology_path: Path, schema_path: Path, corpus: dict[str, 
         loaded = corpus.get(oid) if isinstance(oid, str) else None
         if loaded and loaded["file"] != ontology_path.name:
             errors.append(f"  - id '{oid}' is also the id of {loaded['file']}")
+        elif loaded and loaded["file"] != f"{oid}.ontology.yaml":
+            # The site looks a released file up by its name, and the index by its id.
+            errors.append(f"  - id '{oid}' needs the file name {oid}.ontology.yaml")
         elif loaded and _extends_itself(oid, corpus):
             errors.append(f"  - extends: the chain leads back to '{oid}'")
     except yaml.YAMLError as e:

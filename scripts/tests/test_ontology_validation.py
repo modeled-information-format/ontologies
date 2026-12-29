@@ -192,10 +192,15 @@ class UndefinedNameTests(unittest.TestCase):
 
     def test_two_files_with_one_id_fail_closed(self):
         self.write("same", types={"report": ["reviewed"]}, file="a")
-        self.write("same", extends=["same"], file="b")
+        self.write("same", extends=["same"])
         self.assertEqual(self.check(), {
-            "ontologies/a.ontology.yaml": ["  - id 'same' is also the id of b.ontology.yaml"],
-            "ontologies/b.ontology.yaml": ["  - extends: the chain leads back to 'same'"]})
+            "ontologies/a.ontology.yaml": ["  - id 'same' is also the id of same.ontology.yaml"],
+            "ontologies/same.ontology.yaml": ["  - extends: the chain leads back to 'same'"]})
+
+    def test_a_file_with_another_name_than_its_id_fails_closed(self):
+        self.write("bar", file="foo")
+        self.assertEqual(self.check(), {"ontologies/foo.ontology.yaml": [
+            "  - id 'bar' needs the file name bar.ontology.yaml"]})
 
     def test_names_inherited_through_the_chain_pass(self):
         self.write("root", types={"source": []}, traits={"reviewed": {}})
