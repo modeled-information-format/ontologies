@@ -1,5 +1,5 @@
-# Python dependencies for scripts/validate-ontologies.py and
-# scripts/validate-namespaces.py. Hash-pinned (pip install --require-hashes)
+# Python dependencies for scripts/validate-ontologies.py,
+# scripts/validate-namespaces.py, and scripts/check-jsonld.py. Hash-pinned (pip install --require-hashes)
 # to match this org's pin-everything posture, even though this repo has no
 # other Python dependency infra yet. Hashes cover every sha256 digest PyPI
 # publishes for this exact release across all platforms/ABIs (from
