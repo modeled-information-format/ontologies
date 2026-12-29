@@ -48,7 +48,7 @@ REPO=modeled-information-format/ontologies
 
 | You see | Where | What it is |
 |---|---|---|
-| A red ✗ on a PR or commit | **Checks** tab / `gh pr checks` | A job in `ci.yml`, `quality-gates.yml`, or `release.yml` exited non-zero |
+| A red ✗ on a PR or commit | **Checks** tab / `gh pr checks` | A job in `ci.yml`, `quality-gates.yml`, `style-gate.yml`, or `release.yml` exited non-zero |
 | A new code-scanning alert | **Security** tab → Code scanning | A SARIF gate (`sast`, `sca`, `trivy`, `posture`, DAST) recorded a finding |
 | A failed workflow run | **Actions** tab / `gh run view` | The run log, including which job in the `needs:` graph stopped the pipeline |
 
@@ -74,6 +74,9 @@ Filter by `.tool.name`: `CodeQL`, `OSV-Scanner`, or `Trivy`.
 |---|---|---|---|
 | `pin-check` | `ci.yml` | A `uses:` references an action by tag/branch, not a 40-char SHA | `gh run view <run-id> --repo "$REPO" --log-failed` |
 | `validate-workflows` | `ci.yml` | `actionlint` found a workflow-YAML error | `gh run view <run-id> --repo "$REPO" --log-failed` |
+| `build` | `ci.yml` | The site does not build, or a released corpus file is missing or fails its attestation | `gh run view <run-id> --repo "$REPO" --log-failed`; then `npm run build` locally |
+| `style-gate` | `style-gate.yml` | The change breaks the organization's [style guide](https://github.com/modeled-information-format/.github/blob/main/STYLE-GUIDE.md) | `gh run view <run-id> --repo "$REPO" --log-failed` |
+| `changelog-check` | `release.yml` | `CHANGELOG.md` has no `## [X.Y.Z]` heading for the tag, or no text under it | `gh run view <run-id> --repo "$REPO" --log-failed` |
 | `validate-ontologies` | `ci.yml` | An `ontologies/*.ontology.yaml` file fails schema conformance, `subtype_of` integrity, or namespace consistency, or uses a name that its `extends` chain does not define; or its `.ontology.jsonld` or `index.json` is out of date | `gh run view <run-id> --repo "$REPO" --log-failed` |
 | `sast` (CodeQL) | `quality-gates.yml`, `gate-sast` in `release.yml` | SAST finding on the workflows/source (`languages: actions`) | Security tab → Code scanning → `tool=CodeQL`; or the `gh api` query above |
 | `sca` (OSV-Scanner) | `quality-gates.yml`, `gate-sca` in `release.yml` | A dependency advisory at severity `high` or above | Security tab → `tool=OSV-Scanner` |
@@ -100,7 +103,7 @@ uses: owner/action@<40-char-sha>   # vX.Y.Z
 ```
 
 Any new third-party action must also be on the org Actions allow-list
-(`repos/.github/README.md`) or the workflow startup-fails. Push the fix; `pin-check`
+([list](https://github.com/modeled-information-format/.github/blob/main/README.md)) or the workflow startup-fails. Push the fix; `pin-check`
 re-runs on the PR.
 
 ### `validate-workflows`: actionlint error
@@ -158,7 +161,7 @@ Otherwise the log names the failing file and the specific error(s):
   `bash scripts/gen-ontology-index.sh` and commit `ontologies/index.json`. The script
   needs [`yq` version 4 by mikefarah](https://github.com/mikefarah/yq) and `jq`.
 
-Reproduce locally before pushing:
+Reproduce locally before pushing, with Python 3.12 or later:
 
 ```bash
 curl -fsSL -o /tmp/ontology.schema.json \
@@ -174,6 +177,14 @@ python3 scripts/tests/test_corpus_site.py
 
 The last two test the scripts and not the ontologies. If one of them fails, correct
 the script.
+
+### `changelog-check`: no entry for the tag
+
+`CHANGELOG.md` has no `## [X.Y.Z]` heading with the version of the tag, without the
+`v`, or its section has no line of text other than headings. Nothing was published.
+Correct the changelog on `main`, then tag again as
+[If the release fails](https://modeled-information-format.github.io/ontologies/runbooks/release-the-corpus/#if-the-release-fails)
+says. To run the same job again does not help: it reads the commit that was tagged.
 
 ### `sast` (CodeQL) / `sca` (OSV) / `trivy` (IaC/license): SARIF gates
 
@@ -205,7 +216,9 @@ fix of its own; **fix the gate that failed first**:
 - Read the log for which predicate failed: build provenance, SBOM (`cyclonedx.org/bom`),
   a seam verdict (`sast/v1`, `sca/v1`, `iac-license/v1`), or VEX (`openvex.dev/ns/v0.2.0`).
 - Resolve that upstream job (`build`, `sbom`, `attest-sast`, `attest-sca`,
-  `attest-iac-license`, or `vex`), then re-run:
+  `attest-iac-license`, or `vex`). If it needs a commit, tag again as
+  [If the release fails](https://modeled-information-format.github.io/ontologies/runbooks/release-the-corpus/#if-the-release-fails)
+  says. For a temporary failure, such as a network error, re-run:
 
 ```bash
 gh run rerun <run-id> --repo "$REPO" --failed
@@ -230,6 +243,9 @@ org Actions allow-list or the run startup-fails.
 
 ## Re-run after a fix
 
+A pushed fix starts a new run by itself: watch that one. `gh run rerun` runs the old
+commit again, so use it only for a temporary failure, such as a network error:
+
 ```bash
 gh run rerun <run-id> --repo "$REPO" --failed   # re-run only failed jobs
 gh run watch <run-id> --repo "$REPO"            # follow to green
@@ -243,7 +259,7 @@ Page a corpus maintainer (`modeled-information-format` org owners) when:
   changes; these require **org/repo admin** you may not hold.
 - A `sast`/`trivy` alert is a true positive in central reusable workflow logic
   (the `.github` repo), not in this repo's thin caller; the fix lands upstream.
-- A new third-party action needs an **allow-list** entry (`repos/.github/README.md`).
+- A new third-party action needs an entry in the [**allow-list**](https://github.com/modeled-information-format/.github/blob/main/README.md).
 - `verify` fails with every upstream gate green and digests matching: a seam or
   signing-identity problem in the central `reusable-attest-scan.yml`, which this
   repo cannot fix.

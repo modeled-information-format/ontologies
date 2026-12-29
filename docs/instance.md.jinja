@@ -1,7 +1,7 @@
 # {{ project_name }} — template instance record
 
 This project was instantiated from
-[modeled-information-format/attested-pipeline-template](https://github.com/modeled-information-format/attested-pipeline-template)
+[attested-delivery/attested-pipeline-template](https://github.com/attested-delivery/attested-pipeline-template)
 with Copier.
 
 | Field | Value |
@@ -11,8 +11,8 @@ with Copier.
 | Description | {{ description | replace('\n', ' ') | replace('|', '\\|') }} |
 
 To finish instantiation, update the self-references in `README.md`,
-`SECURITY.md`, and the workflow files from `modeled-information-format/attested-pipeline-template`
+`SECURITY.md`, and the workflow files from `attested-delivery/attested-pipeline-template`
 to `{{ owner }}/{{ project_name }}`.
 
-Pull later improvements from the template with `copier update` — see
+Pull later improvements from the template with `copier update --vcs-ref HEAD` — see
 [`how-to/instantiate-with-copier.md`](how-to/instantiate-with-copier.md).

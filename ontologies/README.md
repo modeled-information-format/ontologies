@@ -43,6 +43,7 @@ The base ontology defines the namespace hierarchy for the three base knowledge t
 _semantic/             # Facts, concepts, relationships
 ├── decisions/         # Architectural choices, rationale
 ├── knowledge/         # APIs, context, learnings, security
+├── preferences/       # Settings and preferences
 └── entities/          # Entity definitions
 
 _episodic/             # Events, experiences, timelines
@@ -95,6 +96,7 @@ Cross-domain reusable traits for industry ontologies:
 | Classification | `categorized`, `tagged` |
 | Asset | `inventoried`, `maintainable` |
 | Quality | `reviewed`, `quality_controlled` |
+| Provenance | `cited`, `dated`, `versioned`, `documented`, `timeline`, `stakeholders`, `attributed` |
 
 Domain ontologies compose these traits into entity types:
 
@@ -104,8 +106,7 @@ entity_types:
     base: semantic
     traits:
       - measured      # From shared-traits
-      - located       # From shared-traits
-      - provenance    # From mif-base
+      - timestamped   # From mif-base
     schema:
       properties:
         organic_matter_percent: { type: number }
@@ -117,7 +118,7 @@ When an ontology declares `extends`, the following inheritance rules apply:
 
 1. **Traits**: All traits from parent ontologies become available to entity types in the child ontology. Traits are inherited by reference and merged additively.
 
-2. **Relationships**: Relationship type definitions are inherited. Child ontologies can extend the `from`/`to` constraints to include additional entity types.
+2. **Relationships**: Relationship type definitions are inherited. Use a name that no ancestor uses: the specification (§10.8.7) does not say how two definitions of one relationship combine.
 
 3. **Namespaces**: Parent namespace hierarchies are inherited. Child ontologies can:
    - Add sibling namespaces at any level
@@ -136,10 +137,12 @@ When multiple ontologies are listed in `extends`, they are processed in order:
 ```yaml
 extends:
   - mif-base        # Processed first
-  - shared-traits   # Processed second (overrides mif-base on conflict)
+  - shared-traits   # Processed second (its entity types replace those of the same name)
 ```
 
-Later entries override earlier entries for conflicting definitions.
+The order decides only between entity types of the same name: the later one applies. It
+does not decide between relationships (point 2), nor between two traits that define one
+field differently, which is an error in an entity type that uses both (MIF §10.8.6).
 
 ## Using Ontologies
 
@@ -192,7 +195,7 @@ type: semantic
 created: 2026-01-26T10:00:00Z
 ontology:
   id: regenerative-agriculture
-  version: "0.3.0"
+  version: "0.3.1"
   uri: https://mif-spec.dev/ontologies/regenerative-agriculture.ontology.yaml
 namespace: _semantic/entities
 ---
@@ -211,7 +214,7 @@ namespace: _semantic/entities
   "ontology": {
     "@type": "OntologyReference",
     "id": "regenerative-agriculture",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "uri": "https://mif-spec.dev/ontologies/regenerative-agriculture.ontology.yaml"
   },
   "namespace": "_semantic/entities",
@@ -238,8 +241,9 @@ UUID, the frontmatter `type` surfaces as `conceptType`, and `timestamp` mirrors
 
 Domain ontologies are flat `ontologies/<name>.ontology.yaml` files beside the base
 ontologies (`mif-base`, `shared-traits`, `engineering-base`, `mif-generic`), each
-with a committed `.ontology.jsonld` projection. For the full catalog with versions,
-namespaces, and traits, see the
+with a committed `.ontology.jsonld` projection. Some domains are parents too:
+`research`, `agriculture`, `clinical-health-base`, `physical-science-base`, and
+`regulatory-legal`. For the full catalog, see the
 [ontology corpus reference](../docs/reference/ontology-corpus.mdx).
 
 ## Creating Custom Ontologies
@@ -284,7 +288,7 @@ before leaves out keys such as `extends`. From the root of this
 repository:
 
 ```bash
-python /path/to/MIF/scripts/yaml2jsonld.py ontologies/<name>.ontology.yaml
+python3 /path/to/MIF/scripts/yaml2jsonld.py ontologies/<name>.ontology.yaml
 ```
 
 Then regenerate the index:

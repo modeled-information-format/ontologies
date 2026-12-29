@@ -2,7 +2,7 @@
 id: 82533e0a-a310-5dd4-9b1d-418e7d4f6e58
 type: semantic
 created: '2026-06-30T12:00:00Z'
-modified: '2026-10-08T00:00:00Z'
+modified: '2026-12-29T00:00:00Z'
 namespace: explanation/ontology-corpus
 title: The Ontology Model
 tags:
@@ -118,7 +118,8 @@ The YAML carries the meaning a person needs: a named trait, a description, a
 field with a type and a range. The JSON-LD carries the structure a machine needs:
 a resolvable `@id`, an `@type` that ties the node to the MIF ontology
 vocabulary, the same fields under the same names. Neither is a summary of the
-other. The description a person reads is the description a parser stores; the
+other, although the JSON-LD leaves out
+[a few keys](https://modeled-information-format.github.io/ontologies/how-to/submit-an-ontology/#3-generate-the-json-ld-projection). The description a person reads is the description a parser stores; the
 field a person sees is the field a parser validates. There is no second
 translation step where the two could drift apart, because the JSON-LD is a
 projection of the YAML, not a re-authoring of it.
@@ -130,11 +131,11 @@ repo's CI runs them on every pull request (the `validate-ontologies` job in
 `ci.yml`). The generator that derives the projection lives in the sibling MIF
 spec repository, which also publishes the canonical
 [`ontology.schema.json`](https://mif-spec.dev/schema/ontology/ontology.schema.json)
-the validators check against. MIF keeps no committed mirror of this corpus: its
-deploy fetches a released corpus tarball, verifies its attestation, and serves
-it (MIF ADR-019). The split matters: the corpus is where the vocabulary is
-authored, reviewed, and mechanically checked; the spec repo owns the schema and
-serves the released corpus. What you read here and what a tool resolves are the
+the validators check against. This repository's own site publishes the released
+corpus: its build downloads each release and verifies its attestations
+([ADR-005](https://modeled-information-format.github.io/ontologies/adr/adr-005-ontologies-site-publishes-the-corpus/)).
+The split matters: the corpus is where the vocabulary is authored, checked, and
+published; the spec repo owns the schema and the generator. What you read here and what a tool resolves are the
 same model.
 
 ## Three kinds of knowledge
@@ -176,8 +177,8 @@ The deliberate choice here is composition over inheritance. The corpus could hav
 modeled a deep class hierarchy: a base `Entity` class, an `AuditableEntity`
 subclass, a `LocatedAuditableEntity` below that, and so on, each level fixing what
 its descendants must be. Deep hierarchies read tidily on a diagram and turn rigid
-in practice. A `soil-profile` is `measured` and `located` but not `auditable`; an
-audit record is `auditable` and `reviewed` but has no location. Force those into a
+in practice. A `soil-profile` is `measured` and `timestamped` but not `auditable`; an
+audit record is `auditable` and `reviewed` but has no measurements. Force those into a
 single line of descent and you either duplicate traits across branches or invent
 awkward intermediate classes that exist only to hold one combination. Traits as
 mixins sidestep that entirely: an entity type lists exactly the traits it needs,
@@ -213,8 +214,7 @@ entity_types:
     base: semantic
     traits:
       - measured      # from shared-traits
-      - located       # from shared-traits
-      - provenance    # from mif-base
+      - timestamped   # from mif-base
 ```
 
 A `soil-profile` is meaningful only inside the regenerative-agriculture domain,
@@ -226,9 +226,8 @@ one definition: `physical-science-base` builds its `physical-quantity` on the
 compatible with an inherited one takes a name of its own, as `health` does with
 `fhir-observation`, because the JSON-LD projection gives every entity type the
 id `mif:entityType/<name>`. When more than one parent is listed, they are
-applied in order (`mif-base` first, then `shared-traits`) and a later entry
-overrides an earlier one on conflict, so `shared-traits` can refine what
-`mif-base` established. The layering is intentional: `mif-base` carries the triad
+applied in order (`mif-base` first, then `shared-traits`). A later entry's
+entity type replaces one of the same name from an earlier entry. The layering is intentional: `mif-base` carries the triad
 and the core traits, `shared-traits` adds the industry-agnostic mixins, and a
 domain ontology adds the specifics. Each layer extends the one beneath without
 rewriting it.
@@ -241,7 +240,9 @@ is part of the base model, not something a domain invented," and it makes that
 distinction visible at a glance in a path and unambiguous to a parser. A domain
 adds its own namespaces without a prefix (`livestock`, `entities`, `features`)
 and the underscore keeps the base type triad from ever colliding with or being
-mistaken for domain vocabulary. The decision and the alternatives weighed are
+mistaken for domain vocabulary. Many older
+ontologies in the corpus still write the three without it. The decision and the
+alternatives weighed are
 recorded in
 [ADR-001, Underscore-Prefixed Base Namespaces](https://modeled-information-format.github.io/ontologies/adr/adr-001-underscore-prefixed-base-namespaces/);
 this is the short version of why the convention is worth the small ugliness of a
@@ -268,8 +269,8 @@ and a `namespace` path such as `_semantic/decisions`. That declaration works the
 same way in YAML frontmatter and in JSON-LD, the same two readings the ontologies
 themselves carry. The schema that defines a valid ontology,
 [`ontology.schema.json`](https://mif-spec.dev/schema/ontology/ontology.schema.json),
-is published under the canonical `mif-spec.dev` domain and is what the MIF repo
-validates this corpus against. The spec says how a concept is shaped and how it
+is published under the canonical `mif-spec.dev` domain and is what this repo's CI
+validates the corpus against. The spec says how a concept is shaped and how it
 points at its ontology; the corpus says what the ontologies are. Together they
 make one model that a person and a parser read the same way, no translation, no
 drift.

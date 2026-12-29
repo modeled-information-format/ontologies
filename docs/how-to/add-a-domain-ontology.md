@@ -53,7 +53,7 @@ Format.
   rejects the file.
   Update it with `git -C /path/to/MIF pull`. Its Python deps:
   `pip install pyyaml jsonschema`.
-- Python 3 and Node.js, with this repo's dependencies installed, for the
+- Python 3.12 or later and Node.js, with this repo's dependencies installed, for the
   validators in this repo's `scripts/` directory:
   `pip install --require-hashes -r scripts/requirements.txt` and `npm ci`.
 - [`yq` version 4 by mikefarah](https://github.com/mikefarah/yq) and `jq`,
@@ -94,12 +94,14 @@ ontology:
     - shared-traits   # cross-domain mixins: lifecycle, owned, scored, tagged, reviewed, and more
 # Domain namespaces (added under the inherited base-type triad).
 namespaces:
-  semantic:
+  _semantic:
+    type_hint: semantic
     children:
       known_issues:
         description: "Known product defects and workarounds"
         type_hint: semantic
-  episodic:
+  _episodic:
+    type_hint: episodic
     children:
       tickets:
         description: "Support tickets and their handling history"
@@ -173,7 +175,7 @@ entity_types:
                 type: string
 # Relationships and discovery patterns are optional; inherited ones still apply.
 relationships:
-  resolved_by:
+  resolved-by:
     description: "A ticket is resolved by following a runbook"
     from:
       - support-ticket
@@ -184,6 +186,10 @@ relationships:
 
 The `base` of each entity type is unprefixed (`semantic`, `episodic`,
 `procedural`); namespace paths keep the underscore prefix (`_semantic/...`).
+Many ontologies in the corpus still declare them without it; do not copy that form.
+Write the name of a relationship in lowercase with hyphens: MIF rejects a document
+that uses a relationship type with an underscore. Some ontologies in the corpus still
+have such names; do not copy that form.
 Every name under `traits:` must resolve to a trait defined here or inherited
 through the `extends` chain.
 
@@ -195,7 +201,7 @@ parser resolves in JSON-LD. The projector writes `<name>.ontology.jsonld` beside
 the source file:
 
 ```bash
-python /path/to/MIF/scripts/yaml2jsonld.py ontologies/customer-support.ontology.yaml
+python3 /path/to/MIF/scripts/yaml2jsonld.py ontologies/customer-support.ontology.yaml
 ```
 
 This writes `ontologies/customer-support.ontology.jsonld`. Then list the ontology in

@@ -100,7 +100,7 @@ Traits are reusable field mixins composed into entity types. Core traits come fr
 
 ### Shared traits (`shared-traits`)
 
-Twenty traits, grouped as they are in the source file.
+The traits are grouped as they are in the source file.
 
 | Group | Trait | Key fields | Description |
 | --- | --- | --- | --- |
@@ -125,6 +125,13 @@ Twenty traits, grouped as they are in the source file.
 | Asset | `maintainable` | `maintenance_schedule`, `last_maintenance`, `next_maintenance`, `maintenance_log[]` | Maintenance scheduling. |
 | Quality | `reviewed` | `review_status`, `reviewer`, `review_date`, `review_notes`, `approval_chain[]` | Review and approval workflow. |
 | Quality | `quality_controlled` | `qc_status`, `qc_checkpoints[]` | Quality control checkpoints. |
+| Provenance | `cited` | none; requires `citations` | Citations or sources are required. |
+| Provenance | `dated` | `decision_date`, `review_date` | Date of a decision or event. |
+| Provenance | `versioned` | `version`, `changelog[]` | Version tracking. |
+| Provenance | `documented` | `documentation_url`, `readme_path` | Reference to documentation. |
+| Provenance | `timeline` | `timeline[]` | Timeline of events. |
+| Provenance | `stakeholders` | `stakeholders[]` | Stakeholder tracking. |
+| Provenance | `attributed` | `attributed_to[]` | Attribution to an agent or source. |
 
 Domain ontologies define additional traits of their own and compose any of the
 above into their entity types.
@@ -155,6 +162,8 @@ namespaces:
 traits:
   <trait-name>:
     description: "..."
+    extends: [<trait-name>]      # optional
+    requires: [<MIF-field>]      # optional
     fields:
       <field>:
         type: string | number | boolean | array | object
@@ -164,6 +173,10 @@ entity_types:
   - name: <entity-type-name>
     description: "..."
     base: semantic | episodic | procedural
+    subtype_of: [<entity-type-name>]   # optional
+    aliases: [...]                     # optional, as are the next two
+    exemplars: [...]
+    negative_examples: [...]
     traits:
       - <trait-name>
     schema:
@@ -183,9 +196,16 @@ relationships:
 discovery:
   enabled: true | false
   confidence_threshold: <number>
-  content_patterns: [...]
-  file_patterns: [...]
+  patterns:
+    - content_pattern: "<regular expression>"   # or file_pattern
+      suggest_entity: <entity-type-name>
+      suggest_namespace: <namespace-path>
+  content_patterns: [...]    # older form, in mif-base only
+  file_patterns: [...]       # older form, in mif-base only
 ```
+
+The full list of keys is in
+[`ontology.schema.json`](https://mif-spec.dev/schema/ontology/ontology.schema.json).
 
 ### Block fields
 
@@ -200,20 +220,24 @@ discovery:
 | `traits` | `<trait-name>` | map | `description` and a `fields` map. |
 | `entity_types` | `name` | string | Entity type identifier. |
 | `entity_types` | `base` | enum | One of `semantic`, `episodic`, `procedural`. |
+| `entity_types` | `subtype_of` | list | Optional. Broader entity types, declared here or inherited. Each field that they require must be required here too. |
 | `entity_types` | `traits` | list | Trait names composed into the type. |
 | `entity_types` | `schema` | map | JSON Schema fragment with `required` and `properties`. |
+| `discovery` | `patterns` | list | Text or file patterns, each with the entity type and the namespace that it suggests. |
 
 ### Inheritance via `extends`
 
 `extends` names one or more parent ontology ids. The base ontologies are
 `mif-base` (the root), `shared-traits`, `engineering-base`, and `mif-generic`;
-the domain ontologies build on these.
+the domain ontologies build on these. Some domains are parents too: `research`,
+`agriculture`, `clinical-health-base`, `physical-science-base`, and
+`regulatory-legal`.
 
 | Inherited through `extends` | How a child's own definition combines |
 | --- | --- |
 | `entity_types` | One of the same name replaces the inherited one as a whole (MIF 1.6.0, §10.8.7). In this corpus, use a name no ancestor uses: see below. |
 | `traits` | Fields combine (MIF §10.8.6). |
-| `relationships` | The child can extend the `from`/`to` constraints. |
+| `relationships` | Use a name that no ancestor uses: the specification (§10.8.7) does not say how two definitions of one relationship combine. |
 | `namespaces` | The child can add namespaces and override a description. The `type_hint` of a path must be the one its ancestors declare. This corpus's rule; §10.8.7 leaves it open. |
 | `discovery` patterns | The child's pattern wins when the pattern string is the same. This corpus's rule; §10.8.7 leaves it open. |
 
@@ -222,9 +246,10 @@ declares, and declares the ones its own domain adds. A chain may be any depth.
 The JSON-LD projection gives every entity type the id `mif:entityType/<name>`,
 so an incompatible type needs a name of its own: `health` declares
 `fhir-observation` because its ancestor `research` declares `observation`.
-When
-multiple parents are listed, a later `extends` entry overrides an earlier one on
-conflict.
+When two parents define the same entity type, the later `extends` entry applies; a
+parent that is reached twice counts at its first place only. The order decides nothing
+for relationships and traits. An entity type that combines two traits which define one
+field differently is an error, unless it defines that field itself (MIF §10.8.6).
 
 The `extends` each released ontology declares is in the `Extends` column of the
 [Catalog](#catalog). `mif-base` declares no `extends`.
@@ -238,7 +263,7 @@ YAML frontmatter and in the JSON-LD projection.
 ```yaml
 ontology:
   id: mif-base
-  version: "1.0.0"
+  version: "2.1.0"
   uri: https://mif-spec.dev/ontologies/mif-base.ontology.yaml
 namespace: _semantic/decisions
 ```

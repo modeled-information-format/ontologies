@@ -107,11 +107,14 @@ on, the human-amber meaning each domain contributes.
 ```mermaid
 graph LR
   base["mif-base<br/>_semantic · _episodic · _procedural"] --> traits["shared-traits"]
+  base --> generic["mif-generic"]
   traits --> eng["engineering-base"]
-  traits --> sec["software-security"]
-  traits --> sci["scientific"]
-  traits --> agri["regenerative-agriculture"]
-  eng --> sec
+  generic --> eng
+  traits --> research["research"]
+  traits --> farm["agriculture"]
+  eng --> sec["software-security"]
+  research --> sci["scientific"]
+  farm --> agri["regenerative-agriculture"]
 ```
 
 Each ontology is one pair of files: the `*.ontology.yaml` a person reads and the

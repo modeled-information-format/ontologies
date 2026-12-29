@@ -2,7 +2,7 @@
 id: 44e3b174-16e1-5db8-89af-9874af2db091
 type: semantic
 created: '2026-06-30T12:00:00Z'
-modified: '2026-06-30T12:00:00Z'
+modified: '2026-12-29T00:00:00Z'
 namespace: explanation/attested-pipeline
 title: The Attested Pipeline Model
 tags:
@@ -44,17 +44,17 @@ entity:
 
 # The attested pipeline model
 
-This document explains what this template is and why it is structured the way it
-is. For step-by-step usage see [How to instantiate with Copier](https://modeled-information-format.github.io/ontologies/how-to/instantiate-with-copier/).
+This document explains the template that this repository's release pipeline comes
+from, and why the pipeline is structured the way it is. For step-by-step usage see [How to instantiate with Copier](https://modeled-information-format.github.io/ontologies/how-to/instantiate-with-copier/).
 For the exact workflow and gate inventory see [Quality gates and workflows](https://modeled-information-format.github.io/ontologies/reference/gates/).
 For ecosystem concepts and the full attestation architecture see the
 [modeled-information-format docs](https://modeled-information-format.github.io/docs/).
 
 ---
 
-## What this template is
+## What the template is
 
-`attested-pipeline-template` is a language-agnostic GitHub repository template
+[`attested-pipeline-template`](https://github.com/attested-delivery/attested-pipeline-template) is a language-agnostic GitHub repository template
 that demonstrates the **attested release architecture**. It is a complete,
 working pipeline — not a skeleton — that any team can copy, adapt the build step
 for their toolchain, and have a production-grade attested release pipeline
@@ -88,8 +88,8 @@ is not a security control — it is record-keeping. The property that actually
 matters is that publication is **conditional on verification passing**.
 
 The `verify` job in `release.yml` calls `gh attestation verify` for every
-predicate type the pipeline produced: SLSA build provenance, CycloneDX SBOM, and
-the three seam-signed gate verdicts (SAST, SCA, IaC/license). If any check
+predicate type the pipeline produced: SLSA build provenance, CycloneDX SBOM,
+the three seam-signed gate verdicts (SAST, SCA, IaC/license), and the VEX document. If any check
 returns non-zero the job fails and `publish` — which declares `needs: [verify]`
 — is never scheduled.
 
@@ -118,7 +118,7 @@ attestation exists.
 ## The seam and SLSA Build Level 3
 
 Under SLSA Build L3, the signer identity is the **workflow that performed the
-signing**, not the caller repository. In this template, gate verdicts are
+signing**, not the caller repository. In this pipeline, gate verdicts are
 signed by the central `reusable-attest-scan.yml` reusable, which the caller
 workflow invokes but cannot modify. This isolation is what makes the claim
 trustworthy: a compromised caller cannot forge a seam-signed verdict because the
@@ -149,10 +149,11 @@ project's maintainers whenever a CVE requires a disposition statement.
 
 ## Merge-time vs. release-time gates
 
-The template ships two gate contexts:
+The pipeline has two gate contexts:
 
-- **`quality-gates.yml`** runs on every push and pull request to `main`. These
-  gates (SAST, SCA, posture, IaC/license) protect the merge gate. Their SARIF
+- **`quality-gates.yml`** runs on every push and pull request to `main`. Its
+  SAST, SCA, and IaC/license gates protect the merge; posture runs on a push and
+  weekly, not on a pull request. Their SARIF
   output surfaces in the repository Security tab. Scorecard posture lives here
   because it is a repo-level signal, not an artifact verdict.
 

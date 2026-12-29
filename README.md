@@ -33,11 +33,12 @@ a parser resolves.
 | --- | --- | --- |
 | Base | [`mif-base.ontology.yaml`](ontologies/mif-base.ontology.yaml) | The knowledge triad (`_semantic`, `_episodic`, `_procedural`) and the core traits `timestamped`, `confidence`, `provenance` |
 | Shared traits | [`shared-traits.ontology.yaml`](ontologies/shared-traits.ontology.yaml) | Cross-domain trait mixins (`located`, `measured`, `auditable`, `lifecycle`, and more) every domain can compose |
-| Intermediate bases | [`engineering-base`](ontologies/engineering-base.ontology.yaml), [`mif-generic`](ontologies/mif-generic.ontology.yaml) | `engineering-base` adds shared engineering supertypes; `mif-generic` adds always-on generic entity types |
-| Domain ontologies | [`ontologies/*.ontology.yaml`](ontologies/) | 13 domain ontologies, including `software-security`, `scientific`, `regenerative-agriculture`, `regulatory-legal`, and `trend-analysis` |
+| Intermediate bases | [`mif-generic`](ontologies/mif-generic.ontology.yaml), [`engineering-base`](ontologies/engineering-base.ontology.yaml), [`research`](ontologies/research.ontology.yaml), [`agriculture`](ontologies/agriculture.ontology.yaml), [`clinical-health-base`](ontologies/clinical-health-base.ontology.yaml), [`physical-science-base`](ontologies/physical-science-base.ontology.yaml) | Supertypes that several domains share. `mif-generic` adds generic entity types, and `engineering-base` builds on it |
+| Domain ontologies | [`ontologies/*.ontology.yaml`](ontologies/) | The domain ontologies, including `software-security`, `scientific`, `regenerative-agriculture`, `regulatory-legal`, and `trend-analysis` |
 
-The full catalog, with every ontology, version, namespace, and trait, is the
-[corpus reference](docs/reference/ontology-corpus.mdx).
+The full catalog, with the version and parents of every ontology, is in the
+[corpus reference](docs/reference/ontology-corpus.mdx), which also lists the base
+namespaces and the shared traits.
 
 Each release is published as files at `https://mif-spec.dev/ontologies/`:
 `index.json`, every `<name>.ontology.yaml` and `<name>.ontology.jsonld`, and one
@@ -52,7 +53,7 @@ by composing inherited traits:
 
 ```yaml
 ontology:
-  id: regenerative-agriculture
+  id: my-farm
   version: "0.1.0"
   extends:
     - mif-base        # the namespace triad + core traits
@@ -80,7 +81,7 @@ A MIF concept then names the ontology it conforms to:
 
 ```yaml
 ontology:
-  id: regenerative-agriculture
+  id: my-farm
   version: "0.1.0"
 namespace: _semantic/entities
 ```
@@ -97,7 +98,7 @@ understanding.
 | Reference | [Ontology corpus reference](docs/reference/ontology-corpus.mdx) |
 | Explanation | [The ontology model](docs/explanation/ontology-model.md) |
 | Runbooks | [Release the corpus](docs/runbooks/release-the-corpus.md) · [Diagnose a CI gate failure](docs/runbooks/ci-gate-failure.md) |
-| Decisions | [ADR-001: underscore-prefixed base namespaces](docs/adr/ADR-001-underscore-prefixed-base-namespaces.md) · [ADR-005: the ontologies site publishes the corpus](docs/adr/ADR-005-ontologies-site-publishes-the-corpus.md) |
+| Decisions | [ADR-001: underscore-prefixed base namespaces](docs/adr/ADR-001-underscore-prefixed-base-namespaces.md) · [ADR-005: the ontologies site publishes the corpus](docs/adr/ADR-005-ontologies-site-publishes-the-corpus.md) · [all decisions](docs/adr) |
 
 ## Contributing
 

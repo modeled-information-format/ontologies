@@ -21,12 +21,14 @@ add a line to [CHANGELOG.md](CHANGELOG.md) under `[Unreleased]`.
 ## Check before you open a pull request
 
 ```bash
-# Install the validators' dependencies and the site's.
+# Install the validators' dependencies and the site's. The scripts need Python 3.12
+# or later.
 pip install --require-hashes -r scripts/requirements.txt
 npm ci
 
-# The validators' regression tests.
+# The regression tests of the validators and of the site's scripts.
 python3 scripts/tests/test_ontology_validation.py -v
+python3 scripts/tests/test_corpus_site.py -v
 
 # Every ontology conforms to the schema, and each name in it resolves: extends,
 # subtype_of, traits, link ends, and suggested types.
@@ -45,13 +47,15 @@ python3 scripts/check-jsonld.py
 bash scripts/gen-ontology-index.sh --check
 
 # Markdown lint, and the site builds. The build downloads and verifies the
-# released corpus files it publishes, so it needs `gh`, signed in, and
-# Python 3.12 or later.
+# released corpus files it publishes, so it needs `gh`, signed in.
 npx markdownlint-cli2 "**/*.md"
 npm run build
 ```
 
-CI runs the same checks, the quality gates in
+If a check fails in CI, see
+[CI or release gate failure](docs/runbooks/ci-gate-failure.md). CI runs the same
+checks, except Markdown lint, which a Git hook runs before each commit. It also runs
+the quality gates in
 [Quality gates and workflows](docs/reference/gates.md), and the org
 `style-gate`, which holds every repository to the
 [style guide](https://github.com/modeled-information-format/.github/blob/main/STYLE-GUIDE.md).
