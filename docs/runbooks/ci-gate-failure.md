@@ -155,8 +155,8 @@ Otherwise the log names the failing file and the specific error(s):
   generate the file again with `scripts/yaml2jsonld.py` from that checkout; do not
   edit it by hand. Only if a key is still missing, the generator does not know it:
   correct it in the YAML. `cannot be compared` means that one of the two files cannot
-  be read: a `YAML` or `Parser` error is in the YAML; for a `JSONDecodeError`,
-  generate the JSON-LD again.
+  be read. For a `JSONDecodeError`, generate the JSON-LD again; for any other error,
+  correct the YAML first.
 - **Index error** (from `gen-ontology-index.sh --check`) — run
   `bash scripts/gen-ontology-index.sh` and commit `ontologies/index.json`. The script
   needs [`yq` version 4 by mikefarah](https://github.com/mikefarah/yq) and `jq`.

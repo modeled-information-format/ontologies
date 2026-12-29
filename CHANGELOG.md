@@ -57,7 +57,7 @@ this file tracks the corpus as a whole.
 ### Changed
 
 - **The RDF form of every ontology changes.** All 30 `.ontology.jsonld` files are
-  generated again, with MIF commit `6a4c58e`:
+  generated again, with MIF commit `6a4c58e`. This is breaking for RDF queries:
   - The `schema` of an entity type and the `fields` of a trait are now one JSON value
     each, under `mif:entitySchema` and `mif:hasField`. An RDF query can no longer
     reach a single field in them. Read the field from that JSON value, or from the
@@ -72,7 +72,7 @@ this file tracks the corpus as a whole.
   - `enterprise-architecture`, which strict JSON-LD processors rejected, is now valid
     for them too.
 
-  This raises no ontology's `version`, because the YAML files stay the same: the
+  This alone raises no ontology's `version`, because it changes no YAML file: the
   version of the corpus tells the two forms apart.
 
 ## [0.6.0] - 2026-12-25
