@@ -1,5 +1,5 @@
 ---
-id: how-to-instantiate-with-copier
+id: 11b0f91a-5c09-5970-aed9-0a0d393fb9ad
 type: procedural
 created: '2026-06-30T12:00:00Z'
 modified: '2026-06-30T12:00:00Z'

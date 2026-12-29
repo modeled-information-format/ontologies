@@ -1,8 +1,8 @@
 ---
-id: how-to-add-a-domain-ontology
+id: a6334c9d-e908-5403-8cce-27450d0a6c17
 type: procedural
 created: '2026-06-30T12:00:00Z'
-modified: '2026-06-30T12:00:00Z'
+modified: '2026-12-29T00:00:00Z'
 namespace: how-to/ontology-corpus
 title: Add a Domain Ontology to the Corpus
 tags:

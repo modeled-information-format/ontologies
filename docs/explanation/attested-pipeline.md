@@ -1,5 +1,5 @@
 ---
-id: explanation-attested-pipeline
+id: 44e3b174-16e1-5db8-89af-9874af2db091
 type: semantic
 created: '2026-06-30T12:00:00Z'
 modified: '2026-06-30T12:00:00Z'

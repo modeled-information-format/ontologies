@@ -1,8 +1,8 @@
 ---
-id: runbook-ci-gate-failure
+id: 35be9e2e-aeda-5863-9a17-9e5b21b616f7
 type: procedural
 created: '2026-06-30T12:00:00Z'
-modified: '2026-06-30T12:00:00Z'
+modified: '2026-12-29T00:00:00Z'
 namespace: runbook/ontology-corpus
 title: CI or Release Gate Failure
 tags:

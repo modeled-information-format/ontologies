@@ -1,4 +1,7 @@
 ---
+id: 9ebef813-56e1-4a78-a99f-44e9643c06ad
+type: semantic
+created: '2026-06-30T02:59:41-04:00'
 title: MIF Ontology Corpus
 description: The shared, growing corpus of ontologies for the Modeled Information Format (MIF) — one model a person and a parser read the same way.
 template: splash

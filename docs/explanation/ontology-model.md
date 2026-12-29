@@ -1,5 +1,5 @@
 ---
-id: explanation-ontology-model
+id: 82533e0a-a310-5dd4-9b1d-418e7d4f6e58
 type: semantic
 created: '2026-06-30T12:00:00Z'
 modified: '2026-10-08T00:00:00Z'

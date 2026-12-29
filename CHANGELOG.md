@@ -1,8 +1,8 @@
 ---
-id: changelog-ontology-corpus
+id: c2392ca7-de11-4d8d-826b-0f1a2cfd1481
 type: episodic
 created: '2026-06-30T12:00:00Z'
-modified: '2026-12-25T00:00:00Z'
+modified: '2026-12-29T00:00:00Z'
 namespace: changelog/ontology-corpus
 title: Changelog
 tags:
