@@ -43,8 +43,8 @@ this file tracks the corpus as a whole.
   relationship, or one that a discovery pattern suggests, that neither the ontology
   nor one it extends defines. It also reports a parent under `extends` that is not
   in the corpus, ontologies that extend each other in a circle, and an id that two
-  files share. A missing
-  or empty `ontologies/` folder now fails too
+  files share. A missing or empty `ontologies/`
+  folder now fails too
   ([#155](https://github.com/modeled-information-format/ontologies/issues/155)).
 - `scripts/check-jsonld.py` reports a `.ontology.jsonld` file that is missing, has
   no YAML, or does not say what its YAML says. CI runs it, and now also checks
@@ -56,8 +56,9 @@ this file tracks the corpus as a whole.
   `technology` type that its `depends-on-component` relationship names. The eight
   ontologies that build on `engineering-base` therefore inherit `concept`,
   `person`, `organization`, `technology`, and `file`. Three of them extended
-  `mif-generic` already. An ontology of your own that extends one of the eight and
-  declares a type with one of these names replaces the inherited type.
+  `mif-generic` already. If an ontology of your own extends `engineering-base` or one
+  of the eight and declares a type with one of these names, its type replaces the
+  inherited one.
 - **`platform-engineering` 0.1.2** and **`software-engineering` 0.8.1** correct
   comments that said a relationship may name a type from outside the `extends`
   chain. Nothing else in them changes.

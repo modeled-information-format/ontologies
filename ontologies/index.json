@@ -166,7 +166,7 @@
         "engineering-base"
       ],
       "file": "platform-engineering.ontology.yaml",
-      "sha256": "953dd860f47725b6eca7e01bbbfd638f0f6af4b0778bf374f51fec3113460b38",
+      "sha256": "72bebef56525e545cdbc1c162d67c389ff5950c212eec70b1d9a67f81207cf16",
       "version": "0.1.2"
     },
     "psycholinguistics": {

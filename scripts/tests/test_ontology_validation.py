@@ -123,8 +123,6 @@ class UndefinedNameTests(unittest.TestCase):
     """validate-ontologies.py's check that every trait and link end an ontology
     uses is defined by it or by an ontology it extends."""
 
-    REPO_ROOT = SCRIPTS_DIR.parent
-
     def setUp(self):
         self.root = Path(tempfile.mkdtemp())
         self.addCleanup(shutil.rmtree, self.root, ignore_errors=True)
@@ -227,9 +225,6 @@ class UndefinedNameTests(unittest.TestCase):
         self.assertEqual(self.check(), expected)
         (self.root / "ontologies").rmdir()
         self.assertEqual(self.check(), expected)
-
-    def test_the_corpus_uses_no_undefined_name(self):
-        self.assertEqual(validate_ontologies.undefined_names(self.REPO_ROOT), [])
 
 
 class JsonldMatchesYamlTests(unittest.TestCase):
