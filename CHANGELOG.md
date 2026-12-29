@@ -59,7 +59,9 @@ this file tracks the corpus as a whole.
 - **`mif-docs` 1.2.0** extends `shared-traits`, which defines the `versioned` and
   `documented` traits that 17 of its document types use. Documents of those types
   may now carry `version`, `changelog`, `documentation_url`, and `readme_path`. All
-  four are optional.
+  four are optional, but one that is there must have the form that the trait gives.
+  If you keep your own copies of ontologies, `mif-docs` now also needs
+  `shared-traits`.
 - **The RDF form of every ontology changes.** All 30 `.ontology.jsonld` files are
   generated again, with MIF commit `6a4c58e`. This is breaking for RDF queries:
   - The `schema` of an entity type and the `fields` of a trait are now one JSON value
