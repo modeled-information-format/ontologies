@@ -117,6 +117,97 @@ class SubtypeOfIntegrityTests(unittest.TestCase):
         self.assertTrue(any("is not a declared" in e for e in errors), errors)
 
 
+class UndefinedNameTests(unittest.TestCase):
+    """validate-ontologies.py's check that every trait and link end an ontology
+    uses is defined by it or by an ontology it extends."""
+
+    REPO_ROOT = SCRIPTS_DIR.parent
+
+    def setUp(self):
+        self.root = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, self.root, ignore_errors=True)
+        (self.root / "ontologies").mkdir()
+        (self.root / "scripts").mkdir()
+        self.schema_path = self.root / "schema.json"
+        self.schema_path.write_text('{"type": "object"}')
+
+    def write(self, oid, extends=(), types=None, traits=None, relationships=None):
+        # JSON is YAML, so the fixtures need no YAML writer.
+        (self.root / "ontologies" / f"{oid}.ontology.yaml").write_text(json.dumps({
+            "ontology": {"id": oid, "version": "1.0.0", "extends": list(extends)},
+            "entity_types": [{"name": n, "traits": t} for n, t in (types or {}).items()],
+            "traits": traits or {},
+            "relationships": relationships or {},
+        }))
+
+    def write_pending(self, *entries):
+        (self.root / "scripts" / "pending-undefined-names.json").write_text(json.dumps(entries))
+
+    def check(self):
+        return validate_ontologies.check_repository(self.root, self.schema_path)
+
+    def test_undefined_trait_fails_closed(self):
+        self.write("solo", types={"report": ["reviewed"]})
+        self.assertEqual(self.check(), {"ontologies/solo.ontology.yaml": [
+            "  - entity_type 'report': trait 'reviewed' is not defined in this ontology or any it extends"]})
+
+    def test_undefined_link_ends_fail_closed(self):
+        self.write("solo", types={"report": []},
+                   relationships={"cites": {"from": ["report"], "to": ["source"]},
+                                  "feeds": {"from": ["source"], "to": ["report"]}})
+        self.assertEqual(self.check(), {"ontologies/solo.ontology.yaml": [
+            "  - relationship 'cites': 'to' type 'source' is not defined in this ontology or any it extends",
+            "  - relationship 'feeds': 'from' type 'source' is not defined in this ontology or any it extends"]})
+
+    def test_undefined_parent_trait_fails_closed(self):
+        self.write("solo", traits={"signed": {"extends": ["dated"]}})
+        self.assertEqual(self.check(), {"ontologies/solo.ontology.yaml": [
+            "  - trait 'signed': extends trait 'dated' is not defined in this ontology or any it extends"]})
+
+    def test_names_inherited_through_the_chain_pass(self):
+        self.write("root", types={"source": []}, traits={"reviewed": {}})
+        self.write("middle", extends=["root"])
+        self.write("leaf", extends=["middle"], types={"report": ["reviewed"]},
+                   traits={"signed": {"extends": ["reviewed"]}},
+                   relationships={"cites": {"from": ["report"], "to": ["source"]}, "any": {"from": [], "to": []}})
+        self.assertEqual(self.check(), {})
+
+    def test_names_defined_only_outside_the_chain_fail_closed(self):
+        self.write("elsewhere", types={"source": []}, traits={"reviewed": {}})
+        self.write("solo", types={"report": ["reviewed"]},
+                   relationships={"cites": {"from": ["report"], "to": ["source"]}})
+        self.assertEqual(len(self.check()["ontologies/solo.ontology.yaml"]), 2)
+
+    def test_a_cycle_of_extends_ends(self):
+        self.write("a", extends=["b"], types={"report": ["reviewed"]})
+        self.write("b", extends=["a"], traits={"reviewed": {}})
+        self.assertEqual(self.check(), {})
+
+    def test_a_pending_use_passes_and_another_still_fails(self):
+        self.write("solo", types={"report": ["reviewed", "signed"]})
+        self.write_pending({"ontology": "solo", "use": "entity_type 'report': trait", "name": "reviewed"})
+        self.assertEqual(self.check(), {"ontologies/solo.ontology.yaml": [
+            "  - entity_type 'report': trait 'signed' is not defined in this ontology or any it extends"]})
+
+    def test_a_pending_use_that_no_longer_fails_is_reported(self):
+        self.write("solo", types={"report": ["reviewed"]}, traits={"reviewed": {}})
+        self.write_pending({"ontology": "solo", "use": "entity_type 'report': trait", "name": "reviewed"})
+        self.assertEqual(self.check(), {"scripts/pending-undefined-names.json": [
+            "  - solo: entity_type 'report': trait 'reviewed' is no longer undefined; remove it from the list"]})
+
+    def test_a_missing_or_empty_ontologies_folder_fails_closed(self):
+        expected = {"ontologies": ["  - no *.ontology.yaml file found"]}
+        self.assertEqual(self.check(), expected)
+        (self.root / "ontologies").rmdir()
+        self.assertEqual(self.check(), expected)
+
+    def test_the_corpus_has_exactly_the_pending_uses(self):
+        used = validate_ontologies.undefined_names(self.REPO_ROOT)
+        pending = validate_ontologies.load_pending(self.REPO_ROOT)
+        self.assertEqual(len(pending), 24)
+        self.assertEqual(sorted(used), sorted(pending))
+
+
 class AjvWrapperTests(unittest.TestCase):
     """Proves the ajv-validate.mjs wrapper (deliberately not ajv-cli -- see its
     own docstring) actually gates on real schema violations."""

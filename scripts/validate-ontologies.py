@@ -1,8 +1,13 @@
 #!/usr/bin/env python3
 """Validate ontology YAML files: schema conformance via ajv (the repo's JSON Schema
 tool, matching MIF's own JSON-LD validation job), plus entity-type subsumption
-integrity (cross-ontology `subtype_of` resolution, acyclicity, substitutability) —
-graph checks no JSON Schema validator can express.
+integrity (cross-ontology `subtype_of` resolution, acyclicity, substitutability) and
+undefined names (a trait or link end that the `extends` chain does not define) — graph
+checks no JSON Schema validator can express.
+
+A use of an undefined name that is known and not yet corrected is listed in
+scripts/pending-undefined-names.json. It passes. A listed use that is no longer undefined
+fails until it is taken off the list.
 
 Ported from MIF's retired scripts/validate-ontologies.py (removed by ADR-019 when
 ontology content moved to this repo without the validation following it — see
@@ -26,6 +31,12 @@ from pathlib import Path
 from typing import Any
 
 import yaml
+
+
+PENDING_FILE = Path("scripts") / "pending-undefined-names.json"
+
+# One use of a name that the chain does not define: (ontology id, where it is used, name).
+Use = tuple[str, str, str]
 
 
 def load_yaml(yaml_path: Path) -> Any:
@@ -99,8 +110,22 @@ def _type_info(ontology: dict) -> dict[str, dict]:
     return info
 
 
+def _mapping(ontology: dict, key: str) -> dict:
+    """`ontology[key]` where it is a mapping, else {}: ajv reports the wrong shape."""
+    value = ontology.get(key)
+    return value if isinstance(value, dict) else {}
+
+
+def _names(owner: Any, key: str) -> list[str]:
+    """The strings of the list `owner[key]`, tolerant of schema-invalid input."""
+    value = owner.get(key) if isinstance(owner, dict) else None
+    return [v for v in value if isinstance(v, str)] if isinstance(value, list) else []
+
+
 def load_ontology_corpus(repo_root: Path) -> dict[str, dict]:
-    """Load every ontology YAML keyed by its id: {id: {'extends': [...], 'types': {name: info}}}."""
+    """Load every ontology YAML keyed by its id:
+    {id: {'extends': [...], 'types': {name: info}, 'traits': {name, ...}, 'data': <the YAML>,
+    'file': <its name>}}."""
     corpus: dict[str, dict] = {}
     ontology_dir = repo_root / "ontologies"
     if not ontology_dir.exists():
@@ -123,6 +148,9 @@ def load_ontology_corpus(repo_root: Path) -> dict[str, dict]:
         corpus[oid] = {
             "extends": [e for e in ext if isinstance(e, str)],
             "types": _type_info(data),
+            "traits": set(_mapping(data, "traits")),
+            "data": data,
+            "file": f.name,
         }
     return corpus
 
@@ -139,6 +167,47 @@ def visible_types(oid: str, corpus: dict[str, dict], _seen: set | None = None) -
         merged.update(visible_types(parent, corpus, _seen))
     merged.update(corpus[oid]["types"])
     return merged
+
+
+def visible_traits(oid: str, corpus: dict[str, dict], _seen: set | None = None) -> set[str]:
+    """Names of the traits visible to ontology `oid`: its own and those of every ontology
+    it transitively `extends`."""
+    _seen = _seen if _seen is not None else set()
+    if oid in _seen or oid not in corpus:
+        return set()
+    _seen.add(oid)
+    names = set(corpus[oid]["traits"])
+    for parent in corpus[oid]["extends"]:
+        names |= visible_traits(parent, corpus, _seen)
+    return names
+
+
+def undefined_names(repo_root: Path) -> list[Use]:
+    """Every use of a trait or an entity type that neither the ontology nor one it extends
+    defines. An empty `from` or `to` admits any entity type, so it uses no name."""
+    corpus = load_ontology_corpus(repo_root)
+    found: set[Use] = set()
+    for oid, entry in corpus.items():
+        types, traits = visible_types(oid, corpus), visible_traits(oid, corpus)
+        for et in _entity_types(entry["data"]):
+            found |= {(oid, f"entity_type '{et.get('name')}': trait", t)
+                      for t in _names(et, "traits") if t not in traits}
+        for name, trait in _mapping(entry["data"], "traits").items():
+            found |= {(oid, f"trait '{name}': extends trait", t)
+                      for t in _names(trait, "extends") if t not in traits}
+        for name, relationship in _mapping(entry["data"], "relationships").items():
+            for end in ("from", "to"):
+                found |= {(oid, f"relationship '{name}': '{end}' type", t)
+                          for t in _names(relationship, end) if t not in types}
+    return sorted(found)
+
+
+def load_pending(repo_root: Path) -> list[Use]:
+    """The uses listed in PENDING_FILE. No file means that none is pending."""
+    path = repo_root / PENDING_FILE
+    if not path.exists():
+        return []
+    return [(e["ontology"], e["use"], e["name"]) for e in json.loads(path.read_text())]
 
 
 def _subtype_cycles(graph: dict[str, dict]) -> list[str]:
@@ -213,12 +282,40 @@ def validate_ontology(ontology_path: Path, schema_path: Path, corpus: dict[str, 
     return errors
 
 
+def check_repository(repo_root: Path, schema_path: Path) -> dict[str, list[str]]:
+    """Every error in the repository's ontologies, by file. No ontology at all is an error."""
+    files = sorted((repo_root / "ontologies").glob("*.ontology.yaml"))
+    if not files:
+        return {"ontologies": ["  - no *.ontology.yaml file found"]}
+
+    corpus = load_ontology_corpus(repo_root)
+    undefined, pending = undefined_names(repo_root), load_pending(repo_root)
+    all_errors: dict[str, list[str]] = {}
+    for ontology_file in files:
+        errors = validate_ontology(ontology_file, schema_path, corpus)
+        ids = [oid for oid, entry in corpus.items() if entry["file"] == ontology_file.name]
+        errors.extend(
+            f"  - {use} '{name}' is not defined in this ontology or any it extends"
+            for oid, use, name in undefined
+            if oid in ids and (oid, use, name) not in pending
+        )
+        if errors:
+            all_errors[str(ontology_file.relative_to(repo_root))] = errors
+
+    settled = [u for u in pending if u not in undefined]
+    if settled:
+        all_errors[str(PENDING_FILE)] = [
+            f"  - {oid}: {use} '{name}' is no longer undefined; remove it from the list"
+            for oid, use, name in settled
+        ]
+    return all_errors
+
+
 def main():
     """Main entry point."""
     repo_root = Path(__file__).parent.parent
     schema_env = os.environ.get("ONTOLOGY_SCHEMA_PATH")
     schema_path = Path(schema_env) if schema_env else repo_root / "schema" / "ontology.schema.json"
-    ontology_dir = repo_root / "ontologies"
 
     if not schema_path.exists():
         print(f"ERROR: Schema not found: {schema_path}")
@@ -226,16 +323,7 @@ def main():
               "(see ci.yml's 'Validate ontology files' step).")
         sys.exit(1)
 
-    corpus = load_ontology_corpus(repo_root)
-    all_errors = {}
-
-    if ontology_dir.exists():
-        for ontology_file in sorted(ontology_dir.glob("*.ontology.yaml")):
-            errors = validate_ontology(ontology_file, schema_path, corpus)
-            if errors:
-                rel_path = ontology_file.relative_to(repo_root)
-                all_errors[str(rel_path)] = errors
-
+    all_errors = check_repository(repo_root, schema_path)
     if all_errors:
         print("Ontology validation FAILED:")
         for file_path, errors in all_errors.items():
@@ -243,9 +331,12 @@ def main():
             for error in errors:
                 print(error)
         sys.exit(1)
-    else:
-        print("All ontology files validated successfully.")
-        sys.exit(0)
+
+    pending = len(load_pending(repo_root))
+    if pending:
+        print(f"{pending} known uses of undefined names are pending ({PENDING_FILE}).")
+    print("All ontology files validated successfully.")
+    sys.exit(0)
 
 
 if __name__ == "__main__":

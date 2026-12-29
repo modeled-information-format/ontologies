@@ -35,7 +35,7 @@ A gate just went red on the Modeled Information Format (MIF) ontology corpus. Th
 runbook takes you from the red check to a fix. Most gates here are **supply-chain
 security gates** (pinning, code, dependency, IaC, posture, attestation); one,
 `validate-ontologies`, validates the ontology content itself (schema conformance,
-`subtype_of` integrity, namespace consistency) — see its own remediation section
+`subtype_of` integrity, undefined names, namespace consistency) — see its own remediation section
 below.
 
 Scope: one red gate, one path to green. Set the repo once:
@@ -74,7 +74,7 @@ Filter by `.tool.name`: `CodeQL`, `OSV-Scanner`, or `Trivy`.
 |---|---|---|---|
 | `pin-check` | `ci.yml` | A `uses:` references an action by tag/branch, not a 40-char SHA | `gh run view <run-id> --repo "$REPO" --log-failed` |
 | `validate-workflows` | `ci.yml` | `actionlint` found a workflow-YAML error | `gh run view <run-id> --repo "$REPO" --log-failed` |
-| `validate-ontologies` | `ci.yml` | An `ontologies/*.ontology.yaml` file fails schema conformance, `subtype_of` integrity, or namespace consistency | `gh run view <run-id> --repo "$REPO" --log-failed` |
+| `validate-ontologies` | `ci.yml` | An `ontologies/*.ontology.yaml` file fails schema conformance, `subtype_of` integrity, or namespace consistency, or uses a name that its `extends` chain does not define | `gh run view <run-id> --repo "$REPO" --log-failed` |
 | `sast` (CodeQL) | `quality-gates.yml`, `gate-sast` in `release.yml` | SAST finding on the workflows/source (`languages: actions`) | Security tab → Code scanning → `tool=CodeQL`; or the `gh api` query above |
 | `sca` (OSV-Scanner) | `quality-gates.yml`, `gate-sca` in `release.yml` | A dependency advisory at severity `high` or above | Security tab → `tool=OSV-Scanner` |
 | `trivy` (IaC/license) | `quality-gates.yml`, `gate-trivy` in `release.yml` | Trivy filesystem scan flagged IaC misconfig or a license | Security tab → `tool=Trivy` |
@@ -107,7 +107,7 @@ re-runs on the PR.
 
 The log points at the file and line. Fix the YAML/expression, push, re-run.
 
-### `validate-ontologies`: schema, `subtype_of`, or namespace error
+### `validate-ontologies`: schema, `subtype_of`, undefined name, or namespace error
 
 The log names the failing file and the specific error(s):
 
@@ -119,6 +119,13 @@ The log names the failing file and the specific error(s):
   the ontology or anything it `extends`, a missing required-field
   substitutability, or a cycle. Fix the `subtype_of`/`schema.required` values
   named in the error.
+- **Undefined name** (`... is not defined in this ontology or any it extends`) — an
+  entity type uses a trait, or a relationship names an entity type in `from` or
+  `to`, that the `extends` chain does not define. Correct the name, define it, or
+  extend the ontology that defines it.
+- **Settled name** (`... is no longer undefined`) — a use listed in
+  `scripts/pending-undefined-names.json` is now defined. Remove it from the list.
+  The list holds only uses that were there before the check; do not add to it.
 - **Namespace error** (from `validate-namespaces.py`) — a duplicate namespace
   key within one ontology's own tree, a `type_hint` that conflicts with an
   ontology this one `extends`, or a `replaces` reference that doesn't resolve

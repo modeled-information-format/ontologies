@@ -96,7 +96,7 @@ with deploy-time vendoring), so its own CI does not check this corpus.
    #   pip install --require-hashes -r scripts/requirements.txt && npm ci
    curl -fsSL -o /tmp/ontology.schema.json \
      https://mif-spec.dev/schema/ontology/ontology.schema.json
-   ONTOLOGY_SCHEMA_PATH=/tmp/ontology.schema.json python3 scripts/validate-ontologies.py   # schema conformance + subtype_of integrity
+   ONTOLOGY_SCHEMA_PATH=/tmp/ontology.schema.json python3 scripts/validate-ontologies.py   # schema conformance, subtype_of integrity, undefined names
    python3 scripts/validate-namespaces.py                                                  # namespace trees agree across extends
    ```
 
