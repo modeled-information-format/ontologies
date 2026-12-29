@@ -111,6 +111,10 @@ The log points at the file and line. Fix the YAML/expression, push, re-run.
 
 The log names the failing file and the specific error(s):
 
+- **YAML parse error** — the file is not valid YAML. Correct this first: the other
+  errors of that file follow from it.
+- **No file** (`no *.ontology.yaml file found`) — the `ontologies/` folder is missing
+  or empty. Restore it.
 - **Schema error** (`- schema: ...`) — the ontology YAML doesn't conform to
   `ontology.schema.json` (fetched fresh each run from its canonical `$id`,
   `https://mif-spec.dev/schema/ontology/ontology.schema.json`). Fix the
@@ -120,9 +124,9 @@ The log names the failing file and the specific error(s):
   substitutability, or a cycle. Fix the `subtype_of`/`schema.required` values
   named in the error.
 - **Undefined name** (`... is not defined in this ontology or any it extends`) — an
-  entity type uses a trait, or a relationship (`from`, `to`) or a discovery pattern
-  (`suggest_entity`) names an entity type, that the `extends` chain does not
-  define. Correct the name, define it, or extend the ontology that defines it.
+  entity type uses a trait, a trait extends one, or a relationship (`from`, `to`) or a
+  discovery pattern (`suggest_entity`) names an entity type, that the `extends` chain
+  does not define. Correct the name, define it, or extend the ontology that defines it.
 - **Unknown parent** (`extends '...', but no ontology in the corpus has that id`) —
   correct the name under `extends`.
 - **Circle** (`extends: the chain leads back to ...`) — ontologies extend each other

@@ -305,12 +305,12 @@ def validate_ontology(ontology_path: Path, schema_path: Path, corpus: dict[str, 
         errors.extend(check_subtype_of(ontology, visible))
         errors.extend(f"  - extends '{parent}', but no ontology in the corpus has that id"
                       for parent in _names(ob, "extends") if parent not in corpus)
-        if isinstance(oid, str) and oid in corpus and _extends_itself(oid, corpus):
-            errors.append(f"  - extends: the chain leads back to '{oid}'")
         # The corpus keeps one file for each id, so the names in the other are not checked.
         loaded = corpus.get(oid) if isinstance(oid, str) else None
         if loaded and loaded["file"] != ontology_path.name:
             errors.append(f"  - id '{oid}' is also the id of {loaded['file']}")
+        elif loaded and _extends_itself(oid, corpus):
+            errors.append(f"  - extends: the chain leads back to '{oid}'")
     except yaml.YAMLError as e:
         errors.append(f"  - YAML parse error: {e}")
     except Exception as e:
