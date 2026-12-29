@@ -384,6 +384,11 @@ discovery:
         self.document["traits"]["reviewed"]["fields"]["reviewed_on"]["default"] = "2026-01-02T03:04:05Z"
         self.assertEqual(self.check(), {})
 
+    def test_a_value_without_a_form_in_json_is_named(self):
+        (self.folder / "demo.ontology.yaml").write_text(self.YAML.replace("Reports,", "!!binary aGk=,"))
+        self.assertEqual(self.check(), {"ontologies/demo.ontology.jsonld": [
+            "  - cannot be compared: TypeError: a value of type bytes has no form in JSON"]})
+
     def test_empty_values_that_the_generator_leaves_out_pass(self):
         yaml, _, _ = self.YAML.partition("discovery:")
         (self.folder / "demo.ontology.yaml").write_text(

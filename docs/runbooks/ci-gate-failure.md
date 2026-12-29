@@ -153,7 +153,8 @@ Otherwise the log names the failing file and the specific error(s):
   `main` branch, because an older generator leaves out keys such as `extends`. Then
   generate the file again with `scripts/yaml2jsonld.py` from that checkout; do not
   edit it by hand. Only if a key is still missing, the generator does not know it:
-  correct it in the YAML.
+  correct it in the YAML. `cannot be compared` means that one of the two files cannot
+  be read; correct the YAML first.
 - **Index error** (from `gen-ontology-index.sh --check`) — run
   `bash scripts/gen-ontology-index.sh` and commit `ontologies/index.json`. The script
   needs [`yq` version 4 by mikefarah](https://github.com/mikefarah/yq) and `jq`.
@@ -168,7 +169,12 @@ ONTOLOGY_SCHEMA_PATH=/tmp/ontology.schema.json python3 scripts/validate-ontologi
 python3 scripts/validate-namespaces.py
 python3 scripts/check-jsonld.py
 bash scripts/gen-ontology-index.sh --check
+python3 scripts/tests/test_ontology_validation.py
+python3 scripts/tests/test_corpus_site.py
 ```
+
+The last two test the scripts and not the ontologies. If one of them fails, correct
+the script.
 
 ### `sast` (CodeQL) / `sca` (OSV) / `trivy` (IaC/license): SARIF gates
 

@@ -12,6 +12,7 @@ show here.
 
 import json
 import sys
+from datetime import date
 from pathlib import Path
 from typing import Any
 
@@ -61,6 +62,13 @@ def _namespaces(tree: dict, parent: str = "") -> dict:
     return result
 
 
+def _date_text(value: Any) -> str:
+    """A date without quotes in YAML, as the generator writes it: with Z for UTC."""
+    if isinstance(value, date):  # a datetime too
+        return value.isoformat().replace("+00:00", "Z")
+    raise TypeError(f"a value of type {type(value).__name__} has no form in JSON")
+
+
 def expected_jsonld(data: dict) -> dict:
     """What the JSON-LD of the ontology `data` has to say, without its `@context`."""
     meta = dict(data["ontology"])
@@ -96,9 +104,7 @@ def expected_jsonld(data: dict) -> dict:
                 _node("pattern", "DiscoveryPattern", f"{oid}/{i}", pattern)
                 for i, pattern in enumerate(discovery["patterns"])
             ]
-    # A date without quotes is a date in YAML and text in JSON, with Z for UTC.
-    return json.loads(json.dumps(
-        result, default=lambda value: value.isoformat().replace("+00:00", "Z")))
+    return json.loads(json.dumps(result, default=_date_text))
 
 
 def _comparable(document: dict) -> dict:
