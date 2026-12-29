@@ -73,7 +73,12 @@ you fetch from its `$id`. MIF authors no ontology content of its own (ADR-018)
 and no longer keeps a committed mirror of this corpus (ADR-019 replaced that
 with deploy-time vendoring), so its own CI does not check this corpus.
 
-1. **Regenerate JSON-LD projections for any changed YAML.** The
+1. **Bump the version of every ontology you changed.** In each changed
+   `<name>.ontology.yaml`, bump the `version:` under its `ontology:` block.
+   Unchanged ontologies keep their version.
+   Do this first: the generated files hold the version.
+
+2. **Regenerate JSON-LD projections for any changed YAML.** The
    `.ontology.jsonld` files are committed beside their `.ontology.yaml` source;
    they must match.
 
@@ -82,14 +87,34 @@ with deploy-time vendoring), so its own CI does not check this corpus.
    [Add a domain ontology](https://modeled-information-format.github.io/ontologies/how-to/add-a-domain-ontology/), which converts
    just that one file.
 
+   Update the MIF checkout first. An older projector leaves out keys such as
+   `extends`, and writes an older `@context`, which no check here finds:
+
    ```bash
    # from a modeled-information-format/MIF checkout
+   git checkout main && git pull
    python scripts/yaml2jsonld.py --all --path /path/to/ontologies/ontologies
    ```
 
-   Commit any regenerated `.jsonld`. A drifted projection is a release blocker.
+   Then regenerate the index, from the root of this repo. It needs
+   [`yq` version 4 by mikefarah](https://github.com/mikefarah/yq) and `jq`:
 
-2. **Validate the corpus.** Both must pass:
+   ```bash
+   bash scripts/gen-ontology-index.sh
+   ```
+
+   Commit any regenerated `.jsonld` and `ontologies/index.json`. A drifted
+   projection is a release blocker, and `python3 scripts/check-jsonld.py` finds one,
+   except in the `@context`. If the generator comes from a MIF commit that no MIF
+   release contains yet, release MIF first: the changelog of that release explains
+   the form of the files. This command, run in the MIF checkout,
+   prints nothing in that case:
+
+   ```bash
+   git tag --contains "$(git log -1 --format=%H -- scripts/yaml2jsonld.py schema/ontology/ontology.context.jsonld)"
+   ```
+
+3. **Validate the corpus.** All must pass:
 
    ```bash
    # from the root of this repo, after
@@ -98,15 +123,13 @@ with deploy-time vendoring), so its own CI does not check this corpus.
      https://mif-spec.dev/schema/ontology/ontology.schema.json
    ONTOLOGY_SCHEMA_PATH=/tmp/ontology.schema.json python3 scripts/validate-ontologies.py   # schema conformance, subtype_of integrity, undefined names
    python3 scripts/validate-namespaces.py                                                  # namespace trees agree across extends
+   python3 scripts/check-jsonld.py                                                         # each JSON-LD file says what its YAML says
+   bash scripts/gen-ontology-index.sh --check                                              # index.json matches the files
    ```
 
    (`scripts/tests/test_ontology_validation.py` holds the regression tests for
-   the two validators. It runs them against its own broken fixtures, not this
+   the three scripts. It runs them against its own broken fixtures, not this
    corpus.)
-
-3. **Bump the version of every ontology you changed.** In each changed
-   `<name>.ontology.yaml`, bump the `version:` under its `ontology:` block.
-   Unchanged ontologies keep their version.
 
 4. **Update `CHANGELOG.md`** at the repo root: add an entry for `vX.Y.Z` under a
    dated heading, grouped Added / Changed / Fixed. The tag version and the

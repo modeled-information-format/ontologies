@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Regression tests for scripts/validate-ontologies.py and
-scripts/validate-namespaces.py: every check the CI gate relies on gets at
+"""Regression tests for scripts/validate-ontologies.py,
+scripts/validate-namespaces.py and scripts/check-jsonld.py: every check the CI gate relies on gets at
 least one deliberately-broken fixture proving it actually fails closed, per
 this repo's "every new gate gets a fixture proving it gates" convention
 (see issue #52/#53).
@@ -10,6 +10,7 @@ this avoids introducing one just to cover two small scripts. Run directly:
     python3 scripts/tests/test_ontology_validation.py
 """
 
+import copy
 import importlib.util
 import json
 import shutil
@@ -30,6 +31,7 @@ def _load(module_name: str, file_name: str):
 
 validate_ontologies = _load("validate_ontologies", "validate-ontologies.py")
 validate_namespaces = _load("validate_namespaces", "validate-namespaces.py")
+check_jsonld = _load("check_jsonld", "check-jsonld.py")
 
 
 class SubtypeOfIntegrityTests(unittest.TestCase):
@@ -247,6 +249,169 @@ class UndefinedNameTests(unittest.TestCase):
         pending = validate_ontologies.load_pending(self.REPO_ROOT)
         self.assertEqual(len(pending), 24)
         self.assertEqual(sorted(used), sorted(pending))
+
+
+class JsonldMatchesYamlTests(unittest.TestCase):
+    """check-jsonld.py: the committed JSON-LD says what the YAML says."""
+
+    YAML = """
+ontology: {id: demo, version: "1.0.0", description: A demo, extends: [base]}
+namespaces:
+  semantic:
+    children:
+      reports: {description: Reports, type_hint: semantic, replaces: semantic/papers}
+entity_types:
+  - {name: report, traits: [reviewed], subtype_of: [document], prior_art: not carried, schema: {required: [name]}}
+traits:
+  reviewed: {extends: [dated], fields: {reviewed_on: {type: string, default: 2026-01-02}}}
+relationships:
+  cites: {from: [report], to: [document], symmetric: false}
+discovery:
+  enabled: true
+  strategies: [not carried]
+  patterns:
+    - {content_pattern: report, suggest_entity: report, suggest_namespace: semantic/reports}
+"""
+    # Written by hand in the form that MIF's scripts/yaml2jsonld.py gives.
+    JSONLD = {
+        "@context": {}, "@id": "mif:ontology/demo", "@type": "mif:Ontology", "identifier": "demo",
+        "version": "1.0.0", "description": "A demo", "extends": ["mif:ontology/base"],
+        "namespaces": {"semantic": {
+            "@id": "mif:namespace/semantic", "@type": "mif:Namespace", "name": "semantic",
+            "children": {"reports": {
+                "@id": "mif:namespace/semantic/reports", "@type": "mif:Namespace", "name": "reports",
+                "description": "Reports", "type_hint": "semantic",
+                "replaces": "mif:namespace/semantic/papers"}}}},
+        "entity_types": [{
+            "@id": "mif:entityType/report", "@type": "mif:EntityType", "name": "report",
+            "base": "semantic", "traits": ["mif:trait/reviewed"],
+            "subtype_of": ["mif:entityType/document"], "schema": {"required": ["name"]}}],
+        "traits": {"reviewed": {
+            "@id": "mif:trait/reviewed", "@type": "mif:Trait", "name": "reviewed",
+            "extends": ["mif:trait/dated"],
+            "fields": {"reviewed_on": {"type": "string", "default": "2026-01-02"}}}},
+        "relationships": {"cites": {
+            "@id": "mif:relationship/cites", "@type": "mif:Relationship", "name": "cites",
+            "from": ["mif:entityType/report"], "to": ["mif:entityType/document"], "symmetric": False}},
+        "discovery": {"enabled": True, "confidence_threshold": 0.8, "patterns": [{
+            "@id": "mif:pattern/demo/0", "@type": "mif:DiscoveryPattern", "content_pattern": "report",
+            "suggest_entity": "mif:entityType/report", "suggest_namespace": "semantic/reports"}]},
+    }
+
+    def setUp(self):
+        self.root = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, self.root, ignore_errors=True)
+        self.folder = self.root / "ontologies"
+        self.folder.mkdir()
+        (self.folder / "demo.ontology.yaml").write_text(self.YAML)
+        self.document = copy.deepcopy(self.JSONLD)
+
+    def check(self):
+        (self.folder / "demo.ontology.jsonld").write_text(json.dumps(self.document))
+        return check_jsonld.check_repository(self.root)
+
+    def test_a_matching_file_passes(self):
+        self.assertEqual(self.check(), {})
+
+    def test_one_fault_of_each_kind_is_reported_with_its_place(self):
+        faults = {
+            "version": ("version", "0.9.0"),
+            "description": ("description", "Another"),
+            "extends": ("extends", None),
+            "namespaces.semantic.children.reports.type_hint": ("type_hint", "episodic"),
+            "namespaces.semantic.children.reports.replaces": ("replaces", None),
+            "entity_types.report.traits": ("traits", []),
+            "entity_types.report.subtype_of": ("subtype_of", None),
+            "entity_types.report.schema.required": ("required", ["name", "date"]),
+            "traits.reviewed.extends": ("extends", None),
+            "traits.reviewed.fields.reviewed_on.type": ("type", "integer"),
+            "relationships.cites.to": ("to", ["mif:entityType/report"]),
+            "relationships.cites.symmetric": ("symmetric", True),
+            "discovery.enabled": ("enabled", False),
+            "discovery.patterns.0.@id": ("@id", "mif:pattern/0"),
+            "discovery.patterns.0.suggest_entity": ("suggest_entity", "mif:entityType/document"),
+        }
+        for place, (key, value) in faults.items():
+            with self.subTest(place):
+                self.document = copy.deepcopy(self.JSONLD)
+                node = self.document
+                for step in place.split(".")[:-1]:
+                    node = node[0] if step in ("report", "0") else node[step]
+                if value is None:
+                    del node[key]
+                else:
+                    node[key] = value
+                errors = self.check()["ontologies/demo.ontology.jsonld"]
+                self.assertEqual(len(errors), 1, errors)
+                self.assertTrue(errors[0].startswith(f"  - {place}: "), errors)
+
+    def test_a_missing_or_added_part_is_reported(self):
+        for section in ("namespaces", "entity_types", "traits", "relationships", "discovery"):
+            with self.subTest(section):
+                self.document = {k: v for k, v in self.JSONLD.items() if k != section}
+                errors = self.check()["ontologies/demo.ontology.jsonld"]
+                self.assertTrue(errors[0].startswith(f"  - {section}: missing"), errors)
+        self.document = {**self.JSONLD, "entity_types": self.JSONLD["entity_types"] * 3}
+        self.assertEqual(self.check(), {"ontologies/demo.ontology.jsonld": [
+            "  - entity_types.report (again): not expected from the YAML",
+            "  - entity_types.report (again) (again): not expected from the YAML"]})
+
+    def test_a_yaml_key_that_the_generator_drops_is_reported(self):
+        # Only the keys in NOT_CARRIED may be missing.
+        (self.folder / "demo.ontology.yaml").write_text(self.YAML.replace("prior_art:", "colour:"))
+        self.assertEqual(self.check(), {"ontologies/demo.ontology.jsonld": [
+            '  - entity_types.report.colour: missing; the YAML has "not carried"']})
+
+    def test_an_unknown_section_is_reported(self):
+        (self.folder / "demo.ontology.yaml").write_text(self.YAML + "relationship: {}\n")
+        self.assertEqual(self.check(), {"ontologies/demo.ontology.jsonld": [
+            "  - relationship: missing; the YAML has {}"]})
+
+    def test_another_order_of_entity_types_is_reported(self):
+        (self.folder / "demo.ontology.yaml").write_text(
+            self.YAML.replace("traits:\n", "  - {name: memo}\ntraits:\n", 1))
+        memo = {"@id": "mif:entityType/memo", "@type": "mif:EntityType", "name": "memo", "base": "semantic"}
+        report = self.document["entity_types"][0]
+        self.document["entity_types"] = [report, memo]
+        self.assertEqual(self.check(), {})
+        self.document["entity_types"] = [memo, report]
+        self.assertEqual(self.check(), {"ontologies/demo.ontology.jsonld": [
+            "  - entity_types: not in the order of the YAML"]})
+
+    def test_a_date_and_time_in_utc_passes(self):
+        (self.folder / "demo.ontology.yaml").write_text(
+            self.YAML.replace("default: 2026-01-02}", "default: 2026-01-02T03:04:05Z}"))
+        self.document["traits"]["reviewed"]["fields"]["reviewed_on"]["default"] = "2026-01-02T03:04:05Z"
+        self.assertEqual(self.check(), {})
+
+    def test_a_value_without_a_form_in_json_is_named(self):
+        (self.folder / "demo.ontology.yaml").write_text(self.YAML.replace("Reports,", "!!binary aGk=,"))
+        self.assertEqual(self.check(), {"ontologies/demo.ontology.jsonld": [
+            "  - cannot be compared: TypeError: a value of type bytes has no form in JSON"]})
+
+    def test_empty_values_that_the_generator_leaves_out_pass(self):
+        yaml, _, _ = self.YAML.partition("discovery:")
+        (self.folder / "demo.ontology.yaml").write_text(
+            yaml.replace("extends: [base]", "extends: []").replace("extends: [dated]", "extends: []")
+            + "discovery: {}\n")
+        del self.document["extends"], self.document["traits"]["reviewed"]["extends"]
+        self.document["discovery"] = {"enabled": False, "confidence_threshold": 0.8}
+        self.assertEqual(self.check(), {})
+
+    def test_a_missing_or_extra_or_broken_file_fails_closed(self):
+        self.assertEqual(check_jsonld.check_repository(self.root),
+                         {"ontologies/demo.ontology.jsonld": ["  - missing; generate it from the YAML"]})
+        (self.folder / "gone.ontology.jsonld").write_text("{}")
+        self.assertEqual(self.check(), {"ontologies/gone.ontology.jsonld": ["  - has no YAML file"]})
+        (self.folder / "gone.ontology.jsonld").unlink()
+        (self.folder / "demo.ontology.jsonld").write_text("{")
+        errors = check_jsonld.check_repository(self.root)["ontologies/demo.ontology.jsonld"]
+        self.assertTrue(errors[0].startswith("  - cannot be compared: JSONDecodeError"), errors)
+
+    def test_no_ontology_at_all_fails_closed(self):
+        (self.folder / "demo.ontology.yaml").unlink()
+        self.assertEqual(check_jsonld.check_repository(self.root),
+                         {"ontologies": ["  - no *.ontology.yaml file found"]})
 
 
 class AjvWrapperTests(unittest.TestCase):

@@ -20,6 +20,16 @@ pre-commit:
         Fix: bash scripts/gen-ontology-index.sh && git add ontologies/index.json
         Bypass in an emergency: git commit --no-verify
 
+    ontology-jsonld-drift:
+      glob: "ontologies/*.ontology.{yaml,jsonld}"
+      run: python3 scripts/check-jsonld.py
+      fail_text: |
+        A .ontology.jsonld file does not say what its YAML says, or Python lacks
+        PyYAML. Generate the file again with scripts/yaml2jsonld.py from an
+        up-to-date MIF checkout. For PyYAML, 3.12 or later:
+        pip install --require-hashes -r scripts/requirements.txt
+        Bypass in an emergency: git commit --no-verify
+
     action-pin-check:
       glob: ".github/workflows/*.{yml,yaml}"
       run: bash scripts/hooks/check-action-pins.sh {staged_files}

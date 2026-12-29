@@ -74,7 +74,7 @@ Filter by `.tool.name`: `CodeQL`, `OSV-Scanner`, or `Trivy`.
 |---|---|---|---|
 | `pin-check` | `ci.yml` | A `uses:` references an action by tag/branch, not a 40-char SHA | `gh run view <run-id> --repo "$REPO" --log-failed` |
 | `validate-workflows` | `ci.yml` | `actionlint` found a workflow-YAML error | `gh run view <run-id> --repo "$REPO" --log-failed` |
-| `validate-ontologies` | `ci.yml` | An `ontologies/*.ontology.yaml` file fails schema conformance, `subtype_of` integrity, or namespace consistency, or uses a name that its `extends` chain does not define | `gh run view <run-id> --repo "$REPO" --log-failed` |
+| `validate-ontologies` | `ci.yml` | An `ontologies/*.ontology.yaml` file fails schema conformance, `subtype_of` integrity, or namespace consistency, or uses a name that its `extends` chain does not define; or its `.ontology.jsonld` or `index.json` is out of date | `gh run view <run-id> --repo "$REPO" --log-failed` |
 | `sast` (CodeQL) | `quality-gates.yml`, `gate-sast` in `release.yml` | SAST finding on the workflows/source (`languages: actions`) | Security tab → Code scanning → `tool=CodeQL`; or the `gh api` query above |
 | `sca` (OSV-Scanner) | `quality-gates.yml`, `gate-sca` in `release.yml` | A dependency advisory at severity `high` or above | Security tab → `tool=OSV-Scanner` |
 | `trivy` (IaC/license) | `quality-gates.yml`, `gate-trivy` in `release.yml` | Trivy filesystem scan flagged IaC misconfig or a license | Security tab → `tool=Trivy` |
@@ -107,7 +107,7 @@ re-runs on the PR.
 
 The log points at the file and line. Fix the YAML/expression, push, re-run.
 
-### `validate-ontologies`: schema, `subtype_of`, undefined name, or namespace error
+### `validate-ontologies`: schema, `subtype_of`, undefined name, namespace, JSON-LD, or index error
 
 If the log stops at an installation or at the download of the schema, no ontology was
 checked: run the job again. If `mif-spec.dev` still does not answer, tell a maintainer.
@@ -148,6 +148,18 @@ Otherwise the log names the failing file and the specific error(s):
   to any namespace declared by this ontology or its ancestors. Fix the
   `namespaces:` block named in the error. A `duplicate key '...'` can be in any part of
   the file: search for that key, and remove one of the two.
+- **JSON-LD error** (from `check-jsonld.py`) — a `.ontology.jsonld` file is missing,
+  has no YAML, or does not say what its YAML says. If the YAML was renamed or removed,
+  delete the old `.ontology.jsonld`. Otherwise update your MIF checkout to its
+  `main` branch, because an older generator leaves out keys such as `extends`. Then
+  generate the file again with `scripts/yaml2jsonld.py` from that checkout; do not
+  edit it by hand. Only if a key is still missing, the generator does not know it:
+  correct it in the YAML. `cannot be compared` means that one of the two files cannot
+  be read. For a `JSONDecodeError`, generate the JSON-LD again; for any other error,
+  correct the YAML first.
+- **Index error** (from `gen-ontology-index.sh --check`) — run
+  `bash scripts/gen-ontology-index.sh` and commit `ontologies/index.json`. The script
+  needs [`yq` version 4 by mikefarah](https://github.com/mikefarah/yq) and `jq`.
 
 Reproduce locally before pushing:
 
@@ -157,7 +169,14 @@ curl -fsSL -o /tmp/ontology.schema.json \
 pip install --require-hashes -r scripts/requirements.txt && npm ci
 ONTOLOGY_SCHEMA_PATH=/tmp/ontology.schema.json python3 scripts/validate-ontologies.py
 python3 scripts/validate-namespaces.py
+python3 scripts/check-jsonld.py
+bash scripts/gen-ontology-index.sh --check
+python3 scripts/tests/test_ontology_validation.py
+python3 scripts/tests/test_corpus_site.py
 ```
+
+The last two test the scripts and not the ontologies. If one of them fails, correct
+the script.
 
 ### `sast` (CodeQL) / `sca` (OSV) / `trivy` (IaC/license): SARIF gates
 

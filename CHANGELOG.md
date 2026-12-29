@@ -50,6 +50,30 @@ this file tracks the corpus as a whole.
   use that is now defined fails until it is taken off the list. A missing or empty
   `ontologies/` folder now fails too
   ([#155](https://github.com/modeled-information-format/ontologies/issues/155)).
+- `scripts/check-jsonld.py` reports a `.ontology.jsonld` file that is missing, has
+  no YAML, or does not say what its YAML says. CI runs it, and now also checks
+  that `ontologies/index.json` matches the ontology files.
+
+### Changed
+
+- **The RDF form of every ontology changes.** All 30 `.ontology.jsonld` files are
+  generated again, with MIF commit `6a4c58e`. This is breaking for RDF queries:
+  - The `schema` of an entity type and the `fields` of a trait are now one JSON value
+    each, under `mif:entitySchema` and `mif:hasField`. An RDF query can no longer
+    reach a single field in them. Read the field from that JSON value, or from the
+    YAML.
+  - The files name no XML Schema types, so the confidence threshold becomes a double
+    instead of a decimal.
+  - A discovery pattern's identifier now holds the ontology's id, as in
+    `mif:pattern/agriculture/0`. Before, all ontologies shared the same ones.
+  - The files now also carry `extends`, as an ordered list under `mif:extends`, and
+    `mif-base` its `content_patterns` and `file_patterns`, as one JSON value each
+    under `mif:contentPatterns` and `mif:filePatterns`.
+  - `enterprise-architecture`, which strict JSON-LD processors rejected, is now valid
+    for them too.
+
+  This alone raises no ontology's `version`, because it changes no YAML file: the
+  version of the corpus tells the two forms apart.
 
 ## [0.6.0] - 2026-12-25
 

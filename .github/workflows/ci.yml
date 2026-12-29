@@ -71,7 +71,8 @@ jobs:
 
   # ---------------------------------------------------------------------------
   # Validate ontology content: schema conformance + subtype_of integrity + undefined names +
-  # namespace consistency across ontologies/*.ontology.yaml. Closes the gap
+  # namespace consistency across ontologies/*.ontology.yaml, and that each JSON-LD file and
+  # index.json match them. Closes the gap
   # left when ADR-018/ADR-019 moved ontology content here without the
   # validation that used to gate it in MIF following along (issue #51).
   #
@@ -165,3 +166,9 @@ jobs:
 
       - name: Validate namespace consistency
         run: python3 scripts/validate-namespaces.py
+
+      - name: Check that each JSON-LD file matches its YAML
+        run: python3 scripts/check-jsonld.py
+
+      - name: Check that index.json matches the ontology files
+        run: bash scripts/gen-ontology-index.sh --check

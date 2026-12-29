@@ -7,7 +7,6 @@
     "skos": "http://www.w3.org/2004/02/skos/core#",
     "owl": "http://www.w3.org/2002/07/owl#",
     "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
-    "xsd": "http://www.w3.org/2001/XMLSchema#",
     "ontology": {
       "@id": "mif:Ontology",
       "@type": "@id"
@@ -15,26 +14,22 @@
     "id": {
       "@id": "@id"
     },
-    "version": {
-      "@id": "schema:version",
-      "@type": "xsd:string"
-    },
-    "description": {
-      "@id": "schema:description",
-      "@type": "xsd:string"
-    },
+    "version": "schema:version",
+    "description": "schema:description",
     "schema_url": {
       "@id": "rdfs:isDefinedBy",
       "@type": "@id"
+    },
+    "extends": {
+      "@id": "mif:extends",
+      "@type": "@id",
+      "@container": "@list"
     },
     "namespaces": {
       "@id": "mif:hasNamespace",
       "@container": "@id"
     },
-    "type_hint": {
-      "@id": "mif:typeHint",
-      "@type": "xsd:string"
-    },
+    "type_hint": "mif:typeHint",
     "replaces": {
       "@id": "mif:replaces",
       "@type": "@id"
@@ -45,12 +40,15 @@
     },
     "entity_types": {
       "@id": "mif:definesEntityType",
-      "@container": "@list"
+      "@container": "@list",
+      "@context": {
+        "schema": {
+          "@id": "mif:entitySchema",
+          "@type": "@json"
+        }
+      }
     },
-    "name": {
-      "@id": "schema:name",
-      "@type": "xsd:string"
-    },
+    "name": "schema:name",
     "base": {
       "@id": "mif:baseType",
       "@type": "@vocab"
@@ -81,7 +79,7 @@
     },
     "fields": {
       "@id": "mif:hasField",
-      "@container": "@id"
+      "@type": "@json"
     },
     "requires": {
       "@id": "mif:requiresField",
@@ -99,41 +97,31 @@
       "@id": "rdfs:range",
       "@container": "@set"
     },
-    "symmetric": {
-      "@id": "owl:SymmetricProperty",
-      "@type": "xsd:boolean"
-    },
+    "symmetric": "owl:SymmetricProperty",
     "discovery": {
       "@id": "mif:discoveryConfig"
     },
-    "enabled": {
-      "@id": "mif:discoveryEnabled",
-      "@type": "xsd:boolean"
-    },
+    "enabled": "mif:discoveryEnabled",
     "patterns": {
       "@id": "mif:hasDiscoveryPattern",
       "@container": "@list"
     },
-    "confidence_threshold": {
-      "@id": "mif:confidenceThreshold",
-      "@type": "xsd:decimal"
+    "content_patterns": {
+      "@id": "mif:contentPatterns",
+      "@type": "@json"
     },
-    "content_pattern": {
-      "@id": "mif:contentPattern",
-      "@type": "xsd:string"
+    "file_patterns": {
+      "@id": "mif:filePatterns",
+      "@type": "@json"
     },
-    "file_pattern": {
-      "@id": "mif:filePattern",
-      "@type": "xsd:string"
-    },
+    "confidence_threshold": "mif:confidenceThreshold",
+    "content_pattern": "mif:contentPattern",
+    "file_pattern": "mif:filePattern",
     "suggest_entity": {
       "@id": "mif:suggestsEntityType",
       "@type": "@id"
     },
-    "suggest_namespace": {
-      "@id": "mif:suggestsNamespace",
-      "@type": "xsd:string"
-    }
+    "suggest_namespace": "mif:suggestsNamespace"
   },
   "@id": "mif:ontology/regenerative-agriculture",
   "@type": "mif:Ontology",
@@ -141,6 +129,9 @@
   "version": "0.3.1",
   "description": "Regenerative agriculture ontology with ecosystem coverage",
   "schema_url": "https://mif-spec.dev/schema/ontology/ontology.schema.json",
+  "extends": [
+    "mif:ontology/agriculture"
+  ],
   "namespaces": {
     "semantic": {
       "@id": "mif:namespace/semantic",
@@ -1542,91 +1533,91 @@
     "confidence_threshold": 0.8,
     "patterns": [
       {
-        "@id": "mif:pattern/0",
+        "@id": "mif:pattern/regenerative-agriculture/0",
         "@type": "mif:DiscoveryPattern",
         "content_pattern": "\\b(soil|organic matter|carbon|SOM|SOC)\\b",
         "suggest_entity": "mif:entityType/soil-profile",
         "suggest_namespace": "_semantic/land"
       },
       {
-        "@id": "mif:pattern/1",
+        "@id": "mif:pattern/regenerative-agriculture/1",
         "@type": "mif:DiscoveryPattern",
         "content_pattern": "\\b(field|parcel|paddock|pasture|acreage)\\b",
         "suggest_entity": "mif:entityType/field",
         "suggest_namespace": "_semantic/land"
       },
       {
-        "@id": "mif:pattern/2",
+        "@id": "mif:pattern/regenerative-agriculture/2",
         "@type": "mif:DiscoveryPattern",
         "content_pattern": "\\b(cover crop|rotation|cash crop|planting)\\b",
         "suggest_entity": "mif:entityType/crop-rotation",
         "suggest_namespace": "_procedural/soil-health"
       },
       {
-        "@id": "mif:pattern/3",
+        "@id": "mif:pattern/regenerative-agriculture/3",
         "@type": "mif:DiscoveryPattern",
         "content_pattern": "\\b(no-till|no till|minimum till|tillage)\\b",
         "suggest_entity": "mif:entityType/crop-rotation",
         "suggest_namespace": "_procedural/soil-health"
       },
       {
-        "@id": "mif:pattern/4",
+        "@id": "mif:pattern/regenerative-agriculture/4",
         "@type": "mif:DiscoveryPattern",
         "content_pattern": "\\b(herd|cattle|sheep|goats|livestock)\\b",
         "suggest_entity": "mif:entityType/herd",
         "suggest_namespace": "_semantic/livestock"
       },
       {
-        "@id": "mif:pattern/5",
+        "@id": "mif:pattern/regenerative-agriculture/5",
         "@type": "mif:DiscoveryPattern",
         "content_pattern": "\\b(rotational grazing|mob grazing|AMP)\\b",
         "suggest_entity": "mif:entityType/grazing-plan",
         "suggest_namespace": "_procedural/animal-welfare"
       },
       {
-        "@id": "mif:pattern/6",
+        "@id": "mif:pattern/regenerative-agriculture/6",
         "@type": "mif:DiscoveryPattern",
         "content_pattern": "\\b(organic|ROC|regenerative organic|certified)\\b",
         "suggest_entity": "mif:entityType/certification",
         "suggest_namespace": "_semantic/certifications"
       },
       {
-        "@id": "mif:pattern/7",
+        "@id": "mif:pattern/regenerative-agriculture/7",
         "@type": "mif:DiscoveryPattern",
         "content_pattern": "\\b(audit|inspection|certifier|compliance)\\b",
         "suggest_entity": "mif:entityType/inspection",
         "suggest_namespace": "_episodic/inspections"
       },
       {
-        "@id": "mif:pattern/8",
+        "@id": "mif:pattern/regenerative-agriculture/8",
         "@type": "mif:DiscoveryPattern",
         "content_pattern": "\\b(carbon credit|carbon offset|sequestration|CO2e)\\b",
         "suggest_entity": "mif:entityType/carbon-credit",
         "suggest_namespace": "_semantic/carbon"
       },
       {
-        "@id": "mif:pattern/9",
+        "@id": "mif:pattern/regenerative-agriculture/9",
         "@type": "mif:DiscoveryPattern",
         "content_pattern": "\\b(baseline|soil carbon measurement|MRV)\\b",
         "suggest_entity": "mif:entityType/carbon-baseline",
         "suggest_namespace": "_semantic/carbon"
       },
       {
-        "@id": "mif:pattern/10",
+        "@id": "mif:pattern/regenerative-agriculture/10",
         "@type": "mif:DiscoveryPattern",
         "content_pattern": "\\b(buyer|customer|market|contract|sale)\\b",
         "suggest_entity": "mif:entityType/buyer",
         "suggest_namespace": "_semantic/supply-chain"
       },
       {
-        "@id": "mif:pattern/11",
+        "@id": "mif:pattern/regenerative-agriculture/11",
         "@type": "mif:DiscoveryPattern",
         "content_pattern": "\\b(harvest|yield|bushel|pounds|ton)\\b",
         "suggest_entity": "mif:entityType/harvest-record",
         "suggest_namespace": "_episodic/transactions"
       },
       {
-        "@id": "mif:pattern/12",
+        "@id": "mif:pattern/regenerative-agriculture/12",
         "@type": "mif:DiscoveryPattern",
         "content_pattern": "\\b(frost|freeze|drought|flood|hail|storm)\\b",
         "suggest_entity": "mif:entityType/weather-event",

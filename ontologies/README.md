@@ -279,12 +279,21 @@ namespaces, and traits, see the
 Each `*.ontology.yaml` has a committed `*.ontology.jsonld` projection beside it for
 semantic-web interoperability. The projections are generated from the YAML by the
 `modeled-information-format/MIF` spec repo's generator, not by tooling in this
+repository. Use an up-to-date `main` of MIF: the generator of MIF 1.6.0 and
+before leaves out keys such as `extends`. From the root of this
 repository:
 
 ```bash
-# from a modeled-information-format/MIF checkout
-python scripts/yaml2jsonld.py ontologies/<name>.ontology.yaml
+python /path/to/MIF/scripts/yaml2jsonld.py ontologies/<name>.ontology.yaml
 ```
 
-Commit the regenerated `.jsonld` alongside any `.yaml` change so the two stay in
-sync.
+Then regenerate the index:
+
+```bash
+bash scripts/gen-ontology-index.sh
+```
+
+Commit the regenerated `.jsonld` and `index.json` alongside any `.yaml` change. CI
+rejects a pull request where one of them is out of date.
+[Submit an ontology](https://modeled-information-format.github.io/ontologies/how-to/submit-an-ontology/)
+has every step.

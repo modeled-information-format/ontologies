@@ -37,7 +37,11 @@ ONTOLOGY_SCHEMA_PATH=/tmp/ontology.schema.json python3 scripts/validate-ontologi
 # Namespaces are consistent across the corpus.
 python3 scripts/validate-namespaces.py
 
-# The index matches the ontology files.
+# Each JSON-LD file matches its YAML.
+python3 scripts/check-jsonld.py
+
+# The index matches the ontology files. This needs `jq`, and `yq` version 4 from
+# https://github.com/mikefarah/yq.
 bash scripts/gen-ontology-index.sh --check
 
 # Markdown lint, and the site builds. The build downloads and verifies the

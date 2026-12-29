@@ -43,11 +43,12 @@ trait composition, entity types, and how `extends` resolves) live in
 [Add a domain ontology](https://modeled-information-format.github.io/ontologies/how-to/add-a-domain-ontology/); follow that recipe, then
 return here to submit.
 
-The deliverable is two files, side by side, directly under `ontologies/`:
+The deliverable is three files, directly under `ontologies/`:
 
 ```text
 ontologies/<your-domain>.ontology.yaml     # the source you author by hand
 ontologies/<your-domain>.ontology.jsonld   # the projection a parser resolves
+ontologies/index.json                      # the list of every ontology, regenerated
 ```
 
 Ontologies are flat files. There is no per-ontology directory, no manifest
@@ -59,10 +60,14 @@ is generated from it and committed beside it.
 - A GitHub account and a fork of `modeled-information-format/ontologies`, or
   write access to a branch.
 - A local checkout of the MIF spec repo (`modeled-information-format/MIF`) beside
-  your corpus checkout, for the `yaml2jsonld.py` projector, which lives there.
-  The validators are in this repo's `scripts/` directory.
+  your corpus checkout, for the `yaml2jsonld.py` projector, which lives there. Use
+  an up-to-date `main`: the projector of MIF 1.6.0 and before leaves out keys such as
+  `extends`, and CI then rejects the file. Update it with
+  `git -C /path/to/MIF pull`. The validators are in this repo's `scripts/` directory.
 - Python 3 and Node.js, with this repo's dependencies installed:
   `pip install --require-hashes -r scripts/requirements.txt` and `npm ci`.
+- [`yq` version 4 by mikefarah](https://github.com/mikefarah/yq) and `jq`,
+  for the index of the corpus.
 - A finished `<your-domain>.ontology.yaml` with its `id`, `version`, `extends`,
   namespaces, traits, and entity types decided. If you do not have one yet, start
   with [Add a domain ontology](https://modeled-information-format.github.io/ontologies/how-to/add-a-domain-ontology/).
@@ -95,16 +100,25 @@ from. Do not duplicate the authoring recipe here. Come back from
 ### 3. Generate the JSON-LD projection
 
 The corpus commits each ontology twice: the `*.ontology.yaml` a person reads and
-the `*.ontology.jsonld` a parser resolves. They are the same model, projected
-losslessly from the YAML. Generate the projection from your MIF checkout:
+the `*.ontology.jsonld` a parser resolves. They are the same model, but the
+JSON-LD leaves out a few keys: `abstract`, `disposition`, `prior_art`,
+`source_class`, and `source_vocab` of an entity type, and `description` and
+`strategies` of `discovery`. Generate the projection from your MIF checkout:
 
 ```bash
 python /path/to/MIF/scripts/yaml2jsonld.py \
   ontologies/<your-domain>.ontology.yaml
 ```
 
-This writes `ontologies/<your-domain>.ontology.jsonld` beside the YAML. You will
-commit both.
+This writes `ontologies/<your-domain>.ontology.jsonld` beside the YAML. Then list
+your ontology in `ontologies/index.json`:
+
+```bash
+bash scripts/gen-ontology-index.sh
+```
+
+You will commit all three files. Run both commands again after each change to the
+YAML.
 
 ### 4. Validate locally
 
@@ -123,6 +137,8 @@ curl -fsSL -o /tmp/ontology.schema.json \
 
 ONTOLOGY_SCHEMA_PATH=/tmp/ontology.schema.json python3 scripts/validate-ontologies.py
 python3 scripts/validate-namespaces.py
+python3 scripts/check-jsonld.py
+bash scripts/gen-ontology-index.sh --check
 ```
 
 `validate-ontologies.py` checks each `*.ontology.yaml` against
@@ -135,24 +151,28 @@ that a relationship names in `from` or `to`, or a discovery pattern in
 `suggest_entity`. `validate-namespaces.py` checks
 the namespace trees: no duplicate namespace key within an ontology, the same
 `type_hint` for a namespace path declared by an ontology and by one of its
-`extends` ancestors, and no `replaces` reference to an undeclared path. Each
+`extends` ancestors, and no `replaces` reference to an undeclared path.
+`check-jsonld.py` checks that each `.ontology.jsonld` says what its YAML says, and
+`gen-ontology-index.sh --check` that `ontologies/index.json` is up to date. Each
 validator prints a success line and exits `0` when clean. Fix anything they
 report before you open the pull request.
 
 (`scripts/tests/test_ontology_validation.py` holds the regression tests for the
-two validators. It runs them against its own broken fixtures; it does not check
+three scripts. It runs them against its own broken fixtures; it does not check
 your submission.)
 
-### 5. Commit the YAML and the JSON-LD together
+### 5. Commit the three files together
 
 ```bash
 git add ontologies/<your-domain>.ontology.yaml \
-        ontologies/<your-domain>.ontology.jsonld
+        ontologies/<your-domain>.ontology.jsonld \
+        ontologies/index.json
 git commit -m "Add <your-domain> ontology"
 ```
 
-Commit both files in one change. The YAML and the JSON-LD are the same model read
-two ways; a pull request that commits one without the other is incomplete.
+Commit all three in one change. The YAML and the JSON-LD are the same model read
+two ways, and the index lists them; CI rejects a pull request where one is missing
+or out of date.
 
 ### 6. Open a pull request
 
@@ -172,7 +192,7 @@ supply-chain security gates:
 | `pin-check` | `ci.yml` | Every `uses:` is pinned to a full 40-character commit SHA |
 | `lint` | `ci.yml` | Repository hygiene (TODO/FIXME marker scan) |
 | `validate-workflows` | `ci.yml` | Workflow YAML is well-formed (`actionlint`) |
-| `validate-ontologies` | `ci.yml` | The validators' regression tests, then `validate-ontologies.py` and `validate-namespaces.py` from step 4, against every `ontologies/*.ontology.yaml` |
+| `validate-ontologies` | `ci.yml` | The validators' regression tests, then `validate-ontologies.py`, `validate-namespaces.py` and `check-jsonld.py` from step 4, against every `ontologies/*.ontology.yaml`, and the check of `ontologies/index.json` |
 | `build` | `ci.yml` | The documentation site builds |
 | `sast` | `quality-gates.yml` | Static analysis (CodeQL) |
 | `sca` | `quality-gates.yml` | Dependency vulnerabilities (OSV) |
@@ -209,10 +229,11 @@ projection, reviewed, merged, and released.
       [Underscore-prefixed base namespaces](https://modeled-information-format.github.io/ontologies/adr/adr-001-underscore-prefixed-base-namespaces/).
 - [ ] `ontologies/<your-domain>.ontology.jsonld` is regenerated and committed
       beside the YAML.
+- [ ] `ontologies/index.json` is regenerated and committed too.
 - [ ] No `pack.json`, no per-ontology directory, and no per-ontology README; the
-      submission is the two flat files only.
-- [ ] `validate-ontologies.py` and `validate-namespaces.py` pass against your
-      ontology.
+      submission is the two flat files and the index only.
+- [ ] `validate-ontologies.py`, `validate-namespaces.py`, `check-jsonld.py` and
+      `gen-ontology-index.sh --check` pass.
 - [ ] Pull request gates are green.
 
 ## Related
