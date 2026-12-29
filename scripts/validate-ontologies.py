@@ -275,6 +275,8 @@ def validate_ontology(ontology_path: Path, schema_path: Path, corpus: dict[str, 
             # rather than treating every locally-declared parent as unresolvable.
             visible = _type_info(ontology)
         errors.extend(check_subtype_of(ontology, visible))
+        errors.extend(f"  - extends '{parent}', but no ontology in the corpus has that id"
+                      for parent in _names(ob, "extends") if parent not in corpus)
     except yaml.YAMLError as e:
         errors.append(f"  - YAML parse error: {e}")
     except Exception as e:

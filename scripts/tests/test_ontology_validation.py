@@ -164,6 +164,11 @@ class UndefinedNameTests(unittest.TestCase):
         self.assertEqual(self.check(), {"ontologies/solo.ontology.yaml": [
             "  - trait 'signed': extends trait 'dated' is not defined in this ontology or any it extends"]})
 
+    def test_a_parent_that_is_not_in_the_corpus_fails_closed(self):
+        self.write("solo", extends=["shared-trait"])
+        self.assertEqual(self.check(), {"ontologies/solo.ontology.yaml": [
+            "  - extends 'shared-trait', but no ontology in the corpus has that id"]})
+
     def test_names_inherited_through_the_chain_pass(self):
         self.write("root", types={"source": []}, traits={"reviewed": {}})
         self.write("middle", extends=["root"])
