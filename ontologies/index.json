@@ -53,11 +53,12 @@
     "engineering-base": {
       "extends": [
         "mif-base",
+        "mif-generic",
         "shared-traits"
       ],
       "file": "engineering-base.ontology.yaml",
-      "sha256": "0939342da10f04532c58d7100086aecaab169446e26cab0867e40126d2cae030",
-      "version": "0.3.0"
+      "sha256": "2f0211c86b0816ba9025f370746444cdbe7430b8ebfc0819593d6b3fafd11dc5",
+      "version": "0.4.0"
     },
     "enterprise-architecture": {
       "extends": [
@@ -165,8 +166,8 @@
         "engineering-base"
       ],
       "file": "platform-engineering.ontology.yaml",
-      "sha256": "9e70eefc29f42886c7e05e8698001b2dd93f9195a628b9e64d355cb97b7b66cf",
-      "version": "0.1.1"
+      "sha256": "953dd860f47725b6eca7e01bbbfd638f0f6af4b0778bf374f51fec3113460b38",
+      "version": "0.1.2"
     },
     "psycholinguistics": {
       "extends": [
@@ -235,8 +236,8 @@
         "engineering-base"
       ],
       "file": "software-engineering.ontology.yaml",
-      "sha256": "ae72ae5c740da4c114e0751333e95808c6281a2c30d9e5d2bd90a77546e9e72f",
-      "version": "0.8.0"
+      "sha256": "decbc333b9d3dad81b091629d5fd48a80ca71cc4c093ee4d29a253246c4e70aa",
+      "version": "0.8.1"
     },
     "software-security": {
       "extends": [

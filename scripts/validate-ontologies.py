@@ -6,10 +6,6 @@ undefined names (a trait, link end, or suggested type that the `extends` chain d
 define, or a parent ontology that is not in the corpus) — graph checks no JSON Schema
 validator can express.
 
-A use of an undefined name that is known and not yet corrected is listed in
-scripts/pending-undefined-names.json. It passes. A listed use that is no longer undefined
-fails until it is taken off the list.
-
 Ported from MIF's retired scripts/validate-ontologies.py (removed by ADR-019 when
 ontology content moved to this repo without the validation following it — see
 issue #51). Adapted to this repo's actual layout: only ontologies/*.ontology.yaml
@@ -33,8 +29,6 @@ from typing import Any
 
 import yaml
 
-
-PENDING_FILE = Path("scripts") / "pending-undefined-names.json"
 
 # One use of a name that the chain does not define: (ontology id, where it is used, name).
 Use = tuple[str, str, str]
@@ -230,14 +224,6 @@ def undefined_names(repo_root: Path) -> list[Use]:
     return sorted(found)
 
 
-def load_pending(repo_root: Path) -> list[Use]:
-    """The uses listed in PENDING_FILE. No file means that none is pending."""
-    path = repo_root / PENDING_FILE
-    if not path.exists():
-        return []
-    return [(e["ontology"], e["use"], e["name"]) for e in json.loads(path.read_text())]
-
-
 def _subtype_cycles(graph: dict[str, dict]) -> list[str]:
     """Cycle detection over the subtype_of graph via graphlib.TopologicalSorter, which
     reports the ACTUAL cycle nodes (not every type that merely depends on a cycle) and is
@@ -328,7 +314,7 @@ def check_repository(repo_root: Path, schema_path: Path) -> dict[str, list[str]]
         return {"ontologies": ["  - no *.ontology.yaml file found"]}
 
     corpus = load_ontology_corpus(repo_root)
-    undefined, pending = undefined_names(repo_root), load_pending(repo_root)
+    undefined = undefined_names(repo_root)
     all_errors: dict[str, list[str]] = {}
     for ontology_file in files:
         errors = validate_ontology(ontology_file, schema_path, corpus)
@@ -336,17 +322,10 @@ def check_repository(repo_root: Path, schema_path: Path) -> dict[str, list[str]]
         errors.extend(
             f"  - {use} '{name}' is not defined in this ontology or any it extends"
             for oid, use, name in undefined
-            if oid in ids and (oid, use, name) not in pending
+            if oid in ids
         )
         if errors:
             all_errors[str(ontology_file.relative_to(repo_root))] = errors
-
-    settled = [u for u in pending if u not in undefined]
-    if settled:
-        all_errors[str(PENDING_FILE)] = [
-            f"  - {oid}: {use} '{name}' is no longer undefined; remove it from the list"
-            for oid, use, name in settled
-        ]
     return all_errors
 
 
@@ -371,9 +350,6 @@ def main():
                 print(error)
         sys.exit(1)
 
-    pending = len(load_pending(repo_root))
-    if pending:
-        print(f"{pending} known uses of undefined names are pending ({PENDING_FILE}).")
     print("All ontology files validated successfully.")
     sys.exit(0)
 

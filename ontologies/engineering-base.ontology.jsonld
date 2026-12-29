@@ -126,10 +126,11 @@
   "@id": "mif:ontology/engineering-base",
   "@type": "mif:Ontology",
   "identifier": "engineering-base",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Shared engineering supertypes \u2014 the MIF-compliant intermediate layer the engineering domains extend",
   "extends": [
     "mif:ontology/mif-base",
+    "mif:ontology/mif-generic",
     "mif:ontology/shared-traits"
   ],
   "namespaces": {

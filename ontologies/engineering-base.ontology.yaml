@@ -19,10 +19,11 @@
 
 ontology:
   id: engineering-base
-  version: "0.3.0"
+  version: "0.4.0"
   description: "Shared engineering supertypes — the MIF-compliant intermediate layer the engineering domains extend"
   extends:
     - mif-base
+    - mif-generic     # technology
     - shared-traits
 
 # Custom namespaces under the cognitive triad inherited from mif-base.
@@ -355,7 +356,7 @@ traits:
       - citations
 
 # Relationships among the shared supertypes. Domain packs may add their own edges
-# referencing these types (gate_m20 resolves endpoints across the whole registry).
+# referencing these types: each endpoint resolves through the `extends` chain.
 relationships:
   depends-on-component:
     description: "Component dependency relationship"
@@ -375,7 +376,7 @@ relationships:
     symmetric: false
   # Cross-cutting universal edges. Domain types participate by referencing these in
   # their OWN packs (e.g. data-engineering `governed_by` -> control/policy), resolved
-  # across the registry (gate_m20) and the extends chain at concordance time.
+  # through the extends chain.
   governs:
     description: "A control or policy governs a component or artifact"
     from:

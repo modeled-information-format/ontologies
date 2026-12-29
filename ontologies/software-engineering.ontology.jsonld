@@ -126,7 +126,7 @@
   "@id": "mif:ontology/software-engineering",
   "@type": "mif:Ontology",
   "identifier": "software-engineering",
-  "version": "0.8.0",
+  "version": "0.8.1",
   "description": "Software engineering domain ontology \u2014 incidents and SDLC operational procedures",
   "extends": [
     "mif:ontology/engineering-base"
