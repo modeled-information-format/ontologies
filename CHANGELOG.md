@@ -58,9 +58,9 @@ this file tracks the corpus as a whole.
   `person`, `organization`, `technology`, and `file`. Three of them extended
   `mif-generic` already. If an ontology of your own extends `engineering-base` or one
   of the eight and declares a type with one of these names, its type replaces the
-  inherited one. If it inherits such a type from another parent, the parent that is
-  listed last under `extends` decides, so list that one after `engineering-base` to
-  keep its type.
+  inherited one. If it also inherits such a type from another parent, the definition
+  that is read last applies: the parents are read in the order of `extends`, and one
+  that is reached twice only at its first place (MIF section 10.8.7).
 - **`platform-engineering` 0.1.2** and **`software-engineering` 0.8.1** correct
   comments that said a relationship may name a type from outside the `extends`
   chain. Nothing else in them changes.
