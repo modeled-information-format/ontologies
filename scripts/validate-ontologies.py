@@ -57,7 +57,8 @@ def _ajv_validate(data: dict, schema_path: Path) -> list[str]:
     fd, tmp = tempfile.mkstemp(suffix=".json")
     try:
         with os.fdopen(fd, "w") as f:
-            json.dump(data, f)
+            # A date without quotes is a date in YAML and text in JSON, with Z for UTC.
+            json.dump(data, f, default=lambda value: value.isoformat().replace("+00:00", "Z"))
         proc = subprocess.run(
             ["node", str(validator), "--schema", str(schema_path), "--data", tmp],
             capture_output=True, text=True,

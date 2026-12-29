@@ -10,6 +10,7 @@ this avoids introducing one just to cover two small scripts. Run directly:
     python3 scripts/tests/test_ontology_validation.py
 """
 
+import datetime
 import importlib.util
 import json
 import shutil
@@ -260,6 +261,10 @@ class AjvWrapperTests(unittest.TestCase):
     def test_invalid_id_pattern_fails_closed(self):
         errors = validate_ontologies._ajv_validate({"ontology": {"id": "Not_Valid"}}, self.schema_path)
         self.assertTrue(errors, "expected ajv wrapper to reject a bad id pattern")
+
+    def test_a_date_without_quotes_passes(self):
+        document = {"ontology": {"id": "valid-id"}, "default": datetime.date(2026, 1, 2)}
+        self.assertEqual(validate_ontologies._ajv_validate(document, self.schema_path), [])
 
     def test_valid_document_passes(self):
         errors = validate_ontologies._ajv_validate({"ontology": {"id": "valid-id"}}, self.schema_path)
