@@ -42,8 +42,8 @@ this file tracks the corpus as a whole.
 - `scripts/validate-ontologies.py` reports a trait, an entity type at an end of a
   relationship, or one that a discovery pattern suggests, that neither the ontology
   nor one it extends defines. It also reports a parent under `extends` that is not
-  in the corpus, ontologies that extend each other in a circle, and an id that two
-  files share. A missing or empty `ontologies/`
+  in the corpus, ontologies that extend each other in a circle, an id that two
+  files share, and a file whose name is not `<id>.ontology.yaml`. A missing or empty `ontologies/`
   folder now fails too
   ([#155](https://github.com/modeled-information-format/ontologies/issues/155)).
 - `scripts/check-jsonld.py` reports a `.ontology.jsonld` file that is missing, has
@@ -65,6 +65,8 @@ this file tracks the corpus as a whole.
 - **`platform-engineering` 0.1.2** and **`software-engineering` 0.8.1** correct
   comments that said a relationship may name a type from outside the `extends`
   chain. Nothing else in them changes.
+- **`observability` 0.4.2** and **`software-security` 0.4.2** correct their opening
+  comments on where their types are declared. Nothing else in them changes.
 - **`mif-docs` 1.2.0** extends `shared-traits`, which defines the `versioned` and
   `documented` traits that 17 of its document types use. Documents of those types
   may now carry `version`, `changelog`, `documentation_url`, and `readme_path`. All

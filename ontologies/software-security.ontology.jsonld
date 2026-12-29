@@ -126,7 +126,7 @@
   "@id": "mif:ontology/software-security",
   "@type": "mif:Ontology",
   "identifier": "software-security",
-  "version": "0.4.1",
+  "version": "0.4.2",
   "description": "Software-security domain ontology \u2014 the software-facing slice of security: threats, vulnerabilities, controls, actors, indicators, supply-chain, incidents, frameworks",
   "extends": [
     "mif:ontology/engineering-base"

@@ -142,8 +142,8 @@
         "mif-generic"
       ],
       "file": "observability.ontology.yaml",
-      "sha256": "6eb030dbda28acd3d0683f9e7f5679d89c5bc7293837894b34007d4457c2af09",
-      "version": "0.4.1"
+      "sha256": "b6fc1ea7f2b0cc9e8db152da8fedd3553cd1ce57da24e8f8d4880ff96707e784",
+      "version": "0.4.2"
     },
     "physical-science-base": {
       "extends": [
@@ -244,8 +244,8 @@
         "engineering-base"
       ],
       "file": "software-security.ontology.yaml",
-      "sha256": "5ea009b1eae62ae32210733e39197528d6bcafde499d5a395e14396f22156244",
-      "version": "0.4.1"
+      "sha256": "8c4051f1e20e780561d51ed3f3c089f61389511204ef3d4dc5b1862723d09449",
+      "version": "0.4.2"
     },
     "trend-analysis": {
       "extends": [

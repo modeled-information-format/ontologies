@@ -11,10 +11,9 @@
 #
 # Provenance: authored from the `domain-ontology-pack-expansion` research session
 # (entity-inventory.json, 16 security `mint` rows; relationship-inventory.json, 12
-# security edges; ontology-build-spec.md §2.1, §3.1, §9.1). This pack mints only
-# the 16 `mint` types; the 3 `extend` types (security-threat, security-framework,
-# security-incident) are added to the software-engineering pack and are referenced
-# here only as cross-pack relationship endpoints. Each type's schema.properties is
+# security edges; ontology-build-spec.md §2.1, §3.1, §9.1). This pack declares the
+# 16 `mint` types, and since 0.2.0 also the 3 `extend` types (security-threat,
+# security-framework, security-incident). Each type's schema.properties is
 # the inventory `schema_fields` set (snake-cased), the concrete fields an
 # implementer writes into the YAML. The control grounding is the gate-corrected
 # figure: ~1,196 controls across 20 families (the round-2 "~1007" figure is
@@ -34,7 +33,7 @@
 
 ontology:
   id: software-security
-  version: "0.4.1"
+  version: "0.4.2"
   description: "Software-security domain ontology — the software-facing slice of security: threats, vulnerabilities, controls, actors, indicators, supply-chain, incidents, frameworks"
   extends:
     - engineering-base
