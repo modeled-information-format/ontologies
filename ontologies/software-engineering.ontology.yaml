@@ -4,7 +4,8 @@
 # The SDLC-operational domain pack. Architecture vocabulary shared across engineering
 # domains (component, design-pattern, architectural-decision, delivery-metric,
 # engineering-practice, process-discipline) now lives in the engineering-base layer
-# this pack EXTENDS; the generic `technology` lives in mif-generic. Security types
+# this pack EXTENDS; the generic `technology` lives in mif-generic, which
+# engineering-base extends. Security types
 # (security-threat, security-framework, security-incident) moved to the software-security
 # pack; regulation moved to regulatory-legal. What remains here is genuinely
 # software-engineering-specific: incidents and operational procedures.
@@ -17,7 +18,7 @@
 
 ontology:
   id: software-engineering
-  version: "0.8.0"
+  version: "0.8.1"
   description: "Software engineering domain ontology — incidents and SDLC operational procedures"
   extends:
     - engineering-base
@@ -252,8 +253,8 @@ traits:
             contact:
               type: string
 # Relationships — software-engineering edges. Endpoints that name an inherited supertype
-# (component, architectural-decision) or the generic `technology` resolve across the
-# registry (gate_m20) and via the extends chain at concordance time.
+# (component, architectural-decision) or the generic `technology` resolve through the
+# extends chain.
 relationships:
   caused_by:
     description: "Incident causality"

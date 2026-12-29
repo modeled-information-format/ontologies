@@ -126,7 +126,7 @@
   "@id": "mif:ontology/platform-engineering",
   "@type": "mif:Ontology",
   "identifier": "platform-engineering",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Platform engineering domain ontology \u2014 internal developer portals, plugins, software templates, golden paths, and typed integrations",
   "extends": [
     "mif:ontology/engineering-base"

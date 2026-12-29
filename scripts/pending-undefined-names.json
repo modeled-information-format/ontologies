@@ -1,6 +1,0 @@
-[
-  {"ontology": "engineering-base", "use": "relationship 'depends-on-component': 'to' type", "name": "technology"},
-  {"ontology": "platform-engineering", "use": "relationship 'bound_to': 'to' type", "name": "technology"},
-  {"ontology": "software-engineering", "use": "relationship 'caused_by': 'to' type", "name": "technology"},
-  {"ontology": "software-engineering", "use": "relationship 'documents': 'to' type", "name": "technology"}
-]

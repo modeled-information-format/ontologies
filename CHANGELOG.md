@@ -42,13 +42,9 @@ this file tracks the corpus as a whole.
 - `scripts/validate-ontologies.py` reports a trait, an entity type at an end of a
   relationship, or one that a discovery pattern suggests, that neither the ontology
   nor one it extends defines. It also reports a parent under `extends` that is not
-  in the corpus, ontologies that extend each other in a circle, and an id that two
-  files share. The
-  uses that are not corrected yet are listed in
-  `scripts/pending-undefined-names.json`: `technology` in `engineering-base`,
-  `platform-engineering`, and `software-engineering`. A listed
-  use that is now defined fails until it is taken off the list. A missing or empty
-  `ontologies/` folder now fails too
+  in the corpus, ontologies that extend each other in a circle, an id that two
+  files share, and a file whose name is not `<id>.ontology.yaml`. A missing or empty `ontologies/`
+  folder now fails too
   ([#155](https://github.com/modeled-information-format/ontologies/issues/155)).
 - `scripts/check-jsonld.py` reports a `.ontology.jsonld` file that is missing, has
   no YAML, or does not say what its YAML says. CI runs it, and now also checks
@@ -56,6 +52,21 @@ this file tracks the corpus as a whole.
 
 ### Changed
 
+- **`engineering-base` 0.4.0** extends `mif-generic`, which defines the
+  `technology` type that its `depends-on-component` relationship names. The eight
+  ontologies that build on `engineering-base` therefore inherit `concept`,
+  `person`, `organization`, `technology`, and `file`. Three of them extended
+  `mif-generic` already. If an ontology of your own extends `engineering-base` or one
+  of the eight and declares a type with one of these names, its type replaces the
+  inherited one. If it also inherits such a type from another parent, the definition
+  that is read last applies: the parents are read in the order of `extends`, and one
+  that is reached twice only at its first place (MIF section 10.8.7). If you keep your
+  own copies of ontologies, `engineering-base` now also needs `mif-generic`.
+- **`platform-engineering` 0.1.2** and **`software-engineering` 0.8.1** correct
+  comments that said a relationship may name a type from outside the `extends`
+  chain. Nothing else in them changes.
+- **`observability` 0.4.2** and **`software-security` 0.4.2** correct their opening
+  comments on where their types are declared. Nothing else in them changes.
 - **`mif-docs` 1.2.0** extends `shared-traits`, which defines the `versioned` and
   `documented` traits that 17 of its document types use. Documents of those types
   may now carry `version`, `changelog`, `documentation_url`, and `readme_path`. All

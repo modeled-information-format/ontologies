@@ -123,13 +123,10 @@ class UndefinedNameTests(unittest.TestCase):
     """validate-ontologies.py's check that every trait and link end an ontology
     uses is defined by it or by an ontology it extends."""
 
-    REPO_ROOT = SCRIPTS_DIR.parent
-
     def setUp(self):
         self.root = Path(tempfile.mkdtemp())
         self.addCleanup(shutil.rmtree, self.root, ignore_errors=True)
         (self.root / "ontologies").mkdir()
-        (self.root / "scripts").mkdir()
         self.schema_path = self.root / "schema.json"
         self.schema_path.write_text('{"type": "object"}')
 
@@ -142,9 +139,6 @@ class UndefinedNameTests(unittest.TestCase):
             "relationships": relationships or {},
             "discovery": discovery or {},
         }))
-
-    def write_pending(self, *entries):
-        (self.root / "scripts" / "pending-undefined-names.json").write_text(json.dumps(entries))
 
     def check(self):
         return validate_ontologies.check_repository(self.root, self.schema_path)
@@ -226,29 +220,11 @@ class UndefinedNameTests(unittest.TestCase):
             "ontologies/a.ontology.yaml": ["  - extends: the chain leads back to 'a'"],
             "ontologies/b.ontology.yaml": ["  - extends: the chain leads back to 'b'"]})
 
-    def test_a_pending_use_passes_and_another_still_fails(self):
-        self.write("solo", types={"report": ["reviewed", "signed"]})
-        self.write_pending({"ontology": "solo", "use": "entity_type 'report': trait", "name": "reviewed"})
-        self.assertEqual(self.check(), {"ontologies/solo.ontology.yaml": [
-            "  - entity_type 'report': trait 'signed' is not defined in this ontology or any it extends"]})
-
-    def test_a_pending_use_that_no_longer_fails_is_reported(self):
-        self.write("solo", types={"report": ["reviewed"]}, traits={"reviewed": {}})
-        self.write_pending({"ontology": "solo", "use": "entity_type 'report': trait", "name": "reviewed"})
-        self.assertEqual(self.check(), {"scripts/pending-undefined-names.json": [
-            "  - solo: entity_type 'report': trait 'reviewed' is no longer undefined; remove it from the list"]})
-
     def test_a_missing_or_empty_ontologies_folder_fails_closed(self):
         expected = {"ontologies": ["  - no *.ontology.yaml file found"]}
         self.assertEqual(self.check(), expected)
         (self.root / "ontologies").rmdir()
         self.assertEqual(self.check(), expected)
-
-    def test_the_corpus_has_exactly_the_pending_uses(self):
-        used = validate_ontologies.undefined_names(self.REPO_ROOT)
-        pending = validate_ontologies.load_pending(self.REPO_ROOT)
-        self.assertEqual(len(pending), 4)
-        self.assertEqual(sorted(used), sorted(pending))
 
 
 class JsonldMatchesYamlTests(unittest.TestCase):

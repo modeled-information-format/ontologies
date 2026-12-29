@@ -13,13 +13,13 @@
 #   delivery-metric (engineering-base)                        -> telemetry-signal
 #   design-pattern  (engineering-base)                        -> migration-pattern
 #
-# Extends BOTH engineering-base (component, delivery-metric, design-pattern, …) and
-# mif-generic (technology, concept, organization) so every subtype_of / relationship
-# endpoint resolves through the extends chain at concordance time.
+# Extends engineering-base (component, delivery-metric, design-pattern, …) and
+# mif-generic (technology, concept, organization), which engineering-base extends too,
+# so that the extends chain defines every subtype_of parent and relationship endpoint.
 
 ontology:
   id: observability
-  version: "0.4.1"
+  version: "0.4.2"
   description: "Observability-platform domain ontology — services, telemetry signals, capability comparisons, service-ownership registries, migration patterns, market positioning, and roadmap signals, organized as an IS-A tree rooted in generic types"
   schema_url: >-
     https://mif-spec.dev/schema/ontology/ontology.schema.json

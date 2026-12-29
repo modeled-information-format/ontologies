@@ -139,9 +139,6 @@ Otherwise the log names the failing file and the specific error(s):
   `ontology.id`. Give one of them another id.
 - **File name** (`id '...' needs the file name ...`) — rename the file, or correct the
   `id` in it.
-- **Settled name** (`... is no longer undefined`) — a use listed in
-  `scripts/pending-undefined-names.json` is now defined. Remove it from the list.
-  The list holds only uses that were there before the check; do not add to it.
 - **Namespace error** (from `validate-namespaces.py`) — a duplicate namespace
   key within one ontology's own tree, a `type_hint` that conflicts with an
   ontology this one `extends`, or a `replaces` reference that doesn't resolve
