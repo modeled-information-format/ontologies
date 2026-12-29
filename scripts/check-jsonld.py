@@ -65,7 +65,9 @@ def expected_jsonld(data: dict) -> dict:
     """What the JSON-LD of the ontology `data` has to say, without its `@context`."""
     meta = dict(data["ontology"])
     oid = meta.pop("id")
-    result = {**meta, "@id": f"mif:ontology/{oid}", "@type": "mif:Ontology",
+    # The generator drops a section that it does not know, so expect it: it is then missing.
+    unknown = {k: v for k, v in data.items() if k != "ontology" and k not in SECTIONS}
+    result = {**unknown, **meta, "@id": f"mif:ontology/{oid}", "@type": "mif:Ontology",
               "identifier": oid, "version": str(meta["version"])}
     # The generator leaves out an `extends` that names nothing.
     if parents := result.pop("extends", None):
@@ -143,7 +145,11 @@ def check_file(yaml_path: Path, jsonld_path: Path) -> list[str]:
         expected = expected_jsonld(yaml.safe_load(yaml_path.read_text(encoding="utf-8")))
         actual = json.loads(jsonld_path.read_text(encoding="utf-8"))
         errors = [] if "@context" in actual else ["  - @context: missing"]
-        return errors + differences(_comparable(expected), _comparable(actual))
+        errors += differences(_comparable(expected), _comparable(actual))
+        names, listed = ([et["name"] for et in d.get("entity_types", [])] for d in (expected, actual))
+        if names != listed and sorted(names) == sorted(listed):
+            errors.append("  - entity_types: not in the order of the YAML")
+        return errors
     except Exception as e:  # noqa: BLE001 -- a file that cannot be read or compared fails
         return [f"  - cannot be compared: {type(e).__name__}: {e}"]
 

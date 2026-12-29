@@ -361,6 +361,22 @@ discovery:
         self.assertEqual(self.check(), {"ontologies/demo.ontology.jsonld": [
             '  - entity_types.report.colour: missing; the YAML has "not carried"']})
 
+    def test_an_unknown_section_is_reported(self):
+        (self.folder / "demo.ontology.yaml").write_text(self.YAML + "relationship: {}\n")
+        self.assertEqual(self.check(), {"ontologies/demo.ontology.jsonld": [
+            "  - relationship: missing; the YAML has {}"]})
+
+    def test_another_order_of_entity_types_is_reported(self):
+        (self.folder / "demo.ontology.yaml").write_text(
+            self.YAML.replace("traits:\n", "  - {name: memo}\ntraits:\n", 1))
+        memo = {"@id": "mif:entityType/memo", "@type": "mif:EntityType", "name": "memo", "base": "semantic"}
+        report = self.document["entity_types"][0]
+        self.document["entity_types"] = [report, memo]
+        self.assertEqual(self.check(), {})
+        self.document["entity_types"] = [memo, report]
+        self.assertEqual(self.check(), {"ontologies/demo.ontology.jsonld": [
+            "  - entity_types: not in the order of the YAML"]})
+
     def test_a_date_and_time_in_utc_passes(self):
         (self.folder / "demo.ontology.yaml").write_text(
             self.YAML.replace("default: 2026-01-02}", "default: 2026-01-02T03:04:05Z}"))

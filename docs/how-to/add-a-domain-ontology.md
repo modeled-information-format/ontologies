@@ -205,9 +205,9 @@ committed projection.
 
 ## 4. Validate against the ontology schema
 
-The validators are in this repo's `scripts/` directory
-(`scripts/validate-ontologies.py` and `scripts/validate-namespaces.py`). They
-check every `ontologies/*.ontology.yaml`, so your new file validates against
+The checks are in this repo's `scripts/` directory
+(`validate-ontologies.py`, `validate-namespaces.py`, `check-jsonld.py`, and
+`gen-ontology-index.sh --check`). They check every `ontologies/*.ontology.yaml`, so your new file validates against
 the real `mif-base` and `shared-traits` parents. MIF owns
 `ontology.schema.json`, and the schema is not kept in this repo: fetch it from
 its `$id` first, as CI does. Run from the root of this repo:
