@@ -279,14 +279,14 @@ namespaces, and traits, see the
 Each `*.ontology.yaml` has a committed `*.ontology.jsonld` projection beside it for
 semantic-web interoperability. The projections are generated from the YAML by the
 `modeled-information-format/MIF` spec repo's generator, not by tooling in this
+repository. The MIF checkout has to contain commit `6a4c58e`. From the root of this
 repository:
 
 ```bash
-# from a modeled-information-format/MIF checkout
-python scripts/yaml2jsonld.py ontologies/<name>.ontology.yaml
+python /path/to/MIF/scripts/yaml2jsonld.py ontologies/<name>.ontology.yaml
 ```
 
-Then regenerate the index, from the root of this repository:
+Then regenerate the index:
 
 ```bash
 bash scripts/gen-ontology-index.sh

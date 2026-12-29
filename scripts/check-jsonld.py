@@ -181,8 +181,8 @@ def main():
     all_errors = check_repository(Path(__file__).parent.parent)
     if all_errors:
         print("JSON-LD check FAILED: generate the files again with MIF's scripts/yaml2jsonld.py.")
-        print("If a key is still missing after that, the generator does not know it: correct or "
-              "remove it in the YAML.")
+        print("Update your MIF checkout to its main branch first. Only if a key is still missing "
+              "after that, the generator does not know it: correct it in the YAML.")
         for file_path, errors in all_errors.items():
             print(f"\n{file_path}:")
             for error in errors:

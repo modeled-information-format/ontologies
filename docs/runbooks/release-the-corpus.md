@@ -87,8 +87,12 @@ with deploy-time vendoring), so its own CI does not check this corpus.
    [Add a domain ontology](https://modeled-information-format.github.io/ontologies/how-to/add-a-domain-ontology/), which converts
    just that one file.
 
+   Update the MIF checkout first. An older projector leaves out keys such as
+   `extends`, and writes an older `@context`, which no check here finds:
+
    ```bash
    # from a modeled-information-format/MIF checkout
+   git checkout main && git pull
    python scripts/yaml2jsonld.py --all --path /path/to/ontologies/ontologies
    ```
 
@@ -102,7 +106,8 @@ with deploy-time vendoring), so its own CI does not check this corpus.
    Commit any regenerated `.jsonld` and `ontologies/index.json`. A drifted
    projection is a release blocker, and `python3 scripts/check-jsonld.py` finds one,
    except in the `@context`. If the generator comes from a MIF commit that no MIF
-   release contains yet, release MIF first.
+   release contains yet, release MIF first. `git tag --contains HEAD`, run in the MIF
+   checkout, prints nothing in that case.
 
 3. **Validate the corpus.** All must pass:
 
