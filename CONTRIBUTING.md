@@ -37,6 +37,9 @@ ONTOLOGY_SCHEMA_PATH=/tmp/ontology.schema.json python3 scripts/validate-ontologi
 # Namespaces are consistent across the corpus.
 python3 scripts/validate-namespaces.py
 
+# Each JSON-LD file matches its YAML.
+python3 scripts/check-jsonld.py
+
 # The index matches the ontology files.
 bash scripts/gen-ontology-index.sh --check
 

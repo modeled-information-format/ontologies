@@ -7,7 +7,6 @@
     "skos": "http://www.w3.org/2004/02/skos/core#",
     "owl": "http://www.w3.org/2002/07/owl#",
     "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
-    "xsd": "http://www.w3.org/2001/XMLSchema#",
     "ontology": {
       "@id": "mif:Ontology",
       "@type": "@id"
@@ -15,26 +14,22 @@
     "id": {
       "@id": "@id"
     },
-    "version": {
-      "@id": "schema:version",
-      "@type": "xsd:string"
-    },
-    "description": {
-      "@id": "schema:description",
-      "@type": "xsd:string"
-    },
+    "version": "schema:version",
+    "description": "schema:description",
     "schema_url": {
       "@id": "rdfs:isDefinedBy",
       "@type": "@id"
+    },
+    "extends": {
+      "@id": "mif:extends",
+      "@type": "@id",
+      "@container": "@list"
     },
     "namespaces": {
       "@id": "mif:hasNamespace",
       "@container": "@id"
     },
-    "type_hint": {
-      "@id": "mif:typeHint",
-      "@type": "xsd:string"
-    },
+    "type_hint": "mif:typeHint",
     "replaces": {
       "@id": "mif:replaces",
       "@type": "@id"
@@ -45,12 +40,15 @@
     },
     "entity_types": {
       "@id": "mif:definesEntityType",
-      "@container": "@list"
+      "@container": "@list",
+      "@context": {
+        "schema": {
+          "@id": "mif:entitySchema",
+          "@type": "@json"
+        }
+      }
     },
-    "name": {
-      "@id": "schema:name",
-      "@type": "xsd:string"
-    },
+    "name": "schema:name",
     "base": {
       "@id": "mif:baseType",
       "@type": "@vocab"
@@ -81,7 +79,7 @@
     },
     "fields": {
       "@id": "mif:hasField",
-      "@container": "@id"
+      "@type": "@json"
     },
     "requires": {
       "@id": "mif:requiresField",
@@ -99,47 +97,41 @@
       "@id": "rdfs:range",
       "@container": "@set"
     },
-    "symmetric": {
-      "@id": "owl:SymmetricProperty",
-      "@type": "xsd:boolean"
-    },
+    "symmetric": "owl:SymmetricProperty",
     "discovery": {
       "@id": "mif:discoveryConfig"
     },
-    "enabled": {
-      "@id": "mif:discoveryEnabled",
-      "@type": "xsd:boolean"
-    },
+    "enabled": "mif:discoveryEnabled",
     "patterns": {
       "@id": "mif:hasDiscoveryPattern",
       "@container": "@list"
     },
-    "confidence_threshold": {
-      "@id": "mif:confidenceThreshold",
-      "@type": "xsd:decimal"
+    "content_patterns": {
+      "@id": "mif:contentPatterns",
+      "@type": "@json"
     },
-    "content_pattern": {
-      "@id": "mif:contentPattern",
-      "@type": "xsd:string"
+    "file_patterns": {
+      "@id": "mif:filePatterns",
+      "@type": "@json"
     },
-    "file_pattern": {
-      "@id": "mif:filePattern",
-      "@type": "xsd:string"
-    },
+    "confidence_threshold": "mif:confidenceThreshold",
+    "content_pattern": "mif:contentPattern",
+    "file_pattern": "mif:filePattern",
     "suggest_entity": {
       "@id": "mif:suggestsEntityType",
       "@type": "@id"
     },
-    "suggest_namespace": {
-      "@id": "mif:suggestsNamespace",
-      "@type": "xsd:string"
-    }
+    "suggest_namespace": "mif:suggestsNamespace"
   },
   "@id": "mif:ontology/trend-analysis",
   "@type": "mif:Ontology",
   "identifier": "trend-analysis",
   "version": "0.4.0",
   "description": "Strategic foresight and trend-analysis domain ontology \u2014 signals, drivers, trends, scenarios, forecasts",
+  "extends": [
+    "mif:ontology/mif-base",
+    "mif:ontology/shared-traits"
+  ],
   "namespaces": {
     "semantic": {
       "@id": "mif:namespace/semantic",
@@ -1343,56 +1335,56 @@
     "confidence_threshold": 0.8,
     "patterns": [
       {
-        "@id": "mif:pattern/0",
+        "@id": "mif:pattern/trend-analysis/0",
         "@type": "mif:DiscoveryPattern",
         "content_pattern": "\\b(weak signal|signal of change|early indicator)\\b",
         "suggest_entity": "mif:entityType/signal",
         "suggest_namespace": "_semantic/foresight"
       },
       {
-        "@id": "mif:pattern/1",
+        "@id": "mif:pattern/trend-analysis/1",
         "@type": "mif:DiscoveryPattern",
         "content_pattern": "\\b(driver of change|STEEP|long-term force)\\b",
         "suggest_entity": "mif:entityType/driver",
         "suggest_namespace": "_semantic/foresight"
       },
       {
-        "@id": "mif:pattern/2",
+        "@id": "mif:pattern/trend-analysis/2",
         "@type": "mif:DiscoveryPattern",
         "content_pattern": "\\b(trend|direction of change|trend radar)\\b",
         "suggest_entity": "mif:entityType/trend",
         "suggest_namespace": "_semantic/foresight"
       },
       {
-        "@id": "mif:pattern/3",
+        "@id": "mif:pattern/trend-analysis/3",
         "@type": "mif:DiscoveryPattern",
         "content_pattern": "\\b(hype cycle|trough of disillusionment|crossing the chasm|S-curve|early adopter)\\b",
         "suggest_entity": "mif:entityType/adoption-curve",
         "suggest_namespace": "_semantic/foresight/curves"
       },
       {
-        "@id": "mif:pattern/4",
+        "@id": "mif:pattern/trend-analysis/4",
         "@type": "mif:DiscoveryPattern",
         "content_pattern": "\\b(forecast|projected (future|to)|expected to reach)\\b",
         "suggest_entity": "mif:entityType/forecast",
         "suggest_namespace": "_semantic/foresight/forecasts"
       },
       {
-        "@id": "mif:pattern/5",
+        "@id": "mif:pattern/trend-analysis/5",
         "@type": "mif:DiscoveryPattern",
         "content_pattern": "\\b(megatrend|mega[- ]trend|structural transformation|decade[- ]long trend)\\b",
         "suggest_entity": "mif:entityType/megatrend",
         "suggest_namespace": "_semantic/foresight"
       },
       {
-        "@id": "mif:pattern/6",
+        "@id": "mif:pattern/trend-analysis/6",
         "@type": "mif:DiscoveryPattern",
         "content_pattern": "\\b(scenario|plausible future|strategic uncertainty|world in 20\\d\\d)\\b",
         "suggest_entity": "mif:entityType/scenario",
         "suggest_namespace": "_semantic/foresight/scenarios"
       },
       {
-        "@id": "mif:pattern/7",
+        "@id": "mif:pattern/trend-analysis/7",
         "@type": "mif:DiscoveryPattern",
         "content_pattern": "\\b(wild[- ]?card|black swan|low[- ]probability.*high[- ]impact|rupture event)\\b",
         "suggest_entity": "mif:entityType/wild-card",

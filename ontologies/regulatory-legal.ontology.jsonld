@@ -7,7 +7,6 @@
     "skos": "http://www.w3.org/2004/02/skos/core#",
     "owl": "http://www.w3.org/2002/07/owl#",
     "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
-    "xsd": "http://www.w3.org/2001/XMLSchema#",
     "ontology": {
       "@id": "mif:Ontology",
       "@type": "@id"
@@ -15,26 +14,22 @@
     "id": {
       "@id": "@id"
     },
-    "version": {
-      "@id": "schema:version",
-      "@type": "xsd:string"
-    },
-    "description": {
-      "@id": "schema:description",
-      "@type": "xsd:string"
-    },
+    "version": "schema:version",
+    "description": "schema:description",
     "schema_url": {
       "@id": "rdfs:isDefinedBy",
       "@type": "@id"
+    },
+    "extends": {
+      "@id": "mif:extends",
+      "@type": "@id",
+      "@container": "@list"
     },
     "namespaces": {
       "@id": "mif:hasNamespace",
       "@container": "@id"
     },
-    "type_hint": {
-      "@id": "mif:typeHint",
-      "@type": "xsd:string"
-    },
+    "type_hint": "mif:typeHint",
     "replaces": {
       "@id": "mif:replaces",
       "@type": "@id"
@@ -45,12 +40,15 @@
     },
     "entity_types": {
       "@id": "mif:definesEntityType",
-      "@container": "@list"
+      "@container": "@list",
+      "@context": {
+        "schema": {
+          "@id": "mif:entitySchema",
+          "@type": "@json"
+        }
+      }
     },
-    "name": {
-      "@id": "schema:name",
-      "@type": "xsd:string"
-    },
+    "name": "schema:name",
     "base": {
       "@id": "mif:baseType",
       "@type": "@vocab"
@@ -81,7 +79,7 @@
     },
     "fields": {
       "@id": "mif:hasField",
-      "@container": "@id"
+      "@type": "@json"
     },
     "requires": {
       "@id": "mif:requiresField",
@@ -99,47 +97,41 @@
       "@id": "rdfs:range",
       "@container": "@set"
     },
-    "symmetric": {
-      "@id": "owl:SymmetricProperty",
-      "@type": "xsd:boolean"
-    },
+    "symmetric": "owl:SymmetricProperty",
     "discovery": {
       "@id": "mif:discoveryConfig"
     },
-    "enabled": {
-      "@id": "mif:discoveryEnabled",
-      "@type": "xsd:boolean"
-    },
+    "enabled": "mif:discoveryEnabled",
     "patterns": {
       "@id": "mif:hasDiscoveryPattern",
       "@container": "@list"
     },
-    "confidence_threshold": {
-      "@id": "mif:confidenceThreshold",
-      "@type": "xsd:decimal"
+    "content_patterns": {
+      "@id": "mif:contentPatterns",
+      "@type": "@json"
     },
-    "content_pattern": {
-      "@id": "mif:contentPattern",
-      "@type": "xsd:string"
+    "file_patterns": {
+      "@id": "mif:filePatterns",
+      "@type": "@json"
     },
-    "file_pattern": {
-      "@id": "mif:filePattern",
-      "@type": "xsd:string"
-    },
+    "confidence_threshold": "mif:confidenceThreshold",
+    "content_pattern": "mif:contentPattern",
+    "file_pattern": "mif:filePattern",
     "suggest_entity": {
       "@id": "mif:suggestsEntityType",
       "@type": "@id"
     },
-    "suggest_namespace": {
-      "@id": "mif:suggestsNamespace",
-      "@type": "xsd:string"
-    }
+    "suggest_namespace": "mif:suggestsNamespace"
   },
   "@id": "mif:ontology/regulatory-legal",
   "@type": "mif:Ontology",
   "identifier": "regulatory-legal",
   "version": "0.3.0",
   "description": "Regulatory and legal domain ontology \u2014 acts, obligations, authorities, jurisdictions, contracts, sanctions",
+  "extends": [
+    "mif:ontology/mif-base",
+    "mif:ontology/shared-traits"
+  ],
   "namespaces": {
     "semantic": {
       "@id": "mif:namespace/semantic",
@@ -1218,63 +1210,63 @@
     "confidence_threshold": 0.8,
     "patterns": [
       {
-        "@id": "mif:pattern/0",
+        "@id": "mif:pattern/regulatory-legal/0",
         "@type": "mif:DiscoveryPattern",
         "content_pattern": "\\b(shall|must|is required to|obligated to|prohibited from)\\b",
         "suggest_entity": "mif:entityType/obligation",
         "suggest_namespace": "_semantic/obligations"
       },
       {
-        "@id": "mif:pattern/1",
+        "@id": "mif:pattern/regulatory-legal/1",
         "@type": "mif:DiscoveryPattern",
         "content_pattern": "\\b(European Union|EU|US Federal|federal law|jurisdiction of)\\b",
         "suggest_entity": "mif:entityType/jurisdiction",
         "suggest_namespace": "_semantic/jurisdictions"
       },
       {
-        "@id": "mif:pattern/2",
+        "@id": "mif:pattern/regulatory-legal/2",
         "@type": "mif:DiscoveryPattern",
         "content_pattern": "\\b(SEC|FINRA|FDIC|EDPB|supervisory authority|regulator)\\b",
         "suggest_entity": "mif:entityType/authority",
         "suggest_namespace": "_semantic/authorities"
       },
       {
-        "@id": "mif:pattern/3",
+        "@id": "mif:pattern/regulatory-legal/3",
         "@type": "mif:DiscoveryPattern",
         "content_pattern": "\\b(maps to|crosswalk|control mapping|satisfies control|OLIR)\\b",
         "suggest_entity": "mif:entityType/control-mapping",
         "suggest_namespace": "_semantic/control-mappings"
       },
       {
-        "@id": "mif:pattern/4",
+        "@id": "mif:pattern/regulatory-legal/4",
         "@type": "mif:DiscoveryPattern",
         "content_pattern": "\\b(OJ [A-Z] \\d+|eli\\.europa\\.eu|Akoma Ntoso)\\b",
         "suggest_entity": "mif:entityType/legal-act",
         "suggest_namespace": "_semantic/legal-acts"
       },
       {
-        "@id": "mif:pattern/5",
+        "@id": "mif:pattern/regulatory-legal/5",
         "@type": "mif:DiscoveryPattern",
         "content_pattern": "\\b(ECLI:[A-Z]{2}:[A-Z:]+:\\d{4}:\\d+|C-\\d+/\\d+|[A-Z][a-z]+ v\\.? [A-Z][a-z]+)\\b",
         "suggest_entity": "mif:entityType/court-decision",
         "suggest_namespace": "_episodic/court-decisions"
       },
       {
-        "@id": "mif:pattern/6",
+        "@id": "mif:pattern/regulatory-legal/6",
         "@type": "mif:DiscoveryPattern",
         "content_pattern": "\\b(data processing agreement|DPA|MSA|NDA|license agreement)\\b",
         "suggest_entity": "mif:entityType/contract",
         "suggest_namespace": "_semantic/contracts"
       },
       {
-        "@id": "mif:pattern/7",
+        "@id": "mif:pattern/regulatory-legal/7",
         "@type": "mif:DiscoveryPattern",
         "content_pattern": "\\b(data controller|data processor|trustee|licensor|licensee|plaintiff|defendant)\\b",
         "suggest_entity": "mif:entityType/legal-role",
         "suggest_namespace": "_semantic/roles"
       },
       {
-        "@id": "mif:pattern/8",
+        "@id": "mif:pattern/regulatory-legal/8",
         "@type": "mif:DiscoveryPattern",
         "content_pattern": "\\b(rulemaking|notice and comment|enforcement proceeding|judicial review)\\b",
         "suggest_entity": "mif:entityType/legal-procedure",

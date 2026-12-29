@@ -87,9 +87,12 @@ with deploy-time vendoring), so its own CI does not check this corpus.
    python scripts/yaml2jsonld.py --all --path /path/to/ontologies/ontologies
    ```
 
-   Commit any regenerated `.jsonld`. A drifted projection is a release blocker.
+   Commit any regenerated `.jsonld`. A drifted projection is a release blocker, and
+   `python3 scripts/check-jsonld.py` finds one, except in the `@context`. If the
+   generator comes from a MIF commit that no MIF release contains yet, release MIF
+   first.
 
-2. **Validate the corpus.** Both must pass:
+2. **Validate the corpus.** All must pass:
 
    ```bash
    # from the root of this repo, after
@@ -98,10 +101,11 @@ with deploy-time vendoring), so its own CI does not check this corpus.
      https://mif-spec.dev/schema/ontology/ontology.schema.json
    ONTOLOGY_SCHEMA_PATH=/tmp/ontology.schema.json python3 scripts/validate-ontologies.py   # schema conformance, subtype_of integrity, undefined names
    python3 scripts/validate-namespaces.py                                                  # namespace trees agree across extends
+   python3 scripts/check-jsonld.py                                                         # each JSON-LD file says what its YAML says
    ```
 
    (`scripts/tests/test_ontology_validation.py` holds the regression tests for
-   the two validators. It runs them against its own broken fixtures, not this
+   the three scripts. It runs them against its own broken fixtures, not this
    corpus.)
 
 3. **Bump the version of every ontology you changed.** In each changed

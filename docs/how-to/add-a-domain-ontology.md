@@ -211,13 +211,15 @@ curl -fsSL -o /tmp/ontology.schema.json \
 
 ONTOLOGY_SCHEMA_PATH=/tmp/ontology.schema.json python3 scripts/validate-ontologies.py
 python3 scripts/validate-namespaces.py
+python3 scripts/check-jsonld.py
 ```
 
-A clean exit from both means the ontology is schema-conformant (`$id`
+A clean exit from all three means the ontology is schema-conformant (`$id`
 `https://mif-spec.dev/schema/ontology/ontology.schema.json`), its namespace
-trees are consistent across the `extends` chain, and its entity-type
-subsumption (`subtype_of`) holds across that chain. This repo's CI runs the
-same two validators on every pull request (the `validate-ontologies` job in
+trees are consistent across the `extends` chain, its entity-type subsumption
+(`subtype_of`) holds across that chain, the chain defines each trait and type
+that it names, and its JSON-LD says what its YAML says. This repo's CI runs the
+same three checks on every pull request (the `validate-ontologies` job in
 `ci.yml`).
 
 Your ontology is complete. To propose it for inclusion in the published corpus,

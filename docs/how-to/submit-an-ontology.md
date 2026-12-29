@@ -123,6 +123,7 @@ curl -fsSL -o /tmp/ontology.schema.json \
 
 ONTOLOGY_SCHEMA_PATH=/tmp/ontology.schema.json python3 scripts/validate-ontologies.py
 python3 scripts/validate-namespaces.py
+python3 scripts/check-jsonld.py
 ```
 
 `validate-ontologies.py` checks each `*.ontology.yaml` against
@@ -135,12 +136,13 @@ that a relationship names in `from` or `to`, or a discovery pattern in
 `suggest_entity`. `validate-namespaces.py` checks
 the namespace trees: no duplicate namespace key within an ontology, the same
 `type_hint` for a namespace path declared by an ontology and by one of its
-`extends` ancestors, and no `replaces` reference to an undeclared path. Each
+`extends` ancestors, and no `replaces` reference to an undeclared path.
+`check-jsonld.py` checks that each `.ontology.jsonld` says what its YAML says. Each
 validator prints a success line and exits `0` when clean. Fix anything they
 report before you open the pull request.
 
 (`scripts/tests/test_ontology_validation.py` holds the regression tests for the
-two validators. It runs them against its own broken fixtures; it does not check
+three scripts. It runs them against its own broken fixtures; it does not check
 your submission.)
 
 ### 5. Commit the YAML and the JSON-LD together
@@ -172,7 +174,7 @@ supply-chain security gates:
 | `pin-check` | `ci.yml` | Every `uses:` is pinned to a full 40-character commit SHA |
 | `lint` | `ci.yml` | Repository hygiene (TODO/FIXME marker scan) |
 | `validate-workflows` | `ci.yml` | Workflow YAML is well-formed (`actionlint`) |
-| `validate-ontologies` | `ci.yml` | The validators' regression tests, then `validate-ontologies.py` and `validate-namespaces.py` from step 4, against every `ontologies/*.ontology.yaml` |
+| `validate-ontologies` | `ci.yml` | The validators' regression tests, then `validate-ontologies.py`, `validate-namespaces.py` and `check-jsonld.py` from step 4, against every `ontologies/*.ontology.yaml`, and the check of `ontologies/index.json` |
 | `build` | `ci.yml` | The documentation site builds |
 | `sast` | `quality-gates.yml` | Static analysis (CodeQL) |
 | `sca` | `quality-gates.yml` | Dependency vulnerabilities (OSV) |
@@ -211,7 +213,7 @@ projection, reviewed, merged, and released.
       beside the YAML.
 - [ ] No `pack.json`, no per-ontology directory, and no per-ontology README; the
       submission is the two flat files only.
-- [ ] `validate-ontologies.py` and `validate-namespaces.py` pass against your
+- [ ] `validate-ontologies.py`, `validate-namespaces.py` and `check-jsonld.py` pass against your
       ontology.
 - [ ] Pull request gates are green.
 

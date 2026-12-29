@@ -7,7 +7,6 @@
     "skos": "http://www.w3.org/2004/02/skos/core#",
     "owl": "http://www.w3.org/2002/07/owl#",
     "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
-    "xsd": "http://www.w3.org/2001/XMLSchema#",
     "ontology": {
       "@id": "mif:Ontology",
       "@type": "@id"
@@ -15,26 +14,22 @@
     "id": {
       "@id": "@id"
     },
-    "version": {
-      "@id": "schema:version",
-      "@type": "xsd:string"
-    },
-    "description": {
-      "@id": "schema:description",
-      "@type": "xsd:string"
-    },
+    "version": "schema:version",
+    "description": "schema:description",
     "schema_url": {
       "@id": "rdfs:isDefinedBy",
       "@type": "@id"
+    },
+    "extends": {
+      "@id": "mif:extends",
+      "@type": "@id",
+      "@container": "@list"
     },
     "namespaces": {
       "@id": "mif:hasNamespace",
       "@container": "@id"
     },
-    "type_hint": {
-      "@id": "mif:typeHint",
-      "@type": "xsd:string"
-    },
+    "type_hint": "mif:typeHint",
     "replaces": {
       "@id": "mif:replaces",
       "@type": "@id"
@@ -45,12 +40,15 @@
     },
     "entity_types": {
       "@id": "mif:definesEntityType",
-      "@container": "@list"
+      "@container": "@list",
+      "@context": {
+        "schema": {
+          "@id": "mif:entitySchema",
+          "@type": "@json"
+        }
+      }
     },
-    "name": {
-      "@id": "schema:name",
-      "@type": "xsd:string"
-    },
+    "name": "schema:name",
     "base": {
       "@id": "mif:baseType",
       "@type": "@vocab"
@@ -81,7 +79,7 @@
     },
     "fields": {
       "@id": "mif:hasField",
-      "@container": "@id"
+      "@type": "@json"
     },
     "requires": {
       "@id": "mif:requiresField",
@@ -99,47 +97,40 @@
       "@id": "rdfs:range",
       "@container": "@set"
     },
-    "symmetric": {
-      "@id": "owl:SymmetricProperty",
-      "@type": "xsd:boolean"
-    },
+    "symmetric": "owl:SymmetricProperty",
     "discovery": {
       "@id": "mif:discoveryConfig"
     },
-    "enabled": {
-      "@id": "mif:discoveryEnabled",
-      "@type": "xsd:boolean"
-    },
+    "enabled": "mif:discoveryEnabled",
     "patterns": {
       "@id": "mif:hasDiscoveryPattern",
       "@container": "@list"
     },
-    "confidence_threshold": {
-      "@id": "mif:confidenceThreshold",
-      "@type": "xsd:decimal"
+    "content_patterns": {
+      "@id": "mif:contentPatterns",
+      "@type": "@json"
     },
-    "content_pattern": {
-      "@id": "mif:contentPattern",
-      "@type": "xsd:string"
+    "file_patterns": {
+      "@id": "mif:filePatterns",
+      "@type": "@json"
     },
-    "file_pattern": {
-      "@id": "mif:filePattern",
-      "@type": "xsd:string"
-    },
+    "confidence_threshold": "mif:confidenceThreshold",
+    "content_pattern": "mif:contentPattern",
+    "file_pattern": "mif:filePattern",
     "suggest_entity": {
       "@id": "mif:suggestsEntityType",
       "@type": "@id"
     },
-    "suggest_namespace": {
-      "@id": "mif:suggestsNamespace",
-      "@type": "xsd:string"
-    }
+    "suggest_namespace": "mif:suggestsNamespace"
   },
   "@id": "mif:ontology/scientific",
   "@type": "mif:Ontology",
   "identifier": "scientific",
   "version": "0.4.0",
   "description": "Scientific research domain ontology \u2014 studies, methods, data, provenance",
+  "extends": [
+    "mif:ontology/research"
+  ],
   "namespaces": {
     "semantic": {
       "@id": "mif:namespace/semantic",
@@ -1274,84 +1265,84 @@
     "confidence_threshold": 0.8,
     "patterns": [
       {
-        "@id": "mif:pattern/0",
+        "@id": "mif:pattern/scientific/0",
         "@type": "mif:DiscoveryPattern",
         "content_pattern": "\\b(study|trial|investigation|cohort|randomi[sz]ed controlled)\\b",
         "suggest_entity": "mif:entityType/study",
         "suggest_namespace": "_episodic/studies"
       },
       {
-        "@id": "mif:pattern/1",
+        "@id": "mif:pattern/scientific/1",
         "@type": "mif:DiscoveryPattern",
         "content_pattern": "\\b(assay|protocol|method|procedure|RNA-seq|ChIP-seq)\\b",
         "suggest_entity": "mif:entityType/method",
         "suggest_namespace": "_semantic/science"
       },
       {
-        "@id": "mif:pattern/2",
+        "@id": "mif:pattern/scientific/2",
         "@type": "mif:DiscoveryPattern",
         "content_pattern": "\\b(specimen|material sample|organism|cell line|tissue|taxon)\\b",
         "suggest_entity": "mif:entityType/sample-organism",
         "suggest_namespace": "_semantic/science"
       },
       {
-        "@id": "mif:pattern/3",
+        "@id": "mif:pattern/scientific/3",
         "@type": "mif:DiscoveryPattern",
         "content_pattern": "\\b(measurement|measured value|reading|datum)\\b",
         "suggest_entity": "mif:entityType/measurement",
         "suggest_namespace": "_semantic/science"
       },
       {
-        "@id": "mif:pattern/4",
+        "@id": "mif:pattern/scientific/4",
         "@type": "mif:DiscoveryPattern",
         "content_pattern": "\\b(hypothesis|we hypothesi[sz]e|null hypothesis)\\b",
         "suggest_entity": "mif:entityType/hypothesis",
         "suggest_namespace": "_semantic/science"
       },
       {
-        "@id": "mif:pattern/5",
+        "@id": "mif:pattern/scientific/5",
         "@type": "mif:DiscoveryPattern",
         "content_pattern": "\\b(protocol application|batch|run performed|executed protocol)\\b",
         "suggest_entity": "mif:entityType/protocol-application",
         "suggest_namespace": "_procedural/protocols"
       },
       {
-        "@id": "mif:pattern/6",
+        "@id": "mif:pattern/scientific/6",
         "@type": "mif:DiscoveryPattern",
         "content_pattern": "\\b(ClinicalTrials\\.gov|OSF|PROSPERO|multi-omics)\\b",
         "suggest_entity": "mif:entityType/research-investigation",
         "suggest_namespace": "_episodic/studies"
       },
       {
-        "@id": "mif:pattern/7",
+        "@id": "mif:pattern/scientific/7",
         "@type": "mif:DiscoveryPattern",
         "content_pattern": "\\b(sequencer|mass spectrometer|microscope|flow cytometer|instrument)\\b",
         "suggest_entity": "mif:entityType/research-instrument",
         "suggest_namespace": "_semantic/instruments"
       },
       {
-        "@id": "mif:pattern/8",
+        "@id": "mif:pattern/scientific/8",
         "@type": "mif:DiscoveryPattern",
         "content_pattern": "\\b(DOI|preprint|journal article|ScholarlyArticle)\\b",
         "suggest_entity": "mif:entityType/research-publication",
         "suggest_namespace": "_semantic/publications"
       },
       {
-        "@id": "mif:pattern/9",
+        "@id": "mif:pattern/scientific/9",
         "@type": "mif:DiscoveryPattern",
         "content_pattern": "\\b(MonetaryGrant|grant number|funded by|award)\\b",
         "suggest_entity": "mif:entityType/research-funding",
         "suggest_namespace": "_semantic/funding"
       },
       {
-        "@id": "mif:pattern/10",
+        "@id": "mif:pattern/scientific/10",
         "@type": "mif:DiscoveryPattern",
         "content_pattern": "\\b(dataset|data catalog|DCAT|distribution|data download)\\b",
         "suggest_entity": "mif:entityType/dataset",
         "suggest_namespace": "_semantic/catalogs"
       },
       {
-        "@id": "mif:pattern/11",
+        "@id": "mif:pattern/scientific/11",
         "@type": "mif:DiscoveryPattern",
         "content_pattern": "\\b(prov:wasDerivedFrom|provenance|lineage|wasGeneratedBy)\\b",
         "suggest_entity": "mif:entityType/data-provenance",

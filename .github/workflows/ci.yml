@@ -165,3 +165,9 @@ jobs:
 
       - name: Validate namespace consistency
         run: python3 scripts/validate-namespaces.py
+
+      - name: Check that each JSON-LD file matches its YAML
+        run: python3 scripts/check-jsonld.py
+
+      - name: Check that index.json matches the ontology files
+        run: bash scripts/gen-ontology-index.sh --check
