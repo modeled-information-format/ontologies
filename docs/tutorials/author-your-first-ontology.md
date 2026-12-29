@@ -73,8 +73,8 @@ trait; `shared-traits` brings `measured` and `located`. You will compose all
 three in Step 3 without copying a single field.
 
 **Checkpoint.** Your file now opens with one `ontology:` block whose `extends:`
-names `mif-base` and `shared-traits`. The order matters: a later entry wins on a
-name conflict.
+names `mif-base` and `shared-traits`. The order matters when
+both define an entity type of the same name: the later one applies.
 
 ## Step 2: Declare one namespace
 

@@ -137,10 +137,12 @@ When multiple ontologies are listed in `extends`, they are processed in order:
 ```yaml
 extends:
   - mif-base        # Processed first
-  - shared-traits   # Processed second (overrides mif-base on conflict)
+  - shared-traits   # Processed second (its entity types replace those of the same name)
 ```
 
-Later entries override earlier entries for conflicting definitions.
+The order decides only between entity types of the same name: the later one applies. It
+does not decide between relationships (point 2), nor between two traits that define one
+field differently, which is an error in an entity type that uses both (MIF §10.8.6).
 
 ## Using Ontologies
 

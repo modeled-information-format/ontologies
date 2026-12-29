@@ -161,7 +161,8 @@ Requires `zaproxy/action-full-scan@*` (or its pinned SHA) on the org Actions all
 See `SECURITY.md` for the full consumer verification guide. The commands below apply to seam-signed predicates (SLSA L3 — signer is the central reusable, not the caller repo):
 
 ```bash
-# Seam-signed gate verdicts (sast, sca, iac-license, dast)
+# Seam-signed gate verdicts of a release: sast, sca, or iac-license for <gate>
+# (dast.yml signs its dast verdict for its own snapshot, not for a release)
 gh attestation verify "$ARTIFACT" \
   --owner modeled-information-format \
   --signer-workflow modeled-information-format/.github/.github/workflows/reusable-attest-scan.yml \

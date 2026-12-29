@@ -226,9 +226,8 @@ one definition: `physical-science-base` builds its `physical-quantity` on the
 compatible with an inherited one takes a name of its own, as `health` does with
 `fhir-observation`, because the JSON-LD projection gives every entity type the
 id `mif:entityType/<name>`. When more than one parent is listed, they are
-applied in order (`mif-base` first, then `shared-traits`). A later entry overrides
-an earlier one where both define the same entity type or trait field, so `shared-traits` can refine what
-`mif-base` established. The layering is intentional: `mif-base` carries the triad
+applied in order (`mif-base` first, then `shared-traits`). A later entry's
+entity type replaces one of the same name from an earlier entry. The layering is intentional: `mif-base` carries the triad
 and the core traits, `shared-traits` adds the industry-agnostic mixins, and a
 domain ontology adds the specifics. Each layer extends the one beneath without
 rewriting it.

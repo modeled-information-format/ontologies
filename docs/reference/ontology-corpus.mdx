@@ -246,8 +246,10 @@ declares, and declares the ones its own domain adds. A chain may be any depth.
 The JSON-LD projection gives every entity type the id `mif:entityType/<name>`,
 so an incompatible type needs a name of its own: `health` declares
 `fhir-observation` because its ancestor `research` declares `observation`.
-When two parents define the same entity type or trait field, the later `extends`
-entry applies. That does not hold for relationships: see the table.
+When two parents define the same entity type, the later `extends` entry applies; a
+parent that is reached twice counts at its first place only. The order decides nothing
+for relationships and traits. An entity type that combines two traits which define one
+field differently is an error, unless it defines that field itself (MIF §10.8.6).
 
 The `extends` each released ontology declares is in the `Extends` column of the
 [Catalog](#catalog). `mif-base` declares no `extends`.
