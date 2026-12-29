@@ -64,7 +64,9 @@ is generated from it and committed beside it.
   an up-to-date `main`: the projector of MIF 1.6.0 and before leaves out keys such as
   `extends`, and CI then rejects the file. Update it with
   `git -C /path/to/MIF pull`. The validators are in this repo's `scripts/` directory.
-- Python 3 and Node.js, with this repo's dependencies installed:
+- The [GitHub CLI](https://cli.github.com/) `gh`, signed in with `gh auth login`. The
+  push in step 6 builds the site first, and the build downloads the released corpus.
+- Python 3.12 or later and Node.js, with this repo's dependencies installed:
   `pip install --require-hashes -r scripts/requirements.txt` and `npm ci`.
 - [`yq` version 4 by mikefarah](https://github.com/mikefarah/yq) and `jq`,
   for the index of the corpus.
@@ -179,6 +181,8 @@ or out of date.
 ```bash
 git push origin add-<your-domain>-ontology
 ```
+
+A Git hook builds the site before the push, which takes a few minutes.
 
 Open a pull request against `main`. Describe the domain, the `id` and `version`,
 and which parent ontologies it extends.
