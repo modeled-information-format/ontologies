@@ -52,7 +52,10 @@ npx markdownlint-cli2 "**/*.md"
 npm run build
 ```
 
-CI runs the same checks, the quality gates in
+If a check fails in CI, see
+[CI or release gate failure](docs/runbooks/ci-gate-failure.md). CI runs the same
+checks, except Markdown lint, which a Git hook runs before each commit. It also runs
+the quality gates in
 [Quality gates and workflows](docs/reference/gates.md), and the org
 `style-gate`, which holds every repository to the
 [style guide](https://github.com/modeled-information-format/.github/blob/main/STYLE-GUIDE.md).

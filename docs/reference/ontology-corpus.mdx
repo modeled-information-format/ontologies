@@ -162,6 +162,8 @@ namespaces:
 traits:
   <trait-name>:
     description: "..."
+    extends: [<trait-name>]      # optional
+    requires: [<MIF-field>]      # optional
     fields:
       <field>:
         type: string | number | boolean | array | object
@@ -171,6 +173,10 @@ entity_types:
   - name: <entity-type-name>
     description: "..."
     base: semantic | episodic | procedural
+    subtype_of: [<entity-type-name>]   # optional
+    aliases: [...]                     # optional, as are the next two
+    exemplars: [...]
+    negative_examples: [...]
     traits:
       - <trait-name>
     schema:
@@ -190,9 +196,16 @@ relationships:
 discovery:
   enabled: true | false
   confidence_threshold: <number>
-  content_patterns: [...]
-  file_patterns: [...]
+  patterns:
+    - content_pattern: "<regular expression>"   # or file_pattern
+      suggest_entity: <entity-type-name>
+      suggest_namespace: <namespace-path>
+  content_patterns: [...]    # older form, in mif-base only
+  file_patterns: [...]       # older form, in mif-base only
 ```
+
+The full list of keys is in
+[`ontology.schema.json`](https://mif-spec.dev/schema/ontology/ontology.schema.json).
 
 ### Block fields
 
@@ -207,14 +220,18 @@ discovery:
 | `traits` | `<trait-name>` | map | `description` and a `fields` map. |
 | `entity_types` | `name` | string | Entity type identifier. |
 | `entity_types` | `base` | enum | One of `semantic`, `episodic`, `procedural`. |
+| `entity_types` | `subtype_of` | list | Optional. Broader entity types, declared here or inherited. Each field that they require must be required here too. |
 | `entity_types` | `traits` | list | Trait names composed into the type. |
 | `entity_types` | `schema` | map | JSON Schema fragment with `required` and `properties`. |
+| `discovery` | `patterns` | list | Text or file patterns, each with the entity type and the namespace that it suggests. |
 
 ### Inheritance via `extends`
 
 `extends` names one or more parent ontology ids. The base ontologies are
 `mif-base` (the root), `shared-traits`, `engineering-base`, and `mif-generic`;
-the domain ontologies build on these.
+the domain ontologies build on these. Some domains are parents too: `research`,
+`agriculture`, `clinical-health-base`, `physical-science-base`, and
+`regulatory-legal`.
 
 | Inherited through `extends` | How a child's own definition combines |
 | --- | --- |
@@ -229,9 +246,8 @@ declares, and declares the ones its own domain adds. A chain may be any depth.
 The JSON-LD projection gives every entity type the id `mif:entityType/<name>`,
 so an incompatible type needs a name of its own: `health` declares
 `fhir-observation` because its ancestor `research` declares `observation`.
-When
-multiple parents are listed, a later `extends` entry overrides an earlier one on
-conflict.
+When two parents define the same entity type or trait field, the later `extends`
+entry applies. That does not hold for relationships: see the table.
 
 The `extends` each released ontology declares is in the `Extends` column of the
 [Catalog](#catalog). `mif-base` declares no `extends`.

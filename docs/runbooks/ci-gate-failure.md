@@ -103,7 +103,7 @@ uses: owner/action@<40-char-sha>   # vX.Y.Z
 ```
 
 Any new third-party action must also be on the org Actions allow-list
-(`repos/.github/README.md`) or the workflow startup-fails. Push the fix; `pin-check`
+([list](https://github.com/modeled-information-format/.github/blob/main/README.md)) or the workflow startup-fails. Push the fix; `pin-check`
 re-runs on the PR.
 
 ### `validate-workflows`: actionlint error
@@ -216,7 +216,9 @@ fix of its own; **fix the gate that failed first**:
 - Read the log for which predicate failed: build provenance, SBOM (`cyclonedx.org/bom`),
   a seam verdict (`sast/v1`, `sca/v1`, `iac-license/v1`), or VEX (`openvex.dev/ns/v0.2.0`).
 - Resolve that upstream job (`build`, `sbom`, `attest-sast`, `attest-sca`,
-  `attest-iac-license`, or `vex`), then re-run:
+  `attest-iac-license`, or `vex`). If it needs a commit, tag again as
+  [If the release fails](https://modeled-information-format.github.io/ontologies/runbooks/release-the-corpus/#if-the-release-fails)
+  says. For a temporary failure, such as a network error, re-run:
 
 ```bash
 gh run rerun <run-id> --repo "$REPO" --failed
@@ -241,6 +243,9 @@ org Actions allow-list or the run startup-fails.
 
 ## Re-run after a fix
 
+A pushed fix starts a new run by itself: watch that one. `gh run rerun` runs the old
+commit again, so use it only for a temporary failure, such as a network error:
+
 ```bash
 gh run rerun <run-id> --repo "$REPO" --failed   # re-run only failed jobs
 gh run watch <run-id> --repo "$REPO"            # follow to green
@@ -254,7 +259,7 @@ Page a corpus maintainer (`modeled-information-format` org owners) when:
   changes; these require **org/repo admin** you may not hold.
 - A `sast`/`trivy` alert is a true positive in central reusable workflow logic
   (the `.github` repo), not in this repo's thin caller; the fix lands upstream.
-- A new third-party action needs an **allow-list** entry (`repos/.github/README.md`).
+- A new third-party action needs an entry in the [**allow-list**](https://github.com/modeled-information-format/.github/blob/main/README.md).
 - `verify` fails with every upstream gate green and digests matching: a seam or
   signing-identity problem in the central `reusable-attest-scan.yml`, which this
   repo cannot fix.

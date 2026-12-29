@@ -82,8 +82,9 @@ with deploy-time vendoring), so its own CI does not check this corpus.
    release and the version now:
 
    ```bash
-   LAST=$(git describe --tags --abbrev=0)
-   for f in $(git diff --name-only "$LAST" -- 'ontologies/*.yaml'); do
+   git checkout main && git pull --tags
+   LAST=$(git describe --tags --abbrev=0 --exclude '*-*')   # leaves out pre-releases
+   for f in $(git diff --name-only --diff-filter=d "$LAST" -- 'ontologies/*.yaml'); do
      echo "$f: $(git show "$LAST:$f" 2>/dev/null | yq '.ontology.version') -> $(yq '.ontology.version' "$f")"
    done
    ```
@@ -106,7 +107,7 @@ with deploy-time vendoring), so its own CI does not check this corpus.
    ```bash
    # from a modeled-information-format/MIF checkout
    git checkout main && git pull
-   python scripts/yaml2jsonld.py --all --path /path/to/ontologies/ontologies
+   python3 scripts/yaml2jsonld.py --all --path /path/to/ontologies/ontologies
    ```
 
    Then regenerate the index, from the root of this repo:

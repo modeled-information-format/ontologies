@@ -186,6 +186,7 @@ relationships:
 
 The `base` of each entity type is unprefixed (`semantic`, `episodic`,
 `procedural`); namespace paths keep the underscore prefix (`_semantic/...`).
+Many ontologies in the corpus still declare them without it; do not copy that form.
 Write the name of a relationship in lowercase with hyphens: MIF rejects a document
 that uses a relationship type with an underscore. Some ontologies in the corpus still
 have such names; do not copy that form.
@@ -200,7 +201,7 @@ parser resolves in JSON-LD. The projector writes `<name>.ontology.jsonld` beside
 the source file:
 
 ```bash
-python /path/to/MIF/scripts/yaml2jsonld.py ontologies/customer-support.ontology.yaml
+python3 /path/to/MIF/scripts/yaml2jsonld.py ontologies/customer-support.ontology.yaml
 ```
 
 This writes `ontologies/customer-support.ontology.jsonld`. Then list the ontology in

@@ -67,8 +67,7 @@ is generated from it and committed beside it.
   `git -C /path/to/MIF pull`. The validators are in this repo's `scripts/` directory.
 - The [GitHub CLI](https://cli.github.com/) `gh`, signed in with `gh auth login`. The
   push in step 6 builds the site first, and the build downloads the released corpus.
-- Python 3.12 or later and Node.js, with this repo's dependencies installed:
-  `pip install --require-hashes -r scripts/requirements.txt` and `npm ci`.
+- Python 3.12 or later and Node.js.
 - [`yq` version 4 by mikefarah](https://github.com/mikefarah/yq) and `jq`,
   for the index of the corpus.
 - A finished `<your-domain>.ontology.yaml` with its `id`, `version`, `extends`,
@@ -83,11 +82,17 @@ is generated from it and committed beside it.
 git clone https://github.com/<you>/ontologies.git
 cd ontologies
 git checkout -b add-<your-domain>-ontology
+pip install --require-hashes -r scripts/requirements.txt
+npm ci
 ```
+
+If you made your fork earlier, first bring its `main` up to date with
+`gh repo sync <you>/ontologies`, and pull it into your clone.
 
 ### 2. Place the YAML source
 
-Put your authored ontology directly under `ontologies/`, named for the domain:
+Put your authored ontology directly under `ontologies/`, named for the domain.
+If you wrote it there already, go on to the next step:
 
 ```bash
 cp <your-domain>.ontology.yaml ontologies/
@@ -109,7 +114,7 @@ JSON-LD leaves out a few keys: `abstract`, `disposition`, `prior_art`,
 `strategies` of `discovery`. Generate the projection from your MIF checkout:
 
 ```bash
-python /path/to/MIF/scripts/yaml2jsonld.py \
+python3 /path/to/MIF/scripts/yaml2jsonld.py \
   ontologies/<your-domain>.ontology.yaml
 ```
 
@@ -158,7 +163,9 @@ the namespace trees: no duplicate namespace key within an ontology, the same
 `check-jsonld.py` checks that each `.ontology.jsonld` says what its YAML says, and
 `gen-ontology-index.sh --check` that `ontologies/index.json` is up to date. Each
 validator prints a success line and exits `0` when clean. Fix anything they
-report before you open the pull request.
+report before you open the pull request;
+[CI or release gate failure](https://modeled-information-format.github.io/ontologies/runbooks/ci-gate-failure/)
+explains each error.
 
 (`scripts/tests/test_ontology_validation.py` holds the regression tests for the
 three scripts. It runs them against its own broken fixtures; it does not check
@@ -174,7 +181,7 @@ git add ontologies/<your-domain>.ontology.yaml \
         ontologies/<your-domain>.ontology.jsonld \
         ontologies/index.json \
         CHANGELOG.md
-git commit -m "Add <your-domain> ontology"
+git commit -m "feat(ontologies): add the <your-domain> ontology"
 ```
 
 The YAML and the JSON-LD are the same model read two ways, and the index lists them;
@@ -188,7 +195,7 @@ git push origin add-<your-domain>-ontology
 
 A Git hook builds the site before the push, which takes a few minutes.
 
-Open a pull request against `main`. Describe the domain, the `id` and `version`,
+Open a pull request against `main`, with the commit message as its title. Describe the domain, the `id` and `version`,
 and which parent ontologies it extends.
 
 The corpus pipeline is the org's attested release architecture. On a pull
@@ -234,7 +241,7 @@ projection, reviewed, merged, and released.
       declared (the parents your entity types compose from).
 - [ ] Namespace references are underscore-correct: base-type namespaces carry the
       `_` prefix (`_semantic`, `_episodic`, `_procedural`); domain namespaces do
-      not. See
+      not. Many older ontologies here lack the `_`; do not copy that. See
       [Underscore-prefixed base namespaces](https://modeled-information-format.github.io/ontologies/adr/adr-001-underscore-prefixed-base-namespaces/).
 - [ ] `ontologies/<your-domain>.ontology.jsonld` is regenerated and committed
       beside the YAML.

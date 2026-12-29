@@ -125,6 +125,7 @@ alone is insufficient:
 
 ```bash
 # Seam-signed gate verdicts over the subject they were bound to.
+SUBJECT=ontologies-0.6.0.tar.gz
 for PT in sast sca iac-license; do
   gh attestation verify "$SUBJECT" --owner modeled-information-format \
     --signer-workflow modeled-information-format/.github/.github/workflows/reusable-attest-scan.yml \
@@ -146,7 +147,7 @@ gh attestation verify "$SUBJECT" --owner modeled-information-format \
 
 Supply-chain posture (Scorecard) is a repo-level signal surfaced in
 `quality-gates.yml`, not an artifact verdict. The Rust reference
-`modeled-information-format/rust-template` wires the same seam plus container-scan (Trivy
+`attested-delivery/rust-template` wires the same seam plus container-scan (Trivy
 image). A passing verification proves the gate **ran and recorded a verdict**
 bound to the subject digest; read the predicate body for the verdict itself
 (signed ≠ passed).
@@ -191,8 +192,7 @@ just the release pipeline. Handle each fetch in this order of preference:
    action exists** — e.g. `release.yml` generates its SBOM with the central
    SHA-pinned `anchore/sbom-action` (the same action the org's `sign-and-attest`
    reusable uses), *not* a hand-rolled Syft download. Reserve the download→verify
-   pattern (`ci.yml`, actionlint) for tools with no pinned action and not on the
-   runner:
+   pattern for tools with no pinned action and not on the runner:
 
    ```bash
    set -euo pipefail

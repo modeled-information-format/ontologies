@@ -106,8 +106,7 @@ entity_types:
     base: semantic
     traits:
       - measured      # From shared-traits
-      - located       # From shared-traits
-      - provenance    # From mif-base
+      - timestamped   # From mif-base
     schema:
       properties:
         organic_matter_percent: { type: number }
@@ -240,7 +239,9 @@ UUID, the frontmatter `type` surfaces as `conceptType`, and `timestamp` mirrors
 
 Domain ontologies are flat `ontologies/<name>.ontology.yaml` files beside the base
 ontologies (`mif-base`, `shared-traits`, `engineering-base`, `mif-generic`), each
-with a committed `.ontology.jsonld` projection. For the full catalog, see the
+with a committed `.ontology.jsonld` projection. Some domains are parents too:
+`research`, `agriculture`, `clinical-health-base`, `physical-science-base`, and
+`regulatory-legal`. For the full catalog, see the
 [ontology corpus reference](../docs/reference/ontology-corpus.mdx).
 
 ## Creating Custom Ontologies
@@ -285,7 +286,7 @@ before leaves out keys such as `extends`. From the root of this
 repository:
 
 ```bash
-python /path/to/MIF/scripts/yaml2jsonld.py ontologies/<name>.ontology.yaml
+python3 /path/to/MIF/scripts/yaml2jsonld.py ontologies/<name>.ontology.yaml
 ```
 
 Then regenerate the index:

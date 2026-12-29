@@ -177,8 +177,8 @@ The deliberate choice here is composition over inheritance. The corpus could hav
 modeled a deep class hierarchy: a base `Entity` class, an `AuditableEntity`
 subclass, a `LocatedAuditableEntity` below that, and so on, each level fixing what
 its descendants must be. Deep hierarchies read tidily on a diagram and turn rigid
-in practice. A `soil-profile` is `measured` and `located` but not `auditable`; an
-audit record is `auditable` and `reviewed` but has no location. Force those into a
+in practice. A `soil-profile` is `measured` and `timestamped` but not `auditable`; an
+audit record is `auditable` and `reviewed` but has no measurements. Force those into a
 single line of descent and you either duplicate traits across branches or invent
 awkward intermediate classes that exist only to hold one combination. Traits as
 mixins sidestep that entirely: an entity type lists exactly the traits it needs,
@@ -214,8 +214,7 @@ entity_types:
     base: semantic
     traits:
       - measured      # from shared-traits
-      - located       # from shared-traits
-      - provenance    # from mif-base
+      - timestamped   # from mif-base
 ```
 
 A `soil-profile` is meaningful only inside the regenerative-agriculture domain,
@@ -227,8 +226,8 @@ one definition: `physical-science-base` builds its `physical-quantity` on the
 compatible with an inherited one takes a name of its own, as `health` does with
 `fhir-observation`, because the JSON-LD projection gives every entity type the
 id `mif:entityType/<name>`. When more than one parent is listed, they are
-applied in order (`mif-base` first, then `shared-traits`) and a later entry
-overrides an earlier one on conflict, so `shared-traits` can refine what
+applied in order (`mif-base` first, then `shared-traits`). A later entry overrides
+an earlier one where both define the same entity type or trait field, so `shared-traits` can refine what
 `mif-base` established. The layering is intentional: `mif-base` carries the triad
 and the core traits, `shared-traits` adds the industry-agnostic mixins, and a
 domain ontology adds the specifics. Each layer extends the one beneath without
@@ -242,7 +241,9 @@ is part of the base model, not something a domain invented," and it makes that
 distinction visible at a glance in a path and unambiguous to a parser. A domain
 adds its own namespaces without a prefix (`livestock`, `entities`, `features`)
 and the underscore keeps the base type triad from ever colliding with or being
-mistaken for domain vocabulary. The decision and the alternatives weighed are
+mistaken for domain vocabulary. Many older
+ontologies in the corpus still write the three without it. The decision and the
+alternatives weighed are
 recorded in
 [ADR-001, Underscore-Prefixed Base Namespaces](https://modeled-information-format.github.io/ontologies/adr/adr-001-underscore-prefixed-base-namespaces/);
 this is the short version of why the convention is worth the small ugliness of a
