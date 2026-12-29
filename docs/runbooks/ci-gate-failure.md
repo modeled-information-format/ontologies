@@ -125,6 +125,8 @@ The log names the failing file and the specific error(s):
   define. Correct the name, define it, or extend the ontology that defines it.
 - **Unknown parent** (`extends '...', but no ontology in the corpus has that id`) —
   correct the name under `extends`.
+- **Circle** (`extends: the chain leads back to ...`) — ontologies extend each other
+  in a circle. Take one of the `extends` entries out.
 - **Shared id** (`id '...' is also the id of ...`) — two files declare the same
   `ontology.id`. Give one of them another id.
 - **Settled name** (`... is no longer undefined`) — a use listed in

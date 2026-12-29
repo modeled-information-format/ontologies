@@ -131,14 +131,14 @@ class UndefinedNameTests(unittest.TestCase):
         self.schema_path = self.root / "schema.json"
         self.schema_path.write_text('{"type": "object"}')
 
-    def write(self, oid, extends=(), types=None, traits=None, relationships=None, patterns=(), file=None):
+    def write(self, oid, extends=(), types=None, traits=None, relationships=None, discovery=None, file=None):
         # JSON is YAML, so the fixtures need no YAML writer.
         (self.root / "ontologies" / f"{file or oid}.ontology.yaml").write_text(json.dumps({
             "ontology": {"id": oid, "version": "1.0.0", "extends": list(extends)},
             "entity_types": [{"name": n, "traits": t} for n, t in (types or {}).items()],
             "traits": traits or {},
             "relationships": relationships or {},
-            "discovery": {"patterns": list(patterns)},
+            "discovery": discovery or {},
         }))
 
     def write_pending(self, *entries):
@@ -166,10 +166,13 @@ class UndefinedNameTests(unittest.TestCase):
             "  - trait 'signed': extends trait 'dated' is not defined in this ontology or any it extends"]})
 
     def test_undefined_suggested_type_fails_closed(self):
-        self.write("solo", types={"report": []},
-                   patterns=[{"suggest_entity": "report"}, {"suggest_entity": "ghost"}])
-        self.assertEqual(self.check(), {"ontologies/solo.ontology.yaml": [
-            "  - discovery pattern 1: suggested type 'ghost' is not defined in this ontology or any it extends"]})
+        for key in ("patterns", "content_patterns", "file_patterns"):
+            with self.subTest(key):
+                self.write("solo", types={"report": []},
+                           discovery={key: [{"suggest_entity": "report"}, {"suggest_entity": "ghost"}]})
+                self.assertEqual(self.check(), {"ontologies/solo.ontology.yaml": [
+                    f"  - discovery.{key}.1: suggested type 'ghost' is not defined in this ontology "
+                    "or any it extends"]})
 
     def test_a_parent_that_is_not_in_the_corpus_fails_closed(self):
         self.write("solo", extends=["shared-trait"])
@@ -196,10 +199,13 @@ class UndefinedNameTests(unittest.TestCase):
                    relationships={"cites": {"from": ["report"], "to": ["source"]}})
         self.assertEqual(len(self.check()["ontologies/solo.ontology.yaml"]), 2)
 
-    def test_a_cycle_of_extends_ends(self):
+    def test_a_cycle_of_extends_fails_closed(self):
         self.write("a", extends=["b"], types={"report": ["reviewed"]})
         self.write("b", extends=["a"], traits={"reviewed": {}})
-        self.assertEqual(self.check(), {})
+        self.write("below", extends=["a"])  # not part of the cycle
+        self.assertEqual(self.check(), {
+            "ontologies/a.ontology.yaml": ["  - extends: the chain leads back to 'a'"],
+            "ontologies/b.ontology.yaml": ["  - extends: the chain leads back to 'b'"]})
 
     def test_a_pending_use_passes_and_another_still_fails(self):
         self.write("solo", types={"report": ["reviewed", "signed"]})

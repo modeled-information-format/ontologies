@@ -183,6 +183,18 @@ def visible_traits(oid: str, corpus: dict[str, dict], _seen: set | None = None) 
     return names
 
 
+def _extends_itself(oid: str, corpus: dict[str, dict]) -> bool:
+    """Whether the `extends` chain of ontology `oid` leads back to it."""
+    seen: set[str] = set()
+    waiting = list(corpus[oid]["extends"])
+    while waiting:
+        parent = waiting.pop()
+        if parent not in seen:
+            seen.add(parent)
+            waiting.extend(corpus.get(parent, {}).get("extends", []))
+    return oid in seen
+
+
 def undefined_names(repo_root: Path) -> list[Use]:
     """Every use of a trait or an entity type that neither the ontology nor one it extends
     defines. An empty `from` or `to` admits any entity type, so it uses no name."""
@@ -200,11 +212,13 @@ def undefined_names(repo_root: Path) -> list[Use]:
             for end in ("from", "to"):
                 found |= {(oid, f"relationship '{name}': '{end}' type", t)
                           for t in _names(relationship, end) if t not in types}
-        patterns = _mapping(entry["data"], "discovery").get("patterns")
-        for i, pattern in enumerate(patterns if isinstance(patterns, list) else []):
-            suggested = pattern.get("suggest_entity") if isinstance(pattern, dict) else None
-            if isinstance(suggested, str) and suggested not in types:
-                found.add((oid, f"discovery pattern {i}: suggested type", suggested))
+        discovery = _mapping(entry["data"], "discovery")
+        for key in ("patterns", "content_patterns", "file_patterns"):
+            patterns = discovery.get(key)
+            for i, pattern in enumerate(patterns if isinstance(patterns, list) else []):
+                suggested = pattern.get("suggest_entity") if isinstance(pattern, dict) else None
+                if isinstance(suggested, str) and suggested not in types:
+                    found.add((oid, f"discovery.{key}.{i}: suggested type", suggested))
     return sorted(found)
 
 
@@ -283,6 +297,8 @@ def validate_ontology(ontology_path: Path, schema_path: Path, corpus: dict[str, 
         errors.extend(check_subtype_of(ontology, visible))
         errors.extend(f"  - extends '{parent}', but no ontology in the corpus has that id"
                       for parent in _names(ob, "extends") if parent not in corpus)
+        if isinstance(oid, str) and oid in corpus and _extends_itself(oid, corpus):
+            errors.append(f"  - extends: the chain leads back to '{oid}'")
         # The corpus keeps one file for each id, so the names in the other are not checked.
         loaded = corpus.get(oid) if isinstance(oid, str) else None
         if loaded and loaded["file"] != ontology_path.name:
