@@ -76,7 +76,7 @@ Filter by `.tool.name`: `CodeQL`, `OSV-Scanner`, or `Trivy`.
 | `validate-workflows` | `ci.yml` | `actionlint` found a workflow-YAML error | `gh run view <run-id> --repo "$REPO" --log-failed` |
 | `build` | `ci.yml` | The site does not build, or a released corpus file is missing or fails its attestation | `gh run view <run-id> --repo "$REPO" --log-failed`; then `npm run build` locally |
 | `style-gate` | `style-gate.yml` | The change breaks the organization's [style guide](https://github.com/modeled-information-format/.github/blob/main/STYLE-GUIDE.md) | `gh run view <run-id> --repo "$REPO" --log-failed` |
-| `changelog-check` | `release.yml` | `CHANGELOG.md` has no `## [X.Y.Z]` heading for the tag | `gh run view <run-id> --repo "$REPO" --log-failed` |
+| `changelog-check` | `release.yml` | `CHANGELOG.md` has no `## [X.Y.Z]` heading for the tag, or no text under it | `gh run view <run-id> --repo "$REPO" --log-failed` |
 | `validate-ontologies` | `ci.yml` | An `ontologies/*.ontology.yaml` file fails schema conformance, `subtype_of` integrity, or namespace consistency, or uses a name that its `extends` chain does not define; or its `.ontology.jsonld` or `index.json` is out of date | `gh run view <run-id> --repo "$REPO" --log-failed` |
 | `sast` (CodeQL) | `quality-gates.yml`, `gate-sast` in `release.yml` | SAST finding on the workflows/source (`languages: actions`) | Security tab → Code scanning → `tool=CodeQL`; or the `gh api` query above |
 | `sca` (OSV-Scanner) | `quality-gates.yml`, `gate-sca` in `release.yml` | A dependency advisory at severity `high` or above | Security tab → `tool=OSV-Scanner` |
@@ -177,6 +177,14 @@ python3 scripts/tests/test_corpus_site.py
 
 The last two test the scripts and not the ontologies. If one of them fails, correct
 the script.
+
+### `changelog-check`: no entry for the tag
+
+`CHANGELOG.md` has no `## [X.Y.Z]` heading with the version of the tag, without the
+`v`, or its section has no line of text other than headings. Nothing was published.
+Correct the changelog on `main`, then tag again as
+[If the release fails](https://modeled-information-format.github.io/ontologies/runbooks/release-the-corpus/#if-the-release-fails)
+says. To run the same job again does not help: it reads the commit that was tagged.
 
 ### `sast` (CodeQL) / `sca` (OSV) / `trivy` (IaC/license): SARIF gates
 

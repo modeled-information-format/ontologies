@@ -2,7 +2,7 @@
 id: 11b0f91a-5c09-5970-aed9-0a0d393fb9ad
 type: procedural
 created: '2026-06-30T12:00:00Z'
-modified: '2026-06-30T12:00:00Z'
+modified: '2026-12-29T00:00:00Z'
 namespace: how-to/attested-pipeline
 title: Instantiate This Template with Copier
 tags:
@@ -44,7 +44,8 @@ entity:
 
 # Instantiate this template with Copier
 
-attested-pipeline-template is a **living, update-propagating template**. You can
+[attested-pipeline-template](https://github.com/attested-delivery/attested-pipeline-template),
+from which this repository was made, is a **living, update-propagating template**. You can
 stand up a project three ways; they differ in one decisive way — whether you can
 later pull template improvements with `copier update`.
 
@@ -57,10 +58,13 @@ later pull template improvements with `copier update`.
 ## Option A — Copier (recommended)
 
 ```bash
-uvx copier copy gh:modeled-information-format/attested-pipeline-template my-project
-# or: pipx install copier && copier copy gh:modeled-information-format/attested-pipeline-template my-project
+uvx copier copy --vcs-ref HEAD gh:attested-delivery/attested-pipeline-template my-project
+# or: pipx install copier && copier copy --vcs-ref HEAD gh:attested-delivery/attested-pipeline-template my-project
 cd my-project
 ```
+
+`--vcs-ref HEAD` takes the newest commit. Without it, Copier takes the newest tag,
+`v0.1.0`, which has no Copier files yet: you would get no `.copier-answers.yml`.
 
 Copier asks for the project name, owner, and description; writes a
 `.copier-answers.yml` recording your answers and the template version; and
@@ -79,7 +83,7 @@ or addition, re-apply it to your project:
 
 ```bash
 cd my-project
-copier update   # re-applies template changes, preserving your answers
+copier update --vcs-ref HEAD   # re-applies template changes, preserving your answers
 ```
 
 ## Option B — GitHub "Use this template"

@@ -145,8 +145,10 @@ with deploy-time vendoring), so its own CI does not check this corpus.
 4. **Update `CHANGELOG.md`** at the repo root. Under `## [Unreleased]`, add the heading
    `## [X.Y.Z] - YYYY-MM-DD`, without a `v`, so that the entries below it belong to
    the release and `[Unreleased]` is empty. Update the links at the end of the file.
-   The release stops if no heading has the version of the tag. A pre-release tag
-   needs a heading of its own.
+   The release stops if no heading has the version of the tag, or if its section has no
+   line of text; a heading such as `### Added` does not count. A pre-release tag needs a
+   section of its own. The final release after it needs one too, even if nothing has
+   changed since: write, for example, `The same content as 1.0.0-rc.1.`
 
 5. **Confirm `main` is green.** `ci.yml` and `quality-gates.yml` must be passing
    on the commit you are about to tag.
