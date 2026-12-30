@@ -153,6 +153,13 @@ this file tracks the corpus as a whole.
   This alone raises no ontology's `version`, because it changes no YAML file: the
   version of the corpus tells the two forms apart.
 
+### Fixed
+
+- A run of `release.yml` that is started by hand signs, attests, publishes, and
+  republishes nothing, on any ref. Before this, one that was started on a version tag
+  published a release. A dry run on a branch no longer attests or verifies either. To
+  repeat a release that failed, re-run the run that the tag started.
+
 ## [0.6.0] - 2026-12-25
 
 ### Changed
