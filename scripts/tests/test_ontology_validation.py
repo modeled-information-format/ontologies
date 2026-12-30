@@ -95,9 +95,8 @@ class SubtypeOfIntegrityTests(unittest.TestCase):
 
     def test_local_cycle_fails_closed(self):
         # a.subtype_of b, b.subtype_of a -- both declared in the SAME ontology. Per
-        # check_subtype_of's own comment, cycle detection is intentionally scoped to
-        # local types only (extends is one-way, so a cycle can never legitimately
-        # span the ancestor boundary -- see the next test for why).
+        # check_subtype_of's own comment, its cycle detection is intentionally scoped to
+        # local types only; check_chain looks at the whole chain.
         ontology = {
             "entity_types": [
                 {"name": "a", "subtype_of": ["b"]},
@@ -110,9 +109,9 @@ class SubtypeOfIntegrityTests(unittest.TestCase):
 
     def test_ancestor_referencing_descendant_only_type_fails_as_missing_parent(self):
         # An ancestor's subtype_of can never resolve to a type only a descendant
-        # declares (extends is one-way) -- this is WHY a subtype_of cycle can't
-        # span the extends boundary: the ancestor side already fails independently,
-        # on its own validation, before a "cycle" could ever form across repos/files.
+        # declares (extends is one-way): the ancestor side already fails independently,
+        # on its own validation. Only a type that REPLACES an inherited one can close a
+        # cycle across the extends boundary; ReplacedDefinitionTests covers that.
         base_ontology = {"entity_types": [{"name": "b", "subtype_of": ["a"]}]}
         visible = validate_ontologies._type_info(base_ontology)  # base has no extends
         errors = validate_ontologies.check_subtype_of(base_ontology, visible)
@@ -310,6 +309,71 @@ class ConflictTests(RepositoryTestCase):
         self.write("b", extends=["root"], relationships={
             "cites": {"description": "Another text", "to": ["memo", "report"]}})
         self.write("child", extends=["b", "a"])
+        self.assertEqual(self.check(), {})
+
+
+class ReplacedDefinitionTests(RepositoryTestCase):
+    """What is wrong only after a definition has replaced an inherited one (10.8.7), and
+    circles, which a tool could follow without end."""
+
+    def write_types(self, oid, extends=(), **types):
+        """Each type as (the fields it requires, its parents)."""
+        self.write(oid, extends=extends)
+        path = self.root / "ontologies" / f"{oid}.ontology.yaml"
+        data = json.loads(path.read_text())
+        data["entity_types"] = [{"name": n, "schema": {"required": required}, "subtype_of": parents}
+                                for n, (required, parents) in types.items()]
+        path.write_text(json.dumps(data))
+
+    def test_a_replaced_parent_that_breaks_an_inherited_subtype_fails_once(self):
+        self.write_types("base", document=(["title"], []), report=(["title"], ["document"]))
+        self.write_types("child", ["base"], document=(["title", "owner"], []))
+        self.write_types("leaf", ["child"])  # its parent reports it
+        self.assertEqual(self.check(), {"ontologies/child.ontology.yaml": [
+            "  - inherited entity_type 'report': does not require the field 'owner' of its parent "
+            "'document', which another definition replaces"]})
+        # Right again when the subtype is replaced with it.
+        self.write_types("child", ["base"], document=(["title", "owner"], []),
+                         report=(["title", "owner"], ["document"]))
+        self.assertEqual(self.check(), {})
+
+    def test_a_replaced_parent_that_still_fits_passes(self):
+        self.write_types("base", document=(["title"], []), report=(["title"], ["document"]))
+        self.write_types("child", ["base"], document=([], []))
+        self.assertEqual(self.check(), {})
+
+    def test_two_parents_that_do_not_fit_together_fail_closed(self):
+        self.write_types("base", document=(["title"], []))
+        self.write_types("a", ["base"], report=(["title"], ["document"]))
+        self.write_types("b", ["base"], document=(["title", "owner"], []))
+        self.write_types("child", ["a", "b"])
+        self.assertEqual(list(self.check()), ["ontologies/child.ontology.yaml"])
+
+    def test_a_replaced_type_that_closes_a_circle_fails_once(self):
+        self.write_types("base", document=([], []), report=([], ["document"]))
+        self.write_types("child", ["base"], document=([], ["report"]))
+        self.write_types("leaf", ["child"])
+        self.assertEqual(self.check(), {"ontologies/child.ontology.yaml": [
+            "  - entity types ['document', 'report']: subtype_of leads back to each of them"]})
+
+    def test_traits_that_extend_each_other_fail_once(self):
+        for traits, shown in (
+            ({"a": {"extends": ["b"]}, "b": {"extends": ["a"]}, "below": {"extends": ["a"]}}, ["a", "b"]),
+            ({"a": {"extends": ["a"]}}, ["a"]),
+        ):
+            with self.subTest(shown):
+                self.write("base", types={"report": ["a"]}, traits=traits)
+                self.write("child", extends=["base"])
+                self.assertEqual(self.check(), {"ontologies/base.ontology.yaml": [
+                    f"  - traits {shown}: extends leads back to each of them"]})
+
+    def test_a_replaced_trait_that_closes_a_circle_fails_closed(self):
+        self.write("base", traits={"a": {}, "b": {"extends": ["a"]}})
+        self.write("child", extends=["base"], traits={"a": {"extends": ["b"]}})
+        self.assertEqual(list(self.check()), ["ontologies/child.ontology.yaml"])
+
+    def test_traits_that_share_an_ancestor_pass(self):
+        self.write("base", traits={"root": {}, "a": {"extends": ["root"]}, "b": {"extends": ["root", "a"]}})
         self.assertEqual(self.check(), {})
 
 

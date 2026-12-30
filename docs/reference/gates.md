@@ -68,7 +68,7 @@ Trigger: every push and pull request to `main`; `workflow_dispatch`.
 | Script | What it checks |
 |---|---|
 | `scripts/tests/test_ontology_validation.py`, `scripts/tests/test_corpus_site.py` | The scripts themselves, against their own fixtures |
-| `scripts/validate-ontologies.py` | Each `ontologies/*.ontology.yaml` conforms to `ontology.schema.json`, fetched fresh from its canonical, unversioned `$id`. Each `extends` parent is in the corpus, and no `extends` chain leads back to itself. Each `subtype_of` parent, trait, link end, and suggested type is defined by the ontology or one it `extends`. A document can use each relationship name. No traits and no parents contradict each other, and no key is unknown. The ontology examples in the documentation pass the same checks |
+| `scripts/validate-ontologies.py` | Each `ontologies/*.ontology.yaml` conforms to `ontology.schema.json`, fetched fresh from its canonical, unversioned `$id`. Each `extends` parent is in the corpus, and no `extends` chain leads back to itself. Each `subtype_of` parent, trait, link end, and suggested type is defined by the ontology or one it `extends`. A document can use each relationship name. No traits and no parents contradict each other, and no key is unknown. Inherited subtypes still fit a type that is replaced, and no types or traits lead back to themselves. The ontology examples in the documentation pass the same checks |
 | `scripts/validate-namespaces.py` | The namespace trees agree across the `extends` graph |
 | `scripts/check-jsonld.py` | Each `.ontology.jsonld` says what its YAML says |
 | `scripts/gen-ontology-index.sh --check` | `ontologies/index.json` matches the files |

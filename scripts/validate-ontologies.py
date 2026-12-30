@@ -462,9 +462,8 @@ def check_subtype_of(ontology: dict, visible: dict[str, dict]) -> list[str]:
                     f"parent field(s) {sorted(missing)} (a subtype must require at least the parent's)"
                 )
     # Cycle detection over LOCAL types only: a cycle is attributed to the ontology that
-    # declares it, not re-reported by every descendant. (extends is one-way, so a cycle
-    # cannot span the ancestor boundary; an ancestor-internal cycle fails when the
-    # ancestor is itself validated.)
+    # declares it, not re-reported by every descendant. check_chain finds one that a
+    # replaced type makes with inherited types.
     errors.extend(_subtype_cycles(local))
     return errors
 
@@ -484,12 +483,62 @@ def check_content(ontology: Any, oid: str | None, schema_path: Path, corpus: dic
     return errors
 
 
+def _in_circles(links: dict[str, list[str]]) -> set[str]:
+    """The names that lead back to themselves."""
+    found = set()
+    for start in links:
+        seen: set[str] = set()
+        waiting = list(links[start])
+        while waiting:
+            name = waiting.pop()
+            if name in links and name not in seen:
+                seen.add(name)
+                waiting.extend(links[name])
+        if start in seen:
+            found.add(start)
+    return found
+
+
+def _missing_fields(types: dict[str, dict]) -> set[tuple[str, str, str]]:
+    """(subtype, parent, field) for each field that a parent requires and its subtype does not."""
+    return {(name, parent, field) for name, info in types.items() for parent in info["subtype_of"]
+            if parent in types for field in types[parent]["required"] - info["required"]}
+
+
+def check_chain(oid: str, corpus: dict[str, dict]) -> list[str]:
+    """What is wrong only once the definitions of the chain of ontology `oid` have replaced
+    each other (SPECIFICATION.md 10.8.7): an inherited subtype that no longer requires what
+    its parent does, and types or traits that lead back to themselves. What an ontology that
+    it extends already has is reported there, and what its own types have among themselves
+    by check_subtype_of."""
+    parents = [p for p in corpus[oid]["extends"] if p in corpus]
+    types, own = visible_types(oid, corpus), corpus[oid]["types"]
+    above = [visible_types(p, corpus) for p in parents]
+    missing = {gap for gap in _missing_fields(types) if gap[0] not in own}.difference(*map(_missing_fields, above))
+    errors = [f"  - inherited entity_type '{name}': does not require the field '{field}' of its parent "
+              f"'{parent}', which another definition replaces" for name, parent, field in sorted(missing)]
+
+    def type_circles(some: dict[str, dict]) -> set[str]:
+        return _in_circles({n: [p for p in info["subtype_of"] if p != n] for n, info in some.items()})
+
+    def trait_circles(one: str) -> set[str]:
+        return _in_circles({n: _names(t, "extends") for n, t in visible_traits(one, corpus).items()})
+
+    circles = type_circles(types).difference(type_circles(own), *map(type_circles, above))
+    if circles:
+        errors.append(f"  - entity types {sorted(circles)}: subtype_of leads back to each of them")
+    circles = trait_circles(oid).difference(*map(trait_circles, parents))
+    if circles:
+        errors.append(f"  - traits {sorted(circles)}: extends leads back to each of them")
+    return errors
+
+
 def check_names(oid: str, corpus: dict[str, dict]) -> list[str]:
-    """What is wrong with the names that one ontology of the corpus uses in its chain."""
+    """What is wrong with the definitions of one ontology of the corpus in its chain."""
     errors = [f"  - extends: the chain leads back to '{oid}'"] if _extends_itself(oid, corpus) else []
     errors.extend(f"  - {use} '{name}' is not defined in this ontology or any it extends"
                   for use, name in undefined_names(oid, corpus))
-    return errors + check_conflicts(oid, corpus)
+    return errors + check_conflicts(oid, corpus) + check_chain(oid, corpus)
 
 
 def validate_ontology(ontology_path: Path, schema_path: Path, corpus: dict[str, dict]) -> list[str]:
