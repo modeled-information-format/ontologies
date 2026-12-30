@@ -183,6 +183,10 @@ GitHub pre-release automatically.
 > any branch. It builds the tarball, generates the SBOM, and runs the gates. It never
 > signs, attests, verifies, publishes, or republishes the site, on any ref, not even on
 > a version tag: those jobs and steps need the push of a tag.
+>
+> **Do not start it on the tag `v0.6.0` or an older one.** GitHub takes the workflow file
+> from the ref that a run is started on, and those tags hold an earlier version of
+> `release.yml`, which can still sign and publish in a run started by hand.
 
 ---
 
