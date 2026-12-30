@@ -37,6 +37,8 @@ this file tracks the corpus as a whole.
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-30
+
 ### Added
 
 - Each ontology has a JSON-LD context, `ontologies/<name>.context.jsonld`. With it, the
@@ -74,8 +76,7 @@ this file tracks the corpus as a whole.
   that first defines it. The nine core relationships have their MIF terms, such as
   `mif:Uses`. Before, relationships of different ontologies with one name had one address.
   The YAML files, their versions and all valid documents stay the same. The files come from
-  the generator of MIF 1.7.0
-  (commit `2d54524`).
+  the generator of MIF 1.7.0.
 - **`engineering-base` 0.4.0** extends `mif-generic`, which defines the
   `technology` type that its `depends-on-component` relationship names. The eight
   ontologies that build on `engineering-base` therefore inherit `concept`,
@@ -151,7 +152,7 @@ this file tracks the corpus as a whole.
   declared again changes only the fields that it states. Discovery patterns are
   inherited, `enabled` and `confidence_threshold` are not.
 - **The RDF form of every ontology changes.** All 30 `.ontology.jsonld` files are
-  generated again, with MIF commit `6a4c58e`. This is breaking for RDF queries:
+  generated again, with MIF 1.7.0. This is breaking for RDF queries:
   - The `schema` of an entity type and the `fields` of a trait are now one JSON value
     each, under `mif:entitySchema` and `mif:hasField`. An RDF query can no longer
     reach a single field in them. Read the field from that JSON value, or from the
@@ -539,7 +540,8 @@ no functional changes from 0.2.0. See [0.2.0] below for the full release notes.
 
 - Relicensed the repository under MIT.
 
-[Unreleased]: https://github.com/modeled-information-format/ontologies/compare/v0.6.0...HEAD
+[Unreleased]: https://github.com/modeled-information-format/ontologies/compare/v0.7.0...HEAD
+[0.7.0]: https://github.com/modeled-information-format/ontologies/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/modeled-information-format/ontologies/compare/v0.5.1...v0.6.0
 [0.5.1]: https://github.com/modeled-information-format/ontologies/compare/v0.5.0...v0.5.1
 [0.5.0]: https://github.com/modeled-information-format/ontologies/compare/v0.4.0...v0.5.0
