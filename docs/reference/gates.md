@@ -74,7 +74,8 @@ Trigger: every push and pull request to `main`; `workflow_dispatch`.
 | `scripts/check-jsonld.py` | Each `.ontology.jsonld` says what its YAML says |
 | `scripts/gen-ontology-index.sh --check` | `ontologies/index.json` matches the files |
 
-`test_corpus_site.py` also checks that each page of the documentation has a UUID of its own as
+`test_release_workflow.py` evaluates the conditions in `release.yml`: only the push of a version
+tag may publish. `test_corpus_site.py` also checks that each page of the documentation has a UUID of its own as
 its `id`.
 
 ---
@@ -106,9 +107,9 @@ Each job is a thin caller of the corresponding central reusable, pinned by the `
 
 ## `release.yml` — Attested release pipeline
 
-Trigger: tag push matching `v*.*.*`; `workflow_dispatch` for a dry-run. A dry-run builds, generates
-the SBOM and runs the gates. It never attests, verifies or publishes, on any ref: those jobs and
-steps need the push of a tag. To repeat a release that failed, re-run the run that the tag started:
+Trigger: tag push matching `v*.*.*`; `workflow_dispatch` for a dry run. A dry run builds, generates
+the SBOM, and runs the gates. It never signs, attests, verifies, publishes, or republishes the
+site, on any ref: those jobs and steps need the push of a tag. `test_release_workflow.py` checks this. To repeat a release that failed, re-run the run that the tag started:
 `gh run rerun <run-id> --failed`.
 
 The invariant: `build → attest-provenance → generate+attest-SBOM → fail-closed-verify → publish`, and from the first attestation on, only when a tag is pushed.
@@ -120,15 +121,15 @@ The invariant: `build → attest-provenance → generate+attest-SBOM → fail-cl
 | `build` | `meta` | `id-token: write`, `attestations: write` | Tarball in `dist/`; SLSA build provenance attestation (tag push only); subject digest output |
 | `sbom` | `meta`, `build` | `id-token: write`, `attestations: write` | CycloneDX SBOM (Syft via `anchore/sbom-action`); SBOM attestation bound to `dist/*` (tag push only) |
 | `gate-sast` | `meta` | `security-events: write` | CodeQL SARIF for `languages: actions` |
-| `attest-sast` | `meta`, `build`, `gate-sast` (tag push only) | `attestations: write` | Seam-signed attestation, predicate `sast/v1`, bound to subject digest |
+| `attest-sast` | `meta`, `build`, `gate-sast` | `attestations: write` | Seam-signed attestation, predicate `sast/v1`, bound to subject digest (tag push only) |
 | `gate-sca` | `meta` | `security-events: write` | OSV-Scanner SARIF |
-| `attest-sca` | `meta`, `build`, `gate-sca` (tag push only) | `attestations: write` | Seam-signed attestation, predicate `sca/v1`, bound to subject digest |
+| `attest-sca` | `meta`, `build`, `gate-sca` | `attestations: write` | Seam-signed attestation, predicate `sca/v1`, bound to subject digest (tag push only) |
 | `gate-trivy` | `meta` | `security-events: write` | Trivy IaC/license SARIF |
-| `attest-iac-license` | `meta`, `build`, `gate-trivy` (tag push only) | `attestations: write` | Seam-signed attestation, predicate `iac-license/v1`, bound to subject digest |
-| `vex` | `meta`, `build` (tag push only) | `id-token: write`, `attestations: write` | OpenVEX disposition, self-signed by `reusable-vex.yml`, predicate `openvex.dev/ns/v0.2.0`, bound to subject digest |
-| `verify` | `meta`, `build`, `sbom`, `attest-sast`, `attest-sca`, `attest-iac-license`, `vex` (tag push only) | `attestations: read` | Fail-closed `gh attestation verify` for all six predicates; job failure blocks `publish` |
-| `publish` | `meta`, `verify` (tag push only) | `contents: read`; the token of the `release` App creates the release | GitHub Release with checksums |
-| `republish-site` | `publish` (tag push only) | `actions: write` | Starts `deploy.yml`, so that the site serves the new release; skipped for a pre-release tag |
+| `attest-iac-license` | `meta`, `build`, `gate-trivy` | `attestations: write` | Seam-signed attestation, predicate `iac-license/v1`, bound to subject digest (tag push only) |
+| `vex` | `meta`, `build` | `id-token: write`, `attestations: write` | OpenVEX disposition, self-signed by `reusable-vex.yml`, predicate `openvex.dev/ns/v0.2.0`, bound to subject digest (tag push only) |
+| `verify` | `meta`, `build`, `sbom`, `attest-sast`, `attest-sca`, `attest-iac-license`, `vex` | `attestations: read` | Fail-closed `gh attestation verify` for all six predicates; job failure blocks `publish` (tag push only) |
+| `publish` | `meta`, `verify` | `contents: read`; the token of the `release` App creates the release | GitHub Release with checksums (tag push only) |
+| `republish-site` | `publish` | `actions: write` | Starts `deploy.yml`, so that the site serves the new release; skipped for a pre-release tag (tag push only) |
 
 ### Predicate types produced by `release.yml`
 

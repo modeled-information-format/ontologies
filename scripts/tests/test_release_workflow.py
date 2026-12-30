@@ -122,7 +122,7 @@ def publishing(jobs):
     """Every (job, step or None) that signs, publishes, or starts a publication."""
     calls = re.compile(r"attest|sign|vex")
     uses = re.compile(r"attest|gh-release|create-github-app-token")
-    commands = re.compile(r"gh release (create|upload|edit)|gh workflow run|git push")
+    commands = re.compile(r"gh release (?!view|list|download)|gh workflow run|gh api|git push|cosign")
     found = set()
     for name, job in jobs.items():
         if calls.search(job.get("uses", "").rsplit("/", 1)[-1]):
@@ -130,6 +130,22 @@ def publishing(jobs):
         for step in job.get("steps", []):
             if uses.search(step.get("uses", "")) or commands.search(step.get("run", "")):
                 found.add((name, step.get("name", step.get("uses"))))
+    return found
+
+
+def guards(jobs):
+    """The own conditions of every job and step that needs one, by (job, step or None).
+
+    `verify` is among them: it can only fail in a run that attests nothing. A step in a
+    job with a condition is covered by it, so the job is listed and not the step.
+    """
+    found = {}
+    for name, step in publishing(jobs) | {("verify", None)}:
+        if "if" in jobs[name] or step is None:
+            found[name, None] = jobs[name].get("if", "true")
+        else:
+            steps = {s.get("name", s.get("uses")): s for s in jobs[name]["steps"]}
+            found[name, step] = steps[step].get("if", "true")
     return found
 
 
@@ -144,17 +160,41 @@ def context(event, kind, name):
 
 class ReleaseWorkflow(unittest.TestCase):
     def setUp(self):
-        self.jobs = yaml.safe_load(WORKFLOW.read_text(encoding="utf-8"))["jobs"]
+        workflow = yaml.safe_load(WORKFLOW.read_text(encoding="utf-8"))
+        self.triggers = workflow["on"]
+        self.jobs = workflow["jobs"]
         self.publishing = publishing(self.jobs)
 
     def ran(self, *event):
         return runs(self.jobs, context(*event))
+
+    def test_a_version_tag_and_a_run_by_hand_are_the_only_triggers(self):
+        self.assertEqual(self.triggers, {"push": {"tags": ["v*.*.*"]}, "workflow_dispatch": None})
 
     def test_the_jobs_and_steps_that_publish_are_known(self):
         self.assertEqual(
             {job for job, _ in self.publishing},
             {"build", "sbom", "attest-sast", "attest-sca", "attest-iac-license", "vex", "publish", "republish-site"},
         )
+
+    def test_every_job_that_may_write_elsewhere_is_known(self):
+        """A job that publishes in a way that `publishing` does not know needs a permission."""
+        harmless = {"security-events", "pull-requests"}  # the gates report their findings
+        writers = {
+            name for name, job in self.jobs.items()
+            if job.get("permissions") == "write-all"
+            or any(level == "write" and scope not in harmless for scope, level in (job.get("permissions") or {}).items())
+        }
+        self.assertEqual(writers - {job for job, _ in self.publishing}, set())
+
+    def test_each_condition_alone_stops_a_run_by_hand(self):
+        """Not only through `needs`: a job stays skipped if the one before it changes."""
+        conditions = guards(self.jobs)
+        self.assertEqual(len(conditions), 9)
+        for place, condition in conditions.items():
+            with self.subTest(place=place):
+                self.assertFalse(evaluate(condition, context("workflow_dispatch", "tag", "v1.2.3")))
+                self.assertTrue(evaluate(condition, context("push", "tag", "v1.2.3")))
 
     def test_a_pushed_tag_runs_every_job_and_step(self):
         everything = {(name, None) for name in self.jobs} | {

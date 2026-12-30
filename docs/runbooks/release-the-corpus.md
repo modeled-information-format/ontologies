@@ -180,9 +180,9 @@ pre-release tag (e.g. `v1.0.0-rc.1`, any tag containing `-`) is published as a
 GitHub pre-release automatically.
 
 > To rehearse without publishing, run `release.yml` via `workflow_dispatch` from
-> any branch. It builds the tarball, generates the SBOM and runs the gates. It never
-> attests, verifies or publishes, on any ref: those jobs and steps need the push of a
-> tag.
+> any branch. It builds the tarball, generates the SBOM, and runs the gates. It never
+> signs, attests, verifies, publishes, or republishes the site, on any ref, not even on
+> a version tag: those jobs and steps need the push of a tag.
 
 ---
 

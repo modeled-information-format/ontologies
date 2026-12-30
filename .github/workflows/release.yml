@@ -4,7 +4,7 @@ name: Release
 # Attested delivery pipeline — language-agnostic template.
 #
 # Flow: build tarball → attest-build-provenance → generate + attest CycloneDX SBOM
-#       → fail-closed verify (gh attestation verify) → tag-gated publish
+#       → fail-closed verify (gh attestation verify) → publish (tag push only)
 #       → republish this repository's site, which serves the corpus files.
 #
 # The invariant: an artifact reaches consumers ONLY if it is byte-identical to
@@ -12,8 +12,8 @@ name: Release
 # at every hop, and publication is fail-closed on that verification. A tag
 # publishes nothing unattested.
 #
-# Dry-run: workflow_dispatch builds, generates the SBOM and runs the gates. It
-# never signs, attests, verifies or publishes, on any ref: those jobs and steps need
+# Dry-run: workflow_dispatch builds, generates the SBOM, and runs the gates. It
+# never signs, attests, verifies, or publishes, on any ref: those jobs and steps need
 # the push of a tag, so a run by hand on a version tag publishes nothing either.
 # To repeat a release that failed, re-run the run that the tag started
 # (gh run rerun <run-id> --failed): it keeps its push event.

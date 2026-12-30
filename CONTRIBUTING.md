@@ -29,6 +29,7 @@ npm ci
 # The regression tests of the validators and of the site's scripts.
 python3 scripts/tests/test_ontology_validation.py -v
 python3 scripts/tests/test_corpus_site.py -v
+python3 scripts/tests/test_release_workflow.py -v
 
 # Every ontology conforms to the schema, and each name in it resolves: extends,
 # subtype_of, traits, link ends, and suggested types. Documents can use its relationship

@@ -200,10 +200,12 @@ python3 scripts/check-jsonld.py
 bash scripts/gen-ontology-index.sh --check
 python3 scripts/tests/test_ontology_validation.py
 python3 scripts/tests/test_corpus_site.py
+python3 scripts/tests/test_release_workflow.py
 ```
 
-The last two test the scripts and not the ontologies. If one of them fails, correct
-the script.
+The last three do not test the ontologies. If one of the first two fails, correct the
+script. If `test_release_workflow.py` fails, correct the conditions in `release.yml`: only
+the push of a version tag may publish.
 
 ### `changelog-check`: no entry for the tag
 

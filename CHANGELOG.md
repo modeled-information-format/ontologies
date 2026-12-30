@@ -58,13 +58,6 @@ this file tracks the corpus as a whole.
   no YAML, or does not say what its YAML says. CI runs it, and now also checks
   that `ontologies/index.json` matches the ontology files.
 
-### Fixed
-
-- A run of `release.yml` that is started by hand attests, publishes and republishes
-  nothing, on any ref. Until now one started on a version tag published. A dry run on
-  a branch does not attest or verify any more either. To repeat a release that failed,
-  re-run the run that the tag started.
-
 ### Changed
 
 - **`engineering-base` 0.4.0** extends `mif-generic`, which defines the
@@ -159,6 +152,13 @@ this file tracks the corpus as a whole.
 
   This alone raises no ontology's `version`, because it changes no YAML file: the
   version of the corpus tells the two forms apart.
+
+### Fixed
+
+- A run of `release.yml` that is started by hand signs, attests, publishes, and
+  republishes nothing, on any ref. Before this, one that was started on a version tag
+  published a release. A dry run on a branch no longer attests or verifies either. To
+  repeat a release that failed, re-run the run that the tag started.
 
 ## [0.6.0] - 2026-12-25
 
