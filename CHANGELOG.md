@@ -85,8 +85,8 @@ this file tracks the corpus as a whole.
   `compliance-audit-report`, `computing-paper`, `engineering-report`, `executive-summary`,
   `humanities-essay`, `humanities-paper`, `legal-memorandum`, `market-research-report`,
   `pentest-report`, `regulatory-disclosure`, `special-publication`, `sustainability-report`,
-  `systematic-review`, and `trend-analysis-report`. A document of one of these types now
-  passes a check against its ontology.
+  `systematic-review`, and `trend-analysis-report`. A document of one of these types
+  passes a check against its ontology when that is `mif-docs` 1.2.0 or later.
 - `scripts/validate-namespaces.py` accepts a namespace that an ontology declares again
   without a `type_hint`: it is inherited. Different ones in one `extends` chain still
   fail, which is stricter than MIF. That now includes two parents that do not extend each
