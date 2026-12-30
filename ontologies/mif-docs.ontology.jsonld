@@ -380,6 +380,196 @@
       ]
     },
     {
+      "@id": "mif:entityType/academic-paper",
+      "@type": "mif:EntityType",
+      "name": "academic-paper",
+      "base": "semantic",
+      "description": "An academic research report in IMRaD form",
+      "traits": [
+        "mif:trait/documented"
+      ]
+    },
+    {
+      "@id": "mif:entityType/computing-paper",
+      "@type": "mif:EntityType",
+      "name": "computing-paper",
+      "base": "semantic",
+      "description": "An ACM or IEEE style computing paper",
+      "traits": [
+        "mif:trait/documented"
+      ]
+    },
+    {
+      "@id": "mif:entityType/systematic-review",
+      "@type": "mif:EntityType",
+      "name": "systematic-review",
+      "base": "semantic",
+      "description": "A PRISMA 2020 systematic review",
+      "traits": [
+        "mif:trait/documented"
+      ]
+    },
+    {
+      "@id": "mif:entityType/humanities-essay",
+      "@type": "mif:EntityType",
+      "name": "humanities-essay",
+      "base": "semantic",
+      "description": "An argumentative essay in Chicago notes and bibliography style",
+      "traits": [
+        "mif:trait/documented"
+      ]
+    },
+    {
+      "@id": "mif:entityType/humanities-paper",
+      "@type": "mif:EntityType",
+      "name": "humanities-paper",
+      "base": "semantic",
+      "description": "An argumentative essay in MLA style",
+      "traits": [
+        "mif:trait/documented"
+      ]
+    },
+    {
+      "@id": "mif:entityType/clinical-study-report",
+      "@type": "mif:EntityType",
+      "name": "clinical-study-report",
+      "base": "semantic",
+      "description": "A clinical study report on the ICH E3 skeleton",
+      "traits": [
+        "mif:trait/documented"
+      ]
+    },
+    {
+      "@id": "mif:entityType/legal-memorandum",
+      "@type": "mif:EntityType",
+      "name": "legal-memorandum",
+      "base": "semantic",
+      "description": "A predictive legal memorandum",
+      "traits": [
+        "mif:trait/documented"
+      ]
+    },
+    {
+      "@id": "mif:entityType/regulatory-disclosure",
+      "@type": "mif:EntityType",
+      "name": "regulatory-disclosure",
+      "base": "semantic",
+      "description": "An SEC-style annual disclosure report",
+      "traits": [
+        "mif:trait/documented"
+      ]
+    },
+    {
+      "@id": "mif:entityType/compliance-audit-report",
+      "@type": "mif:EntityType",
+      "name": "compliance-audit-report",
+      "base": "semantic",
+      "description": "A compliance audit report, such as one shaped like SOC 2 Type II",
+      "traits": [
+        "mif:trait/documented"
+      ]
+    },
+    {
+      "@id": "mif:entityType/pentest-report",
+      "@type": "mif:EntityType",
+      "name": "pentest-report",
+      "base": "semantic",
+      "description": "A penetration test report",
+      "traits": [
+        "mif:trait/documented"
+      ]
+    },
+    {
+      "@id": "mif:entityType/special-publication",
+      "@type": "mif:EntityType",
+      "name": "special-publication",
+      "base": "semantic",
+      "description": "A NIST Special Publication style standards or guidance document",
+      "traits": [
+        "mif:trait/documented"
+      ]
+    },
+    {
+      "@id": "mif:entityType/sustainability-report",
+      "@type": "mif:EntityType",
+      "name": "sustainability-report",
+      "base": "semantic",
+      "description": "A GRI Standards sustainability or ESG report",
+      "traits": [
+        "mif:trait/documented"
+      ]
+    },
+    {
+      "@id": "mif:entityType/engineering-report",
+      "@type": "mif:EntityType",
+      "name": "engineering-report",
+      "base": "semantic",
+      "description": "An engineering evaluation with an options and criteria comparison",
+      "traits": [
+        "mif:trait/documented"
+      ]
+    },
+    {
+      "@id": "mif:entityType/business-plan",
+      "@type": "mif:EntityType",
+      "name": "business-plan",
+      "base": "semantic",
+      "description": "A business plan for investors or lenders",
+      "traits": [
+        "mif:trait/documented"
+      ]
+    },
+    {
+      "@id": "mif:entityType/executive-summary",
+      "@type": "mif:EntityType",
+      "name": "executive-summary",
+      "base": "semantic",
+      "description": "A short summary for a decision",
+      "traits": [
+        "mif:trait/documented"
+      ]
+    },
+    {
+      "@id": "mif:entityType/market-research-report",
+      "@type": "mif:EntityType",
+      "name": "market-research-report",
+      "base": "semantic",
+      "description": "A market research report",
+      "traits": [
+        "mif:trait/documented"
+      ]
+    },
+    {
+      "@id": "mif:entityType/competitive-quadrant-report",
+      "@type": "mif:EntityType",
+      "name": "competitive-quadrant-report",
+      "base": "semantic",
+      "description": "A two-axis comparison of the vendors in a market",
+      "traits": [
+        "mif:trait/documented"
+      ]
+    },
+    {
+      "@id": "mif:entityType/trend-analysis-report",
+      "@type": "mif:EntityType",
+      "name": "trend-analysis-report",
+      "base": "semantic",
+      "description": "A report on the trajectory and scenarios of a trend",
+      "traits": [
+        "mif:trait/documented"
+      ]
+    },
+    {
+      "@id": "mif:entityType/briefing-note",
+      "@type": "mif:EntityType",
+      "name": "briefing-note",
+      "base": "episodic",
+      "description": "A one-page briefing or standup update for a stated period",
+      "traits": [
+        "mif:trait/documented"
+      ]
+    },
+    {
       "@id": "mif:entityType/changelog",
       "@type": "mif:EntityType",
       "name": "changelog",
