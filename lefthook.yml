@@ -21,10 +21,10 @@ pre-commit:
         Bypass in an emergency: git commit --no-verify
 
     ontology-jsonld-drift:
-      glob: "ontologies/*.ontology.{yaml,jsonld}"
+      glob: "ontologies/*.{ontology.yaml,ontology.jsonld,context.jsonld}"
       run: python3 scripts/check-jsonld.py
       fail_text: |
-        A .ontology.jsonld file does not say what its YAML says, or Python lacks
+        A .ontology.jsonld or .context.jsonld file does not say what its YAML says, or Python lacks
         PyYAML. Generate the file again with scripts/yaml2jsonld.py from an
         up-to-date MIF checkout. For PyYAML, 3.12 or later:
         pip install --require-hashes -r scripts/requirements.txt

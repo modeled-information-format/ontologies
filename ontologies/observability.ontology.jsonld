@@ -20,6 +20,10 @@
       "@id": "rdfs:isDefinedBy",
       "@type": "@id"
     },
+    "base_uri": {
+      "@id": "mif:baseUri",
+      "@type": "@id"
+    },
     "extends": {
       "@id": "mif:extends",
       "@type": "@id",
@@ -85,6 +89,41 @@
       "@id": "mif:requiresField",
       "@container": "@list"
     },
+    "attributes": {
+      "@id": "mif:definesAttribute",
+      "@container": "@id"
+    },
+    "mappings": "@nest",
+    "exactMatch": {
+      "@id": "skos:exactMatch",
+      "@type": "@id",
+      "@container": "@set",
+      "@nest": "mappings"
+    },
+    "closeMatch": {
+      "@id": "skos:closeMatch",
+      "@type": "@id",
+      "@container": "@set",
+      "@nest": "mappings"
+    },
+    "broadMatch": {
+      "@id": "skos:broadMatch",
+      "@type": "@id",
+      "@container": "@set",
+      "@nest": "mappings"
+    },
+    "narrowMatch": {
+      "@id": "skos:narrowMatch",
+      "@type": "@id",
+      "@container": "@set",
+      "@nest": "mappings"
+    },
+    "relatedMatch": {
+      "@id": "skos:relatedMatch",
+      "@type": "@id",
+      "@container": "@set",
+      "@nest": "mappings"
+    },
     "relationships": {
       "@id": "mif:definesRelationship",
       "@container": "@id"
@@ -98,6 +137,10 @@
       "@container": "@set"
     },
     "symmetric": "owl:SymmetricProperty",
+    "metadata": {
+      "@id": "mif:takesMetadata",
+      "@type": "@json"
+    },
     "discovery": {
       "@id": "mif:discoveryConfig"
     },
@@ -651,6 +694,148 @@
       }
     }
   ],
+  "attributes": {
+    "provider": {
+      "@id": "https://mif-spec.dev/ns/ontology/observability/attribute/provider",
+      "@type": "mif:Attribute",
+      "name": "provider"
+    },
+    "pillars": {
+      "@id": "https://mif-spec.dev/ns/ontology/observability/attribute/pillars",
+      "@type": "mif:Attribute",
+      "name": "pillars"
+    },
+    "maturity": {
+      "@id": "https://mif-spec.dev/ns/ontology/observability/attribute/maturity",
+      "@type": "mif:Attribute",
+      "name": "maturity"
+    },
+    "aws_service_name": {
+      "@id": "https://mif-spec.dev/ns/ontology/observability/attribute/aws_service_name",
+      "@type": "mif:Attribute",
+      "name": "aws_service_name"
+    },
+    "registry_kind": {
+      "@id": "https://mif-spec.dev/ns/ontology/observability/attribute/registry_kind",
+      "@type": "mif:Attribute",
+      "name": "registry_kind"
+    },
+    "features": {
+      "@id": "https://mif-spec.dev/ns/ontology/observability/attribute/features",
+      "@type": "mif:Attribute",
+      "name": "features"
+    },
+    "metric_name": {
+      "@id": "https://mif-spec.dev/ns/ontology/engineering-base/attribute/metric_name",
+      "@type": "mif:Attribute",
+      "name": "metric_name"
+    },
+    "signal_type": {
+      "@id": "https://mif-spec.dev/ns/ontology/observability/attribute/signal_type",
+      "@type": "mif:Attribute",
+      "name": "signal_type"
+    },
+    "producers": {
+      "@id": "https://mif-spec.dev/ns/ontology/observability/attribute/producers",
+      "@type": "mif:Attribute",
+      "name": "producers"
+    },
+    "backends": {
+      "@id": "https://mif-spec.dev/ns/ontology/observability/attribute/backends",
+      "@type": "mif:Attribute",
+      "name": "backends"
+    },
+    "subject": {
+      "@id": "https://mif-spec.dev/ns/ontology/engineering-base/attribute/subject",
+      "@type": "mif:Attribute",
+      "name": "subject"
+    },
+    "baseline": {
+      "@id": "https://mif-spec.dev/ns/ontology/observability/attribute/baseline",
+      "@type": "mif:Attribute",
+      "name": "baseline"
+    },
+    "parity": {
+      "@id": "https://mif-spec.dev/ns/ontology/observability/attribute/parity",
+      "@type": "mif:Attribute",
+      "name": "parity"
+    },
+    "gaps": {
+      "@id": "https://mif-spec.dev/ns/ontology/observability/attribute/gaps",
+      "@type": "mif:Attribute",
+      "name": "gaps"
+    },
+    "vendor": {
+      "@id": "https://mif-spec.dev/ns/ontology/observability/attribute/vendor",
+      "@type": "mif:Attribute",
+      "name": "vendor"
+    },
+    "source": {
+      "@id": "https://mif-spec.dev/ns/ontology/mif-base/attribute/source",
+      "@type": "mif:Attribute",
+      "name": "source"
+    },
+    "placement": {
+      "@id": "https://mif-spec.dev/ns/ontology/observability/attribute/placement",
+      "@type": "mif:Attribute",
+      "name": "placement"
+    },
+    "signal_kind": {
+      "@id": "https://mif-spec.dev/ns/ontology/observability/attribute/signal_kind",
+      "@type": "mif:Attribute",
+      "name": "signal_kind"
+    },
+    "date": {
+      "@id": "https://mif-spec.dev/ns/ontology/observability/attribute/date",
+      "@type": "mif:Attribute",
+      "name": "date"
+    },
+    "capability_area": {
+      "@id": "https://mif-spec.dev/ns/ontology/observability/attribute/capability_area",
+      "@type": "mif:Attribute",
+      "name": "capability_area"
+    },
+    "pattern_name": {
+      "@id": "https://mif-spec.dev/ns/ontology/engineering-base/attribute/pattern_name",
+      "@type": "mif:Attribute",
+      "name": "pattern_name"
+    },
+    "from_platform": {
+      "@id": "https://mif-spec.dev/ns/ontology/observability/attribute/from_platform",
+      "@type": "mif:Attribute",
+      "name": "from_platform"
+    },
+    "to_platform": {
+      "@id": "https://mif-spec.dev/ns/ontology/observability/attribute/to_platform",
+      "@type": "mif:Attribute",
+      "name": "to_platform"
+    },
+    "context": {
+      "@id": "https://mif-spec.dev/ns/ontology/engineering-base/attribute/context",
+      "@type": "mif:Attribute",
+      "name": "context"
+    },
+    "solution": {
+      "@id": "https://mif-spec.dev/ns/ontology/engineering-base/attribute/solution",
+      "@type": "mif:Attribute",
+      "name": "solution"
+    },
+    "evidence_type": {
+      "@id": "https://mif-spec.dev/ns/ontology/observability/attribute/evidence_type",
+      "@type": "mif:Attribute",
+      "name": "evidence_type"
+    },
+    "source_url": {
+      "@id": "https://mif-spec.dev/ns/ontology/observability/attribute/source_url",
+      "@type": "mif:Attribute",
+      "name": "source_url"
+    },
+    "source_title": {
+      "@id": "https://mif-spec.dev/ns/ontology/observability/attribute/source_title",
+      "@type": "mif:Attribute",
+      "name": "source_title"
+    }
+  },
   "traits": {
     "sourced": {
       "@id": "mif:trait/sourced",
@@ -670,7 +855,7 @@
   },
   "relationships": {
     "emits": {
-      "@id": "mif:relationship/emits",
+      "@id": "https://mif-spec.dev/ns/ontology/observability/relationship/emits",
       "@type": "mif:Relationship",
       "name": "emits",
       "description": "A service produces a telemetry signal",
@@ -683,7 +868,7 @@
       "symmetric": false
     },
     "compares": {
-      "@id": "mif:relationship/compares",
+      "@id": "https://mif-spec.dev/ns/ontology/observability/relationship/compares",
       "@type": "mif:Relationship",
       "name": "compares",
       "description": "A comparison evaluates a service/technology against a baseline",
@@ -697,7 +882,7 @@
       "symmetric": false
     },
     "positions": {
-      "@id": "mif:relationship/positions",
+      "@id": "https://mif-spec.dev/ns/ontology/observability/relationship/positions",
       "@type": "mif:Relationship",
       "name": "positions",
       "description": "A market position situates a vendor/technology",
@@ -710,7 +895,7 @@
       "symmetric": false
     },
     "advances": {
-      "@id": "mif:relationship/advances",
+      "@id": "https://mif-spec.dev/ns/ontology/observability/relationship/advances",
       "@type": "mif:Relationship",
       "name": "advances",
       "description": "A roadmap signal advances a service's capability",
@@ -723,7 +908,7 @@
       "symmetric": false
     },
     "catalogs": {
-      "@id": "mif:relationship/catalogs",
+      "@id": "https://mif-spec.dev/ns/ontology/observability/relationship/catalogs",
       "@type": "mif:Relationship",
       "name": "catalogs",
       "description": "A registry catalogs services/components",

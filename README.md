@@ -41,8 +41,8 @@ The full catalog, with the version and parents of every ontology, is in the
 namespaces and the shared traits.
 
 Each release is published as files at `https://mif-spec.dev/ontologies/`:
-`index.json`, every `<name>.ontology.yaml` and `<name>.ontology.jsonld`, and one
-folder per release. This repository's site publishes the same files; the
+`index.json`, every `<name>.ontology.yaml`, `<name>.ontology.jsonld` and
+`<name>.context.jsonld`, and one folder per release. This repository's site publishes the same files; the
 [published addresses](docs/reference/ontology-corpus.mdx#published-addresses)
 are listed in the corpus reference.
 

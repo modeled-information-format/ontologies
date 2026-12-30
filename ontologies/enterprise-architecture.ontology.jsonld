@@ -20,6 +20,10 @@
       "@id": "rdfs:isDefinedBy",
       "@type": "@id"
     },
+    "base_uri": {
+      "@id": "mif:baseUri",
+      "@type": "@id"
+    },
     "extends": {
       "@id": "mif:extends",
       "@type": "@id",
@@ -85,6 +89,41 @@
       "@id": "mif:requiresField",
       "@container": "@list"
     },
+    "attributes": {
+      "@id": "mif:definesAttribute",
+      "@container": "@id"
+    },
+    "mappings": "@nest",
+    "exactMatch": {
+      "@id": "skos:exactMatch",
+      "@type": "@id",
+      "@container": "@set",
+      "@nest": "mappings"
+    },
+    "closeMatch": {
+      "@id": "skos:closeMatch",
+      "@type": "@id",
+      "@container": "@set",
+      "@nest": "mappings"
+    },
+    "broadMatch": {
+      "@id": "skos:broadMatch",
+      "@type": "@id",
+      "@container": "@set",
+      "@nest": "mappings"
+    },
+    "narrowMatch": {
+      "@id": "skos:narrowMatch",
+      "@type": "@id",
+      "@container": "@set",
+      "@nest": "mappings"
+    },
+    "relatedMatch": {
+      "@id": "skos:relatedMatch",
+      "@type": "@id",
+      "@container": "@set",
+      "@nest": "mappings"
+    },
     "relationships": {
       "@id": "mif:definesRelationship",
       "@container": "@id"
@@ -98,6 +137,10 @@
       "@container": "@set"
     },
     "symmetric": "owl:SymmetricProperty",
+    "metadata": {
+      "@id": "mif:takesMetadata",
+      "@type": "@json"
+    },
     "discovery": {
       "@id": "mif:discoveryConfig"
     },
@@ -990,9 +1033,321 @@
       }
     }
   ],
+  "attributes": {
+    "level": {
+      "@id": "https://mif-spec.dev/ns/ontology/enterprise-architecture/attribute/level",
+      "@type": "mif:Attribute",
+      "name": "level"
+    },
+    "parent_id": {
+      "@id": "https://mif-spec.dev/ns/ontology/enterprise-architecture/attribute/parent_id",
+      "@type": "mif:Attribute",
+      "name": "parent_id"
+    },
+    "definition": {
+      "@id": "https://mif-spec.dev/ns/ontology/engineering-base/attribute/definition",
+      "@type": "mif:Attribute",
+      "name": "definition"
+    },
+    "outcome": {
+      "@id": "https://mif-spec.dev/ns/ontology/enterprise-architecture/attribute/outcome",
+      "@type": "mif:Attribute",
+      "name": "outcome"
+    },
+    "tier": {
+      "@id": "https://mif-spec.dev/ns/ontology/enterprise-architecture/attribute/tier",
+      "@type": "mif:Attribute",
+      "name": "tier"
+    },
+    "strategic_classification": {
+      "@id": "https://mif-spec.dev/ns/ontology/enterprise-architecture/attribute/strategic_classification",
+      "@type": "mif:Attribute",
+      "name": "strategic_classification"
+    },
+    "status": {
+      "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/status",
+      "@type": "mif:Attribute",
+      "name": "status"
+    },
+    "maturity_current": {
+      "@id": "https://mif-spec.dev/ns/ontology/enterprise-architecture/attribute/maturity_current",
+      "@type": "mif:Attribute",
+      "name": "maturity_current"
+    },
+    "maturity_target": {
+      "@id": "https://mif-spec.dev/ns/ontology/enterprise-architecture/attribute/maturity_target",
+      "@type": "mif:Attribute",
+      "name": "maturity_target"
+    },
+    "health": {
+      "@id": "https://mif-spec.dev/ns/ontology/enterprise-architecture/attribute/health",
+      "@type": "mif:Attribute",
+      "name": "health"
+    },
+    "includes": {
+      "@id": "https://mif-spec.dev/ns/ontology/enterprise-architecture/attribute/includes",
+      "@type": "mif:Attribute",
+      "name": "includes"
+    },
+    "excludes": {
+      "@id": "https://mif-spec.dev/ns/ontology/enterprise-architecture/attribute/excludes",
+      "@type": "mif:Attribute",
+      "name": "excludes"
+    },
+    "performance_measures": {
+      "@id": "https://mif-spec.dev/ns/ontology/enterprise-architecture/attribute/performance_measures",
+      "@type": "mif:Attribute",
+      "name": "performance_measures"
+    },
+    "supporting_applications": {
+      "@id": "https://mif-spec.dev/ns/ontology/enterprise-architecture/attribute/supporting_applications",
+      "@type": "mif:Attribute",
+      "name": "supporting_applications"
+    },
+    "information_objects": {
+      "@id": "https://mif-spec.dev/ns/ontology/enterprise-architecture/attribute/information_objects",
+      "@type": "mif:Attribute",
+      "name": "information_objects"
+    },
+    "performing_organizations": {
+      "@id": "https://mif-spec.dev/ns/ontology/enterprise-architecture/attribute/performing_organizations",
+      "@type": "mif:Attribute",
+      "name": "performing_organizations"
+    },
+    "active_initiatives": {
+      "@id": "https://mif-spec.dev/ns/ontology/enterprise-architecture/attribute/active_initiatives",
+      "@type": "mif:Attribute",
+      "name": "active_initiatives"
+    },
+    "investment": {
+      "@id": "https://mif-spec.dev/ns/ontology/enterprise-architecture/attribute/investment",
+      "@type": "mif:Attribute",
+      "name": "investment"
+    },
+    "risk_ids": {
+      "@id": "https://mif-spec.dev/ns/ontology/enterprise-architecture/attribute/risk_ids",
+      "@type": "mif:Attribute",
+      "name": "risk_ids"
+    },
+    "last_reviewed": {
+      "@id": "https://mif-spec.dev/ns/ontology/enterprise-architecture/attribute/last_reviewed",
+      "@type": "mif:Attribute",
+      "name": "last_reviewed"
+    },
+    "reviewed_by": {
+      "@id": "https://mif-spec.dev/ns/ontology/enterprise-architecture/attribute/reviewed_by",
+      "@type": "mif:Attribute",
+      "name": "reviewed_by"
+    },
+    "stakeholder": {
+      "@id": "https://mif-spec.dev/ns/ontology/enterprise-architecture/attribute/stakeholder",
+      "@type": "mif:Attribute",
+      "name": "stakeholder"
+    },
+    "trigger": {
+      "@id": "https://mif-spec.dev/ns/ontology/enterprise-architecture/attribute/trigger",
+      "@type": "mif:Attribute",
+      "name": "trigger"
+    },
+    "value_stream_id": {
+      "@id": "https://mif-spec.dev/ns/ontology/enterprise-architecture/attribute/value_stream_id",
+      "@type": "mif:Attribute",
+      "name": "value_stream_id"
+    },
+    "sequence": {
+      "@id": "https://mif-spec.dev/ns/ontology/enterprise-architecture/attribute/sequence",
+      "@type": "mif:Attribute",
+      "name": "sequence"
+    },
+    "entrance_criteria": {
+      "@id": "https://mif-spec.dev/ns/ontology/enterprise-architecture/attribute/entrance_criteria",
+      "@type": "mif:Attribute",
+      "name": "entrance_criteria"
+    },
+    "exit_criteria": {
+      "@id": "https://mif-spec.dev/ns/ontology/enterprise-architecture/attribute/exit_criteria",
+      "@type": "mif:Attribute",
+      "name": "exit_criteria"
+    },
+    "statements": {
+      "@id": "https://mif-spec.dev/ns/ontology/enterprise-architecture/attribute/statements",
+      "@type": "mif:Attribute",
+      "name": "statements"
+    },
+    "ears_patterns": {
+      "@id": "https://mif-spec.dev/ns/ontology/enterprise-architecture/attribute/ears_patterns",
+      "@type": "mif:Attribute",
+      "name": "ears_patterns"
+    },
+    "constraint_type": {
+      "@id": "https://mif-spec.dev/ns/ontology/enterprise-architecture/attribute/constraint_type",
+      "@type": "mif:Attribute",
+      "name": "constraint_type"
+    },
+    "hardness": {
+      "@id": "https://mif-spec.dev/ns/ontology/enterprise-architecture/attribute/hardness",
+      "@type": "mif:Attribute",
+      "name": "hardness"
+    },
+    "scope": {
+      "@id": "https://mif-spec.dev/ns/ontology/enterprise-architecture/attribute/scope",
+      "@type": "mif:Attribute",
+      "name": "scope"
+    },
+    "authority": {
+      "@id": "https://mif-spec.dev/ns/ontology/enterprise-architecture/attribute/authority",
+      "@type": "mif:Attribute",
+      "name": "authority"
+    },
+    "exception_path": {
+      "@id": "https://mif-spec.dev/ns/ontology/enterprise-architecture/attribute/exception_path",
+      "@type": "mif:Attribute",
+      "name": "exception_path"
+    },
+    "verification": {
+      "@id": "https://mif-spec.dev/ns/ontology/enterprise-architecture/attribute/verification",
+      "@type": "mif:Attribute",
+      "name": "verification"
+    },
+    "modalities": {
+      "@id": "https://mif-spec.dev/ns/ontology/enterprise-architecture/attribute/modalities",
+      "@type": "mif:Attribute",
+      "name": "modalities"
+    },
+    "rule_kind": {
+      "@id": "https://mif-spec.dev/ns/ontology/enterprise-architecture/attribute/rule_kind",
+      "@type": "mif:Attribute",
+      "name": "rule_kind"
+    },
+    "changed_by": {
+      "@id": "https://mif-spec.dev/ns/ontology/enterprise-architecture/attribute/changed_by",
+      "@type": "mif:Attribute",
+      "name": "changed_by"
+    },
+    "consequence": {
+      "@id": "https://mif-spec.dev/ns/ontology/enterprise-architecture/attribute/consequence",
+      "@type": "mif:Attribute",
+      "name": "consequence"
+    },
+    "valid_from": {
+      "@id": "https://mif-spec.dev/ns/ontology/enterprise-architecture/attribute/valid_from",
+      "@type": "mif:Attribute",
+      "name": "valid_from"
+    },
+    "valid_until": {
+      "@id": "https://mif-spec.dev/ns/ontology/enterprise-architecture/attribute/valid_until",
+      "@type": "mif:Attribute",
+      "name": "valid_until"
+    },
+    "review_period": {
+      "@id": "https://mif-spec.dev/ns/ontology/enterprise-architecture/attribute/review_period",
+      "@type": "mif:Attribute",
+      "name": "review_period"
+    },
+    "review_triggers": {
+      "@id": "https://mif-spec.dev/ns/ontology/enterprise-architecture/attribute/review_triggers",
+      "@type": "mif:Attribute",
+      "name": "review_triggers"
+    },
+    "scope_dimensions": {
+      "@id": "https://mif-spec.dev/ns/ontology/enterprise-architecture/attribute/scope_dimensions",
+      "@type": "mif:Attribute",
+      "name": "scope_dimensions"
+    },
+    "acceptance_criteria": {
+      "@id": "https://mif-spec.dev/ns/ontology/enterprise-architecture/attribute/acceptance_criteria",
+      "@type": "mif:Attribute",
+      "name": "acceptance_criteria"
+    },
+    "issuing_body": {
+      "@id": "https://mif-spec.dev/ns/ontology/regulatory-legal/attribute/issuing_body",
+      "@type": "mif:Attribute",
+      "name": "issuing_body"
+    },
+    "version": {
+      "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/version",
+      "@type": "mif:Attribute",
+      "name": "version"
+    },
+    "reference": {
+      "@id": "https://mif-spec.dev/ns/ontology/enterprise-architecture/attribute/reference",
+      "@type": "mif:Attribute",
+      "name": "reference"
+    },
+    "concerns": {
+      "@id": "https://mif-spec.dev/ns/ontology/enterprise-architecture/attribute/concerns",
+      "@type": "mif:Attribute",
+      "name": "concerns"
+    },
+    "kind": {
+      "@id": "https://mif-spec.dev/ns/ontology/enterprise-architecture/attribute/kind",
+      "@type": "mif:Attribute",
+      "name": "kind"
+    },
+    "measure": {
+      "@id": "https://mif-spec.dev/ns/ontology/enterprise-architecture/attribute/measure",
+      "@type": "mif:Attribute",
+      "name": "measure"
+    },
+    "target_date": {
+      "@id": "https://mif-spec.dev/ns/ontology/enterprise-architecture/attribute/target_date",
+      "@type": "mif:Attribute",
+      "name": "target_date"
+    },
+    "horizon": {
+      "@id": "https://mif-spec.dev/ns/ontology/enterprise-architecture/attribute/horizon",
+      "@type": "mif:Attribute",
+      "name": "horizon"
+    },
+    "resource_type": {
+      "@id": "https://mif-spec.dev/ns/ontology/enterprise-architecture/attribute/resource_type",
+      "@type": "mif:Attribute",
+      "name": "resource_type"
+    },
+    "responsibilities": {
+      "@id": "https://mif-spec.dev/ns/ontology/enterprise-architecture/attribute/responsibilities",
+      "@type": "mif:Attribute",
+      "name": "responsibilities"
+    },
+    "parent_unit": {
+      "@id": "https://mif-spec.dev/ns/ontology/enterprise-architecture/attribute/parent_unit",
+      "@type": "mif:Attribute",
+      "name": "parent_unit"
+    },
+    "aliases": {
+      "@id": "https://mif-spec.dev/ns/ontology/enterprise-architecture/attribute/aliases",
+      "@type": "mif:Attribute",
+      "name": "aliases"
+    },
+    "streams": {
+      "@id": "https://mif-spec.dev/ns/ontology/enterprise-architecture/attribute/streams",
+      "@type": "mif:Attribute",
+      "name": "streams"
+    },
+    "result": {
+      "@id": "https://mif-spec.dev/ns/ontology/enterprise-architecture/attribute/result",
+      "@type": "mif:Attribute",
+      "name": "result"
+    },
+    "classification": {
+      "@id": "https://mif-spec.dev/ns/ontology/enterprise-architecture/attribute/classification",
+      "@type": "mif:Attribute",
+      "name": "classification"
+    },
+    "regime": {
+      "@id": "https://mif-spec.dev/ns/ontology/enterprise-architecture/attribute/regime",
+      "@type": "mif:Attribute",
+      "name": "regime"
+    },
+    "system": {
+      "@id": "https://mif-spec.dev/ns/ontology/enterprise-architecture/attribute/system",
+      "@type": "mif:Attribute",
+      "name": "system"
+    }
+  },
   "relationships": {
     "constrains": {
-      "@id": "mif:relationship/constrains",
+      "@id": "https://mif-spec.dev/ns/ontology/enterprise-architecture/relationship/constrains",
       "@type": "mif:Relationship",
       "name": "constrains",
       "description": "A constraint binds a capability, value stream, stage, or component; every design for the target must satisfy it",
@@ -1008,7 +1363,7 @@
       "symmetric": false
     },
     "constrained-by": {
-      "@id": "mif:relationship/constrained-by",
+      "@id": "https://mif-spec.dev/ns/ontology/enterprise-architecture/relationship/constrained-by",
       "@type": "mif:Relationship",
       "name": "constrained-by",
       "description": "Inverse of constrains: the target is bound by the constraint",
@@ -1024,7 +1379,7 @@
       "symmetric": false
     },
     "nested-in": {
-      "@id": "mif:relationship/nested-in",
+      "@id": "https://mif-spec.dev/ns/ontology/enterprise-architecture/relationship/nested-in",
       "@type": "mif:Relationship",
       "name": "nested-in",
       "description": "A capability is nested in its parent capability; a stage is nested in its value stream. Named apart from the MIF core part-of, which any document may use between any two concepts",
@@ -1039,7 +1394,7 @@
       "symmetric": false
     },
     "has-part": {
-      "@id": "mif:relationship/has-part",
+      "@id": "https://mif-spec.dev/ns/ontology/enterprise-architecture/relationship/has-part",
       "@type": "mif:Relationship",
       "name": "has-part",
       "description": "Inverse of nested-in: a capability's children, or a value stream's stages",
@@ -1054,7 +1409,7 @@
       "symmetric": false
     },
     "supports": {
-      "@id": "mif:relationship/supports",
+      "@id": "https://mif-spec.dev/ns/ontology/enterprise-architecture/relationship/supports",
       "@type": "mif:Relationship",
       "name": "supports",
       "description": "A capability enables a value stream or one of its stages",
@@ -1068,7 +1423,7 @@
       "symmetric": false
     },
     "realized-by-component": {
-      "@id": "mif:relationship/realized-by-component",
+      "@id": "https://mif-spec.dev/ns/ontology/enterprise-architecture/relationship/realized-by-component",
       "@type": "mif:Relationship",
       "name": "realized-by-component",
       "description": "A capability is realized by a component or technology; the mapping layer between business and application architecture. Named apart from mif-docs realized-by, which links requirements to the specifications and plans that realize them",
@@ -1081,7 +1436,7 @@
       "symmetric": false
     },
     "imposed-by": {
-      "@id": "mif:relationship/imposed-by",
+      "@id": "https://mif-spec.dev/ns/ontology/enterprise-architecture/relationship/imposed-by",
       "@type": "mif:Relationship",
       "name": "imposed-by",
       "description": "A constraint comes from a legal act, regulation, obligation, contract, authority, standard, policy, or architectural decision",
@@ -1101,7 +1456,7 @@
       "symmetric": false
     },
     "implemented-by": {
-      "@id": "mif:relationship/implemented-by",
+      "@id": "https://mif-spec.dev/ns/ontology/enterprise-architecture/relationship/implemented-by",
       "@type": "mif:Relationship",
       "name": "implemented-by",
       "description": "A constraint is made operable by a policy, control, or architectural decision",
@@ -1116,7 +1471,7 @@
       "symmetric": false
     },
     "performed-by": {
-      "@id": "mif:relationship/performed-by",
+      "@id": "https://mif-spec.dev/ns/ontology/enterprise-architecture/relationship/performed-by",
       "@type": "mif:Relationship",
       "name": "performed-by",
       "description": "A capability or business process is performed by an organization unit; several units is normal",
@@ -1130,7 +1485,7 @@
       "symmetric": false
     },
     "owned-by": {
-      "@id": "mif:relationship/owned-by",
+      "@id": "https://mif-spec.dev/ns/ontology/enterprise-architecture/relationship/owned-by",
       "@type": "mif:Relationship",
       "name": "owned-by",
       "description": "A capability, value stream, constraint, goal, or information concept is owned by a role",
@@ -1147,7 +1502,7 @@
       "symmetric": false
     },
     "confirmed-by": {
-      "@id": "mif:relationship/confirmed-by",
+      "@id": "https://mif-spec.dev/ns/ontology/enterprise-architecture/relationship/confirmed-by",
       "@type": "mif:Relationship",
       "name": "confirmed-by",
       "description": "A capability or constraint record is confirmed by a role, the one that moves it past proposed",
@@ -1161,7 +1516,7 @@
       "symmetric": false
     },
     "uses-information": {
-      "@id": "mif:relationship/uses-information",
+      "@id": "https://mif-spec.dev/ns/ontology/enterprise-architecture/relationship/uses-information",
       "@type": "mif:Relationship",
       "name": "uses-information",
       "description": "A capability creates or uses an information concept",
@@ -1175,7 +1530,7 @@
       "symmetric": false
     },
     "represents": {
-      "@id": "mif:relationship/represents",
+      "@id": "https://mif-spec.dev/ns/ontology/enterprise-architecture/relationship/represents",
       "@type": "mif:Relationship",
       "name": "represents",
       "description": "A data object represents an information concept in a system",
@@ -1188,7 +1543,7 @@
       "symmetric": false
     },
     "exercises": {
-      "@id": "mif:relationship/exercises",
+      "@id": "https://mif-spec.dev/ns/ontology/enterprise-architecture/relationship/exercises",
       "@type": "mif:Relationship",
       "name": "exercises",
       "description": "A business process exercises a capability; the mapping between how and what",
@@ -1201,7 +1556,7 @@
       "symmetric": false
     },
     "requires-resource": {
-      "@id": "mif:relationship/requires-resource",
+      "@id": "https://mif-spec.dev/ns/ontology/enterprise-architecture/relationship/requires-resource",
       "@type": "mif:Relationship",
       "name": "requires-resource",
       "description": "A capability needs a resource",
@@ -1214,7 +1569,7 @@
       "symmetric": false
     },
     "contributes-to": {
-      "@id": "mif:relationship/contributes-to",
+      "@id": "https://mif-spec.dev/ns/ontology/enterprise-architecture/relationship/contributes-to",
       "@type": "mif:Relationship",
       "name": "contributes-to",
       "description": "A capability, value stream, or course of action contributes to a goal",
@@ -1229,7 +1584,7 @@
       "symmetric": false
     },
     "changes": {
-      "@id": "mif:relationship/changes",
+      "@id": "https://mif-spec.dev/ns/ontology/enterprise-architecture/relationship/changes",
       "@type": "mif:Relationship",
       "name": "changes",
       "description": "A course of action creates, enhances, or retires a capability or value stream",
@@ -1243,7 +1598,7 @@
       "symmetric": false
     },
     "delivers-value-to": {
-      "@id": "mif:relationship/delivers-value-to",
+      "@id": "https://mif-spec.dev/ns/ontology/enterprise-architecture/relationship/delivers-value-to",
       "@type": "mif:Relationship",
       "name": "delivers-value-to",
       "description": "A value stream delivers value to a stakeholder",
@@ -1256,7 +1611,7 @@
       "symmetric": false
     },
     "concerns": {
-      "@id": "mif:relationship/concerns",
+      "@id": "https://mif-spec.dev/ns/ontology/enterprise-architecture/relationship/concerns",
       "@type": "mif:Relationship",
       "name": "concerns",
       "description": "A goal or constraint answers a stakeholder's concern",
@@ -1270,7 +1625,7 @@
       "symmetric": false
     },
     "conflicts-with-constraint": {
-      "@id": "mif:relationship/conflicts-with-constraint",
+      "@id": "https://mif-spec.dev/ns/ontology/enterprise-architecture/relationship/conflicts-with-constraint",
       "@type": "mif:Relationship",
       "name": "conflicts-with-constraint",
       "description": "Two constraints cannot both be satisfied for some design in their shared scope; the pair needs a precedence decision. Named apart from the MIF core conflicts-with, which any document may use between any two concepts",
@@ -1283,7 +1638,7 @@
       "symmetric": true
     },
     "refines": {
-      "@id": "mif:relationship/refines",
+      "@id": "https://mif-spec.dev/ns/ontology/enterprise-architecture/relationship/refines",
       "@type": "mif:Relationship",
       "name": "refines",
       "description": "A constraint narrows a broader constraint for part of its scope",
@@ -1296,7 +1651,7 @@
       "symmetric": false
     },
     "bounded-by": {
-      "@id": "mif:relationship/bounded-by",
+      "@id": "https://mif-spec.dev/ns/ontology/enterprise-architecture/relationship/bounded-by",
       "@type": "mif:Relationship",
       "name": "bounded-by",
       "description": "A capability leaves part of its scope to another capability, which owns it",
@@ -1309,7 +1664,7 @@
       "symmetric": false
     },
     "flows-to": {
-      "@id": "mif:relationship/flows-to",
+      "@id": "https://mif-spec.dev/ns/ontology/enterprise-architecture/relationship/flows-to",
       "@type": "mif:Relationship",
       "name": "flows-to",
       "description": "An output of one capability is an input of another, as a capability record's Completeness check states; after the ArchiMate flow relationship between business behaviors",
@@ -1322,7 +1677,7 @@
       "symmetric": false
     },
     "flows-from": {
-      "@id": "mif:relationship/flows-from",
+      "@id": "https://mif-spec.dev/ns/ontology/enterprise-architecture/relationship/flows-from",
       "@type": "mif:Relationship",
       "name": "flows-from",
       "description": "Inverse of flows-to: an input of the capability comes from the target capability, as its Completeness check states",

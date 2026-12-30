@@ -294,7 +294,13 @@ repository:
 
 ```bash
 python3 /path/to/MIF/scripts/yaml2jsonld.py ontologies/<name>.ontology.yaml
+python3 /path/to/MIF/scripts/yaml2jsonld.py --context ontologies/<name>.ontology.yaml
 ```
+
+The second command writes `<name>.context.jsonld`, the JSON-LD context for concepts that
+use the ontology. It needs MIF 1.7.0 or later. An ontology passes its names on to those
+that extend it, so after a change generate all files again: use `--all --path ontologies`
+in place of the file name.
 
 Then regenerate the index:
 
@@ -302,7 +308,7 @@ Then regenerate the index:
 bash scripts/gen-ontology-index.sh
 ```
 
-Commit the regenerated `.jsonld` and `index.json` alongside any `.yaml` change. CI
+Commit the regenerated `.jsonld` files and `index.json` alongside any `.yaml` change. CI
 rejects a pull request where one of them is out of date.
 [Submit an ontology](https://modeled-information-format.github.io/ontologies/how-to/submit-an-ontology/)
 has every step.

@@ -20,6 +20,10 @@
       "@id": "rdfs:isDefinedBy",
       "@type": "@id"
     },
+    "base_uri": {
+      "@id": "mif:baseUri",
+      "@type": "@id"
+    },
     "extends": {
       "@id": "mif:extends",
       "@type": "@id",
@@ -85,6 +89,41 @@
       "@id": "mif:requiresField",
       "@container": "@list"
     },
+    "attributes": {
+      "@id": "mif:definesAttribute",
+      "@container": "@id"
+    },
+    "mappings": "@nest",
+    "exactMatch": {
+      "@id": "skos:exactMatch",
+      "@type": "@id",
+      "@container": "@set",
+      "@nest": "mappings"
+    },
+    "closeMatch": {
+      "@id": "skos:closeMatch",
+      "@type": "@id",
+      "@container": "@set",
+      "@nest": "mappings"
+    },
+    "broadMatch": {
+      "@id": "skos:broadMatch",
+      "@type": "@id",
+      "@container": "@set",
+      "@nest": "mappings"
+    },
+    "narrowMatch": {
+      "@id": "skos:narrowMatch",
+      "@type": "@id",
+      "@container": "@set",
+      "@nest": "mappings"
+    },
+    "relatedMatch": {
+      "@id": "skos:relatedMatch",
+      "@type": "@id",
+      "@container": "@set",
+      "@nest": "mappings"
+    },
     "relationships": {
       "@id": "mif:definesRelationship",
       "@container": "@id"
@@ -98,6 +137,10 @@
       "@container": "@set"
     },
     "symmetric": "owl:SymmetricProperty",
+    "metadata": {
+      "@id": "mif:takesMetadata",
+      "@type": "@json"
+    },
     "discovery": {
       "@id": "mif:discoveryConfig"
     },
@@ -930,9 +973,166 @@
       }
     }
   ],
+  "attributes": {
+    "code_range": {
+      "@id": "https://mif-spec.dev/ns/ontology/cardiology/attribute/code_range",
+      "@type": "mif:Attribute",
+      "name": "code_range"
+    },
+    "stem_code": {
+      "@id": "https://mif-spec.dev/ns/ontology/clinical-health-base/attribute/stem_code",
+      "@type": "mif:Attribute",
+      "name": "stem_code"
+    },
+    "title": {
+      "@id": "https://mif-spec.dev/ns/ontology/research/attribute/title",
+      "@type": "mif:Attribute",
+      "name": "title"
+    },
+    "icd11_uri": {
+      "@id": "https://mif-spec.dev/ns/ontology/cardiology/attribute/icd11_uri",
+      "@type": "mif:Attribute",
+      "name": "icd11_uri"
+    },
+    "parent_chapter": {
+      "@id": "https://mif-spec.dev/ns/ontology/cardiology/attribute/parent_chapter",
+      "@type": "mif:Attribute",
+      "name": "parent_chapter"
+    },
+    "affected_valve": {
+      "@id": "https://mif-spec.dev/ns/ontology/cardiology/attribute/affected_valve",
+      "@type": "mif:Attribute",
+      "name": "affected_valve"
+    },
+    "observation_id": {
+      "@id": "https://mif-spec.dev/ns/ontology/clinical-health-base/attribute/observation_id",
+      "@type": "mif:Attribute",
+      "name": "observation_id"
+    },
+    "modality": {
+      "@id": "https://mif-spec.dev/ns/ontology/clinical-health-base/attribute/modality",
+      "@type": "mif:Attribute",
+      "name": "modality"
+    },
+    "member_measurements": {
+      "@id": "https://mif-spec.dev/ns/ontology/clinical-health-base/attribute/member_measurements",
+      "@type": "mif:Attribute",
+      "name": "member_measurements"
+    },
+    "ejection_fraction": {
+      "@id": "https://mif-spec.dev/ns/ontology/cardiology/attribute/ejection_fraction",
+      "@type": "mif:Attribute",
+      "name": "ejection_fraction"
+    },
+    "study_date": {
+      "@id": "https://mif-spec.dev/ns/ontology/cardiology/attribute/study_date",
+      "@type": "mif:Attribute",
+      "name": "study_date"
+    },
+    "code": {
+      "@id": "https://mif-spec.dev/ns/ontology/clinical-health-base/attribute/code",
+      "@type": "mif:Attribute",
+      "name": "code"
+    },
+    "value": {
+      "@id": "https://mif-spec.dev/ns/ontology/research/attribute/value",
+      "@type": "mif:Attribute",
+      "name": "value"
+    },
+    "pr_interval_ms": {
+      "@id": "https://mif-spec.dev/ns/ontology/cardiology/attribute/pr_interval_ms",
+      "@type": "mif:Attribute",
+      "name": "pr_interval_ms"
+    },
+    "qrs_duration_ms": {
+      "@id": "https://mif-spec.dev/ns/ontology/cardiology/attribute/qrs_duration_ms",
+      "@type": "mif:Attribute",
+      "name": "qrs_duration_ms"
+    },
+    "qt_interval_ms": {
+      "@id": "https://mif-spec.dev/ns/ontology/cardiology/attribute/qt_interval_ms",
+      "@type": "mif:Attribute",
+      "name": "qt_interval_ms"
+    },
+    "qtc_ms": {
+      "@id": "https://mif-spec.dev/ns/ontology/cardiology/attribute/qtc_ms",
+      "@type": "mif:Attribute",
+      "name": "qtc_ms"
+    },
+    "impression": {
+      "@id": "https://mif-spec.dev/ns/ontology/cardiology/attribute/impression",
+      "@type": "mif:Attribute",
+      "name": "impression"
+    },
+    "study_id": {
+      "@id": "https://mif-spec.dev/ns/ontology/cardiology/attribute/study_id",
+      "@type": "mif:Attribute",
+      "name": "study_id"
+    },
+    "access_site": {
+      "@id": "https://mif-spec.dev/ns/ontology/cardiology/attribute/access_site",
+      "@type": "mif:Attribute",
+      "name": "access_site"
+    },
+    "hemodynamic_findings": {
+      "@id": "https://mif-spec.dev/ns/ontology/cardiology/attribute/hemodynamic_findings",
+      "@type": "mif:Attribute",
+      "name": "hemodynamic_findings"
+    },
+    "pre_cath_diagnosis": {
+      "@id": "https://mif-spec.dev/ns/ontology/cardiology/attribute/pre_cath_diagnosis",
+      "@type": "mif:Attribute",
+      "name": "pre_cath_diagnosis"
+    },
+    "event_type": {
+      "@id": "https://mif-spec.dev/ns/ontology/cardiology/attribute/event_type",
+      "@type": "mif:Attribute",
+      "name": "event_type"
+    },
+    "event_date": {
+      "@id": "https://mif-spec.dev/ns/ontology/cardiology/attribute/event_date",
+      "@type": "mif:Attribute",
+      "name": "event_date"
+    },
+    "death_classification": {
+      "@id": "https://mif-spec.dev/ns/ontology/cardiology/attribute/death_classification",
+      "@type": "mif:Attribute",
+      "name": "death_classification"
+    },
+    "adjudication_source": {
+      "@id": "https://mif-spec.dev/ns/ontology/cardiology/attribute/adjudication_source",
+      "@type": "mif:Attribute",
+      "name": "adjudication_source"
+    },
+    "nyha_class": {
+      "@id": "https://mif-spec.dev/ns/ontology/cardiology/attribute/nyha_class",
+      "@type": "mif:Attribute",
+      "name": "nyha_class"
+    },
+    "assessment_date": {
+      "@id": "https://mif-spec.dev/ns/ontology/cardiology/attribute/assessment_date",
+      "@type": "mif:Attribute",
+      "name": "assessment_date"
+    },
+    "objective_assessment": {
+      "@id": "https://mif-spec.dev/ns/ontology/cardiology/attribute/objective_assessment",
+      "@type": "mif:Attribute",
+      "name": "objective_assessment"
+    },
+    "unit": {
+      "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/unit",
+      "@type": "mif:Attribute",
+      "name": "unit"
+    },
+    "observed_at": {
+      "@id": "https://mif-spec.dev/ns/ontology/cardiology/attribute/observed_at",
+      "@type": "mif:Attribute",
+      "name": "observed_at"
+    }
+  },
   "relationships": {
     "occurs-within": {
-      "@id": "mif:relationship/occurs-within",
+      "@id": "https://mif-spec.dev/ns/ontology/cardiology/relationship/occurs-within",
       "@type": "mif:Relationship",
       "name": "occurs-within",
       "description": "A clinical activity occurs within a clinical encounter (finding-intermediary-layering-spec.json)",

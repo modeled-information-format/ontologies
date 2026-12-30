@@ -20,6 +20,10 @@
       "@id": "rdfs:isDefinedBy",
       "@type": "@id"
     },
+    "base_uri": {
+      "@id": "mif:baseUri",
+      "@type": "@id"
+    },
     "extends": {
       "@id": "mif:extends",
       "@type": "@id",
@@ -85,6 +89,41 @@
       "@id": "mif:requiresField",
       "@container": "@list"
     },
+    "attributes": {
+      "@id": "mif:definesAttribute",
+      "@container": "@id"
+    },
+    "mappings": "@nest",
+    "exactMatch": {
+      "@id": "skos:exactMatch",
+      "@type": "@id",
+      "@container": "@set",
+      "@nest": "mappings"
+    },
+    "closeMatch": {
+      "@id": "skos:closeMatch",
+      "@type": "@id",
+      "@container": "@set",
+      "@nest": "mappings"
+    },
+    "broadMatch": {
+      "@id": "skos:broadMatch",
+      "@type": "@id",
+      "@container": "@set",
+      "@nest": "mappings"
+    },
+    "narrowMatch": {
+      "@id": "skos:narrowMatch",
+      "@type": "@id",
+      "@container": "@set",
+      "@nest": "mappings"
+    },
+    "relatedMatch": {
+      "@id": "skos:relatedMatch",
+      "@type": "@id",
+      "@container": "@set",
+      "@nest": "mappings"
+    },
     "relationships": {
       "@id": "mif:definesRelationship",
       "@container": "@id"
@@ -98,6 +137,10 @@
       "@container": "@set"
     },
     "symmetric": "owl:SymmetricProperty",
+    "metadata": {
+      "@id": "mif:takesMetadata",
+      "@type": "@json"
+    },
     "discovery": {
       "@id": "mif:discoveryConfig"
     },
@@ -634,6 +677,198 @@
       }
     }
   ],
+  "attributes": {
+    "patient_id": {
+      "@id": "https://mif-spec.dev/ns/ontology/clinical-health-base/attribute/patient_id",
+      "@type": "mif:Attribute",
+      "name": "patient_id"
+    },
+    "birth_date": {
+      "@id": "https://mif-spec.dev/ns/ontology/clinical-health-base/attribute/birth_date",
+      "@type": "mif:Attribute",
+      "name": "birth_date"
+    },
+    "gender": {
+      "@id": "https://mif-spec.dev/ns/ontology/clinical-health-base/attribute/gender",
+      "@type": "mif:Attribute",
+      "name": "gender"
+    },
+    "identifiers": {
+      "@id": "https://mif-spec.dev/ns/ontology/clinical-health-base/attribute/identifiers",
+      "@type": "mif:Attribute",
+      "name": "identifiers"
+    },
+    "condition_id": {
+      "@id": "https://mif-spec.dev/ns/ontology/health/attribute/condition_id",
+      "@type": "mif:Attribute",
+      "name": "condition_id"
+    },
+    "code": {
+      "@id": "https://mif-spec.dev/ns/ontology/clinical-health-base/attribute/code",
+      "@type": "mif:Attribute",
+      "name": "code"
+    },
+    "clinical_status": {
+      "@id": "https://mif-spec.dev/ns/ontology/health/attribute/clinical_status",
+      "@type": "mif:Attribute",
+      "name": "clinical_status"
+    },
+    "onset_date": {
+      "@id": "https://mif-spec.dev/ns/ontology/health/attribute/onset_date",
+      "@type": "mif:Attribute",
+      "name": "onset_date"
+    },
+    "subject_ref": {
+      "@id": "https://mif-spec.dev/ns/ontology/clinical-health-base/attribute/subject_ref",
+      "@type": "mif:Attribute",
+      "name": "subject_ref"
+    },
+    "observation_id": {
+      "@id": "https://mif-spec.dev/ns/ontology/clinical-health-base/attribute/observation_id",
+      "@type": "mif:Attribute",
+      "name": "observation_id"
+    },
+    "value": {
+      "@id": "https://mif-spec.dev/ns/ontology/research/attribute/value",
+      "@type": "mif:Attribute",
+      "name": "value"
+    },
+    "unit": {
+      "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/unit",
+      "@type": "mif:Attribute",
+      "name": "unit"
+    },
+    "effective_time": {
+      "@id": "https://mif-spec.dev/ns/ontology/clinical-health-base/attribute/effective_time",
+      "@type": "mif:Attribute",
+      "name": "effective_time"
+    },
+    "encounter_id": {
+      "@id": "https://mif-spec.dev/ns/ontology/clinical-health-base/attribute/encounter_id",
+      "@type": "mif:Attribute",
+      "name": "encounter_id"
+    },
+    "status": {
+      "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/status",
+      "@type": "mif:Attribute",
+      "name": "status"
+    },
+    "class": {
+      "@id": "https://mif-spec.dev/ns/ontology/clinical-health-base/attribute/class",
+      "@type": "mif:Attribute",
+      "name": "class"
+    },
+    "period": {
+      "@id": "https://mif-spec.dev/ns/ontology/clinical-health-base/attribute/period",
+      "@type": "mif:Attribute",
+      "name": "period"
+    },
+    "procedure_id": {
+      "@id": "https://mif-spec.dev/ns/ontology/health/attribute/procedure_id",
+      "@type": "mif:Attribute",
+      "name": "procedure_id"
+    },
+    "performed_date": {
+      "@id": "https://mif-spec.dev/ns/ontology/health/attribute/performed_date",
+      "@type": "mif:Attribute",
+      "name": "performed_date"
+    },
+    "allergy_id": {
+      "@id": "https://mif-spec.dev/ns/ontology/health/attribute/allergy_id",
+      "@type": "mif:Attribute",
+      "name": "allergy_id"
+    },
+    "substance": {
+      "@id": "https://mif-spec.dev/ns/ontology/health/attribute/substance",
+      "@type": "mif:Attribute",
+      "name": "substance"
+    },
+    "criticality": {
+      "@id": "https://mif-spec.dev/ns/ontology/health/attribute/criticality",
+      "@type": "mif:Attribute",
+      "name": "criticality"
+    },
+    "reaction": {
+      "@id": "https://mif-spec.dev/ns/ontology/health/attribute/reaction",
+      "@type": "mif:Attribute",
+      "name": "reaction"
+    },
+    "report_id": {
+      "@id": "https://mif-spec.dev/ns/ontology/health/attribute/report_id",
+      "@type": "mif:Attribute",
+      "name": "report_id"
+    },
+    "result_refs": {
+      "@id": "https://mif-spec.dev/ns/ontology/health/attribute/result_refs",
+      "@type": "mif:Attribute",
+      "name": "result_refs"
+    },
+    "conclusion": {
+      "@id": "https://mif-spec.dev/ns/ontology/health/attribute/conclusion",
+      "@type": "mif:Attribute",
+      "name": "conclusion"
+    },
+    "stem_code": {
+      "@id": "https://mif-spec.dev/ns/ontology/clinical-health-base/attribute/stem_code",
+      "@type": "mif:Attribute",
+      "name": "stem_code"
+    },
+    "title": {
+      "@id": "https://mif-spec.dev/ns/ontology/research/attribute/title",
+      "@type": "mif:Attribute",
+      "name": "title"
+    },
+    "chapter": {
+      "@id": "https://mif-spec.dev/ns/ontology/clinical-health-base/attribute/chapter",
+      "@type": "mif:Attribute",
+      "name": "chapter"
+    },
+    "foundation_uri": {
+      "@id": "https://mif-spec.dev/ns/ontology/clinical-health-base/attribute/foundation_uri",
+      "@type": "mif:Attribute",
+      "name": "foundation_uri"
+    },
+    "extension_code": {
+      "@id": "https://mif-spec.dev/ns/ontology/health/attribute/extension_code",
+      "@type": "mif:Attribute",
+      "name": "extension_code"
+    },
+    "dimension_type": {
+      "@id": "https://mif-spec.dev/ns/ontology/health/attribute/dimension_type",
+      "@type": "mif:Attribute",
+      "name": "dimension_type"
+    },
+    "chapter_code": {
+      "@id": "https://mif-spec.dev/ns/ontology/health/attribute/chapter_code",
+      "@type": "mif:Attribute",
+      "name": "chapter_code"
+    },
+    "impairment_qualifier": {
+      "@id": "https://mif-spec.dev/ns/ontology/health/attribute/impairment_qualifier",
+      "@type": "mif:Attribute",
+      "name": "impairment_qualifier"
+    },
+    "domain_code": {
+      "@id": "https://mif-spec.dev/ns/ontology/health/attribute/domain_code",
+      "@type": "mif:Attribute",
+      "name": "domain_code"
+    },
+    "performance_qualifier": {
+      "@id": "https://mif-spec.dev/ns/ontology/health/attribute/performance_qualifier",
+      "@type": "mif:Attribute",
+      "name": "performance_qualifier"
+    },
+    "capacity_qualifier": {
+      "@id": "https://mif-spec.dev/ns/ontology/health/attribute/capacity_qualifier",
+      "@type": "mif:Attribute",
+      "name": "capacity_qualifier"
+    },
+    "barrier_or_facilitator_qualifier": {
+      "@id": "https://mif-spec.dev/ns/ontology/health/attribute/barrier_or_facilitator_qualifier",
+      "@type": "mif:Attribute",
+      "name": "barrier_or_facilitator_qualifier"
+    }
+  },
   "discovery": {
     "enabled": true,
     "confidence_threshold": 0.8,

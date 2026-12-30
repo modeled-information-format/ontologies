@@ -1,0 +1,407 @@
+{
+  "@context": {
+    "@version": 1.1,
+    "mif": "https://mif-spec.dev/ns/",
+    "entity": {
+      "@id": "mif:entity",
+      "@type": "@id",
+      "@context": [
+        null,
+        {
+          "EntityData": "https://mif-spec.dev/ns/EntityData",
+          "name": "https://schema.org/name",
+          "entity_type": "https://mif-spec.dev/ns/entity_type",
+          "entity_id": "https://mif-spec.dev/ns/entity_id",
+          "acronym": "https://mif-spec.dev/ns/ontology/cosmology/attribute/acronym",
+          "amount": "https://mif-spec.dev/ns/ontology/research/attribute/amount",
+          "anisotropy_spectrum": "https://mif-spec.dev/ns/ontology/cosmology/attribute/anisotropy_spectrum",
+          "apparatus_type": "https://mif-spec.dev/ns/ontology/research/attribute/apparatus_type",
+          "approval_chain": {
+            "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/approval_chain",
+            "@type": "@json"
+          },
+          "artifact_kind": "https://mif-spec.dev/ns/ontology/research/attribute/artifact_kind",
+          "attributed_to": {
+            "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/attributed_to",
+            "@container": "@list"
+          },
+          "audit_log": {
+            "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/audit_log",
+            "@type": "@json"
+          },
+          "audit_status": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/audit_status",
+          "author": "https://mif-spec.dev/ns/ontology/mif-base/attribute/author",
+          "auto_renew": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/auto_renew",
+          "boundary": {
+            "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/boundary",
+            "@type": "@json"
+          },
+          "broader_concept": "https://mif-spec.dev/ns/ontology/cosmology/attribute/broader_concept",
+          "budget": {
+            "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/budget",
+            "@type": "@json"
+          },
+          "catalog_ref": "https://mif-spec.dev/ns/ontology/cosmology/attribute/catalog_ref",
+          "category": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/category",
+          "certifications": {
+            "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/certifications",
+            "@type": "@json"
+          },
+          "changelog": {
+            "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/changelog",
+            "@type": "@json"
+          },
+          "concept_name": "https://mif-spec.dev/ns/ontology/cosmology/attribute/concept_name",
+          "confidence": "https://mif-spec.dev/ns/ontology/mif-base/attribute/confidence",
+          "contacts": {
+            "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/contacts",
+            "@type": "@json"
+          },
+          "coordinates": "https://mif-spec.dev/ns/ontology/cosmology/attribute/coordinates",
+          "cost_center": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/cost_center",
+          "created_at": "https://mif-spec.dev/ns/ontology/mif-base/attribute/created_at",
+          "cycle_end": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/cycle_end",
+          "cycle_start": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/cycle_start",
+          "cycle_type": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/cycle_type",
+          "dataset_ref": "https://mif-spec.dev/ns/ontology/cosmology/attribute/dataset_ref",
+          "decision_date": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/decision_date",
+          "design": "https://mif-spec.dev/ns/ontology/research/attribute/design",
+          "documentation_url": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/documentation_url",
+          "doi": "https://mif-spec.dev/ns/ontology/research/attribute/doi",
+          "effective_date": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/effective_date",
+          "epoch": "https://mif-spec.dev/ns/ontology/cosmology/attribute/epoch",
+          "evidence": "https://mif-spec.dev/ns/ontology/research/attribute/evidence",
+          "expansion_rate_value": "https://mif-spec.dev/ns/ontology/cosmology/attribute/expansion_rate_value",
+          "expiration_date": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/expiration_date",
+          "facility_name": "https://mif-spec.dev/ns/ontology/cosmology/attribute/facility_name",
+          "facility_type": "https://mif-spec.dev/ns/ontology/cosmology/attribute/facility_type",
+          "frame_name": "https://mif-spec.dev/ns/ontology/cosmology/attribute/frame_name",
+          "funder": "https://mif-spec.dev/ns/ontology/research/attribute/funder",
+          "galaxy_class": "https://mif-spec.dev/ns/ontology/cosmology/attribute/galaxy_class",
+          "grant_id": "https://mif-spec.dev/ns/ontology/research/attribute/grant_id",
+          "instrument": "https://mif-spec.dev/ns/ontology/research/attribute/instrument",
+          "inventory_id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/inventory_id",
+          "ivoa_object_type": "https://mif-spec.dev/ns/ontology/cosmology/attribute/ivoa_object_type",
+          "ivoa_product_type": "https://mif-spec.dev/ns/ontology/cosmology/attribute/ivoa_product_type",
+          "labels": {
+            "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/labels",
+            "@type": "@json"
+          },
+          "last_audit_date": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/last_audit_date",
+          "last_inventory_date": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/last_inventory_date",
+          "last_maintenance": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/last_maintenance",
+          "license": "https://mif-spec.dev/ns/ontology/research/attribute/license",
+          "location": {
+            "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/location",
+            "@type": "@json"
+          },
+          "location_code": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/location_code",
+          "maintenance_log": {
+            "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/maintenance_log",
+            "@type": "@json"
+          },
+          "maintenance_schedule": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/maintenance_schedule",
+          "manufacturer": "https://mif-spec.dev/ns/ontology/research/attribute/manufacturer",
+          "measurement_epoch": "https://mif-spec.dev/ns/ontology/cosmology/attribute/measurement_epoch",
+          "measurement_method": "https://mif-spec.dev/ns/ontology/cosmology/attribute/measurement_method",
+          "measurements": {
+            "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/measurements",
+            "@type": "@json"
+          },
+          "messenger_type": "https://mif-spec.dev/ns/ontology/cosmology/attribute/messenger_type",
+          "method_ref": "https://mif-spec.dev/ns/ontology/research/attribute/method_ref",
+          "next_audit_date": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/next_audit_date",
+          "next_maintenance": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/next_maintenance",
+          "object_name": "https://mif-spec.dev/ns/ontology/cosmology/attribute/object_name",
+          "objective": "https://mif-spec.dev/ns/ontology/research/attribute/objective",
+          "observed_date": "https://mif-spec.dev/ns/ontology/research/attribute/observed_date",
+          "output_type": "https://mif-spec.dev/ns/ontology/research/attribute/output_type",
+          "owner": {
+            "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/owner",
+            "@type": "@json"
+          },
+          "pacs_code": "https://mif-spec.dev/ns/ontology/physical-science-base/attribute/pacs_code",
+          "parent_section": "https://mif-spec.dev/ns/ontology/physical-science-base/attribute/parent_section",
+          "procedure": "https://mif-spec.dev/ns/ontology/research/attribute/procedure",
+          "process_type": "https://mif-spec.dev/ns/ontology/cosmology/attribute/process_type",
+          "processing_level": "https://mif-spec.dev/ns/ontology/cosmology/attribute/processing_level",
+          "qc_checkpoints": {
+            "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/qc_checkpoints",
+            "@type": "@json"
+          },
+          "qc_status": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/qc_status",
+          "quantity": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/quantity",
+          "readme_path": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/readme_path",
+          "regulations": {
+            "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/regulations",
+            "@type": "@json"
+          },
+          "renewal_date": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/renewal_date",
+          "review_date": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/review_date",
+          "review_notes": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/review_notes",
+          "review_status": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/review_status",
+          "reviewer": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/reviewer",
+          "scale": "https://mif-spec.dev/ns/ontology/cosmology/attribute/scale",
+          "schedule": {
+            "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/schedule",
+            "@type": "@json"
+          },
+          "scores": {
+            "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/scores",
+            "@type": "@json"
+          },
+          "season": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/season",
+          "sequence": "https://mif-spec.dev/ns/ontology/cosmology/attribute/sequence",
+          "serial_number": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/serial_number",
+          "source": "https://mif-spec.dev/ns/ontology/mif-base/attribute/source",
+          "specifier": "https://mif-spec.dev/ns/ontology/cosmology/attribute/specifier",
+          "stakeholders": {
+            "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/stakeholders",
+            "@type": "@json"
+          },
+          "statement": "https://mif-spec.dev/ns/ontology/research/attribute/statement",
+          "status": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/status",
+          "status_history": {
+            "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/status_history",
+            "@type": "@json"
+          },
+          "steward": {
+            "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/steward",
+            "@type": "@json"
+          },
+          "structure_type": "https://mif-spec.dev/ns/ontology/cosmology/attribute/structure_type",
+          "subcategory": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/subcategory",
+          "symbol": "https://mif-spec.dev/ns/ontology/physical-science-base/attribute/symbol",
+          "tags": {
+            "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/tags",
+            "@container": "@list"
+          },
+          "taxonomy": {
+            "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/taxonomy",
+            "@container": "@list"
+          },
+          "theory_class": "https://mif-spec.dev/ns/ontology/cosmology/attribute/theory_class",
+          "timeline": {
+            "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/timeline",
+            "@type": "@json"
+          },
+          "title": "https://mif-spec.dev/ns/ontology/research/attribute/title",
+          "transactions": {
+            "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/transactions",
+            "@type": "@json"
+          },
+          "uat_concept_id": "https://mif-spec.dev/ns/ontology/cosmology/attribute/uat_concept_id",
+          "uncertainty": "https://mif-spec.dev/ns/ontology/cosmology/attribute/uncertainty",
+          "unit": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/unit",
+          "updated_at": "https://mif-spec.dev/ns/ontology/mif-base/attribute/updated_at",
+          "value": "https://mif-spec.dev/ns/ontology/research/attribute/value",
+          "variable": "https://mif-spec.dev/ns/ontology/research/attribute/variable",
+          "version": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/version"
+        }
+      ]
+    },
+    "relationships": {
+      "@id": "mif:relationships",
+      "@container": "@set",
+      "@context": {
+        "@vocab": "https://mif-spec.dev/ns/",
+        "type": {
+          "@id": "mif:relationshipType",
+          "@type": "@vocab",
+          "@context": {
+            "relates-to": "mif:RelatesTo",
+            "derived-from": "mif:DerivedFrom",
+            "supersedes": "mif:Supersedes",
+            "conflicts-with": "mif:ConflictsWith",
+            "part-of": "mif:PartOf",
+            "implements": "mif:Implements",
+            "uses": "mif:Uses",
+            "created": "mif:Created",
+            "mentioned-in": "mif:MentionedIn",
+            "conducts": "https://mif-spec.dev/ns/ontology/research/relationship/conducts",
+            "funded-by": "https://mif-spec.dev/ns/ontology/research/relationship/funded-by",
+            "produces": "https://mif-spec.dev/ns/ontology/research/relationship/produces",
+            "reports-in": "https://mif-spec.dev/ns/ontology/research/relationship/reports-in",
+            "tests": "https://mif-spec.dev/ns/ontology/research/relationship/tests",
+            "yields": "https://mif-spec.dev/ns/ontology/research/relationship/yields"
+          }
+        },
+        "target": {
+          "@id": "mif:target",
+          "@type": "@id"
+        },
+        "metadata": {
+          "@id": "mif:metadata",
+          "@type": "@json"
+        }
+      }
+    },
+    "statements": {
+      "@id": "mif:statements",
+      "@container": "@set",
+      "@context": {
+        "attribute": {
+          "@id": "mif:aboutAttribute",
+          "@type": "@vocab",
+          "@context": [
+            null,
+            {
+              "@vocab": "https://mif-spec.dev/ns/undefined/",
+              "name": "https://schema.org/name",
+              "entity_type": "https://mif-spec.dev/ns/entity_type",
+              "entity_id": "https://mif-spec.dev/ns/entity_id",
+              "acronym": "https://mif-spec.dev/ns/ontology/cosmology/attribute/acronym",
+              "amount": "https://mif-spec.dev/ns/ontology/research/attribute/amount",
+              "anisotropy_spectrum": "https://mif-spec.dev/ns/ontology/cosmology/attribute/anisotropy_spectrum",
+              "apparatus_type": "https://mif-spec.dev/ns/ontology/research/attribute/apparatus_type",
+              "approval_chain": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/approval_chain",
+              "artifact_kind": "https://mif-spec.dev/ns/ontology/research/attribute/artifact_kind",
+              "attributed_to": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/attributed_to",
+              "audit_log": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/audit_log",
+              "audit_status": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/audit_status",
+              "author": "https://mif-spec.dev/ns/ontology/mif-base/attribute/author",
+              "auto_renew": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/auto_renew",
+              "boundary": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/boundary",
+              "broader_concept": "https://mif-spec.dev/ns/ontology/cosmology/attribute/broader_concept",
+              "budget": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/budget",
+              "catalog_ref": "https://mif-spec.dev/ns/ontology/cosmology/attribute/catalog_ref",
+              "category": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/category",
+              "certifications": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/certifications",
+              "changelog": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/changelog",
+              "concept_name": "https://mif-spec.dev/ns/ontology/cosmology/attribute/concept_name",
+              "confidence": "https://mif-spec.dev/ns/ontology/mif-base/attribute/confidence",
+              "contacts": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/contacts",
+              "coordinates": "https://mif-spec.dev/ns/ontology/cosmology/attribute/coordinates",
+              "cost_center": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/cost_center",
+              "created_at": "https://mif-spec.dev/ns/ontology/mif-base/attribute/created_at",
+              "cycle_end": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/cycle_end",
+              "cycle_start": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/cycle_start",
+              "cycle_type": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/cycle_type",
+              "dataset_ref": "https://mif-spec.dev/ns/ontology/cosmology/attribute/dataset_ref",
+              "decision_date": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/decision_date",
+              "design": "https://mif-spec.dev/ns/ontology/research/attribute/design",
+              "documentation_url": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/documentation_url",
+              "doi": "https://mif-spec.dev/ns/ontology/research/attribute/doi",
+              "effective_date": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/effective_date",
+              "epoch": "https://mif-spec.dev/ns/ontology/cosmology/attribute/epoch",
+              "evidence": "https://mif-spec.dev/ns/ontology/research/attribute/evidence",
+              "expansion_rate_value": "https://mif-spec.dev/ns/ontology/cosmology/attribute/expansion_rate_value",
+              "expiration_date": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/expiration_date",
+              "facility_name": "https://mif-spec.dev/ns/ontology/cosmology/attribute/facility_name",
+              "facility_type": "https://mif-spec.dev/ns/ontology/cosmology/attribute/facility_type",
+              "frame_name": "https://mif-spec.dev/ns/ontology/cosmology/attribute/frame_name",
+              "funder": "https://mif-spec.dev/ns/ontology/research/attribute/funder",
+              "galaxy_class": "https://mif-spec.dev/ns/ontology/cosmology/attribute/galaxy_class",
+              "grant_id": "https://mif-spec.dev/ns/ontology/research/attribute/grant_id",
+              "instrument": "https://mif-spec.dev/ns/ontology/research/attribute/instrument",
+              "inventory_id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/inventory_id",
+              "ivoa_object_type": "https://mif-spec.dev/ns/ontology/cosmology/attribute/ivoa_object_type",
+              "ivoa_product_type": "https://mif-spec.dev/ns/ontology/cosmology/attribute/ivoa_product_type",
+              "labels": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/labels",
+              "last_audit_date": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/last_audit_date",
+              "last_inventory_date": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/last_inventory_date",
+              "last_maintenance": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/last_maintenance",
+              "license": "https://mif-spec.dev/ns/ontology/research/attribute/license",
+              "location": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/location",
+              "location_code": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/location_code",
+              "maintenance_log": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/maintenance_log",
+              "maintenance_schedule": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/maintenance_schedule",
+              "manufacturer": "https://mif-spec.dev/ns/ontology/research/attribute/manufacturer",
+              "measurement_epoch": "https://mif-spec.dev/ns/ontology/cosmology/attribute/measurement_epoch",
+              "measurement_method": "https://mif-spec.dev/ns/ontology/cosmology/attribute/measurement_method",
+              "measurements": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/measurements",
+              "messenger_type": "https://mif-spec.dev/ns/ontology/cosmology/attribute/messenger_type",
+              "method_ref": "https://mif-spec.dev/ns/ontology/research/attribute/method_ref",
+              "next_audit_date": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/next_audit_date",
+              "next_maintenance": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/next_maintenance",
+              "object_name": "https://mif-spec.dev/ns/ontology/cosmology/attribute/object_name",
+              "objective": "https://mif-spec.dev/ns/ontology/research/attribute/objective",
+              "observed_date": "https://mif-spec.dev/ns/ontology/research/attribute/observed_date",
+              "output_type": "https://mif-spec.dev/ns/ontology/research/attribute/output_type",
+              "owner": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/owner",
+              "pacs_code": "https://mif-spec.dev/ns/ontology/physical-science-base/attribute/pacs_code",
+              "parent_section": "https://mif-spec.dev/ns/ontology/physical-science-base/attribute/parent_section",
+              "procedure": "https://mif-spec.dev/ns/ontology/research/attribute/procedure",
+              "process_type": "https://mif-spec.dev/ns/ontology/cosmology/attribute/process_type",
+              "processing_level": "https://mif-spec.dev/ns/ontology/cosmology/attribute/processing_level",
+              "qc_checkpoints": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/qc_checkpoints",
+              "qc_status": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/qc_status",
+              "quantity": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/quantity",
+              "readme_path": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/readme_path",
+              "regulations": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/regulations",
+              "renewal_date": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/renewal_date",
+              "review_date": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/review_date",
+              "review_notes": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/review_notes",
+              "review_status": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/review_status",
+              "reviewer": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/reviewer",
+              "scale": "https://mif-spec.dev/ns/ontology/cosmology/attribute/scale",
+              "schedule": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/schedule",
+              "scores": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/scores",
+              "season": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/season",
+              "sequence": "https://mif-spec.dev/ns/ontology/cosmology/attribute/sequence",
+              "serial_number": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/serial_number",
+              "source": "https://mif-spec.dev/ns/ontology/mif-base/attribute/source",
+              "specifier": "https://mif-spec.dev/ns/ontology/cosmology/attribute/specifier",
+              "stakeholders": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/stakeholders",
+              "statement": "https://mif-spec.dev/ns/ontology/research/attribute/statement",
+              "status": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/status",
+              "status_history": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/status_history",
+              "steward": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/steward",
+              "structure_type": "https://mif-spec.dev/ns/ontology/cosmology/attribute/structure_type",
+              "subcategory": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/subcategory",
+              "symbol": "https://mif-spec.dev/ns/ontology/physical-science-base/attribute/symbol",
+              "tags": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/tags",
+              "taxonomy": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/taxonomy",
+              "theory_class": "https://mif-spec.dev/ns/ontology/cosmology/attribute/theory_class",
+              "timeline": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/timeline",
+              "title": "https://mif-spec.dev/ns/ontology/research/attribute/title",
+              "transactions": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/transactions",
+              "uat_concept_id": "https://mif-spec.dev/ns/ontology/cosmology/attribute/uat_concept_id",
+              "uncertainty": "https://mif-spec.dev/ns/ontology/cosmology/attribute/uncertainty",
+              "unit": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/unit",
+              "updated_at": "https://mif-spec.dev/ns/ontology/mif-base/attribute/updated_at",
+              "value": "https://mif-spec.dev/ns/ontology/research/attribute/value",
+              "variable": "https://mif-spec.dev/ns/ontology/research/attribute/variable",
+              "version": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/version",
+              "attribute": {
+                "@id": "https://mif-spec.dev/ns/undefined/attribute",
+                "@type": "@vocab"
+              }
+            }
+          ]
+        },
+        "relationship": {
+          "@id": "mif:aboutRelationship",
+          "@context": {
+            "@vocab": "https://mif-spec.dev/ns/",
+            "type": {
+              "@id": "mif:relationshipType",
+              "@type": "@vocab",
+              "@context": {
+                "relates-to": "mif:RelatesTo",
+                "derived-from": "mif:DerivedFrom",
+                "supersedes": "mif:Supersedes",
+                "conflicts-with": "mif:ConflictsWith",
+                "part-of": "mif:PartOf",
+                "implements": "mif:Implements",
+                "uses": "mif:Uses",
+                "created": "mif:Created",
+                "mentioned-in": "mif:MentionedIn",
+                "conducts": "https://mif-spec.dev/ns/ontology/research/relationship/conducts",
+                "funded-by": "https://mif-spec.dev/ns/ontology/research/relationship/funded-by",
+                "produces": "https://mif-spec.dev/ns/ontology/research/relationship/produces",
+                "reports-in": "https://mif-spec.dev/ns/ontology/research/relationship/reports-in",
+                "tests": "https://mif-spec.dev/ns/ontology/research/relationship/tests",
+                "yields": "https://mif-spec.dev/ns/ontology/research/relationship/yields"
+              }
+            },
+            "target": {
+              "@id": "mif:target",
+              "@type": "@id"
+            }
+          }
+        }
+      }
+    }
+  }
+}

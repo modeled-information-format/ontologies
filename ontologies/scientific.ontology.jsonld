@@ -20,6 +20,10 @@
       "@id": "rdfs:isDefinedBy",
       "@type": "@id"
     },
+    "base_uri": {
+      "@id": "mif:baseUri",
+      "@type": "@id"
+    },
     "extends": {
       "@id": "mif:extends",
       "@type": "@id",
@@ -85,6 +89,41 @@
       "@id": "mif:requiresField",
       "@container": "@list"
     },
+    "attributes": {
+      "@id": "mif:definesAttribute",
+      "@container": "@id"
+    },
+    "mappings": "@nest",
+    "exactMatch": {
+      "@id": "skos:exactMatch",
+      "@type": "@id",
+      "@container": "@set",
+      "@nest": "mappings"
+    },
+    "closeMatch": {
+      "@id": "skos:closeMatch",
+      "@type": "@id",
+      "@container": "@set",
+      "@nest": "mappings"
+    },
+    "broadMatch": {
+      "@id": "skos:broadMatch",
+      "@type": "@id",
+      "@container": "@set",
+      "@nest": "mappings"
+    },
+    "narrowMatch": {
+      "@id": "skos:narrowMatch",
+      "@type": "@id",
+      "@container": "@set",
+      "@nest": "mappings"
+    },
+    "relatedMatch": {
+      "@id": "skos:relatedMatch",
+      "@type": "@id",
+      "@container": "@set",
+      "@nest": "mappings"
+    },
     "relationships": {
       "@id": "mif:definesRelationship",
       "@container": "@id"
@@ -98,6 +137,10 @@
       "@container": "@set"
     },
     "symmetric": "owl:SymmetricProperty",
+    "metadata": {
+      "@id": "mif:takesMetadata",
+      "@type": "@json"
+    },
     "discovery": {
       "@id": "mif:discoveryConfig"
     },
@@ -1087,9 +1130,506 @@
       }
     }
   ],
+  "attributes": {
+    "study_id": {
+      "@id": "https://mif-spec.dev/ns/ontology/scientific/attribute/study_id",
+      "@type": "mif:Attribute",
+      "name": "study_id"
+    },
+    "title": {
+      "@id": "https://mif-spec.dev/ns/ontology/research/attribute/title",
+      "@type": "mif:Attribute",
+      "name": "title"
+    },
+    "study_type": {
+      "@id": "https://mif-spec.dev/ns/ontology/scientific/attribute/study_type",
+      "@type": "mif:Attribute",
+      "name": "study_type"
+    },
+    "start_date": {
+      "@id": "https://mif-spec.dev/ns/ontology/scientific/attribute/start_date",
+      "@type": "mif:Attribute",
+      "name": "start_date"
+    },
+    "end_date": {
+      "@id": "https://mif-spec.dev/ns/ontology/scientific/attribute/end_date",
+      "@type": "mif:Attribute",
+      "name": "end_date"
+    },
+    "status": {
+      "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/status",
+      "@type": "mif:Attribute",
+      "name": "status"
+    },
+    "objective": {
+      "@id": "https://mif-spec.dev/ns/ontology/research/attribute/objective",
+      "@type": "mif:Attribute",
+      "name": "objective"
+    },
+    "principal_investigator": {
+      "@id": "https://mif-spec.dev/ns/ontology/scientific/attribute/principal_investigator",
+      "@type": "mif:Attribute",
+      "name": "principal_investigator"
+    },
+    "investigation_id": {
+      "@id": "https://mif-spec.dev/ns/ontology/scientific/attribute/investigation_id",
+      "@type": "mif:Attribute",
+      "name": "investigation_id"
+    },
+    "description": {
+      "@id": "https://mif-spec.dev/ns/ontology/scientific/attribute/description",
+      "@type": "mif:Attribute",
+      "name": "description"
+    },
+    "ethical_approval_id": {
+      "@id": "https://mif-spec.dev/ns/ontology/scientific/attribute/ethical_approval_id",
+      "@type": "mif:Attribute",
+      "name": "ethical_approval_id"
+    },
+    "funding_ref": {
+      "@id": "https://mif-spec.dev/ns/ontology/scientific/attribute/funding_ref",
+      "@type": "mif:Attribute",
+      "name": "funding_ref"
+    },
+    "publication_refs": {
+      "@id": "https://mif-spec.dev/ns/ontology/scientific/attribute/publication_refs",
+      "@type": "mif:Attribute",
+      "name": "publication_refs"
+    },
+    "cohort_id": {
+      "@id": "https://mif-spec.dev/ns/ontology/scientific/attribute/cohort_id",
+      "@type": "mif:Attribute",
+      "name": "cohort_id"
+    },
+    "cohort_size": {
+      "@id": "https://mif-spec.dev/ns/ontology/scientific/attribute/cohort_size",
+      "@type": "mif:Attribute",
+      "name": "cohort_size"
+    },
+    "inclusion_criteria": {
+      "@id": "https://mif-spec.dev/ns/ontology/scientific/attribute/inclusion_criteria",
+      "@type": "mif:Attribute",
+      "name": "inclusion_criteria"
+    },
+    "exclusion_criteria": {
+      "@id": "https://mif-spec.dev/ns/ontology/scientific/attribute/exclusion_criteria",
+      "@type": "mif:Attribute",
+      "name": "exclusion_criteria"
+    },
+    "study_ref": {
+      "@id": "https://mif-spec.dev/ns/ontology/scientific/attribute/study_ref",
+      "@type": "mif:Attribute",
+      "name": "study_ref"
+    },
+    "follow_up_duration": {
+      "@id": "https://mif-spec.dev/ns/ontology/scientific/attribute/follow_up_duration",
+      "@type": "mif:Attribute",
+      "name": "follow_up_duration"
+    },
+    "demographics_summary": {
+      "@id": "https://mif-spec.dev/ns/ontology/scientific/attribute/demographics_summary",
+      "@type": "mif:Attribute",
+      "name": "demographics_summary"
+    },
+    "method_type": {
+      "@id": "https://mif-spec.dev/ns/ontology/scientific/attribute/method_type",
+      "@type": "mif:Attribute",
+      "name": "method_type"
+    },
+    "instrument_ref": {
+      "@id": "https://mif-spec.dev/ns/ontology/scientific/attribute/instrument_ref",
+      "@type": "mif:Attribute",
+      "name": "instrument_ref"
+    },
+    "reagents": {
+      "@id": "https://mif-spec.dev/ns/ontology/scientific/attribute/reagents",
+      "@type": "mif:Attribute",
+      "name": "reagents"
+    },
+    "output_type": {
+      "@id": "https://mif-spec.dev/ns/ontology/research/attribute/output_type",
+      "@type": "mif:Attribute",
+      "name": "output_type"
+    },
+    "version": {
+      "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/version",
+      "@type": "mif:Attribute",
+      "name": "version"
+    },
+    "procedure_steps": {
+      "@id": "https://mif-spec.dev/ns/ontology/scientific/attribute/procedure_steps",
+      "@type": "mif:Attribute",
+      "name": "procedure_steps"
+    },
+    "protocol_type": {
+      "@id": "https://mif-spec.dev/ns/ontology/scientific/attribute/protocol_type",
+      "@type": "mif:Attribute",
+      "name": "protocol_type"
+    },
+    "ethics_approval_id": {
+      "@id": "https://mif-spec.dev/ns/ontology/scientific/attribute/ethics_approval_id",
+      "@type": "mif:Attribute",
+      "name": "ethics_approval_id"
+    },
+    "doi": {
+      "@id": "https://mif-spec.dev/ns/ontology/research/attribute/doi",
+      "@type": "mif:Attribute",
+      "name": "doi"
+    },
+    "instrument_requirements": {
+      "@id": "https://mif-spec.dev/ns/ontology/scientific/attribute/instrument_requirements",
+      "@type": "mif:Attribute",
+      "name": "instrument_requirements"
+    },
+    "sample_id": {
+      "@id": "https://mif-spec.dev/ns/ontology/scientific/attribute/sample_id",
+      "@type": "mif:Attribute",
+      "name": "sample_id"
+    },
+    "taxon_id": {
+      "@id": "https://mif-spec.dev/ns/ontology/scientific/attribute/taxon_id",
+      "@type": "mif:Attribute",
+      "name": "taxon_id"
+    },
+    "organism_name": {
+      "@id": "https://mif-spec.dev/ns/ontology/scientific/attribute/organism_name",
+      "@type": "mif:Attribute",
+      "name": "organism_name"
+    },
+    "tissue_type": {
+      "@id": "https://mif-spec.dev/ns/ontology/scientific/attribute/tissue_type",
+      "@type": "mif:Attribute",
+      "name": "tissue_type"
+    },
+    "collection_date": {
+      "@id": "https://mif-spec.dev/ns/ontology/scientific/attribute/collection_date",
+      "@type": "mif:Attribute",
+      "name": "collection_date"
+    },
+    "preservation_method": {
+      "@id": "https://mif-spec.dev/ns/ontology/scientific/attribute/preservation_method",
+      "@type": "mif:Attribute",
+      "name": "preservation_method"
+    },
+    "collection_site": {
+      "@id": "https://mif-spec.dev/ns/ontology/scientific/attribute/collection_site",
+      "@type": "mif:Attribute",
+      "name": "collection_site"
+    },
+    "measurement_id": {
+      "@id": "https://mif-spec.dev/ns/ontology/scientific/attribute/measurement_id",
+      "@type": "mif:Attribute",
+      "name": "measurement_id"
+    },
+    "variable": {
+      "@id": "https://mif-spec.dev/ns/ontology/research/attribute/variable",
+      "@type": "mif:Attribute",
+      "name": "variable"
+    },
+    "value": {
+      "@id": "https://mif-spec.dev/ns/ontology/research/attribute/value",
+      "@type": "mif:Attribute",
+      "name": "value"
+    },
+    "unit": {
+      "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/unit",
+      "@type": "mif:Attribute",
+      "name": "unit"
+    },
+    "measurement_method": {
+      "@id": "https://mif-spec.dev/ns/ontology/scientific/attribute/measurement_method",
+      "@type": "mif:Attribute",
+      "name": "measurement_method"
+    },
+    "timestamp": {
+      "@id": "https://mif-spec.dev/ns/ontology/scientific/attribute/timestamp",
+      "@type": "mif:Attribute",
+      "name": "timestamp"
+    },
+    "statement": {
+      "@id": "https://mif-spec.dev/ns/ontology/research/attribute/statement",
+      "@type": "mif:Attribute",
+      "name": "statement"
+    },
+    "investigation_ref": {
+      "@id": "https://mif-spec.dev/ns/ontology/scientific/attribute/investigation_ref",
+      "@type": "mif:Attribute",
+      "name": "investigation_ref"
+    },
+    "hypothesis_type": {
+      "@id": "https://mif-spec.dev/ns/ontology/scientific/attribute/hypothesis_type",
+      "@type": "mif:Attribute",
+      "name": "hypothesis_type"
+    },
+    "operationalization": {
+      "@id": "https://mif-spec.dev/ns/ontology/scientific/attribute/operationalization",
+      "@type": "mif:Attribute",
+      "name": "operationalization"
+    },
+    "derived_from": {
+      "@id": "https://mif-spec.dev/ns/ontology/scientific/attribute/derived_from",
+      "@type": "mif:Attribute",
+      "name": "derived_from"
+    },
+    "instrument_id": {
+      "@id": "https://mif-spec.dev/ns/ontology/scientific/attribute/instrument_id",
+      "@type": "mif:Attribute",
+      "name": "instrument_id"
+    },
+    "instrument_type": {
+      "@id": "https://mif-spec.dev/ns/ontology/scientific/attribute/instrument_type",
+      "@type": "mif:Attribute",
+      "name": "instrument_type"
+    },
+    "manufacturer": {
+      "@id": "https://mif-spec.dev/ns/ontology/research/attribute/manufacturer",
+      "@type": "mif:Attribute",
+      "name": "manufacturer"
+    },
+    "model": {
+      "@id": "https://mif-spec.dev/ns/ontology/scientific/attribute/model",
+      "@type": "mif:Attribute",
+      "name": "model"
+    },
+    "serial_number": {
+      "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/serial_number",
+      "@type": "mif:Attribute",
+      "name": "serial_number"
+    },
+    "calibration_date": {
+      "@id": "https://mif-spec.dev/ns/ontology/scientific/attribute/calibration_date",
+      "@type": "mif:Attribute",
+      "name": "calibration_date"
+    },
+    "location": {
+      "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/location",
+      "@type": "mif:Attribute",
+      "name": "location"
+    },
+    "publication_type": {
+      "@id": "https://mif-spec.dev/ns/ontology/scientific/attribute/publication_type",
+      "@type": "mif:Attribute",
+      "name": "publication_type"
+    },
+    "authors": {
+      "@id": "https://mif-spec.dev/ns/ontology/scientific/attribute/authors",
+      "@type": "mif:Attribute",
+      "name": "authors"
+    },
+    "journal_or_venue": {
+      "@id": "https://mif-spec.dev/ns/ontology/scientific/attribute/journal_or_venue",
+      "@type": "mif:Attribute",
+      "name": "journal_or_venue"
+    },
+    "year": {
+      "@id": "https://mif-spec.dev/ns/ontology/scientific/attribute/year",
+      "@type": "mif:Attribute",
+      "name": "year"
+    },
+    "reports_investigation": {
+      "@id": "https://mif-spec.dev/ns/ontology/scientific/attribute/reports_investigation",
+      "@type": "mif:Attribute",
+      "name": "reports_investigation"
+    },
+    "open_access": {
+      "@id": "https://mif-spec.dev/ns/ontology/scientific/attribute/open_access",
+      "@type": "mif:Attribute",
+      "name": "open_access"
+    },
+    "grant_id": {
+      "@id": "https://mif-spec.dev/ns/ontology/research/attribute/grant_id",
+      "@type": "mif:Attribute",
+      "name": "grant_id"
+    },
+    "funder": {
+      "@id": "https://mif-spec.dev/ns/ontology/research/attribute/funder",
+      "@type": "mif:Attribute",
+      "name": "funder"
+    },
+    "amount": {
+      "@id": "https://mif-spec.dev/ns/ontology/research/attribute/amount",
+      "@type": "mif:Attribute",
+      "name": "amount"
+    },
+    "currency": {
+      "@id": "https://mif-spec.dev/ns/ontology/scientific/attribute/currency",
+      "@type": "mif:Attribute",
+      "name": "currency"
+    },
+    "funding_scheme": {
+      "@id": "https://mif-spec.dev/ns/ontology/scientific/attribute/funding_scheme",
+      "@type": "mif:Attribute",
+      "name": "funding_scheme"
+    },
+    "identifier": {
+      "@id": "https://mif-spec.dev/ns/ontology/scientific/attribute/identifier",
+      "@type": "mif:Attribute",
+      "name": "identifier"
+    },
+    "theme": {
+      "@id": "https://mif-spec.dev/ns/ontology/scientific/attribute/theme",
+      "@type": "mif:Attribute",
+      "name": "theme"
+    },
+    "license": {
+      "@id": "https://mif-spec.dev/ns/ontology/research/attribute/license",
+      "@type": "mif:Attribute",
+      "name": "license"
+    },
+    "temporal_coverage": {
+      "@id": "https://mif-spec.dev/ns/ontology/scientific/attribute/temporal_coverage",
+      "@type": "mif:Attribute",
+      "name": "temporal_coverage"
+    },
+    "spatial_coverage": {
+      "@id": "https://mif-spec.dev/ns/ontology/scientific/attribute/spatial_coverage",
+      "@type": "mif:Attribute",
+      "name": "spatial_coverage"
+    },
+    "creator": {
+      "@id": "https://mif-spec.dev/ns/ontology/scientific/attribute/creator",
+      "@type": "mif:Attribute",
+      "name": "creator"
+    },
+    "distribution_ref": {
+      "@id": "https://mif-spec.dev/ns/ontology/scientific/attribute/distribution_ref",
+      "@type": "mif:Attribute",
+      "name": "distribution_ref"
+    },
+    "access_url": {
+      "@id": "https://mif-spec.dev/ns/ontology/scientific/attribute/access_url",
+      "@type": "mif:Attribute",
+      "name": "access_url"
+    },
+    "download_url": {
+      "@id": "https://mif-spec.dev/ns/ontology/scientific/attribute/download_url",
+      "@type": "mif:Attribute",
+      "name": "download_url"
+    },
+    "media_type": {
+      "@id": "https://mif-spec.dev/ns/ontology/scientific/attribute/media_type",
+      "@type": "mif:Attribute",
+      "name": "media_type"
+    },
+    "byte_size": {
+      "@id": "https://mif-spec.dev/ns/ontology/scientific/attribute/byte_size",
+      "@type": "mif:Attribute",
+      "name": "byte_size"
+    },
+    "format": {
+      "@id": "https://mif-spec.dev/ns/ontology/scientific/attribute/format",
+      "@type": "mif:Attribute",
+      "name": "format"
+    },
+    "checksum": {
+      "@id": "https://mif-spec.dev/ns/ontology/scientific/attribute/checksum",
+      "@type": "mif:Attribute",
+      "name": "checksum"
+    },
+    "dataset_ref": {
+      "@id": "https://mif-spec.dev/ns/ontology/scientific/attribute/dataset_ref",
+      "@type": "mif:Attribute",
+      "name": "dataset_ref"
+    },
+    "endpoint_url": {
+      "@id": "https://mif-spec.dev/ns/ontology/scientific/attribute/endpoint_url",
+      "@type": "mif:Attribute",
+      "name": "endpoint_url"
+    },
+    "endpoint_description": {
+      "@id": "https://mif-spec.dev/ns/ontology/scientific/attribute/endpoint_description",
+      "@type": "mif:Attribute",
+      "name": "endpoint_description"
+    },
+    "serves_dataset": {
+      "@id": "https://mif-spec.dev/ns/ontology/scientific/attribute/serves_dataset",
+      "@type": "mif:Attribute",
+      "name": "serves_dataset"
+    },
+    "contact_point": {
+      "@id": "https://mif-spec.dev/ns/ontology/scientific/attribute/contact_point",
+      "@type": "mif:Attribute",
+      "name": "contact_point"
+    },
+    "access_rights": {
+      "@id": "https://mif-spec.dev/ns/ontology/scientific/attribute/access_rights",
+      "@type": "mif:Attribute",
+      "name": "access_rights"
+    },
+    "service_type": {
+      "@id": "https://mif-spec.dev/ns/ontology/scientific/attribute/service_type",
+      "@type": "mif:Attribute",
+      "name": "service_type"
+    },
+    "frequency": {
+      "@id": "https://mif-spec.dev/ns/ontology/scientific/attribute/frequency",
+      "@type": "mif:Attribute",
+      "name": "frequency"
+    },
+    "first_member_ref": {
+      "@id": "https://mif-spec.dev/ns/ontology/scientific/attribute/first_member_ref",
+      "@type": "mif:Attribute",
+      "name": "first_member_ref"
+    },
+    "last_member_ref": {
+      "@id": "https://mif-spec.dev/ns/ontology/scientific/attribute/last_member_ref",
+      "@type": "mif:Attribute",
+      "name": "last_member_ref"
+    },
+    "catalog_url": {
+      "@id": "https://mif-spec.dev/ns/ontology/scientific/attribute/catalog_url",
+      "@type": "mif:Attribute",
+      "name": "catalog_url"
+    },
+    "publisher": {
+      "@id": "https://mif-spec.dev/ns/ontology/scientific/attribute/publisher",
+      "@type": "mif:Attribute",
+      "name": "publisher"
+    },
+    "themes": {
+      "@id": "https://mif-spec.dev/ns/ontology/scientific/attribute/themes",
+      "@type": "mif:Attribute",
+      "name": "themes"
+    },
+    "dataset_count": {
+      "@id": "https://mif-spec.dev/ns/ontology/scientific/attribute/dataset_count",
+      "@type": "mif:Attribute",
+      "name": "dataset_count"
+    },
+    "entity_ref": {
+      "@id": "https://mif-spec.dev/ns/ontology/scientific/attribute/entity_ref",
+      "@type": "mif:Attribute",
+      "name": "entity_ref"
+    },
+    "generated_by": {
+      "@id": "https://mif-spec.dev/ns/ontology/scientific/attribute/generated_by",
+      "@type": "mif:Attribute",
+      "name": "generated_by"
+    },
+    "attributed_to": {
+      "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/attributed_to",
+      "@type": "mif:Attribute",
+      "name": "attributed_to"
+    },
+    "generation_time": {
+      "@id": "https://mif-spec.dev/ns/ontology/scientific/attribute/generation_time",
+      "@type": "mif:Attribute",
+      "name": "generation_time"
+    },
+    "usage_ref": {
+      "@id": "https://mif-spec.dev/ns/ontology/scientific/attribute/usage_ref",
+      "@type": "mif:Attribute",
+      "name": "usage_ref"
+    },
+    "revision_of": {
+      "@id": "https://mif-spec.dev/ns/ontology/scientific/attribute/revision_of",
+      "@type": "mif:Attribute",
+      "name": "revision_of"
+    }
+  },
   "relationships": {
     "catalogs": {
-      "@id": "mif:relationship/catalogs",
+      "@id": "https://mif-spec.dev/ns/ontology/scientific/relationship/catalogs",
       "@type": "mif:Relationship",
       "name": "catalogs",
       "description": "A data-catalog catalogs a dataset (dcat:dataset)",
@@ -1102,7 +1642,7 @@
       "symmetric": false
     },
     "has-input": {
-      "@id": "mif:relationship/has-input",
+      "@id": "https://mif-spec.dev/ns/ontology/scientific/relationship/has-input",
       "@type": "mif:Relationship",
       "name": "has-input",
       "description": "A protocol-application has a sample-organism as input (RO:0002233 has input)",
@@ -1115,7 +1655,7 @@
       "symmetric": false
     },
     "has-output": {
-      "@id": "mif:relationship/has-output",
+      "@id": "https://mif-spec.dev/ns/ontology/scientific/relationship/has-output",
       "@type": "mif:Relationship",
       "name": "has-output",
       "description": "A protocol-application has a measurement as output (RO:0002234 has output)",
@@ -1128,7 +1668,7 @@
       "symmetric": false
     },
     "is-about": {
-      "@id": "mif:relationship/is-about",
+      "@id": "https://mif-spec.dev/ns/ontology/scientific/relationship/is-about",
       "@type": "mif:Relationship",
       "name": "is-about",
       "description": "An information artifact is about another entity (IAO:0000136 is about) \u2014 a hypothesis about a measurement, a publication about an investigation",
@@ -1143,7 +1683,7 @@
       "symmetric": false
     },
     "participates-in": {
-      "@id": "mif:relationship/participates-in",
+      "@id": "https://mif-spec.dev/ns/ontology/scientific/relationship/participates-in",
       "@type": "mif:Relationship",
       "name": "participates-in",
       "description": "A sample-organism participates in a research-investigation (RO:0000056 participates in)",
@@ -1156,7 +1696,7 @@
       "symmetric": false
     },
     "was-derived-from": {
-      "@id": "mif:relationship/was-derived-from",
+      "@id": "https://mif-spec.dev/ns/ontology/scientific/relationship/was-derived-from",
       "@type": "mif:Relationship",
       "name": "was-derived-from",
       "description": "A data-provenance record traces a dataset derived from another (prov:wasDerivedFrom)",
@@ -1169,7 +1709,7 @@
       "symmetric": false
     },
     "was-generated-by": {
-      "@id": "mif:relationship/was-generated-by",
+      "@id": "https://mif-spec.dev/ns/ontology/scientific/relationship/was-generated-by",
       "@type": "mif:Relationship",
       "name": "was-generated-by",
       "description": "A dataset was generated by a protocol-application (prov:wasGeneratedBy)",
@@ -1182,7 +1722,7 @@
       "symmetric": false
     },
     "uses-method": {
-      "@id": "mif:relationship/uses-method",
+      "@id": "https://mif-spec.dev/ns/ontology/scientific/relationship/uses-method",
       "@type": "mif:Relationship",
       "name": "uses-method",
       "description": "A study uses a method (RO:0000056 participates-in)",
@@ -1195,7 +1735,7 @@
       "symmetric": false
     },
     "has-sample": {
-      "@id": "mif:relationship/has-sample",
+      "@id": "https://mif-spec.dev/ns/ontology/scientific/relationship/has-sample",
       "@type": "mif:Relationship",
       "name": "has-sample",
       "description": "A study has a sample (RO:0002233 has-input)",
@@ -1208,7 +1748,7 @@
       "symmetric": false
     },
     "measured-on": {
-      "@id": "mif:relationship/measured-on",
+      "@id": "https://mif-spec.dev/ns/ontology/scientific/relationship/measured-on",
       "@type": "mif:Relationship",
       "name": "measured-on",
       "description": "A measurement is taken on a sample",
@@ -1221,7 +1761,7 @@
       "symmetric": false
     },
     "applies": {
-      "@id": "mif:relationship/applies",
+      "@id": "https://mif-spec.dev/ns/ontology/scientific/relationship/applies",
       "@type": "mif:Relationship",
       "name": "applies",
       "description": "An investigation applies a protocol-application",
@@ -1234,7 +1774,7 @@
       "symmetric": false
     },
     "uses-instrument": {
-      "@id": "mif:relationship/uses-instrument",
+      "@id": "https://mif-spec.dev/ns/ontology/scientific/relationship/uses-instrument",
       "@type": "mif:Relationship",
       "name": "uses-instrument",
       "description": "A protocol-application uses a research-instrument",
@@ -1247,7 +1787,7 @@
       "symmetric": false
     },
     "enrolls": {
-      "@id": "mif:relationship/enrolls",
+      "@id": "https://mif-spec.dev/ns/ontology/scientific/relationship/enrolls",
       "@type": "mif:Relationship",
       "name": "enrolls",
       "description": "An investigation enrolls a cohort",

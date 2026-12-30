@@ -20,6 +20,10 @@
       "@id": "rdfs:isDefinedBy",
       "@type": "@id"
     },
+    "base_uri": {
+      "@id": "mif:baseUri",
+      "@type": "@id"
+    },
     "extends": {
       "@id": "mif:extends",
       "@type": "@id",
@@ -85,6 +89,41 @@
       "@id": "mif:requiresField",
       "@container": "@list"
     },
+    "attributes": {
+      "@id": "mif:definesAttribute",
+      "@container": "@id"
+    },
+    "mappings": "@nest",
+    "exactMatch": {
+      "@id": "skos:exactMatch",
+      "@type": "@id",
+      "@container": "@set",
+      "@nest": "mappings"
+    },
+    "closeMatch": {
+      "@id": "skos:closeMatch",
+      "@type": "@id",
+      "@container": "@set",
+      "@nest": "mappings"
+    },
+    "broadMatch": {
+      "@id": "skos:broadMatch",
+      "@type": "@id",
+      "@container": "@set",
+      "@nest": "mappings"
+    },
+    "narrowMatch": {
+      "@id": "skos:narrowMatch",
+      "@type": "@id",
+      "@container": "@set",
+      "@nest": "mappings"
+    },
+    "relatedMatch": {
+      "@id": "skos:relatedMatch",
+      "@type": "@id",
+      "@container": "@set",
+      "@nest": "mappings"
+    },
     "relationships": {
       "@id": "mif:definesRelationship",
       "@container": "@id"
@@ -98,6 +137,10 @@
       "@container": "@set"
     },
     "symmetric": "owl:SymmetricProperty",
+    "metadata": {
+      "@id": "mif:takesMetadata",
+      "@type": "@json"
+    },
     "discovery": {
       "@id": "mif:discoveryConfig"
     },
@@ -216,6 +259,43 @@
       }
     }
   ],
+  "attributes": {
+    "pacs_code": {
+      "@id": "https://mif-spec.dev/ns/ontology/physical-science-base/attribute/pacs_code",
+      "@type": "mif:Attribute",
+      "name": "pacs_code"
+    },
+    "title": {
+      "@id": "https://mif-spec.dev/ns/ontology/research/attribute/title",
+      "@type": "mif:Attribute",
+      "name": "title"
+    },
+    "parent_section": {
+      "@id": "https://mif-spec.dev/ns/ontology/physical-science-base/attribute/parent_section",
+      "@type": "mif:Attribute",
+      "name": "parent_section"
+    },
+    "variable": {
+      "@id": "https://mif-spec.dev/ns/ontology/research/attribute/variable",
+      "@type": "mif:Attribute",
+      "name": "variable"
+    },
+    "symbol": {
+      "@id": "https://mif-spec.dev/ns/ontology/physical-science-base/attribute/symbol",
+      "@type": "mif:Attribute",
+      "name": "symbol"
+    },
+    "value": {
+      "@id": "https://mif-spec.dev/ns/ontology/research/attribute/value",
+      "@type": "mif:Attribute",
+      "name": "value"
+    },
+    "unit": {
+      "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/unit",
+      "@type": "mif:Attribute",
+      "name": "unit"
+    }
+  },
   "discovery": {
     "enabled": false,
     "confidence_threshold": 0.8,

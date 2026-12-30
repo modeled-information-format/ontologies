@@ -20,6 +20,10 @@
       "@id": "rdfs:isDefinedBy",
       "@type": "@id"
     },
+    "base_uri": {
+      "@id": "mif:baseUri",
+      "@type": "@id"
+    },
     "extends": {
       "@id": "mif:extends",
       "@type": "@id",
@@ -85,6 +89,41 @@
       "@id": "mif:requiresField",
       "@container": "@list"
     },
+    "attributes": {
+      "@id": "mif:definesAttribute",
+      "@container": "@id"
+    },
+    "mappings": "@nest",
+    "exactMatch": {
+      "@id": "skos:exactMatch",
+      "@type": "@id",
+      "@container": "@set",
+      "@nest": "mappings"
+    },
+    "closeMatch": {
+      "@id": "skos:closeMatch",
+      "@type": "@id",
+      "@container": "@set",
+      "@nest": "mappings"
+    },
+    "broadMatch": {
+      "@id": "skos:broadMatch",
+      "@type": "@id",
+      "@container": "@set",
+      "@nest": "mappings"
+    },
+    "narrowMatch": {
+      "@id": "skos:narrowMatch",
+      "@type": "@id",
+      "@container": "@set",
+      "@nest": "mappings"
+    },
+    "relatedMatch": {
+      "@id": "skos:relatedMatch",
+      "@type": "@id",
+      "@container": "@set",
+      "@nest": "mappings"
+    },
     "relationships": {
       "@id": "mif:definesRelationship",
       "@container": "@id"
@@ -98,6 +137,10 @@
       "@container": "@set"
     },
     "symmetric": "owl:SymmetricProperty",
+    "metadata": {
+      "@id": "mif:takesMetadata",
+      "@type": "@json"
+    },
     "discovery": {
       "@id": "mif:discoveryConfig"
     },
@@ -1284,6 +1327,353 @@
       }
     }
   ],
+  "attributes": {
+    "practice_name": {
+      "@id": "https://mif-spec.dev/ns/ontology/engineering-base/attribute/practice_name",
+      "@type": "mif:Attribute",
+      "name": "practice_name"
+    },
+    "species": {
+      "@id": "https://mif-spec.dev/ns/ontology/agriculture/attribute/species",
+      "@type": "mif:Attribute",
+      "name": "species"
+    },
+    "stage": {
+      "@id": "https://mif-spec.dev/ns/ontology/engineering-base/attribute/stage",
+      "@type": "mif:Attribute",
+      "name": "stage"
+    },
+    "guidance": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture-research/attribute/guidance",
+      "@type": "mif:Attribute",
+      "name": "guidance"
+    },
+    "context": {
+      "@id": "https://mif-spec.dev/ns/ontology/engineering-base/attribute/context",
+      "@type": "mif:Attribute",
+      "name": "context"
+    },
+    "method": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture-research/attribute/method",
+      "@type": "mif:Attribute",
+      "name": "method"
+    },
+    "outcome": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture-research/attribute/outcome",
+      "@type": "mif:Attribute",
+      "name": "outcome"
+    },
+    "responsibility": {
+      "@id": "https://mif-spec.dev/ns/ontology/engineering-base/attribute/responsibility",
+      "@type": "mif:Attribute",
+      "name": "responsibility"
+    },
+    "components": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture-research/attribute/components",
+      "@type": "mif:Attribute",
+      "name": "components"
+    },
+    "considerations": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture-research/attribute/considerations",
+      "@type": "mif:Attribute",
+      "name": "considerations"
+    },
+    "policy_name": {
+      "@id": "https://mif-spec.dev/ns/ontology/engineering-base/attribute/policy_name",
+      "@type": "mif:Attribute",
+      "name": "policy_name"
+    },
+    "funder": {
+      "@id": "https://mif-spec.dev/ns/ontology/research/attribute/funder",
+      "@type": "mif:Attribute",
+      "name": "funder"
+    },
+    "eligibility": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture-research/attribute/eligibility",
+      "@type": "mif:Attribute",
+      "name": "eligibility"
+    },
+    "scope": {
+      "@id": "https://mif-spec.dev/ns/ontology/engineering-base/attribute/scope",
+      "@type": "mif:Attribute",
+      "name": "scope"
+    },
+    "use_case": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture-research/attribute/use_case",
+      "@type": "mif:Attribute",
+      "name": "use_case"
+    },
+    "vendor": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture-research/attribute/vendor",
+      "@type": "mif:Attribute",
+      "name": "vendor"
+    },
+    "specifications": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture-research/attribute/specifications",
+      "@type": "mif:Attribute",
+      "name": "specifications"
+    },
+    "labor_stage": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture-research/attribute/labor_stage",
+      "@type": "mif:Attribute",
+      "name": "labor_stage"
+    },
+    "timing_guidance": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture-research/attribute/timing_guidance",
+      "@type": "mif:Attribute",
+      "name": "timing_guidance"
+    },
+    "breed_notes": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture-research/attribute/breed_notes",
+      "@type": "mif:Attribute",
+      "name": "breed_notes"
+    },
+    "time_window": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture-research/attribute/time_window",
+      "@type": "mif:Attribute",
+      "name": "time_window"
+    },
+    "intervention_type": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture-research/attribute/intervention_type",
+      "@type": "mif:Attribute",
+      "name": "intervention_type"
+    },
+    "outcome_target": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture-research/attribute/outcome_target",
+      "@type": "mif:Attribute",
+      "name": "outcome_target"
+    },
+    "production_stage": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture-research/attribute/production_stage",
+      "@type": "mif:Attribute",
+      "name": "production_stage"
+    },
+    "nutrient_target": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture-research/attribute/nutrient_target",
+      "@type": "mif:Attribute",
+      "name": "nutrient_target"
+    },
+    "ration_notes": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture-research/attribute/ration_notes",
+      "@type": "mif:Attribute",
+      "name": "ration_notes"
+    },
+    "condition_name": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture-research/attribute/condition_name",
+      "@type": "mif:Attribute",
+      "name": "condition_name"
+    },
+    "risk_period": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture-research/attribute/risk_period",
+      "@type": "mif:Attribute",
+      "name": "risk_period"
+    },
+    "clinical_signs": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture-research/attribute/clinical_signs",
+      "@type": "mif:Attribute",
+      "name": "clinical_signs"
+    },
+    "management_response": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture-research/attribute/management_response",
+      "@type": "mif:Attribute",
+      "name": "management_response"
+    },
+    "breed": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture-research/attribute/breed",
+      "@type": "mif:Attribute",
+      "name": "breed"
+    },
+    "trait_type": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture-research/attribute/trait_type",
+      "@type": "mif:Attribute",
+      "name": "trait_type"
+    },
+    "quantified_value": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture-research/attribute/quantified_value",
+      "@type": "mif:Attribute",
+      "name": "quantified_value"
+    },
+    "management_implication": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture-research/attribute/management_implication",
+      "@type": "mif:Attribute",
+      "name": "management_implication"
+    },
+    "fence_type": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture-research/attribute/fence_type",
+      "@type": "mif:Attribute",
+      "name": "fence_type"
+    },
+    "energizer_spec": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture-research/attribute/energizer_spec",
+      "@type": "mif:Attribute",
+      "name": "energizer_spec"
+    },
+    "grounding_config": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture-research/attribute/grounding_config",
+      "@type": "mif:Attribute",
+      "name": "grounding_config"
+    },
+    "special_conditions": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture-research/attribute/special_conditions",
+      "@type": "mif:Attribute",
+      "name": "special_conditions"
+    },
+    "system_type": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture-research/attribute/system_type",
+      "@type": "mif:Attribute",
+      "name": "system_type"
+    },
+    "source": {
+      "@id": "https://mif-spec.dev/ns/ontology/mif-base/attribute/source",
+      "@type": "mif:Attribute",
+      "name": "source"
+    },
+    "capacity": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture-research/attribute/capacity",
+      "@type": "mif:Attribute",
+      "name": "capacity"
+    },
+    "automation": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture-research/attribute/automation",
+      "@type": "mif:Attribute",
+      "name": "automation"
+    },
+    "link_technology": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture-research/attribute/link_technology",
+      "@type": "mif:Attribute",
+      "name": "link_technology"
+    },
+    "range_km": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture-research/attribute/range_km",
+      "@type": "mif:Attribute",
+      "name": "range_km"
+    },
+    "backhaul": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture-research/attribute/backhaul",
+      "@type": "mif:Attribute",
+      "name": "backhaul"
+    },
+    "coverage_type": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture-research/attribute/coverage_type",
+      "@type": "mif:Attribute",
+      "name": "coverage_type"
+    },
+    "sensor_type": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture-research/attribute/sensor_type",
+      "@type": "mif:Attribute",
+      "name": "sensor_type"
+    },
+    "protocol": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture-research/attribute/protocol",
+      "@type": "mif:Attribute",
+      "name": "protocol"
+    },
+    "power_source": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture-research/attribute/power_source",
+      "@type": "mif:Attribute",
+      "name": "power_source"
+    },
+    "deployment_context": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture-research/attribute/deployment_context",
+      "@type": "mif:Attribute",
+      "name": "deployment_context"
+    },
+    "supported_loads": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture-research/attribute/supported_loads",
+      "@type": "mif:Attribute",
+      "name": "supported_loads"
+    },
+    "autonomy_days": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture-research/attribute/autonomy_days",
+      "@type": "mif:Attribute",
+      "name": "autonomy_days"
+    },
+    "segment_type": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture-research/attribute/segment_type",
+      "@type": "mif:Attribute",
+      "name": "segment_type"
+    },
+    "trust_level": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture-research/attribute/trust_level",
+      "@type": "mif:Attribute",
+      "name": "trust_level"
+    },
+    "isolation_mechanism": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture-research/attribute/isolation_mechanism",
+      "@type": "mif:Attribute",
+      "name": "isolation_mechanism"
+    },
+    "connected_assets": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture-research/attribute/connected_assets",
+      "@type": "mif:Attribute",
+      "name": "connected_assets"
+    },
+    "device_category": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture-research/attribute/device_category",
+      "@type": "mif:Attribute",
+      "name": "device_category"
+    },
+    "connectivity_protocol": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture-research/attribute/connectivity_protocol",
+      "@type": "mif:Attribute",
+      "name": "connectivity_protocol"
+    },
+    "component_type": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture-research/attribute/component_type",
+      "@type": "mif:Attribute",
+      "name": "component_type"
+    },
+    "agency": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture-research/attribute/agency",
+      "@type": "mif:Attribute",
+      "name": "agency"
+    },
+    "practice_standards": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture-research/attribute/practice_standards",
+      "@type": "mif:Attribute",
+      "name": "practice_standards"
+    },
+    "cost_share_rate": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture-research/attribute/cost_share_rate",
+      "@type": "mif:Attribute",
+      "name": "cost_share_rate"
+    },
+    "signup_window": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture-research/attribute/signup_window",
+      "@type": "mif:Attribute",
+      "name": "signup_window"
+    },
+    "direction": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture-research/attribute/direction",
+      "@type": "mif:Attribute",
+      "name": "direction"
+    },
+    "evidence": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture-research/attribute/evidence",
+      "@type": "mif:Attribute",
+      "name": "evidence"
+    },
+    "maturity": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture-research/attribute/maturity",
+      "@type": "mif:Attribute",
+      "name": "maturity"
+    },
+    "jurisdiction": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture-research/attribute/jurisdiction",
+      "@type": "mif:Attribute",
+      "name": "jurisdiction"
+    },
+    "key_obligations": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture-research/attribute/key_obligations",
+      "@type": "mif:Attribute",
+      "name": "key_obligations"
+    },
+    "effective_dates": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture-research/attribute/effective_dates",
+      "@type": "mif:Attribute",
+      "name": "effective_dates"
+    }
+  },
   "traits": {
     "cited": {
       "@id": "mif:trait/cited",
@@ -1297,7 +1687,7 @@
   },
   "relationships": {
     "supports": {
-      "@id": "mif:relationship/supports",
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture-research/relationship/supports",
       "@type": "mif:Relationship",
       "name": "supports",
       "description": "Infrastructure or practice supports an operation",
@@ -1312,7 +1702,7 @@
       "symmetric": false
     },
     "has-part": {
-      "@id": "mif:relationship/has-part",
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture-research/relationship/has-part",
       "@type": "mif:Relationship",
       "name": "has-part",
       "description": "A fencing system has a fencing component as a constituent part (RO:0001019 has-part)",
@@ -1325,7 +1715,7 @@
       "symmetric": false
     },
     "connects": {
-      "@id": "mif:relationship/connects",
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture-research/relationship/connects",
       "@type": "mif:Relationship",
       "name": "connects",
       "description": "A connectivity link connects network segments, bridging coverage zones (RO:0002418 connects)",

@@ -20,6 +20,10 @@
       "@id": "rdfs:isDefinedBy",
       "@type": "@id"
     },
+    "base_uri": {
+      "@id": "mif:baseUri",
+      "@type": "@id"
+    },
     "extends": {
       "@id": "mif:extends",
       "@type": "@id",
@@ -85,6 +89,41 @@
       "@id": "mif:requiresField",
       "@container": "@list"
     },
+    "attributes": {
+      "@id": "mif:definesAttribute",
+      "@container": "@id"
+    },
+    "mappings": "@nest",
+    "exactMatch": {
+      "@id": "skos:exactMatch",
+      "@type": "@id",
+      "@container": "@set",
+      "@nest": "mappings"
+    },
+    "closeMatch": {
+      "@id": "skos:closeMatch",
+      "@type": "@id",
+      "@container": "@set",
+      "@nest": "mappings"
+    },
+    "broadMatch": {
+      "@id": "skos:broadMatch",
+      "@type": "@id",
+      "@container": "@set",
+      "@nest": "mappings"
+    },
+    "narrowMatch": {
+      "@id": "skos:narrowMatch",
+      "@type": "@id",
+      "@container": "@set",
+      "@nest": "mappings"
+    },
+    "relatedMatch": {
+      "@id": "skos:relatedMatch",
+      "@type": "@id",
+      "@container": "@set",
+      "@nest": "mappings"
+    },
     "relationships": {
       "@id": "mif:definesRelationship",
       "@container": "@id"
@@ -98,6 +137,10 @@
       "@container": "@set"
     },
     "symmetric": "owl:SymmetricProperty",
+    "metadata": {
+      "@id": "mif:takesMetadata",
+      "@type": "@json"
+    },
     "discovery": {
       "@id": "mif:discoveryConfig"
     },
@@ -1407,9 +1450,606 @@
       }
     }
   ],
+  "attributes": {
+    "total_acres": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture/attribute/total_acres",
+      "@type": "mif:Attribute",
+      "name": "total_acres"
+    },
+    "operation_type": {
+      "@id": "https://mif-spec.dev/ns/ontology/agriculture/attribute/operation_type",
+      "@type": "mif:Attribute",
+      "name": "operation_type"
+    },
+    "established_year": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture/attribute/established_year",
+      "@type": "mif:Attribute",
+      "name": "established_year"
+    },
+    "regenerative_transition_year": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture/attribute/regenerative_transition_year",
+      "@type": "mif:Attribute",
+      "name": "regenerative_transition_year"
+    },
+    "acres": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture/attribute/acres",
+      "@type": "mif:Attribute",
+      "name": "acres"
+    },
+    "farm_id": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture/attribute/farm_id",
+      "@type": "mif:Attribute",
+      "name": "farm_id"
+    },
+    "field_type": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture/attribute/field_type",
+      "@type": "mif:Attribute",
+      "name": "field_type"
+    },
+    "soil_type": {
+      "@id": "https://mif-spec.dev/ns/ontology/agriculture/attribute/soil_type",
+      "@type": "mif:Attribute",
+      "name": "soil_type"
+    },
+    "irrigation_type": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture/attribute/irrigation_type",
+      "@type": "mif:Attribute",
+      "name": "irrigation_type"
+    },
+    "field_id": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture/attribute/field_id",
+      "@type": "mif:Attribute",
+      "name": "field_id"
+    },
+    "sample_date": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture/attribute/sample_date",
+      "@type": "mif:Attribute",
+      "name": "sample_date"
+    },
+    "sample_depth_inches": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture/attribute/sample_depth_inches",
+      "@type": "mif:Attribute",
+      "name": "sample_depth_inches"
+    },
+    "organic_matter_percent": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture/attribute/organic_matter_percent",
+      "@type": "mif:Attribute",
+      "name": "organic_matter_percent"
+    },
+    "soil_carbon_tons_per_acre": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture/attribute/soil_carbon_tons_per_acre",
+      "@type": "mif:Attribute",
+      "name": "soil_carbon_tons_per_acre"
+    },
+    "ph": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture/attribute/ph",
+      "@type": "mif:Attribute",
+      "name": "ph"
+    },
+    "cec": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture/attribute/cec",
+      "@type": "mif:Attribute",
+      "name": "cec"
+    },
+    "aggregate_stability": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture/attribute/aggregate_stability",
+      "@type": "mif:Attribute",
+      "name": "aggregate_stability"
+    },
+    "infiltration_rate": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture/attribute/infiltration_rate",
+      "@type": "mif:Attribute",
+      "name": "infiltration_rate"
+    },
+    "microbial_biomass": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture/attribute/microbial_biomass",
+      "@type": "mif:Attribute",
+      "name": "microbial_biomass"
+    },
+    "fungal_to_bacterial_ratio": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture/attribute/fungal_to_bacterial_ratio",
+      "@type": "mif:Attribute",
+      "name": "fungal_to_bacterial_ratio"
+    },
+    "lab": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture/attribute/lab",
+      "@type": "mif:Attribute",
+      "name": "lab"
+    },
+    "scientific_name": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture/attribute/scientific_name",
+      "@type": "mif:Attribute",
+      "name": "scientific_name"
+    },
+    "crop_type": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture/attribute/crop_type",
+      "@type": "mif:Attribute",
+      "name": "crop_type"
+    },
+    "family": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture/attribute/family",
+      "@type": "mif:Attribute",
+      "name": "family"
+    },
+    "nitrogen_fixing": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture/attribute/nitrogen_fixing",
+      "@type": "mif:Attribute",
+      "name": "nitrogen_fixing"
+    },
+    "root_depth": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture/attribute/root_depth",
+      "@type": "mif:Attribute",
+      "name": "root_depth"
+    },
+    "rotation_years": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture/attribute/rotation_years",
+      "@type": "mif:Attribute",
+      "name": "rotation_years"
+    },
+    "sequence": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture/attribute/sequence",
+      "@type": "mif:Attribute",
+      "name": "sequence"
+    },
+    "goals": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture/attribute/goals",
+      "@type": "mif:Attribute",
+      "name": "goals"
+    },
+    "crop_id": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture/attribute/crop_id",
+      "@type": "mif:Attribute",
+      "name": "crop_id"
+    },
+    "variety": {
+      "@id": "https://mif-spec.dev/ns/ontology/agriculture/attribute/variety",
+      "@type": "mif:Attribute",
+      "name": "variety"
+    },
+    "planting_date": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture/attribute/planting_date",
+      "@type": "mif:Attribute",
+      "name": "planting_date"
+    },
+    "seeding_rate": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture/attribute/seeding_rate",
+      "@type": "mif:Attribute",
+      "name": "seeding_rate"
+    },
+    "seeding_unit": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture/attribute/seeding_unit",
+      "@type": "mif:Attribute",
+      "name": "seeding_unit"
+    },
+    "method": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture/attribute/method",
+      "@type": "mif:Attribute",
+      "name": "method"
+    },
+    "seed_source": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture/attribute/seed_source",
+      "@type": "mif:Attribute",
+      "name": "seed_source"
+    },
+    "seed_treatment": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture/attribute/seed_treatment",
+      "@type": "mif:Attribute",
+      "name": "seed_treatment"
+    },
+    "expected_harvest_date": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture/attribute/expected_harvest_date",
+      "@type": "mif:Attribute",
+      "name": "expected_harvest_date"
+    },
+    "species": {
+      "@id": "https://mif-spec.dev/ns/ontology/agriculture/attribute/species",
+      "@type": "mif:Attribute",
+      "name": "species"
+    },
+    "breed": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture/attribute/breed",
+      "@type": "mif:Attribute",
+      "name": "breed"
+    },
+    "head_count": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture/attribute/head_count",
+      "@type": "mif:Attribute",
+      "name": "head_count"
+    },
+    "purpose": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture/attribute/purpose",
+      "@type": "mif:Attribute",
+      "name": "purpose"
+    },
+    "grazing_unit": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture/attribute/grazing_unit",
+      "@type": "mif:Attribute",
+      "name": "grazing_unit"
+    },
+    "tag_id": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture/attribute/tag_id",
+      "@type": "mif:Attribute",
+      "name": "tag_id"
+    },
+    "herd_id": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture/attribute/herd_id",
+      "@type": "mif:Attribute",
+      "name": "herd_id"
+    },
+    "birth_date": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture/attribute/birth_date",
+      "@type": "mif:Attribute",
+      "name": "birth_date"
+    },
+    "sex": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture/attribute/sex",
+      "@type": "mif:Attribute",
+      "name": "sex"
+    },
+    "dam_id": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture/attribute/dam_id",
+      "@type": "mif:Attribute",
+      "name": "dam_id"
+    },
+    "sire_id": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture/attribute/sire_id",
+      "@type": "mif:Attribute",
+      "name": "sire_id"
+    },
+    "weight_history": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture/attribute/weight_history",
+      "@type": "mif:Attribute",
+      "name": "weight_history"
+    },
+    "paddock_sequence": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture/attribute/paddock_sequence",
+      "@type": "mif:Attribute",
+      "name": "paddock_sequence"
+    },
+    "stock_density": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture/attribute/stock_density",
+      "@type": "mif:Attribute",
+      "name": "stock_density"
+    },
+    "rest_period_days": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture/attribute/rest_period_days",
+      "@type": "mif:Attribute",
+      "name": "rest_period_days"
+    },
+    "equipment_type": {
+      "@id": "https://mif-spec.dev/ns/ontology/agriculture/attribute/equipment_type",
+      "@type": "mif:Attribute",
+      "name": "equipment_type"
+    },
+    "make": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture/attribute/make",
+      "@type": "mif:Attribute",
+      "name": "make"
+    },
+    "model": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture/attribute/model",
+      "@type": "mif:Attribute",
+      "name": "model"
+    },
+    "year": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture/attribute/year",
+      "@type": "mif:Attribute",
+      "name": "year"
+    },
+    "purchase_price": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture/attribute/purchase_price",
+      "@type": "mif:Attribute",
+      "name": "purchase_price"
+    },
+    "current_value": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture/attribute/current_value",
+      "@type": "mif:Attribute",
+      "name": "current_value"
+    },
+    "hours_meter": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture/attribute/hours_meter",
+      "@type": "mif:Attribute",
+      "name": "hours_meter"
+    },
+    "input_type": {
+      "@id": "https://mif-spec.dev/ns/ontology/agriculture/attribute/input_type",
+      "@type": "mif:Attribute",
+      "name": "input_type"
+    },
+    "supplier": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture/attribute/supplier",
+      "@type": "mif:Attribute",
+      "name": "supplier"
+    },
+    "omri_listed": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture/attribute/omri_listed",
+      "@type": "mif:Attribute",
+      "name": "omri_listed"
+    },
+    "application_rate": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture/attribute/application_rate",
+      "@type": "mif:Attribute",
+      "name": "application_rate"
+    },
+    "unit_cost": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture/attribute/unit_cost",
+      "@type": "mif:Attribute",
+      "name": "unit_cost"
+    },
+    "quantity_on_hand": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture/attribute/quantity_on_hand",
+      "@type": "mif:Attribute",
+      "name": "quantity_on_hand"
+    },
+    "certification_type": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture/attribute/certification_type",
+      "@type": "mif:Attribute",
+      "name": "certification_type"
+    },
+    "certifying_body": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture/attribute/certifying_body",
+      "@type": "mif:Attribute",
+      "name": "certifying_body"
+    },
+    "status": {
+      "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/status",
+      "@type": "mif:Attribute",
+      "name": "status"
+    },
+    "scope": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture/attribute/scope",
+      "@type": "mif:Attribute",
+      "name": "scope"
+    },
+    "transition_start_date": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture/attribute/transition_start_date",
+      "@type": "mif:Attribute",
+      "name": "transition_start_date"
+    },
+    "certificate_number": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture/attribute/certificate_number",
+      "@type": "mif:Attribute",
+      "name": "certificate_number"
+    },
+    "certification_id": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture/attribute/certification_id",
+      "@type": "mif:Attribute",
+      "name": "certification_id"
+    },
+    "inspection_date": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture/attribute/inspection_date",
+      "@type": "mif:Attribute",
+      "name": "inspection_date"
+    },
+    "inspector": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture/attribute/inspector",
+      "@type": "mif:Attribute",
+      "name": "inspector"
+    },
+    "inspection_type": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture/attribute/inspection_type",
+      "@type": "mif:Attribute",
+      "name": "inspection_type"
+    },
+    "findings": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture/attribute/findings",
+      "@type": "mif:Attribute",
+      "name": "findings"
+    },
+    "outcome": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture/attribute/outcome",
+      "@type": "mif:Attribute",
+      "name": "outcome"
+    },
+    "baseline_date": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture/attribute/baseline_date",
+      "@type": "mif:Attribute",
+      "name": "baseline_date"
+    },
+    "soil_carbon_baseline": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture/attribute/soil_carbon_baseline",
+      "@type": "mif:Attribute",
+      "name": "soil_carbon_baseline"
+    },
+    "measurement_protocol": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture/attribute/measurement_protocol",
+      "@type": "mif:Attribute",
+      "name": "measurement_protocol"
+    },
+    "verification_body": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture/attribute/verification_body",
+      "@type": "mif:Attribute",
+      "name": "verification_body"
+    },
+    "sampling_depth_cm": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture/attribute/sampling_depth_cm",
+      "@type": "mif:Attribute",
+      "name": "sampling_depth_cm"
+    },
+    "bulk_density": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture/attribute/bulk_density",
+      "@type": "mif:Attribute",
+      "name": "bulk_density"
+    },
+    "credit_id": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture/attribute/credit_id",
+      "@type": "mif:Attribute",
+      "name": "credit_id"
+    },
+    "vintage_year": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture/attribute/vintage_year",
+      "@type": "mif:Attribute",
+      "name": "vintage_year"
+    },
+    "quantity_tons": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture/attribute/quantity_tons",
+      "@type": "mif:Attribute",
+      "name": "quantity_tons"
+    },
+    "registry": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture/attribute/registry",
+      "@type": "mif:Attribute",
+      "name": "registry"
+    },
+    "project_type": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture/attribute/project_type",
+      "@type": "mif:Attribute",
+      "name": "project_type"
+    },
+    "verification_status": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture/attribute/verification_status",
+      "@type": "mif:Attribute",
+      "name": "verification_status"
+    },
+    "price_per_ton": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture/attribute/price_per_ton",
+      "@type": "mif:Attribute",
+      "name": "price_per_ton"
+    },
+    "buyer": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture/attribute/buyer",
+      "@type": "mif:Attribute",
+      "name": "buyer"
+    },
+    "buyer_type": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture/attribute/buyer_type",
+      "@type": "mif:Attribute",
+      "name": "buyer_type"
+    },
+    "certifications_required": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture/attribute/certifications_required",
+      "@type": "mif:Attribute",
+      "name": "certifications_required"
+    },
+    "payment_terms": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture/attribute/payment_terms",
+      "@type": "mif:Attribute",
+      "name": "payment_terms"
+    },
+    "preferred_products": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture/attribute/preferred_products",
+      "@type": "mif:Attribute",
+      "name": "preferred_products"
+    },
+    "buyer_id": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture/attribute/buyer_id",
+      "@type": "mif:Attribute",
+      "name": "buyer_id"
+    },
+    "product": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture/attribute/product",
+      "@type": "mif:Attribute",
+      "name": "product"
+    },
+    "contract_year": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture/attribute/contract_year",
+      "@type": "mif:Attribute",
+      "name": "contract_year"
+    },
+    "quantity": {
+      "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/quantity",
+      "@type": "mif:Attribute",
+      "name": "quantity"
+    },
+    "unit": {
+      "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/unit",
+      "@type": "mif:Attribute",
+      "name": "unit"
+    },
+    "price_per_unit": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture/attribute/price_per_unit",
+      "@type": "mif:Attribute",
+      "name": "price_per_unit"
+    },
+    "delivery_terms": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture/attribute/delivery_terms",
+      "@type": "mif:Attribute",
+      "name": "delivery_terms"
+    },
+    "quality_requirements": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture/attribute/quality_requirements",
+      "@type": "mif:Attribute",
+      "name": "quality_requirements"
+    },
+    "certification_requirements": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture/attribute/certification_requirements",
+      "@type": "mif:Attribute",
+      "name": "certification_requirements"
+    },
+    "cultivar_ref": {
+      "@id": "https://mif-spec.dev/ns/ontology/agriculture/attribute/cultivar_ref",
+      "@type": "mif:Attribute",
+      "name": "cultivar_ref"
+    },
+    "harvest_date": {
+      "@id": "https://mif-spec.dev/ns/ontology/agriculture/attribute/harvest_date",
+      "@type": "mif:Attribute",
+      "name": "harvest_date"
+    },
+    "yield_quantity": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture/attribute/yield_quantity",
+      "@type": "mif:Attribute",
+      "name": "yield_quantity"
+    },
+    "yield_unit": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture/attribute/yield_unit",
+      "@type": "mif:Attribute",
+      "name": "yield_unit"
+    },
+    "moisture_percent": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture/attribute/moisture_percent",
+      "@type": "mif:Attribute",
+      "name": "moisture_percent"
+    },
+    "test_weight": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture/attribute/test_weight",
+      "@type": "mif:Attribute",
+      "name": "test_weight"
+    },
+    "storage_location": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture/attribute/storage_location",
+      "@type": "mif:Attribute",
+      "name": "storage_location"
+    },
+    "lot_number": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture/attribute/lot_number",
+      "@type": "mif:Attribute",
+      "name": "lot_number"
+    },
+    "event_type": {
+      "@id": "https://mif-spec.dev/ns/ontology/agriculture/attribute/event_type",
+      "@type": "mif:Attribute",
+      "name": "event_type"
+    },
+    "event_date": {
+      "@id": "https://mif-spec.dev/ns/ontology/agriculture/attribute/event_date",
+      "@type": "mif:Attribute",
+      "name": "event_date"
+    },
+    "severity": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture/attribute/severity",
+      "@type": "mif:Attribute",
+      "name": "severity"
+    },
+    "affected_fields": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture/attribute/affected_fields",
+      "@type": "mif:Attribute",
+      "name": "affected_fields"
+    },
+    "crop_damage_estimate": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture/attribute/crop_damage_estimate",
+      "@type": "mif:Attribute",
+      "name": "crop_damage_estimate"
+    },
+    "insurance_claim": {
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture/attribute/insurance_claim",
+      "@type": "mif:Attribute",
+      "name": "insurance_claim"
+    }
+  },
   "relationships": {
     "located-on": {
-      "@id": "mif:relationship/located-on",
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture/relationship/located-on",
       "@type": "mif:Relationship",
       "name": "located-on",
       "description": "Entity is located on a field or farm",
@@ -1425,7 +2065,7 @@
       "symmetric": false
     },
     "part-of": {
-      "@id": "mif:relationship/part-of",
+      "@id": "https://mif-spec.dev/ns/PartOf",
       "@type": "mif:Relationship",
       "name": "part-of",
       "description": "Entity is part of a larger entity",
@@ -1440,7 +2080,7 @@
       "symmetric": false
     },
     "certified-by": {
-      "@id": "mif:relationship/certified-by",
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture/relationship/certified-by",
       "@type": "mif:Relationship",
       "name": "certified-by",
       "description": "Entity holds certification",
@@ -1455,7 +2095,7 @@
       "symmetric": false
     },
     "supplies-to": {
-      "@id": "mif:relationship/supplies-to",
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture/relationship/supplies-to",
       "@type": "mif:Relationship",
       "name": "supplies-to",
       "description": "Farm supplies products to buyer",
@@ -1470,7 +2110,7 @@
       "symmetric": false
     },
     "generates": {
-      "@id": "mif:relationship/generates",
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture/relationship/generates",
       "@type": "mif:Relationship",
       "name": "generates",
       "description": "Practice generates carbon credits",
@@ -1485,7 +2125,7 @@
       "symmetric": false
     },
     "affects": {
-      "@id": "mif:relationship/affects",
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture/relationship/affects",
       "@type": "mif:Relationship",
       "name": "affects",
       "description": "Weather event affects entity",
@@ -1500,7 +2140,7 @@
       "symmetric": false
     },
     "follows": {
-      "@id": "mif:relationship/follows",
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture/relationship/follows",
       "@type": "mif:Relationship",
       "name": "follows",
       "description": "Crop follows previous crop in rotation",
@@ -1513,7 +2153,7 @@
       "symmetric": false
     },
     "documents": {
-      "@id": "mif:relationship/documents",
+      "@id": "https://mif-spec.dev/ns/ontology/regenerative-agriculture/relationship/documents",
       "@type": "mif:Relationship",
       "name": "documents",
       "description": "Procedure documents how to manage entity",

@@ -4,6 +4,7 @@
   "ignorePaths": [
     "node_modules/**",
     "**/*.ontology.jsonld",
+    "**/*.context.jsonld",
     ".git/**"
   ],
   "words": [

@@ -20,6 +20,10 @@
       "@id": "rdfs:isDefinedBy",
       "@type": "@id"
     },
+    "base_uri": {
+      "@id": "mif:baseUri",
+      "@type": "@id"
+    },
     "extends": {
       "@id": "mif:extends",
       "@type": "@id",
@@ -85,6 +89,41 @@
       "@id": "mif:requiresField",
       "@container": "@list"
     },
+    "attributes": {
+      "@id": "mif:definesAttribute",
+      "@container": "@id"
+    },
+    "mappings": "@nest",
+    "exactMatch": {
+      "@id": "skos:exactMatch",
+      "@type": "@id",
+      "@container": "@set",
+      "@nest": "mappings"
+    },
+    "closeMatch": {
+      "@id": "skos:closeMatch",
+      "@type": "@id",
+      "@container": "@set",
+      "@nest": "mappings"
+    },
+    "broadMatch": {
+      "@id": "skos:broadMatch",
+      "@type": "@id",
+      "@container": "@set",
+      "@nest": "mappings"
+    },
+    "narrowMatch": {
+      "@id": "skos:narrowMatch",
+      "@type": "@id",
+      "@container": "@set",
+      "@nest": "mappings"
+    },
+    "relatedMatch": {
+      "@id": "skos:relatedMatch",
+      "@type": "@id",
+      "@container": "@set",
+      "@nest": "mappings"
+    },
     "relationships": {
       "@id": "mif:definesRelationship",
       "@container": "@id"
@@ -98,6 +137,10 @@
       "@container": "@set"
     },
     "symmetric": "owl:SymmetricProperty",
+    "metadata": {
+      "@id": "mif:takesMetadata",
+      "@type": "@json"
+    },
     "discovery": {
       "@id": "mif:discoveryConfig"
     },
@@ -601,9 +644,161 @@
       }
     }
   ],
+  "attributes": {
+    "assessment_method": {
+      "@id": "https://mif-spec.dev/ns/ontology/fitness/attribute/assessment_method",
+      "@type": "mif:Attribute",
+      "name": "assessment_method"
+    },
+    "vo2_max": {
+      "@id": "https://mif-spec.dev/ns/ontology/fitness/attribute/vo2_max",
+      "@type": "mif:Attribute",
+      "name": "vo2_max"
+    },
+    "assessment_date": {
+      "@id": "https://mif-spec.dev/ns/ontology/fitness/attribute/assessment_date",
+      "@type": "mif:Attribute",
+      "name": "assessment_date"
+    },
+    "one_rep_max": {
+      "@id": "https://mif-spec.dev/ns/ontology/fitness/attribute/one_rep_max",
+      "@type": "mif:Attribute",
+      "name": "one_rep_max"
+    },
+    "muscle_group": {
+      "@id": "https://mif-spec.dev/ns/ontology/fitness/attribute/muscle_group",
+      "@type": "mif:Attribute",
+      "name": "muscle_group"
+    },
+    "repetitions": {
+      "@id": "https://mif-spec.dev/ns/ontology/fitness/attribute/repetitions",
+      "@type": "mif:Attribute",
+      "name": "repetitions"
+    },
+    "duration": {
+      "@id": "https://mif-spec.dev/ns/ontology/fitness/attribute/duration",
+      "@type": "mif:Attribute",
+      "name": "duration"
+    },
+    "range_of_motion_deg": {
+      "@id": "https://mif-spec.dev/ns/ontology/fitness/attribute/range_of_motion_deg",
+      "@type": "mif:Attribute",
+      "name": "range_of_motion_deg"
+    },
+    "joint": {
+      "@id": "https://mif-spec.dev/ns/ontology/fitness/attribute/joint",
+      "@type": "mif:Attribute",
+      "name": "joint"
+    },
+    "body_fat_pct": {
+      "@id": "https://mif-spec.dev/ns/ontology/fitness/attribute/body_fat_pct",
+      "@type": "mif:Attribute",
+      "name": "body_fat_pct"
+    },
+    "lean_mass": {
+      "@id": "https://mif-spec.dev/ns/ontology/fitness/attribute/lean_mass",
+      "@type": "mif:Attribute",
+      "name": "lean_mass"
+    },
+    "frequency_per_week": {
+      "@id": "https://mif-spec.dev/ns/ontology/fitness/attribute/frequency_per_week",
+      "@type": "mif:Attribute",
+      "name": "frequency_per_week"
+    },
+    "intensity": {
+      "@id": "https://mif-spec.dev/ns/ontology/fitness/attribute/intensity",
+      "@type": "mif:Attribute",
+      "name": "intensity"
+    },
+    "duration_min": {
+      "@id": "https://mif-spec.dev/ns/ontology/fitness/attribute/duration_min",
+      "@type": "mif:Attribute",
+      "name": "duration_min"
+    },
+    "activity_type": {
+      "@id": "https://mif-spec.dev/ns/ontology/fitness/attribute/activity_type",
+      "@type": "mif:Attribute",
+      "name": "activity_type"
+    },
+    "progression_plan": {
+      "@id": "https://mif-spec.dev/ns/ontology/fitness/attribute/progression_plan",
+      "@type": "mif:Attribute",
+      "name": "progression_plan"
+    },
+    "compendium_code": {
+      "@id": "https://mif-spec.dev/ns/ontology/fitness/attribute/compendium_code",
+      "@type": "mif:Attribute",
+      "name": "compendium_code"
+    },
+    "major_heading": {
+      "@id": "https://mif-spec.dev/ns/ontology/fitness/attribute/major_heading",
+      "@type": "mif:Attribute",
+      "name": "major_heading"
+    },
+    "activity_name": {
+      "@id": "https://mif-spec.dev/ns/ontology/fitness/attribute/activity_name",
+      "@type": "mif:Attribute",
+      "name": "activity_name"
+    },
+    "met_value": {
+      "@id": "https://mif-spec.dev/ns/ontology/fitness/attribute/met_value",
+      "@type": "mif:Attribute",
+      "name": "met_value"
+    },
+    "value": {
+      "@id": "https://mif-spec.dev/ns/ontology/research/attribute/value",
+      "@type": "mif:Attribute",
+      "name": "value"
+    },
+    "measurement_type": {
+      "@id": "https://mif-spec.dev/ns/ontology/fitness/attribute/measurement_type",
+      "@type": "mif:Attribute",
+      "name": "measurement_type"
+    },
+    "source_study_count": {
+      "@id": "https://mif-spec.dev/ns/ontology/fitness/attribute/source_study_count",
+      "@type": "mif:Attribute",
+      "name": "source_study_count"
+    },
+    "variable": {
+      "@id": "https://mif-spec.dev/ns/ontology/research/attribute/variable",
+      "@type": "mif:Attribute",
+      "name": "variable"
+    },
+    "effective_time_frame": {
+      "@id": "https://mif-spec.dev/ns/ontology/fitness/attribute/effective_time_frame",
+      "@type": "mif:Attribute",
+      "name": "effective_time_frame"
+    },
+    "observation_id": {
+      "@id": "https://mif-spec.dev/ns/ontology/clinical-health-base/attribute/observation_id",
+      "@type": "mif:Attribute",
+      "name": "observation_id"
+    },
+    "code": {
+      "@id": "https://mif-spec.dev/ns/ontology/clinical-health-base/attribute/code",
+      "@type": "mif:Attribute",
+      "name": "code"
+    },
+    "temporal_relationship_to_physical_activity": {
+      "@id": "https://mif-spec.dev/ns/ontology/fitness/attribute/temporal_relationship_to_physical_activity",
+      "@type": "mif:Attribute",
+      "name": "temporal_relationship_to_physical_activity"
+    },
+    "effective_time_interval": {
+      "@id": "https://mif-spec.dev/ns/ontology/fitness/attribute/effective_time_interval",
+      "@type": "mif:Attribute",
+      "name": "effective_time_interval"
+    },
+    "unit": {
+      "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/unit",
+      "@type": "mif:Attribute",
+      "name": "unit"
+    }
+  },
   "relationships": {
     "occurs-within": {
-      "@id": "mif:relationship/occurs-within",
+      "@id": "https://mif-spec.dev/ns/ontology/fitness/relationship/occurs-within",
       "@type": "mif:Relationship",
       "name": "occurs-within",
       "description": "A clinical activity occurs within a clinical encounter (finding-intermediary-layering-spec.json)",

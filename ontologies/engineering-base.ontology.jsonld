@@ -20,6 +20,10 @@
       "@id": "rdfs:isDefinedBy",
       "@type": "@id"
     },
+    "base_uri": {
+      "@id": "mif:baseUri",
+      "@type": "@id"
+    },
     "extends": {
       "@id": "mif:extends",
       "@type": "@id",
@@ -85,6 +89,41 @@
       "@id": "mif:requiresField",
       "@container": "@list"
     },
+    "attributes": {
+      "@id": "mif:definesAttribute",
+      "@container": "@id"
+    },
+    "mappings": "@nest",
+    "exactMatch": {
+      "@id": "skos:exactMatch",
+      "@type": "@id",
+      "@container": "@set",
+      "@nest": "mappings"
+    },
+    "closeMatch": {
+      "@id": "skos:closeMatch",
+      "@type": "@id",
+      "@container": "@set",
+      "@nest": "mappings"
+    },
+    "broadMatch": {
+      "@id": "skos:broadMatch",
+      "@type": "@id",
+      "@container": "@set",
+      "@nest": "mappings"
+    },
+    "narrowMatch": {
+      "@id": "skos:narrowMatch",
+      "@type": "@id",
+      "@container": "@set",
+      "@nest": "mappings"
+    },
+    "relatedMatch": {
+      "@id": "skos:relatedMatch",
+      "@type": "@id",
+      "@container": "@set",
+      "@nest": "mappings"
+    },
     "relationships": {
       "@id": "mif:definesRelationship",
       "@container": "@id"
@@ -98,6 +137,10 @@
       "@container": "@set"
     },
     "symmetric": "owl:SymmetricProperty",
+    "metadata": {
+      "@id": "mif:takesMetadata",
+      "@type": "@json"
+    },
     "discovery": {
       "@id": "mif:discoveryConfig"
     },
@@ -568,6 +611,233 @@
       }
     }
   ],
+  "attributes": {
+    "responsibility": {
+      "@id": "https://mif-spec.dev/ns/ontology/engineering-base/attribute/responsibility",
+      "@type": "mif:Attribute",
+      "name": "responsibility"
+    },
+    "dependencies": {
+      "@id": "https://mif-spec.dev/ns/ontology/engineering-base/attribute/dependencies",
+      "@type": "mif:Attribute",
+      "name": "dependencies"
+    },
+    "interfaces": {
+      "@id": "https://mif-spec.dev/ns/ontology/engineering-base/attribute/interfaces",
+      "@type": "mif:Attribute",
+      "name": "interfaces"
+    },
+    "owner": {
+      "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/owner",
+      "@type": "mif:Attribute",
+      "name": "owner"
+    },
+    "decision": {
+      "@id": "https://mif-spec.dev/ns/ontology/engineering-base/attribute/decision",
+      "@type": "mif:Attribute",
+      "name": "decision"
+    },
+    "rationale": {
+      "@id": "https://mif-spec.dev/ns/ontology/engineering-base/attribute/rationale",
+      "@type": "mif:Attribute",
+      "name": "rationale"
+    },
+    "alternatives": {
+      "@id": "https://mif-spec.dev/ns/ontology/engineering-base/attribute/alternatives",
+      "@type": "mif:Attribute",
+      "name": "alternatives"
+    },
+    "consequences": {
+      "@id": "https://mif-spec.dev/ns/ontology/engineering-base/attribute/consequences",
+      "@type": "mif:Attribute",
+      "name": "consequences"
+    },
+    "status": {
+      "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/status",
+      "@type": "mif:Attribute",
+      "name": "status"
+    },
+    "pattern_name": {
+      "@id": "https://mif-spec.dev/ns/ontology/engineering-base/attribute/pattern_name",
+      "@type": "mif:Attribute",
+      "name": "pattern_name"
+    },
+    "context": {
+      "@id": "https://mif-spec.dev/ns/ontology/engineering-base/attribute/context",
+      "@type": "mif:Attribute",
+      "name": "context"
+    },
+    "solution": {
+      "@id": "https://mif-spec.dev/ns/ontology/engineering-base/attribute/solution",
+      "@type": "mif:Attribute",
+      "name": "solution"
+    },
+    "related_patterns": {
+      "@id": "https://mif-spec.dev/ns/ontology/engineering-base/attribute/related_patterns",
+      "@type": "mif:Attribute",
+      "name": "related_patterns"
+    },
+    "metric_name": {
+      "@id": "https://mif-spec.dev/ns/ontology/engineering-base/attribute/metric_name",
+      "@type": "mif:Attribute",
+      "name": "metric_name"
+    },
+    "definition": {
+      "@id": "https://mif-spec.dev/ns/ontology/engineering-base/attribute/definition",
+      "@type": "mif:Attribute",
+      "name": "definition"
+    },
+    "benchmark": {
+      "@id": "https://mif-spec.dev/ns/ontology/engineering-base/attribute/benchmark",
+      "@type": "mif:Attribute",
+      "name": "benchmark"
+    },
+    "source": {
+      "@id": "https://mif-spec.dev/ns/ontology/mif-base/attribute/source",
+      "@type": "mif:Attribute",
+      "name": "source"
+    },
+    "practice_name": {
+      "@id": "https://mif-spec.dev/ns/ontology/engineering-base/attribute/practice_name",
+      "@type": "mif:Attribute",
+      "name": "practice_name"
+    },
+    "description": {
+      "@id": "https://mif-spec.dev/ns/ontology/engineering-base/attribute/description",
+      "@type": "mif:Attribute",
+      "name": "description"
+    },
+    "evidence": {
+      "@id": "https://mif-spec.dev/ns/ontology/engineering-base/attribute/evidence",
+      "@type": "mif:Attribute",
+      "name": "evidence"
+    },
+    "origin": {
+      "@id": "https://mif-spec.dev/ns/ontology/engineering-base/attribute/origin",
+      "@type": "mif:Attribute",
+      "name": "origin"
+    },
+    "discipline_name": {
+      "@id": "https://mif-spec.dev/ns/ontology/engineering-base/attribute/discipline_name",
+      "@type": "mif:Attribute",
+      "name": "discipline_name"
+    },
+    "purpose": {
+      "@id": "https://mif-spec.dev/ns/ontology/engineering-base/attribute/purpose",
+      "@type": "mif:Attribute",
+      "name": "purpose"
+    },
+    "criteria": {
+      "@id": "https://mif-spec.dev/ns/ontology/engineering-base/attribute/criteria",
+      "@type": "mif:Attribute",
+      "name": "criteria"
+    },
+    "stage": {
+      "@id": "https://mif-spec.dev/ns/ontology/engineering-base/attribute/stage",
+      "@type": "mif:Attribute",
+      "name": "stage"
+    },
+    "control_name": {
+      "@id": "https://mif-spec.dev/ns/ontology/engineering-base/attribute/control_name",
+      "@type": "mif:Attribute",
+      "name": "control_name"
+    },
+    "control_type": {
+      "@id": "https://mif-spec.dev/ns/ontology/engineering-base/attribute/control_type",
+      "@type": "mif:Attribute",
+      "name": "control_type"
+    },
+    "framework_ref": {
+      "@id": "https://mif-spec.dev/ns/ontology/engineering-base/attribute/framework_ref",
+      "@type": "mif:Attribute",
+      "name": "framework_ref"
+    },
+    "statement": {
+      "@id": "https://mif-spec.dev/ns/ontology/engineering-base/attribute/statement",
+      "@type": "mif:Attribute",
+      "name": "statement"
+    },
+    "artifact_type": {
+      "@id": "https://mif-spec.dev/ns/ontology/engineering-base/attribute/artifact_type",
+      "@type": "mif:Attribute",
+      "name": "artifact_type"
+    },
+    "digest": {
+      "@id": "https://mif-spec.dev/ns/ontology/engineering-base/attribute/digest",
+      "@type": "mif:Attribute",
+      "name": "digest"
+    },
+    "uri": {
+      "@id": "https://mif-spec.dev/ns/ontology/engineering-base/attribute/uri",
+      "@type": "mif:Attribute",
+      "name": "uri"
+    },
+    "policy_name": {
+      "@id": "https://mif-spec.dev/ns/ontology/engineering-base/attribute/policy_name",
+      "@type": "mif:Attribute",
+      "name": "policy_name"
+    },
+    "scope": {
+      "@id": "https://mif-spec.dev/ns/ontology/engineering-base/attribute/scope",
+      "@type": "mif:Attribute",
+      "name": "scope"
+    },
+    "enforcement": {
+      "@id": "https://mif-spec.dev/ns/ontology/engineering-base/attribute/enforcement",
+      "@type": "mif:Attribute",
+      "name": "enforcement"
+    },
+    "subject": {
+      "@id": "https://mif-spec.dev/ns/ontology/engineering-base/attribute/subject",
+      "@type": "mif:Attribute",
+      "name": "subject"
+    },
+    "builder": {
+      "@id": "https://mif-spec.dev/ns/ontology/engineering-base/attribute/builder",
+      "@type": "mif:Attribute",
+      "name": "builder"
+    },
+    "predicate_type": {
+      "@id": "https://mif-spec.dev/ns/ontology/engineering-base/attribute/predicate_type",
+      "@type": "mif:Attribute",
+      "name": "predicate_type"
+    },
+    "materials": {
+      "@id": "https://mif-spec.dev/ns/ontology/engineering-base/attribute/materials",
+      "@type": "mif:Attribute",
+      "name": "materials"
+    },
+    "version": {
+      "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/version",
+      "@type": "mif:Attribute",
+      "name": "version"
+    },
+    "changelog": {
+      "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/changelog",
+      "@type": "mif:Attribute",
+      "name": "changelog"
+    },
+    "documentation_url": {
+      "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/documentation_url",
+      "@type": "mif:Attribute",
+      "name": "documentation_url"
+    },
+    "readme_path": {
+      "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/readme_path",
+      "@type": "mif:Attribute",
+      "name": "readme_path"
+    },
+    "decision_date": {
+      "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/decision_date",
+      "@type": "mif:Attribute",
+      "name": "decision_date"
+    },
+    "review_date": {
+      "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/review_date",
+      "@type": "mif:Attribute",
+      "name": "review_date"
+    }
+  },
   "traits": {
     "versioned": {
       "@id": "mif:trait/versioned",
@@ -630,7 +900,7 @@
   },
   "relationships": {
     "depends-on-component": {
-      "@id": "mif:relationship/depends-on-component",
+      "@id": "https://mif-spec.dev/ns/ontology/engineering-base/relationship/depends-on-component",
       "@type": "mif:Relationship",
       "name": "depends-on-component",
       "description": "Component dependency relationship",
@@ -644,7 +914,7 @@
       "symmetric": false
     },
     "implements": {
-      "@id": "mif:relationship/implements",
+      "@id": "https://mif-spec.dev/ns/Implements",
       "@type": "mif:Relationship",
       "name": "implements",
       "description": "Component implements a pattern or decision",
@@ -658,7 +928,7 @@
       "symmetric": false
     },
     "governs": {
-      "@id": "mif:relationship/governs",
+      "@id": "https://mif-spec.dev/ns/ontology/engineering-base/relationship/governs",
       "@type": "mif:Relationship",
       "name": "governs",
       "description": "A control or policy governs a component or artifact",
@@ -673,7 +943,7 @@
       "symmetric": false
     },
     "attests": {
-      "@id": "mif:relationship/attests",
+      "@id": "https://mif-spec.dev/ns/ontology/engineering-base/relationship/attests",
       "@type": "mif:Relationship",
       "name": "attests",
       "description": "A provenance record attests an artifact",

@@ -1,0 +1,415 @@
+{
+  "@context": {
+    "@version": 1.1,
+    "mif": "https://mif-spec.dev/ns/",
+    "entity": {
+      "@id": "mif:entity",
+      "@type": "@id",
+      "@context": [
+        null,
+        {
+          "EntityData": "https://mif-spec.dev/ns/EntityData",
+          "name": "https://schema.org/name",
+          "entity_type": "https://mif-spec.dev/ns/entity_type",
+          "entity_id": "https://mif-spec.dev/ns/entity_id",
+          "about": "https://mif-spec.dev/ns/ontology/market-research/attribute/about",
+          "aggregate_rating": "https://mif-spec.dev/ns/ontology/market-research/attribute/aggregate_rating",
+          "approval_chain": {
+            "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/approval_chain",
+            "@type": "@json"
+          },
+          "area_served": "https://mif-spec.dev/ns/ontology/market-research/attribute/area_served",
+          "attributed_to": {
+            "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/attributed_to",
+            "@container": "@list"
+          },
+          "audience": "https://mif-spec.dev/ns/ontology/market-research/attribute/audience",
+          "audience_type": "https://mif-spec.dev/ns/ontology/market-research/attribute/audience_type",
+          "audit_log": {
+            "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/audit_log",
+            "@type": "@json"
+          },
+          "audit_status": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/audit_status",
+          "author": "https://mif-spec.dev/ns/ontology/mif-base/attribute/author",
+          "auto_renew": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/auto_renew",
+          "boundary": {
+            "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/boundary",
+            "@type": "@json"
+          },
+          "brand": "https://mif-spec.dev/ns/ontology/market-research/attribute/brand",
+          "budget": {
+            "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/budget",
+            "@type": "@json"
+          },
+          "business_function": "https://mif-spec.dev/ns/ontology/market-research/attribute/business_function",
+          "category": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/category",
+          "certifications": {
+            "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/certifications",
+            "@type": "@json"
+          },
+          "changelog": {
+            "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/changelog",
+            "@type": "@json"
+          },
+          "confidence": "https://mif-spec.dev/ns/ontology/mif-base/attribute/confidence",
+          "contacts": {
+            "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/contacts",
+            "@type": "@json"
+          },
+          "cost_center": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/cost_center",
+          "created_at": "https://mif-spec.dev/ns/ontology/mif-base/attribute/created_at",
+          "cycle_end": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/cycle_end",
+          "cycle_start": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/cycle_start",
+          "cycle_type": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/cycle_type",
+          "dataset": {
+            "@id": "https://mif-spec.dev/ns/ontology/market-research/attribute/dataset",
+            "@container": "@list"
+          },
+          "date_created": "https://mif-spec.dev/ns/ontology/market-research/attribute/date_created",
+          "date_modified": "https://mif-spec.dev/ns/ontology/market-research/attribute/date_modified",
+          "date_published": "https://mif-spec.dev/ns/ontology/market-research/attribute/date_published",
+          "decision_date": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/decision_date",
+          "description": "https://mif-spec.dev/ns/ontology/market-research/attribute/description",
+          "documentation_url": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/documentation_url",
+          "effective_date": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/effective_date",
+          "eligible_region": "https://mif-spec.dev/ns/ontology/market-research/attribute/eligible_region",
+          "estimated_value": "https://mif-spec.dev/ns/ontology/market-research/attribute/estimated_value",
+          "expiration_date": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/expiration_date",
+          "force_type": "https://mif-spec.dev/ns/ontology/market-research/attribute/force_type",
+          "founding_date": "https://mif-spec.dev/ns/ontology/market-research/attribute/founding_date",
+          "geographic_area": "https://mif-spec.dev/ns/ontology/market-research/attribute/geographic_area",
+          "identifier": "https://mif-spec.dev/ns/ontology/market-research/attribute/identifier",
+          "industry_scope": "https://mif-spec.dev/ns/ontology/market-research/attribute/industry_scope",
+          "intensity": "https://mif-spec.dev/ns/ontology/market-research/attribute/intensity",
+          "inventory_id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/inventory_id",
+          "is_based_on": {
+            "@id": "https://mif-spec.dev/ns/ontology/market-research/attribute/is_based_on",
+            "@container": "@list"
+          },
+          "item_offered": "https://mif-spec.dev/ns/ontology/market-research/attribute/item_offered",
+          "key_drivers": "https://mif-spec.dev/ns/ontology/market-research/attribute/key_drivers",
+          "labels": {
+            "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/labels",
+            "@type": "@json"
+          },
+          "last_audit_date": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/last_audit_date",
+          "last_inventory_date": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/last_inventory_date",
+          "last_maintenance": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/last_maintenance",
+          "legal_name": "https://mif-spec.dev/ns/ontology/market-research/attribute/legal_name",
+          "location": {
+            "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/location",
+            "@type": "@json"
+          },
+          "location_code": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/location_code",
+          "logo": "https://mif-spec.dev/ns/ontology/market-research/attribute/logo",
+          "maintenance_log": {
+            "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/maintenance_log",
+            "@type": "@json"
+          },
+          "maintenance_schedule": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/maintenance_schedule",
+          "makes_offer": {
+            "@id": "https://mif-spec.dev/ns/ontology/market-research/attribute/makes_offer",
+            "@container": "@list"
+          },
+          "measurement_technique": "https://mif-spec.dev/ns/ontology/market-research/attribute/measurement_technique",
+          "measurements": {
+            "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/measurements",
+            "@type": "@json"
+          },
+          "mentions": {
+            "@id": "https://mif-spec.dev/ns/ontology/market-research/attribute/mentions",
+            "@container": "@list"
+          },
+          "next_audit_date": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/next_audit_date",
+          "next_maintenance": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/next_maintenance",
+          "number_of_employees": "https://mif-spec.dev/ns/ontology/market-research/attribute/number_of_employees",
+          "offers": {
+            "@id": "https://mif-spec.dev/ns/ontology/market-research/attribute/offers",
+            "@container": "@list"
+          },
+          "owner": {
+            "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/owner",
+            "@type": "@json"
+          },
+          "provider": "https://mif-spec.dev/ns/ontology/market-research/attribute/provider",
+          "publisher": "https://mif-spec.dev/ns/ontology/market-research/attribute/publisher",
+          "qc_checkpoints": {
+            "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/qc_checkpoints",
+            "@type": "@json"
+          },
+          "qc_status": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/qc_status",
+          "quantity": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/quantity",
+          "readme_path": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/readme_path",
+          "regulations": {
+            "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/regulations",
+            "@type": "@json"
+          },
+          "renewal_date": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/renewal_date",
+          "required_gender": "https://mif-spec.dev/ns/ontology/market-research/attribute/required_gender",
+          "required_max_age": "https://mif-spec.dev/ns/ontology/market-research/attribute/required_max_age",
+          "required_min_age": "https://mif-spec.dev/ns/ontology/market-research/attribute/required_min_age",
+          "review": {
+            "@id": "https://mif-spec.dev/ns/ontology/market-research/attribute/review",
+            "@container": "@list"
+          },
+          "review_date": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/review_date",
+          "review_notes": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/review_notes",
+          "review_status": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/review_status",
+          "reviewer": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/reviewer",
+          "schedule": {
+            "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/schedule",
+            "@type": "@json"
+          },
+          "scores": {
+            "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/scores",
+            "@type": "@json"
+          },
+          "season": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/season",
+          "seller": "https://mif-spec.dev/ns/ontology/market-research/attribute/seller",
+          "serial_number": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/serial_number",
+          "service_type": "https://mif-spec.dev/ns/ontology/market-research/attribute/service_type",
+          "slogan": "https://mif-spec.dev/ns/ontology/market-research/attribute/slogan",
+          "source": "https://mif-spec.dev/ns/ontology/mif-base/attribute/source",
+          "stakeholders": {
+            "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/stakeholders",
+            "@type": "@json"
+          },
+          "status": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/status",
+          "status_history": {
+            "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/status_history",
+            "@type": "@json"
+          },
+          "steward": {
+            "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/steward",
+            "@type": "@json"
+          },
+          "subcategory": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/subcategory",
+          "tags": {
+            "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/tags",
+            "@container": "@list"
+          },
+          "taxonomy": {
+            "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/taxonomy",
+            "@container": "@list"
+          },
+          "timeline": {
+            "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/timeline",
+            "@type": "@json"
+          },
+          "transactions": {
+            "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/transactions",
+            "@type": "@json"
+          },
+          "trend_direction": "https://mif-spec.dev/ns/ontology/market-research/attribute/trend_direction",
+          "unit": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/unit",
+          "updated_at": "https://mif-spec.dev/ns/ontology/mif-base/attribute/updated_at",
+          "url": "https://mif-spec.dev/ns/ontology/market-research/attribute/url",
+          "valid_from": "https://mif-spec.dev/ns/ontology/market-research/attribute/valid_from",
+          "valid_through": "https://mif-spec.dev/ns/ontology/market-research/attribute/valid_through",
+          "version": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/version"
+        }
+      ]
+    },
+    "relationships": {
+      "@id": "mif:relationships",
+      "@container": "@set",
+      "@context": {
+        "@vocab": "https://mif-spec.dev/ns/",
+        "type": {
+          "@id": "mif:relationshipType",
+          "@type": "@vocab",
+          "@context": {
+            "relates-to": "mif:RelatesTo",
+            "derived-from": "mif:DerivedFrom",
+            "supersedes": "mif:Supersedes",
+            "conflicts-with": "mif:ConflictsWith",
+            "part-of": "mif:PartOf",
+            "implements": "mif:Implements",
+            "uses": "mif:Uses",
+            "created": "mif:Created",
+            "mentioned-in": "mif:MentionedIn",
+            "analyzes-competitor": "https://mif-spec.dev/ns/ontology/market-research/relationship/analyzes-competitor",
+            "based-on-source": "https://mif-spec.dev/ns/ontology/market-research/relationship/based-on-source",
+            "covers-segment": "https://mif-spec.dev/ns/ontology/market-research/relationship/covers-segment",
+            "item-offered": "https://mif-spec.dev/ns/ontology/market-research/relationship/item-offered",
+            "maintains-brand": "https://mif-spec.dev/ns/ontology/market-research/relationship/maintains-brand",
+            "operates-in": "https://mif-spec.dev/ns/ontology/market-research/relationship/operates-in",
+            "provides-service": "https://mif-spec.dev/ns/ontology/market-research/relationship/provides-service",
+            "targets-audience": "https://mif-spec.dev/ns/ontology/market-research/relationship/targets-audience",
+            "tracks-competitive-force": "https://mif-spec.dev/ns/ontology/market-research/relationship/tracks-competitive-force"
+          }
+        },
+        "target": {
+          "@id": "mif:target",
+          "@type": "@id"
+        },
+        "metadata": {
+          "@id": "mif:metadata",
+          "@type": "@json"
+        }
+      }
+    },
+    "statements": {
+      "@id": "mif:statements",
+      "@container": "@set",
+      "@context": {
+        "attribute": {
+          "@id": "mif:aboutAttribute",
+          "@type": "@vocab",
+          "@context": [
+            null,
+            {
+              "@vocab": "https://mif-spec.dev/ns/undefined/",
+              "name": "https://schema.org/name",
+              "entity_type": "https://mif-spec.dev/ns/entity_type",
+              "entity_id": "https://mif-spec.dev/ns/entity_id",
+              "about": "https://mif-spec.dev/ns/ontology/market-research/attribute/about",
+              "aggregate_rating": "https://mif-spec.dev/ns/ontology/market-research/attribute/aggregate_rating",
+              "approval_chain": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/approval_chain",
+              "area_served": "https://mif-spec.dev/ns/ontology/market-research/attribute/area_served",
+              "attributed_to": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/attributed_to",
+              "audience": "https://mif-spec.dev/ns/ontology/market-research/attribute/audience",
+              "audience_type": "https://mif-spec.dev/ns/ontology/market-research/attribute/audience_type",
+              "audit_log": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/audit_log",
+              "audit_status": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/audit_status",
+              "author": "https://mif-spec.dev/ns/ontology/mif-base/attribute/author",
+              "auto_renew": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/auto_renew",
+              "boundary": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/boundary",
+              "brand": "https://mif-spec.dev/ns/ontology/market-research/attribute/brand",
+              "budget": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/budget",
+              "business_function": "https://mif-spec.dev/ns/ontology/market-research/attribute/business_function",
+              "category": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/category",
+              "certifications": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/certifications",
+              "changelog": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/changelog",
+              "confidence": "https://mif-spec.dev/ns/ontology/mif-base/attribute/confidence",
+              "contacts": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/contacts",
+              "cost_center": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/cost_center",
+              "created_at": "https://mif-spec.dev/ns/ontology/mif-base/attribute/created_at",
+              "cycle_end": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/cycle_end",
+              "cycle_start": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/cycle_start",
+              "cycle_type": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/cycle_type",
+              "dataset": "https://mif-spec.dev/ns/ontology/market-research/attribute/dataset",
+              "date_created": "https://mif-spec.dev/ns/ontology/market-research/attribute/date_created",
+              "date_modified": "https://mif-spec.dev/ns/ontology/market-research/attribute/date_modified",
+              "date_published": "https://mif-spec.dev/ns/ontology/market-research/attribute/date_published",
+              "decision_date": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/decision_date",
+              "description": "https://mif-spec.dev/ns/ontology/market-research/attribute/description",
+              "documentation_url": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/documentation_url",
+              "effective_date": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/effective_date",
+              "eligible_region": "https://mif-spec.dev/ns/ontology/market-research/attribute/eligible_region",
+              "estimated_value": "https://mif-spec.dev/ns/ontology/market-research/attribute/estimated_value",
+              "expiration_date": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/expiration_date",
+              "force_type": "https://mif-spec.dev/ns/ontology/market-research/attribute/force_type",
+              "founding_date": "https://mif-spec.dev/ns/ontology/market-research/attribute/founding_date",
+              "geographic_area": "https://mif-spec.dev/ns/ontology/market-research/attribute/geographic_area",
+              "identifier": "https://mif-spec.dev/ns/ontology/market-research/attribute/identifier",
+              "industry_scope": "https://mif-spec.dev/ns/ontology/market-research/attribute/industry_scope",
+              "intensity": "https://mif-spec.dev/ns/ontology/market-research/attribute/intensity",
+              "inventory_id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/inventory_id",
+              "is_based_on": "https://mif-spec.dev/ns/ontology/market-research/attribute/is_based_on",
+              "item_offered": "https://mif-spec.dev/ns/ontology/market-research/attribute/item_offered",
+              "key_drivers": "https://mif-spec.dev/ns/ontology/market-research/attribute/key_drivers",
+              "labels": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/labels",
+              "last_audit_date": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/last_audit_date",
+              "last_inventory_date": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/last_inventory_date",
+              "last_maintenance": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/last_maintenance",
+              "legal_name": "https://mif-spec.dev/ns/ontology/market-research/attribute/legal_name",
+              "location": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/location",
+              "location_code": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/location_code",
+              "logo": "https://mif-spec.dev/ns/ontology/market-research/attribute/logo",
+              "maintenance_log": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/maintenance_log",
+              "maintenance_schedule": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/maintenance_schedule",
+              "makes_offer": "https://mif-spec.dev/ns/ontology/market-research/attribute/makes_offer",
+              "measurement_technique": "https://mif-spec.dev/ns/ontology/market-research/attribute/measurement_technique",
+              "measurements": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/measurements",
+              "mentions": "https://mif-spec.dev/ns/ontology/market-research/attribute/mentions",
+              "next_audit_date": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/next_audit_date",
+              "next_maintenance": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/next_maintenance",
+              "number_of_employees": "https://mif-spec.dev/ns/ontology/market-research/attribute/number_of_employees",
+              "offers": "https://mif-spec.dev/ns/ontology/market-research/attribute/offers",
+              "owner": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/owner",
+              "provider": "https://mif-spec.dev/ns/ontology/market-research/attribute/provider",
+              "publisher": "https://mif-spec.dev/ns/ontology/market-research/attribute/publisher",
+              "qc_checkpoints": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/qc_checkpoints",
+              "qc_status": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/qc_status",
+              "quantity": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/quantity",
+              "readme_path": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/readme_path",
+              "regulations": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/regulations",
+              "renewal_date": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/renewal_date",
+              "required_gender": "https://mif-spec.dev/ns/ontology/market-research/attribute/required_gender",
+              "required_max_age": "https://mif-spec.dev/ns/ontology/market-research/attribute/required_max_age",
+              "required_min_age": "https://mif-spec.dev/ns/ontology/market-research/attribute/required_min_age",
+              "review": "https://mif-spec.dev/ns/ontology/market-research/attribute/review",
+              "review_date": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/review_date",
+              "review_notes": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/review_notes",
+              "review_status": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/review_status",
+              "reviewer": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/reviewer",
+              "schedule": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/schedule",
+              "scores": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/scores",
+              "season": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/season",
+              "seller": "https://mif-spec.dev/ns/ontology/market-research/attribute/seller",
+              "serial_number": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/serial_number",
+              "service_type": "https://mif-spec.dev/ns/ontology/market-research/attribute/service_type",
+              "slogan": "https://mif-spec.dev/ns/ontology/market-research/attribute/slogan",
+              "source": "https://mif-spec.dev/ns/ontology/mif-base/attribute/source",
+              "stakeholders": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/stakeholders",
+              "status": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/status",
+              "status_history": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/status_history",
+              "steward": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/steward",
+              "subcategory": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/subcategory",
+              "tags": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/tags",
+              "taxonomy": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/taxonomy",
+              "timeline": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/timeline",
+              "transactions": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/transactions",
+              "trend_direction": "https://mif-spec.dev/ns/ontology/market-research/attribute/trend_direction",
+              "unit": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/unit",
+              "updated_at": "https://mif-spec.dev/ns/ontology/mif-base/attribute/updated_at",
+              "url": "https://mif-spec.dev/ns/ontology/market-research/attribute/url",
+              "valid_from": "https://mif-spec.dev/ns/ontology/market-research/attribute/valid_from",
+              "valid_through": "https://mif-spec.dev/ns/ontology/market-research/attribute/valid_through",
+              "version": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/version",
+              "attribute": {
+                "@id": "https://mif-spec.dev/ns/undefined/attribute",
+                "@type": "@vocab"
+              }
+            }
+          ]
+        },
+        "relationship": {
+          "@id": "mif:aboutRelationship",
+          "@context": {
+            "@vocab": "https://mif-spec.dev/ns/",
+            "type": {
+              "@id": "mif:relationshipType",
+              "@type": "@vocab",
+              "@context": {
+                "relates-to": "mif:RelatesTo",
+                "derived-from": "mif:DerivedFrom",
+                "supersedes": "mif:Supersedes",
+                "conflicts-with": "mif:ConflictsWith",
+                "part-of": "mif:PartOf",
+                "implements": "mif:Implements",
+                "uses": "mif:Uses",
+                "created": "mif:Created",
+                "mentioned-in": "mif:MentionedIn",
+                "analyzes-competitor": "https://mif-spec.dev/ns/ontology/market-research/relationship/analyzes-competitor",
+                "based-on-source": "https://mif-spec.dev/ns/ontology/market-research/relationship/based-on-source",
+                "covers-segment": "https://mif-spec.dev/ns/ontology/market-research/relationship/covers-segment",
+                "item-offered": "https://mif-spec.dev/ns/ontology/market-research/relationship/item-offered",
+                "maintains-brand": "https://mif-spec.dev/ns/ontology/market-research/relationship/maintains-brand",
+                "operates-in": "https://mif-spec.dev/ns/ontology/market-research/relationship/operates-in",
+                "provides-service": "https://mif-spec.dev/ns/ontology/market-research/relationship/provides-service",
+                "targets-audience": "https://mif-spec.dev/ns/ontology/market-research/relationship/targets-audience",
+                "tracks-competitive-force": "https://mif-spec.dev/ns/ontology/market-research/relationship/tracks-competitive-force"
+              }
+            },
+            "target": {
+              "@id": "mif:target",
+              "@type": "@id"
+            }
+          }
+        }
+      }
+    }
+  }
+}

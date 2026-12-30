@@ -39,6 +39,11 @@ this file tracks the corpus as a whole.
 
 ### Added
 
+- Each ontology has a JSON-LD context, `ontologies/<name>.context.jsonld`. With it, the
+  attributes and relationships of a concept keep their own address in RDF instead of being
+  lost. The site serves it beside the ontology, and `scripts/check-jsonld.py` checks it.
+- The `.ontology.jsonld` files list the attributes of the ontology under `attributes`, each
+  with its address.
 - `scripts/validate-ontologies.py` reports a trait, an entity type at an end of a
   relationship, or one that a discovery pattern suggests, that neither the ontology
   nor one it extends defines. It also reports a parent under `extends` that is not
@@ -60,6 +65,13 @@ this file tracks the corpus as a whole.
 
 ### Changed
 
+- **In every `.ontology.jsonld`, a relationship has another `@id`.** This is breaking for a
+  tool that reads the RDF. `mif:relationship/<name>` is now
+  `https://mif-spec.dev/ns/ontology/<id>/relationship/<name>`, with the id of the ontology
+  that first defines it. The nine core relationships have their MIF terms, such as
+  `mif:Uses`. Before, relationships of different ontologies with one name had one address.
+  The YAML files, their versions and all valid documents stay the same. The files come from
+  the generator of MIF 1.7.0 (commit `fafe32a`, before its merge).
 - **`engineering-base` 0.4.0** extends `mif-generic`, which defines the
   `technology` type that its `depends-on-component` relationship names. The eight
   ontologies that build on `engineering-base` therefore inherit `concept`,

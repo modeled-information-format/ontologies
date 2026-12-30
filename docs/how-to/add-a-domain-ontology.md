@@ -202,17 +202,20 @@ the source file:
 
 ```bash
 python3 /path/to/MIF/scripts/yaml2jsonld.py ontologies/customer-support.ontology.yaml
+python3 /path/to/MIF/scripts/yaml2jsonld.py --context ontologies/customer-support.ontology.yaml
 ```
 
-This writes `ontologies/customer-support.ontology.jsonld`. Then list the ontology in
+This writes `ontologies/customer-support.ontology.jsonld`, and with `--context` (MIF 1.7.0
+or later) `ontologies/customer-support.context.jsonld`, the JSON-LD context for concepts
+that use the ontology. Then list the ontology in
 `ontologies/index.json`:
 
 ```bash
 bash scripts/gen-ontology-index.sh
 ```
 
-Commit the YAML, the JSON-LD, and the index; every ontology in the corpus carries its
-committed projection.
+Commit the YAML, both JSON-LD files, and the index; every ontology in the corpus carries
+its committed projection and context.
 
 ## 4. Validate against the ontology schema
 

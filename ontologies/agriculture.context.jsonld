@@ -1,0 +1,331 @@
+{
+  "@context": {
+    "@version": 1.1,
+    "mif": "https://mif-spec.dev/ns/",
+    "entity": {
+      "@id": "mif:entity",
+      "@type": "@id",
+      "@context": [
+        null,
+        {
+          "EntityData": "https://mif-spec.dev/ns/EntityData",
+          "name": "https://schema.org/name",
+          "entity_type": "https://mif-spec.dev/ns/entity_type",
+          "entity_id": "https://mif-spec.dev/ns/entity_id",
+          "approval_chain": {
+            "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/approval_chain",
+            "@type": "@json"
+          },
+          "area": "https://mif-spec.dev/ns/ontology/agriculture/attribute/area",
+          "attributed_to": {
+            "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/attributed_to",
+            "@container": "@list"
+          },
+          "audit_log": {
+            "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/audit_log",
+            "@type": "@json"
+          },
+          "audit_status": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/audit_status",
+          "author": "https://mif-spec.dev/ns/ontology/mif-base/attribute/author",
+          "auto_renew": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/auto_renew",
+          "boundary": {
+            "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/boundary",
+            "@type": "@json"
+          },
+          "budget": {
+            "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/budget",
+            "@type": "@json"
+          },
+          "category": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/category",
+          "certifications": {
+            "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/certifications",
+            "@type": "@json"
+          },
+          "changelog": {
+            "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/changelog",
+            "@type": "@json"
+          },
+          "confidence": "https://mif-spec.dev/ns/ontology/mif-base/attribute/confidence",
+          "contacts": {
+            "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/contacts",
+            "@type": "@json"
+          },
+          "cost_center": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/cost_center",
+          "count": "https://mif-spec.dev/ns/ontology/agriculture/attribute/count",
+          "created_at": "https://mif-spec.dev/ns/ontology/mif-base/attribute/created_at",
+          "cultivar_ref": "https://mif-spec.dev/ns/ontology/agriculture/attribute/cultivar_ref",
+          "cycle_end": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/cycle_end",
+          "cycle_start": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/cycle_start",
+          "cycle_type": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/cycle_type",
+          "decision_date": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/decision_date",
+          "documentation_url": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/documentation_url",
+          "effective_date": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/effective_date",
+          "equipment_type": "https://mif-spec.dev/ns/ontology/agriculture/attribute/equipment_type",
+          "event_date": "https://mif-spec.dev/ns/ontology/agriculture/attribute/event_date",
+          "event_type": "https://mif-spec.dev/ns/ontology/agriculture/attribute/event_type",
+          "expiration_date": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/expiration_date",
+          "harvest_date": "https://mif-spec.dev/ns/ontology/agriculture/attribute/harvest_date",
+          "impact": "https://mif-spec.dev/ns/ontology/agriculture/attribute/impact",
+          "input_type": "https://mif-spec.dev/ns/ontology/agriculture/attribute/input_type",
+          "inventory_id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/inventory_id",
+          "labels": {
+            "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/labels",
+            "@type": "@json"
+          },
+          "last_audit_date": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/last_audit_date",
+          "last_inventory_date": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/last_inventory_date",
+          "last_maintenance": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/last_maintenance",
+          "location": {
+            "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/location",
+            "@type": "@json"
+          },
+          "location_code": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/location_code",
+          "maintenance_log": {
+            "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/maintenance_log",
+            "@type": "@json"
+          },
+          "maintenance_schedule": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/maintenance_schedule",
+          "measurements": {
+            "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/measurements",
+            "@type": "@json"
+          },
+          "next_audit_date": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/next_audit_date",
+          "next_maintenance": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/next_maintenance",
+          "operation_type": "https://mif-spec.dev/ns/ontology/agriculture/attribute/operation_type",
+          "organic_matter": "https://mif-spec.dev/ns/ontology/agriculture/attribute/organic_matter",
+          "owner": {
+            "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/owner",
+            "@type": "@json"
+          },
+          "qc_checkpoints": {
+            "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/qc_checkpoints",
+            "@type": "@json"
+          },
+          "qc_status": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/qc_status",
+          "quantity": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/quantity",
+          "readme_path": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/readme_path",
+          "regulations": {
+            "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/regulations",
+            "@type": "@json"
+          },
+          "renewal_date": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/renewal_date",
+          "review_date": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/review_date",
+          "review_notes": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/review_notes",
+          "review_status": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/review_status",
+          "reviewer": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/reviewer",
+          "schedule": {
+            "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/schedule",
+            "@type": "@json"
+          },
+          "scores": {
+            "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/scores",
+            "@type": "@json"
+          },
+          "season": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/season",
+          "serial_number": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/serial_number",
+          "size": "https://mif-spec.dev/ns/ontology/agriculture/attribute/size",
+          "soil_type": "https://mif-spec.dev/ns/ontology/agriculture/attribute/soil_type",
+          "source": "https://mif-spec.dev/ns/ontology/mif-base/attribute/source",
+          "species": "https://mif-spec.dev/ns/ontology/agriculture/attribute/species",
+          "stakeholders": {
+            "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/stakeholders",
+            "@type": "@json"
+          },
+          "status": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/status",
+          "status_history": {
+            "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/status_history",
+            "@type": "@json"
+          },
+          "steward": {
+            "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/steward",
+            "@type": "@json"
+          },
+          "subcategory": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/subcategory",
+          "tags": {
+            "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/tags",
+            "@container": "@list"
+          },
+          "taxonomy": {
+            "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/taxonomy",
+            "@container": "@list"
+          },
+          "timeline": {
+            "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/timeline",
+            "@type": "@json"
+          },
+          "transactions": {
+            "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/transactions",
+            "@type": "@json"
+          },
+          "unit": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/unit",
+          "updated_at": "https://mif-spec.dev/ns/ontology/mif-base/attribute/updated_at",
+          "variety": "https://mif-spec.dev/ns/ontology/agriculture/attribute/variety",
+          "version": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/version",
+          "yield": "https://mif-spec.dev/ns/ontology/agriculture/attribute/yield"
+        }
+      ]
+    },
+    "relationships": {
+      "@id": "mif:relationships",
+      "@container": "@set",
+      "@context": {
+        "@vocab": "https://mif-spec.dev/ns/",
+        "type": {
+          "@id": "mif:relationshipType",
+          "@type": "@vocab",
+          "@context": {
+            "relates-to": "mif:RelatesTo",
+            "derived-from": "mif:DerivedFrom",
+            "supersedes": "mif:Supersedes",
+            "conflicts-with": "mif:ConflictsWith",
+            "part-of": "mif:PartOf",
+            "implements": "mif:Implements",
+            "uses": "mif:Uses",
+            "created": "mif:Created",
+            "mentioned-in": "mif:MentionedIn",
+            "amends": "https://mif-spec.dev/ns/ontology/agriculture/relationship/amends",
+            "cultivates": "https://mif-spec.dev/ns/ontology/agriculture/relationship/cultivates",
+            "sited-in": "https://mif-spec.dev/ns/ontology/agriculture/relationship/sited-in"
+          }
+        },
+        "target": {
+          "@id": "mif:target",
+          "@type": "@id"
+        },
+        "metadata": {
+          "@id": "mif:metadata",
+          "@type": "@json"
+        }
+      }
+    },
+    "statements": {
+      "@id": "mif:statements",
+      "@container": "@set",
+      "@context": {
+        "attribute": {
+          "@id": "mif:aboutAttribute",
+          "@type": "@vocab",
+          "@context": [
+            null,
+            {
+              "@vocab": "https://mif-spec.dev/ns/undefined/",
+              "name": "https://schema.org/name",
+              "entity_type": "https://mif-spec.dev/ns/entity_type",
+              "entity_id": "https://mif-spec.dev/ns/entity_id",
+              "approval_chain": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/approval_chain",
+              "area": "https://mif-spec.dev/ns/ontology/agriculture/attribute/area",
+              "attributed_to": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/attributed_to",
+              "audit_log": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/audit_log",
+              "audit_status": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/audit_status",
+              "author": "https://mif-spec.dev/ns/ontology/mif-base/attribute/author",
+              "auto_renew": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/auto_renew",
+              "boundary": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/boundary",
+              "budget": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/budget",
+              "category": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/category",
+              "certifications": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/certifications",
+              "changelog": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/changelog",
+              "confidence": "https://mif-spec.dev/ns/ontology/mif-base/attribute/confidence",
+              "contacts": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/contacts",
+              "cost_center": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/cost_center",
+              "count": "https://mif-spec.dev/ns/ontology/agriculture/attribute/count",
+              "created_at": "https://mif-spec.dev/ns/ontology/mif-base/attribute/created_at",
+              "cultivar_ref": "https://mif-spec.dev/ns/ontology/agriculture/attribute/cultivar_ref",
+              "cycle_end": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/cycle_end",
+              "cycle_start": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/cycle_start",
+              "cycle_type": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/cycle_type",
+              "decision_date": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/decision_date",
+              "documentation_url": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/documentation_url",
+              "effective_date": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/effective_date",
+              "equipment_type": "https://mif-spec.dev/ns/ontology/agriculture/attribute/equipment_type",
+              "event_date": "https://mif-spec.dev/ns/ontology/agriculture/attribute/event_date",
+              "event_type": "https://mif-spec.dev/ns/ontology/agriculture/attribute/event_type",
+              "expiration_date": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/expiration_date",
+              "harvest_date": "https://mif-spec.dev/ns/ontology/agriculture/attribute/harvest_date",
+              "impact": "https://mif-spec.dev/ns/ontology/agriculture/attribute/impact",
+              "input_type": "https://mif-spec.dev/ns/ontology/agriculture/attribute/input_type",
+              "inventory_id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/inventory_id",
+              "labels": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/labels",
+              "last_audit_date": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/last_audit_date",
+              "last_inventory_date": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/last_inventory_date",
+              "last_maintenance": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/last_maintenance",
+              "location": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/location",
+              "location_code": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/location_code",
+              "maintenance_log": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/maintenance_log",
+              "maintenance_schedule": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/maintenance_schedule",
+              "measurements": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/measurements",
+              "next_audit_date": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/next_audit_date",
+              "next_maintenance": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/next_maintenance",
+              "operation_type": "https://mif-spec.dev/ns/ontology/agriculture/attribute/operation_type",
+              "organic_matter": "https://mif-spec.dev/ns/ontology/agriculture/attribute/organic_matter",
+              "owner": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/owner",
+              "qc_checkpoints": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/qc_checkpoints",
+              "qc_status": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/qc_status",
+              "quantity": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/quantity",
+              "readme_path": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/readme_path",
+              "regulations": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/regulations",
+              "renewal_date": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/renewal_date",
+              "review_date": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/review_date",
+              "review_notes": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/review_notes",
+              "review_status": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/review_status",
+              "reviewer": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/reviewer",
+              "schedule": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/schedule",
+              "scores": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/scores",
+              "season": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/season",
+              "serial_number": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/serial_number",
+              "size": "https://mif-spec.dev/ns/ontology/agriculture/attribute/size",
+              "soil_type": "https://mif-spec.dev/ns/ontology/agriculture/attribute/soil_type",
+              "source": "https://mif-spec.dev/ns/ontology/mif-base/attribute/source",
+              "species": "https://mif-spec.dev/ns/ontology/agriculture/attribute/species",
+              "stakeholders": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/stakeholders",
+              "status": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/status",
+              "status_history": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/status_history",
+              "steward": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/steward",
+              "subcategory": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/subcategory",
+              "tags": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/tags",
+              "taxonomy": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/taxonomy",
+              "timeline": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/timeline",
+              "transactions": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/transactions",
+              "unit": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/unit",
+              "updated_at": "https://mif-spec.dev/ns/ontology/mif-base/attribute/updated_at",
+              "variety": "https://mif-spec.dev/ns/ontology/agriculture/attribute/variety",
+              "version": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/version",
+              "yield": "https://mif-spec.dev/ns/ontology/agriculture/attribute/yield",
+              "attribute": {
+                "@id": "https://mif-spec.dev/ns/undefined/attribute",
+                "@type": "@vocab"
+              }
+            }
+          ]
+        },
+        "relationship": {
+          "@id": "mif:aboutRelationship",
+          "@context": {
+            "@vocab": "https://mif-spec.dev/ns/",
+            "type": {
+              "@id": "mif:relationshipType",
+              "@type": "@vocab",
+              "@context": {
+                "relates-to": "mif:RelatesTo",
+                "derived-from": "mif:DerivedFrom",
+                "supersedes": "mif:Supersedes",
+                "conflicts-with": "mif:ConflictsWith",
+                "part-of": "mif:PartOf",
+                "implements": "mif:Implements",
+                "uses": "mif:Uses",
+                "created": "mif:Created",
+                "mentioned-in": "mif:MentionedIn",
+                "amends": "https://mif-spec.dev/ns/ontology/agriculture/relationship/amends",
+                "cultivates": "https://mif-spec.dev/ns/ontology/agriculture/relationship/cultivates",
+                "sited-in": "https://mif-spec.dev/ns/ontology/agriculture/relationship/sited-in"
+              }
+            },
+            "target": {
+              "@id": "mif:target",
+              "@type": "@id"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,425 @@
+{
+  "@context": {
+    "@version": 1.1,
+    "mif": "https://mif-spec.dev/ns/",
+    "entity": {
+      "@id": "mif:entity",
+      "@type": "@id",
+      "@context": [
+        null,
+        {
+          "EntityData": "https://mif-spec.dev/ns/EntityData",
+          "name": "https://schema.org/name",
+          "entity_type": "https://mif-spec.dev/ns/entity_type",
+          "entity_id": "https://mif-spec.dev/ns/entity_id",
+          "agent": "https://mif-spec.dev/ns/ontology/non-ionizing-radiation/attribute/agent",
+          "amount": "https://mif-spec.dev/ns/ontology/research/attribute/amount",
+          "apparatus_type": "https://mif-spec.dev/ns/ontology/research/attribute/apparatus_type",
+          "approval_chain": {
+            "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/approval_chain",
+            "@type": "@json"
+          },
+          "artifact_kind": "https://mif-spec.dev/ns/ontology/research/attribute/artifact_kind",
+          "association_strength": "https://mif-spec.dev/ns/ontology/non-ionizing-radiation/attribute/association_strength",
+          "attributed_to": {
+            "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/attributed_to",
+            "@container": "@list"
+          },
+          "audit_log": {
+            "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/audit_log",
+            "@type": "@json"
+          },
+          "audit_status": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/audit_status",
+          "author": "https://mif-spec.dev/ns/ontology/mif-base/attribute/author",
+          "auto_renew": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/auto_renew",
+          "averaging_mass_g": "https://mif-spec.dev/ns/ontology/non-ionizing-radiation/attribute/averaging_mass_g",
+          "birth_date": "https://mif-spec.dev/ns/ontology/clinical-health-base/attribute/birth_date",
+          "boundary": {
+            "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/boundary",
+            "@type": "@json"
+          },
+          "budget": {
+            "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/budget",
+            "@type": "@json"
+          },
+          "category": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/category",
+          "certifications": {
+            "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/certifications",
+            "@type": "@json"
+          },
+          "changelog": {
+            "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/changelog",
+            "@type": "@json"
+          },
+          "chapter": "https://mif-spec.dev/ns/ontology/clinical-health-base/attribute/chapter",
+          "class": "https://mif-spec.dev/ns/ontology/clinical-health-base/attribute/class",
+          "code": "https://mif-spec.dev/ns/ontology/clinical-health-base/attribute/code",
+          "confidence": "https://mif-spec.dev/ns/ontology/mif-base/attribute/confidence",
+          "contacts": {
+            "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/contacts",
+            "@type": "@json"
+          },
+          "cost_center": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/cost_center",
+          "created_at": "https://mif-spec.dev/ns/ontology/mif-base/attribute/created_at",
+          "cycle_end": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/cycle_end",
+          "cycle_start": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/cycle_start",
+          "cycle_type": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/cycle_type",
+          "decision_date": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/decision_date",
+          "design": "https://mif-spec.dev/ns/ontology/research/attribute/design",
+          "device_category": "https://mif-spec.dev/ns/ontology/non-ionizing-radiation/attribute/device_category",
+          "documentation_url": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/documentation_url",
+          "doi": "https://mif-spec.dev/ns/ontology/research/attribute/doi",
+          "effective_date": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/effective_date",
+          "effective_time": "https://mif-spec.dev/ns/ontology/clinical-health-base/attribute/effective_time",
+          "encounter_id": "https://mif-spec.dev/ns/ontology/clinical-health-base/attribute/encounter_id",
+          "evaluation_year": "https://mif-spec.dev/ns/ontology/non-ionizing-radiation/attribute/evaluation_year",
+          "evidence": "https://mif-spec.dev/ns/ontology/research/attribute/evidence",
+          "expiration_date": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/expiration_date",
+          "exposure_source": "https://mif-spec.dev/ns/ontology/non-ionizing-radiation/attribute/exposure_source",
+          "field_type": "https://mif-spec.dev/ns/ontology/non-ionizing-radiation/attribute/field_type",
+          "foundation_uri": "https://mif-spec.dev/ns/ontology/clinical-health-base/attribute/foundation_uri",
+          "frequency_range": "https://mif-spec.dev/ns/ontology/non-ionizing-radiation/attribute/frequency_range",
+          "funder": "https://mif-spec.dev/ns/ontology/research/attribute/funder",
+          "gender": "https://mif-spec.dev/ns/ontology/clinical-health-base/attribute/gender",
+          "grant_id": "https://mif-spec.dev/ns/ontology/research/attribute/grant_id",
+          "group": "https://mif-spec.dev/ns/ontology/non-ionizing-radiation/attribute/group",
+          "identifiers": {
+            "@id": "https://mif-spec.dev/ns/ontology/clinical-health-base/attribute/identifiers",
+            "@container": "@list"
+          },
+          "instrument": "https://mif-spec.dev/ns/ontology/research/attribute/instrument",
+          "inventory_id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/inventory_id",
+          "labels": {
+            "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/labels",
+            "@type": "@json"
+          },
+          "last_audit_date": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/last_audit_date",
+          "last_inventory_date": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/last_inventory_date",
+          "last_maintenance": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/last_maintenance",
+          "license": "https://mif-spec.dev/ns/ontology/research/attribute/license",
+          "limit_type": "https://mif-spec.dev/ns/ontology/non-ionizing-radiation/attribute/limit_type",
+          "location": {
+            "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/location",
+            "@type": "@json"
+          },
+          "location_code": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/location_code",
+          "maintenance_log": {
+            "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/maintenance_log",
+            "@type": "@json"
+          },
+          "maintenance_schedule": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/maintenance_schedule",
+          "manufacturer": "https://mif-spec.dev/ns/ontology/research/attribute/manufacturer",
+          "measurements": {
+            "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/measurements",
+            "@type": "@json"
+          },
+          "member_measurements": {
+            "@id": "https://mif-spec.dev/ns/ontology/clinical-health-base/attribute/member_measurements",
+            "@type": "@json"
+          },
+          "method_ref": "https://mif-spec.dev/ns/ontology/research/attribute/method_ref",
+          "metric_type": "https://mif-spec.dev/ns/ontology/non-ionizing-radiation/attribute/metric_type",
+          "modality": "https://mif-spec.dev/ns/ontology/clinical-health-base/attribute/modality",
+          "monograph_volume": "https://mif-spec.dev/ns/ontology/non-ionizing-radiation/attribute/monograph_volume",
+          "next_audit_date": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/next_audit_date",
+          "next_maintenance": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/next_maintenance",
+          "nominal_frequency_hz": "https://mif-spec.dev/ns/ontology/non-ionizing-radiation/attribute/nominal_frequency_hz",
+          "objective": "https://mif-spec.dev/ns/ontology/research/attribute/objective",
+          "observation_id": "https://mif-spec.dev/ns/ontology/clinical-health-base/attribute/observation_id",
+          "observed_date": "https://mif-spec.dev/ns/ontology/research/attribute/observed_date",
+          "operating_frequency_hz": "https://mif-spec.dev/ns/ontology/non-ionizing-radiation/attribute/operating_frequency_hz",
+          "outcome": "https://mif-spec.dev/ns/ontology/non-ionizing-radiation/attribute/outcome",
+          "output_type": "https://mif-spec.dev/ns/ontology/research/attribute/output_type",
+          "owner": {
+            "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/owner",
+            "@type": "@json"
+          },
+          "pacs_code": "https://mif-spec.dev/ns/ontology/physical-science-base/attribute/pacs_code",
+          "parent_section": "https://mif-spec.dev/ns/ontology/physical-science-base/attribute/parent_section",
+          "patient_id": "https://mif-spec.dev/ns/ontology/clinical-health-base/attribute/patient_id",
+          "period": "https://mif-spec.dev/ns/ontology/clinical-health-base/attribute/period",
+          "procedure": "https://mif-spec.dev/ns/ontology/research/attribute/procedure",
+          "qc_checkpoints": {
+            "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/qc_checkpoints",
+            "@type": "@json"
+          },
+          "qc_status": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/qc_status",
+          "quantity": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/quantity",
+          "readme_path": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/readme_path",
+          "regulations": {
+            "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/regulations",
+            "@type": "@json"
+          },
+          "renewal_date": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/renewal_date",
+          "review_date": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/review_date",
+          "review_notes": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/review_notes",
+          "review_status": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/review_status",
+          "reviewer": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/reviewer",
+          "schedule": {
+            "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/schedule",
+            "@type": "@json"
+          },
+          "scores": {
+            "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/scores",
+            "@type": "@json"
+          },
+          "season": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/season",
+          "serial_number": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/serial_number",
+          "source": "https://mif-spec.dev/ns/ontology/mif-base/attribute/source",
+          "stakeholders": {
+            "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/stakeholders",
+            "@type": "@json"
+          },
+          "standard_body": "https://mif-spec.dev/ns/ontology/non-ionizing-radiation/attribute/standard_body",
+          "statement": "https://mif-spec.dev/ns/ontology/research/attribute/statement",
+          "status": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/status",
+          "status_history": {
+            "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/status_history",
+            "@type": "@json"
+          },
+          "stem_code": "https://mif-spec.dev/ns/ontology/clinical-health-base/attribute/stem_code",
+          "steward": {
+            "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/steward",
+            "@type": "@json"
+          },
+          "subcategory": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/subcategory",
+          "subject_ref": "https://mif-spec.dev/ns/ontology/clinical-health-base/attribute/subject_ref",
+          "symbol": "https://mif-spec.dev/ns/ontology/physical-science-base/attribute/symbol",
+          "tags": {
+            "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/tags",
+            "@container": "@list"
+          },
+          "taxonomy": {
+            "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/taxonomy",
+            "@container": "@list"
+          },
+          "timeline": {
+            "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/timeline",
+            "@type": "@json"
+          },
+          "title": "https://mif-spec.dev/ns/ontology/research/attribute/title",
+          "transactions": {
+            "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/transactions",
+            "@type": "@json"
+          },
+          "unit": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/unit",
+          "updated_at": "https://mif-spec.dev/ns/ontology/mif-base/attribute/updated_at",
+          "value": "https://mif-spec.dev/ns/ontology/research/attribute/value",
+          "variable": "https://mif-spec.dev/ns/ontology/research/attribute/variable",
+          "version": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/version"
+        }
+      ]
+    },
+    "relationships": {
+      "@id": "mif:relationships",
+      "@container": "@set",
+      "@context": {
+        "@vocab": "https://mif-spec.dev/ns/",
+        "type": {
+          "@id": "mif:relationshipType",
+          "@type": "@vocab",
+          "@context": {
+            "relates-to": "mif:RelatesTo",
+            "derived-from": "mif:DerivedFrom",
+            "supersedes": "mif:Supersedes",
+            "conflicts-with": "mif:ConflictsWith",
+            "part-of": "mif:PartOf",
+            "implements": "mif:Implements",
+            "uses": "mif:Uses",
+            "created": "mif:Created",
+            "mentioned-in": "mif:MentionedIn",
+            "bounded-by": "https://mif-spec.dev/ns/ontology/non-ionizing-radiation/relationship/bounded-by",
+            "conducts": "https://mif-spec.dev/ns/ontology/research/relationship/conducts",
+            "exposes": "https://mif-spec.dev/ns/ontology/non-ionizing-radiation/relationship/exposes",
+            "funded-by": "https://mif-spec.dev/ns/ontology/research/relationship/funded-by",
+            "produces": "https://mif-spec.dev/ns/ontology/research/relationship/produces",
+            "reports-in": "https://mif-spec.dev/ns/ontology/research/relationship/reports-in",
+            "tests": "https://mif-spec.dev/ns/ontology/research/relationship/tests",
+            "yields": "https://mif-spec.dev/ns/ontology/research/relationship/yields"
+          }
+        },
+        "target": {
+          "@id": "mif:target",
+          "@type": "@id"
+        },
+        "metadata": {
+          "@id": "mif:metadata",
+          "@type": "@json"
+        }
+      }
+    },
+    "statements": {
+      "@id": "mif:statements",
+      "@container": "@set",
+      "@context": {
+        "attribute": {
+          "@id": "mif:aboutAttribute",
+          "@type": "@vocab",
+          "@context": [
+            null,
+            {
+              "@vocab": "https://mif-spec.dev/ns/undefined/",
+              "name": "https://schema.org/name",
+              "entity_type": "https://mif-spec.dev/ns/entity_type",
+              "entity_id": "https://mif-spec.dev/ns/entity_id",
+              "agent": "https://mif-spec.dev/ns/ontology/non-ionizing-radiation/attribute/agent",
+              "amount": "https://mif-spec.dev/ns/ontology/research/attribute/amount",
+              "apparatus_type": "https://mif-spec.dev/ns/ontology/research/attribute/apparatus_type",
+              "approval_chain": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/approval_chain",
+              "artifact_kind": "https://mif-spec.dev/ns/ontology/research/attribute/artifact_kind",
+              "association_strength": "https://mif-spec.dev/ns/ontology/non-ionizing-radiation/attribute/association_strength",
+              "attributed_to": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/attributed_to",
+              "audit_log": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/audit_log",
+              "audit_status": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/audit_status",
+              "author": "https://mif-spec.dev/ns/ontology/mif-base/attribute/author",
+              "auto_renew": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/auto_renew",
+              "averaging_mass_g": "https://mif-spec.dev/ns/ontology/non-ionizing-radiation/attribute/averaging_mass_g",
+              "birth_date": "https://mif-spec.dev/ns/ontology/clinical-health-base/attribute/birth_date",
+              "boundary": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/boundary",
+              "budget": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/budget",
+              "category": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/category",
+              "certifications": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/certifications",
+              "changelog": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/changelog",
+              "chapter": "https://mif-spec.dev/ns/ontology/clinical-health-base/attribute/chapter",
+              "class": "https://mif-spec.dev/ns/ontology/clinical-health-base/attribute/class",
+              "code": "https://mif-spec.dev/ns/ontology/clinical-health-base/attribute/code",
+              "confidence": "https://mif-spec.dev/ns/ontology/mif-base/attribute/confidence",
+              "contacts": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/contacts",
+              "cost_center": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/cost_center",
+              "created_at": "https://mif-spec.dev/ns/ontology/mif-base/attribute/created_at",
+              "cycle_end": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/cycle_end",
+              "cycle_start": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/cycle_start",
+              "cycle_type": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/cycle_type",
+              "decision_date": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/decision_date",
+              "design": "https://mif-spec.dev/ns/ontology/research/attribute/design",
+              "device_category": "https://mif-spec.dev/ns/ontology/non-ionizing-radiation/attribute/device_category",
+              "documentation_url": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/documentation_url",
+              "doi": "https://mif-spec.dev/ns/ontology/research/attribute/doi",
+              "effective_date": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/effective_date",
+              "effective_time": "https://mif-spec.dev/ns/ontology/clinical-health-base/attribute/effective_time",
+              "encounter_id": "https://mif-spec.dev/ns/ontology/clinical-health-base/attribute/encounter_id",
+              "evaluation_year": "https://mif-spec.dev/ns/ontology/non-ionizing-radiation/attribute/evaluation_year",
+              "evidence": "https://mif-spec.dev/ns/ontology/research/attribute/evidence",
+              "expiration_date": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/expiration_date",
+              "exposure_source": "https://mif-spec.dev/ns/ontology/non-ionizing-radiation/attribute/exposure_source",
+              "field_type": "https://mif-spec.dev/ns/ontology/non-ionizing-radiation/attribute/field_type",
+              "foundation_uri": "https://mif-spec.dev/ns/ontology/clinical-health-base/attribute/foundation_uri",
+              "frequency_range": "https://mif-spec.dev/ns/ontology/non-ionizing-radiation/attribute/frequency_range",
+              "funder": "https://mif-spec.dev/ns/ontology/research/attribute/funder",
+              "gender": "https://mif-spec.dev/ns/ontology/clinical-health-base/attribute/gender",
+              "grant_id": "https://mif-spec.dev/ns/ontology/research/attribute/grant_id",
+              "group": "https://mif-spec.dev/ns/ontology/non-ionizing-radiation/attribute/group",
+              "identifiers": "https://mif-spec.dev/ns/ontology/clinical-health-base/attribute/identifiers",
+              "instrument": "https://mif-spec.dev/ns/ontology/research/attribute/instrument",
+              "inventory_id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/inventory_id",
+              "labels": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/labels",
+              "last_audit_date": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/last_audit_date",
+              "last_inventory_date": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/last_inventory_date",
+              "last_maintenance": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/last_maintenance",
+              "license": "https://mif-spec.dev/ns/ontology/research/attribute/license",
+              "limit_type": "https://mif-spec.dev/ns/ontology/non-ionizing-radiation/attribute/limit_type",
+              "location": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/location",
+              "location_code": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/location_code",
+              "maintenance_log": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/maintenance_log",
+              "maintenance_schedule": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/maintenance_schedule",
+              "manufacturer": "https://mif-spec.dev/ns/ontology/research/attribute/manufacturer",
+              "measurements": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/measurements",
+              "member_measurements": "https://mif-spec.dev/ns/ontology/clinical-health-base/attribute/member_measurements",
+              "method_ref": "https://mif-spec.dev/ns/ontology/research/attribute/method_ref",
+              "metric_type": "https://mif-spec.dev/ns/ontology/non-ionizing-radiation/attribute/metric_type",
+              "modality": "https://mif-spec.dev/ns/ontology/clinical-health-base/attribute/modality",
+              "monograph_volume": "https://mif-spec.dev/ns/ontology/non-ionizing-radiation/attribute/monograph_volume",
+              "next_audit_date": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/next_audit_date",
+              "next_maintenance": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/next_maintenance",
+              "nominal_frequency_hz": "https://mif-spec.dev/ns/ontology/non-ionizing-radiation/attribute/nominal_frequency_hz",
+              "objective": "https://mif-spec.dev/ns/ontology/research/attribute/objective",
+              "observation_id": "https://mif-spec.dev/ns/ontology/clinical-health-base/attribute/observation_id",
+              "observed_date": "https://mif-spec.dev/ns/ontology/research/attribute/observed_date",
+              "operating_frequency_hz": "https://mif-spec.dev/ns/ontology/non-ionizing-radiation/attribute/operating_frequency_hz",
+              "outcome": "https://mif-spec.dev/ns/ontology/non-ionizing-radiation/attribute/outcome",
+              "output_type": "https://mif-spec.dev/ns/ontology/research/attribute/output_type",
+              "owner": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/owner",
+              "pacs_code": "https://mif-spec.dev/ns/ontology/physical-science-base/attribute/pacs_code",
+              "parent_section": "https://mif-spec.dev/ns/ontology/physical-science-base/attribute/parent_section",
+              "patient_id": "https://mif-spec.dev/ns/ontology/clinical-health-base/attribute/patient_id",
+              "period": "https://mif-spec.dev/ns/ontology/clinical-health-base/attribute/period",
+              "procedure": "https://mif-spec.dev/ns/ontology/research/attribute/procedure",
+              "qc_checkpoints": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/qc_checkpoints",
+              "qc_status": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/qc_status",
+              "quantity": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/quantity",
+              "readme_path": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/readme_path",
+              "regulations": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/regulations",
+              "renewal_date": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/renewal_date",
+              "review_date": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/review_date",
+              "review_notes": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/review_notes",
+              "review_status": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/review_status",
+              "reviewer": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/reviewer",
+              "schedule": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/schedule",
+              "scores": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/scores",
+              "season": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/season",
+              "serial_number": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/serial_number",
+              "source": "https://mif-spec.dev/ns/ontology/mif-base/attribute/source",
+              "stakeholders": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/stakeholders",
+              "standard_body": "https://mif-spec.dev/ns/ontology/non-ionizing-radiation/attribute/standard_body",
+              "statement": "https://mif-spec.dev/ns/ontology/research/attribute/statement",
+              "status": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/status",
+              "status_history": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/status_history",
+              "stem_code": "https://mif-spec.dev/ns/ontology/clinical-health-base/attribute/stem_code",
+              "steward": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/steward",
+              "subcategory": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/subcategory",
+              "subject_ref": "https://mif-spec.dev/ns/ontology/clinical-health-base/attribute/subject_ref",
+              "symbol": "https://mif-spec.dev/ns/ontology/physical-science-base/attribute/symbol",
+              "tags": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/tags",
+              "taxonomy": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/taxonomy",
+              "timeline": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/timeline",
+              "title": "https://mif-spec.dev/ns/ontology/research/attribute/title",
+              "transactions": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/transactions",
+              "unit": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/unit",
+              "updated_at": "https://mif-spec.dev/ns/ontology/mif-base/attribute/updated_at",
+              "value": "https://mif-spec.dev/ns/ontology/research/attribute/value",
+              "variable": "https://mif-spec.dev/ns/ontology/research/attribute/variable",
+              "version": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/version",
+              "attribute": {
+                "@id": "https://mif-spec.dev/ns/undefined/attribute",
+                "@type": "@vocab"
+              }
+            }
+          ]
+        },
+        "relationship": {
+          "@id": "mif:aboutRelationship",
+          "@context": {
+            "@vocab": "https://mif-spec.dev/ns/",
+            "type": {
+              "@id": "mif:relationshipType",
+              "@type": "@vocab",
+              "@context": {
+                "relates-to": "mif:RelatesTo",
+                "derived-from": "mif:DerivedFrom",
+                "supersedes": "mif:Supersedes",
+                "conflicts-with": "mif:ConflictsWith",
+                "part-of": "mif:PartOf",
+                "implements": "mif:Implements",
+                "uses": "mif:Uses",
+                "created": "mif:Created",
+                "mentioned-in": "mif:MentionedIn",
+                "bounded-by": "https://mif-spec.dev/ns/ontology/non-ionizing-radiation/relationship/bounded-by",
+                "conducts": "https://mif-spec.dev/ns/ontology/research/relationship/conducts",
+                "exposes": "https://mif-spec.dev/ns/ontology/non-ionizing-radiation/relationship/exposes",
+                "funded-by": "https://mif-spec.dev/ns/ontology/research/relationship/funded-by",
+                "produces": "https://mif-spec.dev/ns/ontology/research/relationship/produces",
+                "reports-in": "https://mif-spec.dev/ns/ontology/research/relationship/reports-in",
+                "tests": "https://mif-spec.dev/ns/ontology/research/relationship/tests",
+                "yields": "https://mif-spec.dev/ns/ontology/research/relationship/yields"
+              }
+            },
+            "target": {
+              "@id": "mif:target",
+              "@type": "@id"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -116,16 +116,21 @@ JSON-LD leaves out a few keys: `abstract`, `disposition`, `prior_art`,
 ```bash
 python3 /path/to/MIF/scripts/yaml2jsonld.py \
   ontologies/<your-domain>.ontology.yaml
+python3 /path/to/MIF/scripts/yaml2jsonld.py --context \
+  ontologies/<your-domain>.ontology.yaml
 ```
 
-This writes `ontologies/<your-domain>.ontology.jsonld` beside the YAML. Then list
+This writes `ontologies/<your-domain>.ontology.jsonld` beside the YAML, and
+`ontologies/<your-domain>.context.jsonld`, the JSON-LD context that gives the
+attributes and relationships of a concept their addresses in RDF. The context needs
+MIF 1.7.0 or later. Then list
 your ontology in `ontologies/index.json`:
 
 ```bash
 bash scripts/gen-ontology-index.sh
 ```
 
-You will commit all three files. Run both commands again after each change to the
+You will commit all four files. Run all commands again after each change to the
 YAML.
 
 ### 4. Validate locally
@@ -166,7 +171,8 @@ fields that it requires. Entity types and traits must not lead back to themselve
 the namespace trees: no duplicate namespace key within an ontology, the same
 `type_hint` wherever the ontologies of one `extends` chain state one for a namespace
 path (one that is left out is inherited), and no `replaces` reference to an undeclared path.
-`check-jsonld.py` checks that each `.ontology.jsonld` says what its YAML says, and
+`check-jsonld.py` checks that each `.ontology.jsonld` and each `.context.jsonld` says
+what its YAML says, and
 `gen-ontology-index.sh --check` that `ontologies/index.json` is up to date. Each
 validator prints a success line and exits `0` when clean. Fix anything they
 report before you open the pull request;
@@ -185,13 +191,14 @@ everything in one change:
 ```bash
 git add ontologies/<your-domain>.ontology.yaml \
         ontologies/<your-domain>.ontology.jsonld \
+        ontologies/<your-domain>.context.jsonld \
         ontologies/index.json \
         CHANGELOG.md
 git commit -m "feat(ontologies): add the <your-domain> ontology"
 ```
 
 The YAML and the JSON-LD are the same model read two ways, and the index lists them;
-CI rejects a pull request where one of the three is missing or out of date.
+CI rejects a pull request where one of the generated files is missing or out of date.
 
 ### 6. Open a pull request
 

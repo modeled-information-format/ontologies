@@ -20,6 +20,10 @@
       "@id": "rdfs:isDefinedBy",
       "@type": "@id"
     },
+    "base_uri": {
+      "@id": "mif:baseUri",
+      "@type": "@id"
+    },
     "extends": {
       "@id": "mif:extends",
       "@type": "@id",
@@ -85,6 +89,41 @@
       "@id": "mif:requiresField",
       "@container": "@list"
     },
+    "attributes": {
+      "@id": "mif:definesAttribute",
+      "@container": "@id"
+    },
+    "mappings": "@nest",
+    "exactMatch": {
+      "@id": "skos:exactMatch",
+      "@type": "@id",
+      "@container": "@set",
+      "@nest": "mappings"
+    },
+    "closeMatch": {
+      "@id": "skos:closeMatch",
+      "@type": "@id",
+      "@container": "@set",
+      "@nest": "mappings"
+    },
+    "broadMatch": {
+      "@id": "skos:broadMatch",
+      "@type": "@id",
+      "@container": "@set",
+      "@nest": "mappings"
+    },
+    "narrowMatch": {
+      "@id": "skos:narrowMatch",
+      "@type": "@id",
+      "@container": "@set",
+      "@nest": "mappings"
+    },
+    "relatedMatch": {
+      "@id": "skos:relatedMatch",
+      "@type": "@id",
+      "@container": "@set",
+      "@nest": "mappings"
+    },
     "relationships": {
       "@id": "mif:definesRelationship",
       "@container": "@id"
@@ -98,6 +137,10 @@
       "@container": "@set"
     },
     "symmetric": "owl:SymmetricProperty",
+    "metadata": {
+      "@id": "mif:takesMetadata",
+      "@type": "@json"
+    },
     "discovery": {
       "@id": "mif:discoveryConfig"
     },
@@ -725,6 +768,108 @@
       }
     }
   ],
+  "attributes": {
+    "pacs_code": {
+      "@id": "https://mif-spec.dev/ns/ontology/physical-science-base/attribute/pacs_code",
+      "@type": "mif:Attribute",
+      "name": "pacs_code"
+    },
+    "title": {
+      "@id": "https://mif-spec.dev/ns/ontology/research/attribute/title",
+      "@type": "mif:Attribute",
+      "name": "title"
+    },
+    "process_type": {
+      "@id": "https://mif-spec.dev/ns/ontology/plasma-physics/attribute/process_type",
+      "@type": "mif:Attribute",
+      "name": "process_type"
+    },
+    "property_type": {
+      "@id": "https://mif-spec.dev/ns/ontology/plasma-physics/attribute/property_type",
+      "@type": "mif:Attribute",
+      "name": "property_type"
+    },
+    "instability_type": {
+      "@id": "https://mif-spec.dev/ns/ontology/plasma-physics/attribute/instability_type",
+      "@type": "mif:Attribute",
+      "name": "instability_type"
+    },
+    "heating_mechanism": {
+      "@id": "https://mif-spec.dev/ns/ontology/plasma-physics/attribute/heating_mechanism",
+      "@type": "mif:Attribute",
+      "name": "heating_mechanism"
+    },
+    "configuration_type": {
+      "@id": "https://mif-spec.dev/ns/ontology/plasma-physics/attribute/configuration_type",
+      "@type": "mif:Attribute",
+      "name": "configuration_type"
+    },
+    "status": {
+      "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/status",
+      "@type": "mif:Attribute",
+      "name": "status"
+    },
+    "laser_power": {
+      "@id": "https://mif-spec.dev/ns/ontology/plasma-physics/attribute/laser_power",
+      "@type": "mif:Attribute",
+      "name": "laser_power"
+    },
+    "target_type": {
+      "@id": "https://mif-spec.dev/ns/ontology/plasma-physics/attribute/target_type",
+      "@type": "mif:Attribute",
+      "name": "target_type"
+    },
+    "pinch_type": {
+      "@id": "https://mif-spec.dev/ns/ontology/plasma-physics/attribute/pinch_type",
+      "@type": "mif:Attribute",
+      "name": "pinch_type"
+    },
+    "beam_type": {
+      "@id": "https://mif-spec.dev/ns/ontology/plasma-physics/attribute/beam_type",
+      "@type": "mif:Attribute",
+      "name": "beam_type"
+    },
+    "code_name": {
+      "@id": "https://mif-spec.dev/ns/ontology/plasma-physics/attribute/code_name",
+      "@type": "mif:Attribute",
+      "name": "code_name"
+    },
+    "measured_quantity": {
+      "@id": "https://mif-spec.dev/ns/ontology/plasma-physics/attribute/measured_quantity",
+      "@type": "mif:Attribute",
+      "name": "measured_quantity"
+    },
+    "application_domain": {
+      "@id": "https://mif-spec.dev/ns/ontology/plasma-physics/attribute/application_domain",
+      "@type": "mif:Attribute",
+      "name": "application_domain"
+    },
+    "discharge_type": {
+      "@id": "https://mif-spec.dev/ns/ontology/plasma-physics/attribute/discharge_type",
+      "@type": "mif:Attribute",
+      "name": "discharge_type"
+    },
+    "variable": {
+      "@id": "https://mif-spec.dev/ns/ontology/research/attribute/variable",
+      "@type": "mif:Attribute",
+      "name": "variable"
+    },
+    "symbol": {
+      "@id": "https://mif-spec.dev/ns/ontology/physical-science-base/attribute/symbol",
+      "@type": "mif:Attribute",
+      "name": "symbol"
+    },
+    "value": {
+      "@id": "https://mif-spec.dev/ns/ontology/research/attribute/value",
+      "@type": "mif:Attribute",
+      "name": "value"
+    },
+    "unit": {
+      "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/unit",
+      "@type": "mif:Attribute",
+      "name": "unit"
+    }
+  },
   "discovery": {
     "enabled": true,
     "confidence_threshold": 0.8,

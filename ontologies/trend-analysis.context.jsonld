@@ -1,0 +1,540 @@
+{
+  "@context": {
+    "@version": 1.1,
+    "mif": "https://mif-spec.dev/ns/",
+    "entity": {
+      "@id": "mif:entity",
+      "@type": "@id",
+      "@context": [
+        null,
+        {
+          "EntityData": "https://mif-spec.dev/ns/EntityData",
+          "name": "https://schema.org/name",
+          "entity_type": "https://mif-spec.dev/ns/entity_type",
+          "entity_id": "https://mif-spec.dev/ns/entity_id",
+          "adopter_segment": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/adopter_segment",
+          "approval_chain": {
+            "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/approval_chain",
+            "@type": "@json"
+          },
+          "attributed_to": {
+            "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/attributed_to",
+            "@container": "@list"
+          },
+          "audit_log": {
+            "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/audit_log",
+            "@type": "@json"
+          },
+          "audit_status": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/audit_status",
+          "author": "https://mif-spec.dev/ns/ontology/mif-base/attribute/author",
+          "auto_renew": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/auto_renew",
+          "axis_pole_high": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/axis_pole_high",
+          "axis_pole_low": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/axis_pole_low",
+          "backcasting_pathway": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/backcasting_pathway",
+          "basis_drivers": {
+            "@id": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/basis_drivers",
+            "@container": "@list"
+          },
+          "basis_signals": {
+            "@id": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/basis_signals",
+            "@container": "@list"
+          },
+          "boundary": {
+            "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/boundary",
+            "@type": "@json"
+          },
+          "budget": {
+            "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/budget",
+            "@type": "@json"
+          },
+          "category": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/category",
+          "certainty_level": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/certainty_level",
+          "certifications": {
+            "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/certifications",
+            "@type": "@json"
+          },
+          "changelog": {
+            "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/changelog",
+            "@type": "@json"
+          },
+          "competing_issues": {
+            "@id": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/competing_issues",
+            "@container": "@list"
+          },
+          "confidence": "https://mif-spec.dev/ns/ontology/mif-base/attribute/confidence",
+          "confidence_level": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/confidence_level",
+          "contacts": {
+            "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/contacts",
+            "@type": "@json"
+          },
+          "cost_center": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/cost_center",
+          "created_at": "https://mif-spec.dev/ns/ontology/mif-base/attribute/created_at",
+          "created_date": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/created_date",
+          "critical_mass_reached": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/critical_mass_reached",
+          "critical_uncertainties_used": {
+            "@id": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/critical_uncertainties_used",
+            "@container": "@list"
+          },
+          "current_phase": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/current_phase",
+          "cycle_end": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/cycle_end",
+          "cycle_start": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/cycle_start",
+          "cycle_type": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/cycle_type",
+          "decision_date": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/decision_date",
+          "dependencies": {
+            "@id": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/dependencies",
+            "@container": "@list"
+          },
+          "description": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/description",
+          "direction": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/direction",
+          "documentation_url": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/documentation_url",
+          "dominant_system": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/dominant_system",
+          "effective_date": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/effective_date",
+          "evidence": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/evidence",
+          "evidence_signals": {
+            "@id": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/evidence_signals",
+            "@container": "@list"
+          },
+          "expiration_date": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/expiration_date",
+          "first_identified": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/first_identified",
+          "first_observed": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/first_observed",
+          "geographic_scope": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/geographic_scope",
+          "horizon": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/horizon",
+          "horizon_type": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/horizon_type",
+          "impact_domain": {
+            "@id": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/impact_domain",
+            "@type": "@json"
+          },
+          "impact_level": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/impact_level",
+          "inventory_id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/inventory_id",
+          "key_drivers": {
+            "@id": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/key_drivers",
+            "@container": "@list"
+          },
+          "key_innovations": {
+            "@id": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/key_innovations",
+            "@container": "@list"
+          },
+          "key_milestones": {
+            "@id": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/key_milestones",
+            "@container": "@list"
+          },
+          "label": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/label",
+          "labels": {
+            "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/labels",
+            "@type": "@json"
+          },
+          "last_audit_date": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/last_audit_date",
+          "last_inventory_date": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/last_inventory_date",
+          "last_maintenance": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/last_maintenance",
+          "last_reviewed": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/last_reviewed",
+          "last_updated": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/last_updated",
+          "location": {
+            "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/location",
+            "@type": "@json"
+          },
+          "location_code": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/location_code",
+          "maintenance_log": {
+            "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/maintenance_log",
+            "@type": "@json"
+          },
+          "maintenance_schedule": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/maintenance_schedule",
+          "maturity": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/maturity",
+          "measurements": {
+            "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/measurements",
+            "@type": "@json"
+          },
+          "milestones": {
+            "@id": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/milestones",
+            "@container": "@list"
+          },
+          "mindset_type": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/mindset_type",
+          "model": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/model",
+          "narrative": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/narrative",
+          "next_audit_date": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/next_audit_date",
+          "next_maintenance": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/next_maintenance",
+          "normative_basis": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/normative_basis",
+          "novelty": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/novelty",
+          "novelty_stage": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/novelty_stage",
+          "observation": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/observation",
+          "observed_date": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/observed_date",
+          "order": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/order",
+          "owner": {
+            "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/owner",
+            "@type": "@json"
+          },
+          "parent_change": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/parent_change",
+          "plausibility_rationale": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/plausibility_rationale",
+          "policy_domains_affected": {
+            "@id": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/policy_domains_affected",
+            "@container": "@list"
+          },
+          "policy_relevance": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/policy_relevance",
+          "preparedness_notes": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/preparedness_notes",
+          "probability_estimate": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/probability_estimate",
+          "qc_checkpoints": {
+            "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/qc_checkpoints",
+            "@type": "@json"
+          },
+          "qc_status": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/qc_status",
+          "quantity": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/quantity",
+          "readme_path": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/readme_path",
+          "recognition_level": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/recognition_level",
+          "regulations": {
+            "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/regulations",
+            "@type": "@json"
+          },
+          "related_driver": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/related_driver",
+          "related_drivers": {
+            "@id": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/related_drivers",
+            "@container": "@list"
+          },
+          "related_megatrends": {
+            "@id": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/related_megatrends",
+            "@container": "@list"
+          },
+          "renewal_date": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/renewal_date",
+          "resource_requirements": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/resource_requirements",
+          "review_date": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/review_date",
+          "review_notes": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/review_notes",
+          "review_status": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/review_status",
+          "reviewer": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/reviewer",
+          "scenario_type": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/scenario_type",
+          "scenarios_generated": {
+            "@id": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/scenarios_generated",
+            "@container": "@list"
+          },
+          "schedule": {
+            "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/schedule",
+            "@type": "@json"
+          },
+          "scope": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/scope",
+          "scores": {
+            "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/scores",
+            "@type": "@json"
+          },
+          "season": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/season",
+          "serial_number": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/serial_number",
+          "source": "https://mif-spec.dev/ns/ontology/mif-base/attribute/source",
+          "source_signal": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/source_signal",
+          "source_url": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/source_url",
+          "stakeholders": {
+            "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/stakeholders",
+            "@type": "@json"
+          },
+          "statement": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/statement",
+          "status": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/status",
+          "status_history": {
+            "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/status_history",
+            "@type": "@json"
+          },
+          "steep_category": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/steep_category",
+          "steward": {
+            "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/steward",
+            "@type": "@json"
+          },
+          "strength": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/strength",
+          "sub_trends": {
+            "@id": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/sub_trends",
+            "@container": "@list"
+          },
+          "subcategory": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/subcategory",
+          "subject": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/subject",
+          "tags": {
+            "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/tags",
+            "@container": "@list"
+          },
+          "target_horizon": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/target_horizon",
+          "target_vision": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/target_vision",
+          "taxonomy": {
+            "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/taxonomy",
+            "@container": "@list"
+          },
+          "technology_areas": {
+            "@id": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/technology_areas",
+            "@container": "@list"
+          },
+          "temporal_scale": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/temporal_scale",
+          "time_horizon": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/time_horizon",
+          "time_span": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/time_span",
+          "time_to_plateau": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/time_to_plateau",
+          "timeline": {
+            "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/timeline",
+            "@type": "@json"
+          },
+          "transactions": {
+            "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/transactions",
+            "@type": "@json"
+          },
+          "transition_triggers": {
+            "@id": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/transition_triggers",
+            "@container": "@list"
+          },
+          "trigger_conditions": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/trigger_conditions",
+          "uncertainty_level": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/uncertainty_level",
+          "unit": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/unit",
+          "updated_at": "https://mif-spec.dev/ns/ontology/mif-base/attribute/updated_at",
+          "valence": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/valence",
+          "values_underpinning": {
+            "@id": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/values_underpinning",
+            "@container": "@list"
+          },
+          "version": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/version",
+          "world_state": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/world_state"
+        }
+      ]
+    },
+    "relationships": {
+      "@id": "mif:relationships",
+      "@container": "@set",
+      "@context": {
+        "@vocab": "https://mif-spec.dev/ns/",
+        "type": {
+          "@id": "mif:relationshipType",
+          "@type": "@vocab",
+          "@context": {
+            "relates-to": "mif:RelatesTo",
+            "derived-from": "mif:DerivedFrom",
+            "supersedes": "mif:Supersedes",
+            "conflicts-with": "mif:ConflictsWith",
+            "part-of": "mif:PartOf",
+            "implements": "mif:Implements",
+            "uses": "mif:Uses",
+            "created": "mif:Created",
+            "mentioned-in": "mif:MentionedIn",
+            "causes": "https://mif-spec.dev/ns/ontology/trend-analysis/relationship/causes",
+            "constrains": "https://mif-spec.dev/ns/ontology/trend-analysis/relationship/constrains",
+            "contains": "https://mif-spec.dev/ns/ontology/trend-analysis/relationship/contains",
+            "disrupts": "https://mif-spec.dev/ns/ontology/trend-analysis/relationship/disrupts",
+            "generates": "https://mif-spec.dev/ns/ontology/trend-analysis/relationship/generates",
+            "grounds": "https://mif-spec.dev/ns/ontology/trend-analysis/relationship/grounds",
+            "incorporated-in": "https://mif-spec.dev/ns/ontology/trend-analysis/relationship/incorporated-in",
+            "indicates": "https://mif-spec.dev/ns/ontology/trend-analysis/relationship/indicates",
+            "informs": "https://mif-spec.dev/ns/ontology/trend-analysis/relationship/informs",
+            "intensifies": "https://mif-spec.dev/ns/ontology/trend-analysis/relationship/intensifies",
+            "matures-into": "https://mif-spec.dev/ns/ontology/trend-analysis/relationship/matures-into",
+            "operationalizes": "https://mif-spec.dev/ns/ontology/trend-analysis/relationship/operationalizes",
+            "placed-on": "https://mif-spec.dev/ns/ontology/trend-analysis/relationship/placed-on",
+            "produces": "https://mif-spec.dev/ns/ontology/trend-analysis/relationship/produces",
+            "projected-as": "https://mif-spec.dev/ns/ontology/trend-analysis/relationship/projected-as",
+            "shaped-by": "https://mif-spec.dev/ns/ontology/trend-analysis/relationship/shaped-by",
+            "specializes": "https://mif-spec.dev/ns/ontology/trend-analysis/relationship/specializes",
+            "synthesizes": "https://mif-spec.dev/ns/ontology/trend-analysis/relationship/synthesizes"
+          }
+        },
+        "target": {
+          "@id": "mif:target",
+          "@type": "@id"
+        },
+        "metadata": {
+          "@id": "mif:metadata",
+          "@type": "@json"
+        }
+      }
+    },
+    "statements": {
+      "@id": "mif:statements",
+      "@container": "@set",
+      "@context": {
+        "attribute": {
+          "@id": "mif:aboutAttribute",
+          "@type": "@vocab",
+          "@context": [
+            null,
+            {
+              "@vocab": "https://mif-spec.dev/ns/undefined/",
+              "name": "https://schema.org/name",
+              "entity_type": "https://mif-spec.dev/ns/entity_type",
+              "entity_id": "https://mif-spec.dev/ns/entity_id",
+              "adopter_segment": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/adopter_segment",
+              "approval_chain": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/approval_chain",
+              "attributed_to": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/attributed_to",
+              "audit_log": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/audit_log",
+              "audit_status": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/audit_status",
+              "author": "https://mif-spec.dev/ns/ontology/mif-base/attribute/author",
+              "auto_renew": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/auto_renew",
+              "axis_pole_high": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/axis_pole_high",
+              "axis_pole_low": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/axis_pole_low",
+              "backcasting_pathway": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/backcasting_pathway",
+              "basis_drivers": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/basis_drivers",
+              "basis_signals": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/basis_signals",
+              "boundary": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/boundary",
+              "budget": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/budget",
+              "category": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/category",
+              "certainty_level": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/certainty_level",
+              "certifications": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/certifications",
+              "changelog": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/changelog",
+              "competing_issues": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/competing_issues",
+              "confidence": "https://mif-spec.dev/ns/ontology/mif-base/attribute/confidence",
+              "confidence_level": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/confidence_level",
+              "contacts": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/contacts",
+              "cost_center": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/cost_center",
+              "created_at": "https://mif-spec.dev/ns/ontology/mif-base/attribute/created_at",
+              "created_date": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/created_date",
+              "critical_mass_reached": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/critical_mass_reached",
+              "critical_uncertainties_used": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/critical_uncertainties_used",
+              "current_phase": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/current_phase",
+              "cycle_end": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/cycle_end",
+              "cycle_start": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/cycle_start",
+              "cycle_type": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/cycle_type",
+              "decision_date": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/decision_date",
+              "dependencies": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/dependencies",
+              "description": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/description",
+              "direction": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/direction",
+              "documentation_url": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/documentation_url",
+              "dominant_system": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/dominant_system",
+              "effective_date": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/effective_date",
+              "evidence": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/evidence",
+              "evidence_signals": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/evidence_signals",
+              "expiration_date": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/expiration_date",
+              "first_identified": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/first_identified",
+              "first_observed": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/first_observed",
+              "geographic_scope": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/geographic_scope",
+              "horizon": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/horizon",
+              "horizon_type": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/horizon_type",
+              "impact_domain": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/impact_domain",
+              "impact_level": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/impact_level",
+              "inventory_id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/inventory_id",
+              "key_drivers": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/key_drivers",
+              "key_innovations": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/key_innovations",
+              "key_milestones": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/key_milestones",
+              "label": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/label",
+              "labels": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/labels",
+              "last_audit_date": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/last_audit_date",
+              "last_inventory_date": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/last_inventory_date",
+              "last_maintenance": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/last_maintenance",
+              "last_reviewed": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/last_reviewed",
+              "last_updated": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/last_updated",
+              "location": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/location",
+              "location_code": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/location_code",
+              "maintenance_log": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/maintenance_log",
+              "maintenance_schedule": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/maintenance_schedule",
+              "maturity": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/maturity",
+              "measurements": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/measurements",
+              "milestones": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/milestones",
+              "mindset_type": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/mindset_type",
+              "model": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/model",
+              "narrative": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/narrative",
+              "next_audit_date": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/next_audit_date",
+              "next_maintenance": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/next_maintenance",
+              "normative_basis": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/normative_basis",
+              "novelty": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/novelty",
+              "novelty_stage": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/novelty_stage",
+              "observation": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/observation",
+              "observed_date": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/observed_date",
+              "order": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/order",
+              "owner": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/owner",
+              "parent_change": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/parent_change",
+              "plausibility_rationale": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/plausibility_rationale",
+              "policy_domains_affected": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/policy_domains_affected",
+              "policy_relevance": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/policy_relevance",
+              "preparedness_notes": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/preparedness_notes",
+              "probability_estimate": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/probability_estimate",
+              "qc_checkpoints": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/qc_checkpoints",
+              "qc_status": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/qc_status",
+              "quantity": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/quantity",
+              "readme_path": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/readme_path",
+              "recognition_level": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/recognition_level",
+              "regulations": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/regulations",
+              "related_driver": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/related_driver",
+              "related_drivers": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/related_drivers",
+              "related_megatrends": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/related_megatrends",
+              "renewal_date": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/renewal_date",
+              "resource_requirements": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/resource_requirements",
+              "review_date": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/review_date",
+              "review_notes": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/review_notes",
+              "review_status": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/review_status",
+              "reviewer": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/reviewer",
+              "scenario_type": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/scenario_type",
+              "scenarios_generated": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/scenarios_generated",
+              "schedule": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/schedule",
+              "scope": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/scope",
+              "scores": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/scores",
+              "season": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/season",
+              "serial_number": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/serial_number",
+              "source": "https://mif-spec.dev/ns/ontology/mif-base/attribute/source",
+              "source_signal": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/source_signal",
+              "source_url": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/source_url",
+              "stakeholders": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/stakeholders",
+              "statement": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/statement",
+              "status": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/status",
+              "status_history": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/status_history",
+              "steep_category": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/steep_category",
+              "steward": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/steward",
+              "strength": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/strength",
+              "sub_trends": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/sub_trends",
+              "subcategory": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/subcategory",
+              "subject": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/subject",
+              "tags": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/tags",
+              "target_horizon": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/target_horizon",
+              "target_vision": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/target_vision",
+              "taxonomy": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/taxonomy",
+              "technology_areas": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/technology_areas",
+              "temporal_scale": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/temporal_scale",
+              "time_horizon": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/time_horizon",
+              "time_span": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/time_span",
+              "time_to_plateau": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/time_to_plateau",
+              "timeline": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/timeline",
+              "transactions": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/transactions",
+              "transition_triggers": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/transition_triggers",
+              "trigger_conditions": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/trigger_conditions",
+              "uncertainty_level": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/uncertainty_level",
+              "unit": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/unit",
+              "updated_at": "https://mif-spec.dev/ns/ontology/mif-base/attribute/updated_at",
+              "valence": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/valence",
+              "values_underpinning": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/values_underpinning",
+              "version": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/version",
+              "world_state": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/world_state",
+              "attribute": {
+                "@id": "https://mif-spec.dev/ns/undefined/attribute",
+                "@type": "@vocab"
+              }
+            }
+          ]
+        },
+        "relationship": {
+          "@id": "mif:aboutRelationship",
+          "@context": {
+            "@vocab": "https://mif-spec.dev/ns/",
+            "type": {
+              "@id": "mif:relationshipType",
+              "@type": "@vocab",
+              "@context": {
+                "relates-to": "mif:RelatesTo",
+                "derived-from": "mif:DerivedFrom",
+                "supersedes": "mif:Supersedes",
+                "conflicts-with": "mif:ConflictsWith",
+                "part-of": "mif:PartOf",
+                "implements": "mif:Implements",
+                "uses": "mif:Uses",
+                "created": "mif:Created",
+                "mentioned-in": "mif:MentionedIn",
+                "causes": "https://mif-spec.dev/ns/ontology/trend-analysis/relationship/causes",
+                "constrains": "https://mif-spec.dev/ns/ontology/trend-analysis/relationship/constrains",
+                "contains": "https://mif-spec.dev/ns/ontology/trend-analysis/relationship/contains",
+                "disrupts": "https://mif-spec.dev/ns/ontology/trend-analysis/relationship/disrupts",
+                "generates": "https://mif-spec.dev/ns/ontology/trend-analysis/relationship/generates",
+                "grounds": "https://mif-spec.dev/ns/ontology/trend-analysis/relationship/grounds",
+                "incorporated-in": "https://mif-spec.dev/ns/ontology/trend-analysis/relationship/incorporated-in",
+                "indicates": "https://mif-spec.dev/ns/ontology/trend-analysis/relationship/indicates",
+                "informs": "https://mif-spec.dev/ns/ontology/trend-analysis/relationship/informs",
+                "intensifies": "https://mif-spec.dev/ns/ontology/trend-analysis/relationship/intensifies",
+                "matures-into": "https://mif-spec.dev/ns/ontology/trend-analysis/relationship/matures-into",
+                "operationalizes": "https://mif-spec.dev/ns/ontology/trend-analysis/relationship/operationalizes",
+                "placed-on": "https://mif-spec.dev/ns/ontology/trend-analysis/relationship/placed-on",
+                "produces": "https://mif-spec.dev/ns/ontology/trend-analysis/relationship/produces",
+                "projected-as": "https://mif-spec.dev/ns/ontology/trend-analysis/relationship/projected-as",
+                "shaped-by": "https://mif-spec.dev/ns/ontology/trend-analysis/relationship/shaped-by",
+                "specializes": "https://mif-spec.dev/ns/ontology/trend-analysis/relationship/specializes",
+                "synthesizes": "https://mif-spec.dev/ns/ontology/trend-analysis/relationship/synthesizes"
+              }
+            },
+            "target": {
+              "@id": "mif:target",
+              "@type": "@id"
+            }
+          }
+        }
+      }
+    }
+  }
+}

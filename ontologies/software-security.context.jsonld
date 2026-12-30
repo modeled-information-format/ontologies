@@ -1,0 +1,715 @@
+{
+  "@context": {
+    "@version": 1.1,
+    "mif": "https://mif-spec.dev/ns/",
+    "entity": {
+      "@id": "mif:entity",
+      "@type": "@id",
+      "@context": [
+        null,
+        {
+          "EntityData": "https://mif-spec.dev/ns/EntityData",
+          "name": "https://schema.org/name",
+          "entity_type": "https://mif-spec.dev/ns/entity_type",
+          "entity_id": "https://mif-spec.dev/ns/entity_id",
+          "abstraction_level": "https://mif-spec.dev/ns/ontology/software-security/attribute/abstraction_level",
+          "action": "https://mif-spec.dev/ns/ontology/software-security/attribute/action",
+          "actor": "https://mif-spec.dev/ns/ontology/software-security/attribute/actor",
+          "adversary": "https://mif-spec.dev/ns/ontology/software-security/attribute/adversary",
+          "affected_product": "https://mif-spec.dev/ns/ontology/software-security/attribute/affected_product",
+          "affected_versions": {
+            "@id": "https://mif-spec.dev/ns/ontology/software-security/attribute/affected_versions",
+            "@container": "@list"
+          },
+          "aliases": {
+            "@id": "https://mif-spec.dev/ns/ontology/software-security/attribute/aliases",
+            "@container": "@list"
+          },
+          "alternatives": {
+            "@id": "https://mif-spec.dev/ns/ontology/engineering-base/attribute/alternatives",
+            "@type": "@json"
+          },
+          "applicable_platforms": {
+            "@id": "https://mif-spec.dev/ns/ontology/software-security/attribute/applicable_platforms",
+            "@container": "@list"
+          },
+          "approval_chain": {
+            "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/approval_chain",
+            "@type": "@json"
+          },
+          "artifact_type": "https://mif-spec.dev/ns/ontology/engineering-base/attribute/artifact_type",
+          "assessment_activities": {
+            "@id": "https://mif-spec.dev/ns/ontology/software-security/attribute/assessment_activities",
+            "@container": "@list"
+          },
+          "assessment_id": "https://mif-spec.dev/ns/ontology/software-security/attribute/assessment_id",
+          "assessment_scope": "https://mif-spec.dev/ns/ontology/software-security/attribute/assessment_scope",
+          "assessment_subject": "https://mif-spec.dev/ns/ontology/software-security/attribute/assessment_subject",
+          "asset": "https://mif-spec.dev/ns/ontology/software-security/attribute/asset",
+          "attack_id": "https://mif-spec.dev/ns/ontology/software-security/attribute/attack_id",
+          "attack_vector": "https://mif-spec.dev/ns/ontology/software-security/attribute/attack_vector",
+          "attribute": "https://mif-spec.dev/ns/ontology/software-security/attribute/attribute",
+          "attributed_to": {
+            "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/attributed_to",
+            "@type": "@json"
+          },
+          "audit_log": {
+            "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/audit_log",
+            "@type": "@json"
+          },
+          "audit_status": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/audit_status",
+          "author": "https://mif-spec.dev/ns/ontology/mif-base/attribute/author",
+          "authorization_boundary": "https://mif-spec.dev/ns/ontology/software-security/attribute/authorization_boundary",
+          "auto_renew": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/auto_renew",
+          "baseline": "https://mif-spec.dev/ns/ontology/software-security/attribute/baseline",
+          "benchmark": "https://mif-spec.dev/ns/ontology/engineering-base/attribute/benchmark",
+          "boundary": {
+            "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/boundary",
+            "@type": "@json"
+          },
+          "budget": {
+            "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/budget",
+            "@type": "@json"
+          },
+          "builder": "https://mif-spec.dev/ns/ontology/engineering-base/attribute/builder",
+          "campaign_name": "https://mif-spec.dev/ns/ontology/software-security/attribute/campaign_name",
+          "capabilities": {
+            "@id": "https://mif-spec.dev/ns/ontology/software-security/attribute/capabilities",
+            "@container": "@list"
+          },
+          "category": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/category",
+          "certifications": {
+            "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/certifications",
+            "@type": "@json"
+          },
+          "changelog": {
+            "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/changelog",
+            "@type": "@json"
+          },
+          "component_type": "https://mif-spec.dev/ns/ontology/software-security/attribute/component_type",
+          "confidence": "https://mif-spec.dev/ns/ontology/mif-base/attribute/confidence",
+          "consequences": {
+            "@id": "https://mif-spec.dev/ns/ontology/engineering-base/attribute/consequences",
+            "@type": "@json"
+          },
+          "contacts": {
+            "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/contacts",
+            "@type": "@json"
+          },
+          "context": "https://mif-spec.dev/ns/ontology/engineering-base/attribute/context",
+          "control_family": "https://mif-spec.dev/ns/ontology/software-security/attribute/control_family",
+          "control_id": "https://mif-spec.dev/ns/ontology/software-security/attribute/control_id",
+          "control_implementations": {
+            "@id": "https://mif-spec.dev/ns/ontology/software-security/attribute/control_implementations",
+            "@container": "@list"
+          },
+          "control_name": "https://mif-spec.dev/ns/ontology/engineering-base/attribute/control_name",
+          "control_type": "https://mif-spec.dev/ns/ontology/engineering-base/attribute/control_type",
+          "cost_center": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/cost_center",
+          "created_at": "https://mif-spec.dev/ns/ontology/mif-base/attribute/created_at",
+          "criteria": "https://mif-spec.dev/ns/ontology/engineering-base/attribute/criteria",
+          "cve_id": "https://mif-spec.dev/ns/ontology/software-security/attribute/cve_id",
+          "cvss_score": "https://mif-spec.dev/ns/ontology/software-security/attribute/cvss_score",
+          "cwe_id": "https://mif-spec.dev/ns/ontology/software-security/attribute/cwe_id",
+          "cycle_end": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/cycle_end",
+          "cycle_start": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/cycle_start",
+          "cycle_type": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/cycle_type",
+          "decision": "https://mif-spec.dev/ns/ontology/engineering-base/attribute/decision",
+          "decision_date": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/decision_date",
+          "definition": "https://mif-spec.dev/ns/ontology/engineering-base/attribute/definition",
+          "dependencies": {
+            "@id": "https://mif-spec.dev/ns/ontology/engineering-base/attribute/dependencies",
+            "@container": "@list"
+          },
+          "description": "https://mif-spec.dev/ns/ontology/engineering-base/attribute/description",
+          "digest": "https://mif-spec.dev/ns/ontology/engineering-base/attribute/digest",
+          "discipline_name": "https://mif-spec.dev/ns/ontology/engineering-base/attribute/discipline_name",
+          "documentation_url": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/documentation_url",
+          "effective_date": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/effective_date",
+          "end_date": "https://mif-spec.dev/ns/ontology/software-security/attribute/end_date",
+          "enforcement": "https://mif-spec.dev/ns/ontology/engineering-base/attribute/enforcement",
+          "enhancements": {
+            "@id": "https://mif-spec.dev/ns/ontology/software-security/attribute/enhancements",
+            "@container": "@list"
+          },
+          "evidence": "https://mif-spec.dev/ns/ontology/engineering-base/attribute/evidence",
+          "expiration_date": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/expiration_date",
+          "external_references": {
+            "@id": "https://mif-spec.dev/ns/ontology/software-security/attribute/external_references",
+            "@container": "@list"
+          },
+          "findings": {
+            "@id": "https://mif-spec.dev/ns/ontology/software-security/attribute/findings",
+            "@container": "@list"
+          },
+          "first_seen": "https://mif-spec.dev/ns/ontology/software-security/attribute/first_seen",
+          "framework_name": "https://mif-spec.dev/ns/ontology/software-security/attribute/framework_name",
+          "framework_ref": "https://mif-spec.dev/ns/ontology/engineering-base/attribute/framework_ref",
+          "goals": {
+            "@id": "https://mif-spec.dev/ns/ontology/software-security/attribute/goals",
+            "@container": "@list"
+          },
+          "impact": "https://mif-spec.dev/ns/ontology/software-security/attribute/impact",
+          "impact_level": "https://mif-spec.dev/ns/ontology/software-security/attribute/impact_level",
+          "implementation_guidance": "https://mif-spec.dev/ns/ontology/software-security/attribute/implementation_guidance",
+          "implementation_languages": {
+            "@id": "https://mif-spec.dev/ns/ontology/software-security/attribute/implementation_languages",
+            "@container": "@list"
+          },
+          "indicator_types": {
+            "@id": "https://mif-spec.dev/ns/ontology/software-security/attribute/indicator_types",
+            "@container": "@list"
+          },
+          "infrastructure_types": {
+            "@id": "https://mif-spec.dev/ns/ontology/software-security/attribute/infrastructure_types",
+            "@container": "@list"
+          },
+          "interfaces": {
+            "@id": "https://mif-spec.dev/ns/ontology/engineering-base/attribute/interfaces",
+            "@container": "@list"
+          },
+          "inventory_id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/inventory_id",
+          "is_family": "https://mif-spec.dev/ns/ontology/software-security/attribute/is_family",
+          "kill_chain_phases": {
+            "@id": "https://mif-spec.dev/ns/ontology/software-security/attribute/kill_chain_phases",
+            "@container": "@list"
+          },
+          "labels": {
+            "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/labels",
+            "@type": "@json"
+          },
+          "last_audit_date": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/last_audit_date",
+          "last_inventory_date": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/last_inventory_date",
+          "last_maintenance": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/last_maintenance",
+          "last_seen": "https://mif-spec.dev/ns/ontology/software-security/attribute/last_seen",
+          "likelihood": "https://mif-spec.dev/ns/ontology/software-security/attribute/likelihood",
+          "likelihood_of_exploit": "https://mif-spec.dev/ns/ontology/software-security/attribute/likelihood_of_exploit",
+          "location": {
+            "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/location",
+            "@type": "@json"
+          },
+          "location_code": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/location_code",
+          "maintainer": "https://mif-spec.dev/ns/ontology/software-security/attribute/maintainer",
+          "maintenance_log": {
+            "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/maintenance_log",
+            "@type": "@json"
+          },
+          "maintenance_schedule": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/maintenance_schedule",
+          "malware_types": {
+            "@id": "https://mif-spec.dev/ns/ontology/software-security/attribute/malware_types",
+            "@container": "@list"
+          },
+          "materials": {
+            "@id": "https://mif-spec.dev/ns/ontology/engineering-base/attribute/materials",
+            "@container": "@list"
+          },
+          "measurements": {
+            "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/measurements",
+            "@type": "@json"
+          },
+          "metric_name": "https://mif-spec.dev/ns/ontology/engineering-base/attribute/metric_name",
+          "milestones": {
+            "@id": "https://mif-spec.dev/ns/ontology/software-security/attribute/milestones",
+            "@container": "@list"
+          },
+          "mitigates_techniques": {
+            "@id": "https://mif-spec.dev/ns/ontology/software-security/attribute/mitigates_techniques",
+            "@container": "@list"
+          },
+          "mitigation_controls": {
+            "@id": "https://mif-spec.dev/ns/ontology/software-security/attribute/mitigation_controls",
+            "@container": "@list"
+          },
+          "mitigation_id": "https://mif-spec.dev/ns/ontology/software-security/attribute/mitigation_id",
+          "mitigation_summary": "https://mif-spec.dev/ns/ontology/software-security/attribute/mitigation_summary",
+          "next_audit_date": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/next_audit_date",
+          "next_maintenance": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/next_maintenance",
+          "object_refs": {
+            "@id": "https://mif-spec.dev/ns/ontology/software-security/attribute/object_refs",
+            "@container": "@list"
+          },
+          "objective": "https://mif-spec.dev/ns/ontology/software-security/attribute/objective",
+          "objectives": {
+            "@id": "https://mif-spec.dev/ns/ontology/software-security/attribute/objectives",
+            "@container": "@list"
+          },
+          "observations": {
+            "@id": "https://mif-spec.dev/ns/ontology/software-security/attribute/observations",
+            "@container": "@list"
+          },
+          "operating_system_refs": {
+            "@id": "https://mif-spec.dev/ns/ontology/software-security/attribute/operating_system_refs",
+            "@container": "@list"
+          },
+          "origin": "https://mif-spec.dev/ns/ontology/engineering-base/attribute/origin",
+          "owner": {
+            "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/owner",
+            "@type": "@json"
+          },
+          "pattern": "https://mif-spec.dev/ns/ontology/software-security/attribute/pattern",
+          "pattern_name": "https://mif-spec.dev/ns/ontology/engineering-base/attribute/pattern_name",
+          "pattern_type": "https://mif-spec.dev/ns/ontology/software-security/attribute/pattern_type",
+          "pattern_version": "https://mif-spec.dev/ns/ontology/software-security/attribute/pattern_version",
+          "poam_id": "https://mif-spec.dev/ns/ontology/software-security/attribute/poam_id",
+          "poam_items": {
+            "@id": "https://mif-spec.dev/ns/ontology/software-security/attribute/poam_items",
+            "@container": "@list"
+          },
+          "policy_name": "https://mif-spec.dev/ns/ontology/engineering-base/attribute/policy_name",
+          "policy_status": "https://mif-spec.dev/ns/ontology/software-security/attribute/policy_status",
+          "policy_version": "https://mif-spec.dev/ns/ontology/software-security/attribute/policy_version",
+          "practice_name": "https://mif-spec.dev/ns/ontology/engineering-base/attribute/practice_name",
+          "predicate_type": "https://mif-spec.dev/ns/ontology/engineering-base/attribute/predicate_type",
+          "primary_motivation": "https://mif-spec.dev/ns/ontology/software-security/attribute/primary_motivation",
+          "published": "https://mif-spec.dev/ns/ontology/software-security/attribute/published",
+          "published_date": "https://mif-spec.dev/ns/ontology/software-security/attribute/published_date",
+          "purpose": "https://mif-spec.dev/ns/ontology/engineering-base/attribute/purpose",
+          "qc_checkpoints": {
+            "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/qc_checkpoints",
+            "@type": "@json"
+          },
+          "qc_status": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/qc_status",
+          "quantity": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/quantity",
+          "rationale": "https://mif-spec.dev/ns/ontology/engineering-base/attribute/rationale",
+          "readme_path": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/readme_path",
+          "references": {
+            "@id": "https://mif-spec.dev/ns/ontology/software-security/attribute/references",
+            "@container": "@list"
+          },
+          "regulations": {
+            "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/regulations",
+            "@type": "@json"
+          },
+          "related_controls": {
+            "@id": "https://mif-spec.dev/ns/ontology/software-security/attribute/related_controls",
+            "@container": "@list"
+          },
+          "related_patterns": {
+            "@id": "https://mif-spec.dev/ns/ontology/engineering-base/attribute/related_patterns",
+            "@container": "@list"
+          },
+          "related_weaknesses": {
+            "@id": "https://mif-spec.dev/ns/ontology/software-security/attribute/related_weaknesses",
+            "@container": "@list"
+          },
+          "relationship": "https://mif-spec.dev/ns/ontology/software-security/attribute/relationship",
+          "remediation": "https://mif-spec.dev/ns/ontology/software-security/attribute/remediation",
+          "remediation_tracking": "https://mif-spec.dev/ns/ontology/software-security/attribute/remediation_tracking",
+          "renewal_date": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/renewal_date",
+          "report_types": {
+            "@id": "https://mif-spec.dev/ns/ontology/software-security/attribute/report_types",
+            "@container": "@list"
+          },
+          "resolution": "https://mif-spec.dev/ns/ontology/software-security/attribute/resolution",
+          "resource_level": "https://mif-spec.dev/ns/ontology/software-security/attribute/resource_level",
+          "responsibility": "https://mif-spec.dev/ns/ontology/engineering-base/attribute/responsibility",
+          "responsible_parties": {
+            "@id": "https://mif-spec.dev/ns/ontology/software-security/attribute/responsible_parties",
+            "@container": "@list"
+          },
+          "review_date": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/review_date",
+          "review_notes": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/review_notes",
+          "review_status": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/review_status",
+          "reviewer": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/reviewer",
+          "risk_id": "https://mif-spec.dev/ns/ontology/software-security/attribute/risk_id",
+          "risk_response": "https://mif-spec.dev/ns/ontology/software-security/attribute/risk_response",
+          "risk_statement": "https://mif-spec.dev/ns/ontology/software-security/attribute/risk_statement",
+          "risks": {
+            "@id": "https://mif-spec.dev/ns/ontology/software-security/attribute/risks",
+            "@container": "@list"
+          },
+          "risks_identified": {
+            "@id": "https://mif-spec.dev/ns/ontology/software-security/attribute/risks_identified",
+            "@container": "@list"
+          },
+          "roles": {
+            "@id": "https://mif-spec.dev/ns/ontology/software-security/attribute/roles",
+            "@container": "@list"
+          },
+          "schedule": {
+            "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/schedule",
+            "@type": "@json"
+          },
+          "scope": "https://mif-spec.dev/ns/ontology/engineering-base/attribute/scope",
+          "scores": {
+            "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/scores",
+            "@type": "@json"
+          },
+          "season": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/season",
+          "serial_number": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/serial_number",
+          "severity": "https://mif-spec.dev/ns/ontology/software-security/attribute/severity",
+          "shortname": "https://mif-spec.dev/ns/ontology/software-security/attribute/shortname",
+          "solution": "https://mif-spec.dev/ns/ontology/engineering-base/attribute/solution",
+          "sophistication": "https://mif-spec.dev/ns/ontology/software-security/attribute/sophistication",
+          "source": "https://mif-spec.dev/ns/ontology/mif-base/attribute/source",
+          "stage": "https://mif-spec.dev/ns/ontology/engineering-base/attribute/stage",
+          "stakeholders": {
+            "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/stakeholders",
+            "@type": "@json"
+          },
+          "start_date": "https://mif-spec.dev/ns/ontology/software-security/attribute/start_date",
+          "statement": "https://mif-spec.dev/ns/ontology/engineering-base/attribute/statement",
+          "status": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/status",
+          "status_history": {
+            "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/status_history",
+            "@type": "@json"
+          },
+          "steward": {
+            "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/steward",
+            "@type": "@json"
+          },
+          "structure": "https://mif-spec.dev/ns/ontology/software-security/attribute/structure",
+          "subcategory": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/subcategory",
+          "subject": "https://mif-spec.dev/ns/ontology/engineering-base/attribute/subject",
+          "supplier_name": "https://mif-spec.dev/ns/ontology/software-security/attribute/supplier_name",
+          "system_id": "https://mif-spec.dev/ns/ontology/software-security/attribute/system_id",
+          "system_name": "https://mif-spec.dev/ns/ontology/software-security/attribute/system_name",
+          "tactic": "https://mif-spec.dev/ns/ontology/software-security/attribute/tactic",
+          "tactic_id": "https://mif-spec.dev/ns/ontology/software-security/attribute/tactic_id",
+          "tags": {
+            "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/tags",
+            "@container": "@list"
+          },
+          "taxonomy": {
+            "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/taxonomy",
+            "@container": "@list"
+          },
+          "techniques_count": "https://mif-spec.dev/ns/ontology/software-security/attribute/techniques_count",
+          "threat_actor_types": {
+            "@id": "https://mif-spec.dev/ns/ontology/software-security/attribute/threat_actor_types",
+            "@container": "@list"
+          },
+          "threat_name": "https://mif-spec.dev/ns/ontology/software-security/attribute/threat_name",
+          "timeline": {
+            "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/timeline",
+            "@type": "@json"
+          },
+          "tool_types": {
+            "@id": "https://mif-spec.dev/ns/ontology/software-security/attribute/tool_types",
+            "@container": "@list"
+          },
+          "tool_version": "https://mif-spec.dev/ns/ontology/software-security/attribute/tool_version",
+          "transactions": {
+            "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/transactions",
+            "@type": "@json"
+          },
+          "unit": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/unit",
+          "updated_at": "https://mif-spec.dev/ns/ontology/mif-base/attribute/updated_at",
+          "uri": "https://mif-spec.dev/ns/ontology/engineering-base/attribute/uri",
+          "valid_from": "https://mif-spec.dev/ns/ontology/software-security/attribute/valid_from",
+          "valid_until": "https://mif-spec.dev/ns/ontology/software-security/attribute/valid_until",
+          "version": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/version",
+          "vulnerability_name": "https://mif-spec.dev/ns/ontology/software-security/attribute/vulnerability_name",
+          "weakness_class": "https://mif-spec.dev/ns/ontology/software-security/attribute/weakness_class",
+          "weakness_name": "https://mif-spec.dev/ns/ontology/software-security/attribute/weakness_name"
+        }
+      ]
+    },
+    "relationships": {
+      "@id": "mif:relationships",
+      "@container": "@set",
+      "@context": {
+        "@vocab": "https://mif-spec.dev/ns/",
+        "type": {
+          "@id": "mif:relationshipType",
+          "@type": "@vocab",
+          "@context": {
+            "relates-to": "mif:RelatesTo",
+            "derived-from": "mif:DerivedFrom",
+            "supersedes": "mif:Supersedes",
+            "conflicts-with": "mif:ConflictsWith",
+            "part-of": "mif:PartOf",
+            "implements": "mif:Implements",
+            "uses": "mif:Uses",
+            "created": "mif:Created",
+            "mentioned-in": "mif:MentionedIn",
+            "attests": "https://mif-spec.dev/ns/ontology/engineering-base/relationship/attests",
+            "attributed-to": "https://mif-spec.dev/ns/ontology/software-security/relationship/attributed-to",
+            "categorizes": "https://mif-spec.dev/ns/ontology/software-security/relationship/categorizes",
+            "defines": "https://mif-spec.dev/ns/ontology/software-security/relationship/defines",
+            "depends-on-component": "https://mif-spec.dev/ns/ontology/engineering-base/relationship/depends-on-component",
+            "documents": "https://mif-spec.dev/ns/ontology/software-security/relationship/documents",
+            "exploits": "https://mif-spec.dev/ns/ontology/software-security/relationship/exploits",
+            "governs": "https://mif-spec.dev/ns/ontology/engineering-base/relationship/governs",
+            "hosts": "https://mif-spec.dev/ns/ontology/software-security/relationship/hosts",
+            "indicates": "https://mif-spec.dev/ns/ontology/software-security/relationship/indicates",
+            "mitigates": "https://mif-spec.dev/ns/ontology/software-security/relationship/mitigates",
+            "mitigates-threat": "https://mif-spec.dev/ns/ontology/software-security/relationship/mitigates-threat",
+            "realizes": "https://mif-spec.dev/ns/ontology/software-security/relationship/realizes",
+            "tracks": "https://mif-spec.dev/ns/ontology/software-security/relationship/tracks"
+          }
+        },
+        "target": {
+          "@id": "mif:target",
+          "@type": "@id"
+        },
+        "metadata": {
+          "@id": "mif:metadata",
+          "@type": "@json"
+        }
+      }
+    },
+    "statements": {
+      "@id": "mif:statements",
+      "@container": "@set",
+      "@context": {
+        "attribute": {
+          "@id": "mif:aboutAttribute",
+          "@type": "@vocab",
+          "@context": [
+            null,
+            {
+              "@vocab": "https://mif-spec.dev/ns/undefined/",
+              "name": "https://schema.org/name",
+              "entity_type": "https://mif-spec.dev/ns/entity_type",
+              "entity_id": "https://mif-spec.dev/ns/entity_id",
+              "abstraction_level": "https://mif-spec.dev/ns/ontology/software-security/attribute/abstraction_level",
+              "action": "https://mif-spec.dev/ns/ontology/software-security/attribute/action",
+              "actor": "https://mif-spec.dev/ns/ontology/software-security/attribute/actor",
+              "adversary": "https://mif-spec.dev/ns/ontology/software-security/attribute/adversary",
+              "affected_product": "https://mif-spec.dev/ns/ontology/software-security/attribute/affected_product",
+              "affected_versions": "https://mif-spec.dev/ns/ontology/software-security/attribute/affected_versions",
+              "aliases": "https://mif-spec.dev/ns/ontology/software-security/attribute/aliases",
+              "alternatives": "https://mif-spec.dev/ns/ontology/engineering-base/attribute/alternatives",
+              "applicable_platforms": "https://mif-spec.dev/ns/ontology/software-security/attribute/applicable_platforms",
+              "approval_chain": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/approval_chain",
+              "artifact_type": "https://mif-spec.dev/ns/ontology/engineering-base/attribute/artifact_type",
+              "assessment_activities": "https://mif-spec.dev/ns/ontology/software-security/attribute/assessment_activities",
+              "assessment_id": "https://mif-spec.dev/ns/ontology/software-security/attribute/assessment_id",
+              "assessment_scope": "https://mif-spec.dev/ns/ontology/software-security/attribute/assessment_scope",
+              "assessment_subject": "https://mif-spec.dev/ns/ontology/software-security/attribute/assessment_subject",
+              "asset": "https://mif-spec.dev/ns/ontology/software-security/attribute/asset",
+              "attack_id": "https://mif-spec.dev/ns/ontology/software-security/attribute/attack_id",
+              "attack_vector": "https://mif-spec.dev/ns/ontology/software-security/attribute/attack_vector",
+              "attribute": {
+                "@id": "https://mif-spec.dev/ns/ontology/software-security/attribute/attribute",
+                "@type": "@vocab"
+              },
+              "attributed_to": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/attributed_to",
+              "audit_log": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/audit_log",
+              "audit_status": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/audit_status",
+              "author": "https://mif-spec.dev/ns/ontology/mif-base/attribute/author",
+              "authorization_boundary": "https://mif-spec.dev/ns/ontology/software-security/attribute/authorization_boundary",
+              "auto_renew": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/auto_renew",
+              "baseline": "https://mif-spec.dev/ns/ontology/software-security/attribute/baseline",
+              "benchmark": "https://mif-spec.dev/ns/ontology/engineering-base/attribute/benchmark",
+              "boundary": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/boundary",
+              "budget": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/budget",
+              "builder": "https://mif-spec.dev/ns/ontology/engineering-base/attribute/builder",
+              "campaign_name": "https://mif-spec.dev/ns/ontology/software-security/attribute/campaign_name",
+              "capabilities": "https://mif-spec.dev/ns/ontology/software-security/attribute/capabilities",
+              "category": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/category",
+              "certifications": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/certifications",
+              "changelog": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/changelog",
+              "component_type": "https://mif-spec.dev/ns/ontology/software-security/attribute/component_type",
+              "confidence": "https://mif-spec.dev/ns/ontology/mif-base/attribute/confidence",
+              "consequences": "https://mif-spec.dev/ns/ontology/engineering-base/attribute/consequences",
+              "contacts": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/contacts",
+              "context": "https://mif-spec.dev/ns/ontology/engineering-base/attribute/context",
+              "control_family": "https://mif-spec.dev/ns/ontology/software-security/attribute/control_family",
+              "control_id": "https://mif-spec.dev/ns/ontology/software-security/attribute/control_id",
+              "control_implementations": "https://mif-spec.dev/ns/ontology/software-security/attribute/control_implementations",
+              "control_name": "https://mif-spec.dev/ns/ontology/engineering-base/attribute/control_name",
+              "control_type": "https://mif-spec.dev/ns/ontology/engineering-base/attribute/control_type",
+              "cost_center": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/cost_center",
+              "created_at": "https://mif-spec.dev/ns/ontology/mif-base/attribute/created_at",
+              "criteria": "https://mif-spec.dev/ns/ontology/engineering-base/attribute/criteria",
+              "cve_id": "https://mif-spec.dev/ns/ontology/software-security/attribute/cve_id",
+              "cvss_score": "https://mif-spec.dev/ns/ontology/software-security/attribute/cvss_score",
+              "cwe_id": "https://mif-spec.dev/ns/ontology/software-security/attribute/cwe_id",
+              "cycle_end": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/cycle_end",
+              "cycle_start": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/cycle_start",
+              "cycle_type": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/cycle_type",
+              "decision": "https://mif-spec.dev/ns/ontology/engineering-base/attribute/decision",
+              "decision_date": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/decision_date",
+              "definition": "https://mif-spec.dev/ns/ontology/engineering-base/attribute/definition",
+              "dependencies": "https://mif-spec.dev/ns/ontology/engineering-base/attribute/dependencies",
+              "description": "https://mif-spec.dev/ns/ontology/engineering-base/attribute/description",
+              "digest": "https://mif-spec.dev/ns/ontology/engineering-base/attribute/digest",
+              "discipline_name": "https://mif-spec.dev/ns/ontology/engineering-base/attribute/discipline_name",
+              "documentation_url": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/documentation_url",
+              "effective_date": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/effective_date",
+              "end_date": "https://mif-spec.dev/ns/ontology/software-security/attribute/end_date",
+              "enforcement": "https://mif-spec.dev/ns/ontology/engineering-base/attribute/enforcement",
+              "enhancements": "https://mif-spec.dev/ns/ontology/software-security/attribute/enhancements",
+              "evidence": "https://mif-spec.dev/ns/ontology/engineering-base/attribute/evidence",
+              "expiration_date": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/expiration_date",
+              "external_references": "https://mif-spec.dev/ns/ontology/software-security/attribute/external_references",
+              "findings": "https://mif-spec.dev/ns/ontology/software-security/attribute/findings",
+              "first_seen": "https://mif-spec.dev/ns/ontology/software-security/attribute/first_seen",
+              "framework_name": "https://mif-spec.dev/ns/ontology/software-security/attribute/framework_name",
+              "framework_ref": "https://mif-spec.dev/ns/ontology/engineering-base/attribute/framework_ref",
+              "goals": "https://mif-spec.dev/ns/ontology/software-security/attribute/goals",
+              "impact": "https://mif-spec.dev/ns/ontology/software-security/attribute/impact",
+              "impact_level": "https://mif-spec.dev/ns/ontology/software-security/attribute/impact_level",
+              "implementation_guidance": "https://mif-spec.dev/ns/ontology/software-security/attribute/implementation_guidance",
+              "implementation_languages": "https://mif-spec.dev/ns/ontology/software-security/attribute/implementation_languages",
+              "indicator_types": "https://mif-spec.dev/ns/ontology/software-security/attribute/indicator_types",
+              "infrastructure_types": "https://mif-spec.dev/ns/ontology/software-security/attribute/infrastructure_types",
+              "interfaces": "https://mif-spec.dev/ns/ontology/engineering-base/attribute/interfaces",
+              "inventory_id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/inventory_id",
+              "is_family": "https://mif-spec.dev/ns/ontology/software-security/attribute/is_family",
+              "kill_chain_phases": "https://mif-spec.dev/ns/ontology/software-security/attribute/kill_chain_phases",
+              "labels": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/labels",
+              "last_audit_date": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/last_audit_date",
+              "last_inventory_date": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/last_inventory_date",
+              "last_maintenance": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/last_maintenance",
+              "last_seen": "https://mif-spec.dev/ns/ontology/software-security/attribute/last_seen",
+              "likelihood": "https://mif-spec.dev/ns/ontology/software-security/attribute/likelihood",
+              "likelihood_of_exploit": "https://mif-spec.dev/ns/ontology/software-security/attribute/likelihood_of_exploit",
+              "location": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/location",
+              "location_code": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/location_code",
+              "maintainer": "https://mif-spec.dev/ns/ontology/software-security/attribute/maintainer",
+              "maintenance_log": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/maintenance_log",
+              "maintenance_schedule": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/maintenance_schedule",
+              "malware_types": "https://mif-spec.dev/ns/ontology/software-security/attribute/malware_types",
+              "materials": "https://mif-spec.dev/ns/ontology/engineering-base/attribute/materials",
+              "measurements": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/measurements",
+              "metric_name": "https://mif-spec.dev/ns/ontology/engineering-base/attribute/metric_name",
+              "milestones": "https://mif-spec.dev/ns/ontology/software-security/attribute/milestones",
+              "mitigates_techniques": "https://mif-spec.dev/ns/ontology/software-security/attribute/mitigates_techniques",
+              "mitigation_controls": "https://mif-spec.dev/ns/ontology/software-security/attribute/mitigation_controls",
+              "mitigation_id": "https://mif-spec.dev/ns/ontology/software-security/attribute/mitigation_id",
+              "mitigation_summary": "https://mif-spec.dev/ns/ontology/software-security/attribute/mitigation_summary",
+              "next_audit_date": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/next_audit_date",
+              "next_maintenance": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/next_maintenance",
+              "object_refs": "https://mif-spec.dev/ns/ontology/software-security/attribute/object_refs",
+              "objective": "https://mif-spec.dev/ns/ontology/software-security/attribute/objective",
+              "objectives": "https://mif-spec.dev/ns/ontology/software-security/attribute/objectives",
+              "observations": "https://mif-spec.dev/ns/ontology/software-security/attribute/observations",
+              "operating_system_refs": "https://mif-spec.dev/ns/ontology/software-security/attribute/operating_system_refs",
+              "origin": "https://mif-spec.dev/ns/ontology/engineering-base/attribute/origin",
+              "owner": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/owner",
+              "pattern": "https://mif-spec.dev/ns/ontology/software-security/attribute/pattern",
+              "pattern_name": "https://mif-spec.dev/ns/ontology/engineering-base/attribute/pattern_name",
+              "pattern_type": "https://mif-spec.dev/ns/ontology/software-security/attribute/pattern_type",
+              "pattern_version": "https://mif-spec.dev/ns/ontology/software-security/attribute/pattern_version",
+              "poam_id": "https://mif-spec.dev/ns/ontology/software-security/attribute/poam_id",
+              "poam_items": "https://mif-spec.dev/ns/ontology/software-security/attribute/poam_items",
+              "policy_name": "https://mif-spec.dev/ns/ontology/engineering-base/attribute/policy_name",
+              "policy_status": "https://mif-spec.dev/ns/ontology/software-security/attribute/policy_status",
+              "policy_version": "https://mif-spec.dev/ns/ontology/software-security/attribute/policy_version",
+              "practice_name": "https://mif-spec.dev/ns/ontology/engineering-base/attribute/practice_name",
+              "predicate_type": "https://mif-spec.dev/ns/ontology/engineering-base/attribute/predicate_type",
+              "primary_motivation": "https://mif-spec.dev/ns/ontology/software-security/attribute/primary_motivation",
+              "published": "https://mif-spec.dev/ns/ontology/software-security/attribute/published",
+              "published_date": "https://mif-spec.dev/ns/ontology/software-security/attribute/published_date",
+              "purpose": "https://mif-spec.dev/ns/ontology/engineering-base/attribute/purpose",
+              "qc_checkpoints": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/qc_checkpoints",
+              "qc_status": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/qc_status",
+              "quantity": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/quantity",
+              "rationale": "https://mif-spec.dev/ns/ontology/engineering-base/attribute/rationale",
+              "readme_path": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/readme_path",
+              "references": "https://mif-spec.dev/ns/ontology/software-security/attribute/references",
+              "regulations": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/regulations",
+              "related_controls": "https://mif-spec.dev/ns/ontology/software-security/attribute/related_controls",
+              "related_patterns": "https://mif-spec.dev/ns/ontology/engineering-base/attribute/related_patterns",
+              "related_weaknesses": "https://mif-spec.dev/ns/ontology/software-security/attribute/related_weaknesses",
+              "relationship": "https://mif-spec.dev/ns/ontology/software-security/attribute/relationship",
+              "remediation": "https://mif-spec.dev/ns/ontology/software-security/attribute/remediation",
+              "remediation_tracking": "https://mif-spec.dev/ns/ontology/software-security/attribute/remediation_tracking",
+              "renewal_date": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/renewal_date",
+              "report_types": "https://mif-spec.dev/ns/ontology/software-security/attribute/report_types",
+              "resolution": "https://mif-spec.dev/ns/ontology/software-security/attribute/resolution",
+              "resource_level": "https://mif-spec.dev/ns/ontology/software-security/attribute/resource_level",
+              "responsibility": "https://mif-spec.dev/ns/ontology/engineering-base/attribute/responsibility",
+              "responsible_parties": "https://mif-spec.dev/ns/ontology/software-security/attribute/responsible_parties",
+              "review_date": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/review_date",
+              "review_notes": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/review_notes",
+              "review_status": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/review_status",
+              "reviewer": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/reviewer",
+              "risk_id": "https://mif-spec.dev/ns/ontology/software-security/attribute/risk_id",
+              "risk_response": "https://mif-spec.dev/ns/ontology/software-security/attribute/risk_response",
+              "risk_statement": "https://mif-spec.dev/ns/ontology/software-security/attribute/risk_statement",
+              "risks": "https://mif-spec.dev/ns/ontology/software-security/attribute/risks",
+              "risks_identified": "https://mif-spec.dev/ns/ontology/software-security/attribute/risks_identified",
+              "roles": "https://mif-spec.dev/ns/ontology/software-security/attribute/roles",
+              "schedule": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/schedule",
+              "scope": "https://mif-spec.dev/ns/ontology/engineering-base/attribute/scope",
+              "scores": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/scores",
+              "season": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/season",
+              "serial_number": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/serial_number",
+              "severity": "https://mif-spec.dev/ns/ontology/software-security/attribute/severity",
+              "shortname": "https://mif-spec.dev/ns/ontology/software-security/attribute/shortname",
+              "solution": "https://mif-spec.dev/ns/ontology/engineering-base/attribute/solution",
+              "sophistication": "https://mif-spec.dev/ns/ontology/software-security/attribute/sophistication",
+              "source": "https://mif-spec.dev/ns/ontology/mif-base/attribute/source",
+              "stage": "https://mif-spec.dev/ns/ontology/engineering-base/attribute/stage",
+              "stakeholders": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/stakeholders",
+              "start_date": "https://mif-spec.dev/ns/ontology/software-security/attribute/start_date",
+              "statement": "https://mif-spec.dev/ns/ontology/engineering-base/attribute/statement",
+              "status": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/status",
+              "status_history": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/status_history",
+              "steward": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/steward",
+              "structure": "https://mif-spec.dev/ns/ontology/software-security/attribute/structure",
+              "subcategory": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/subcategory",
+              "subject": "https://mif-spec.dev/ns/ontology/engineering-base/attribute/subject",
+              "supplier_name": "https://mif-spec.dev/ns/ontology/software-security/attribute/supplier_name",
+              "system_id": "https://mif-spec.dev/ns/ontology/software-security/attribute/system_id",
+              "system_name": "https://mif-spec.dev/ns/ontology/software-security/attribute/system_name",
+              "tactic": "https://mif-spec.dev/ns/ontology/software-security/attribute/tactic",
+              "tactic_id": "https://mif-spec.dev/ns/ontology/software-security/attribute/tactic_id",
+              "tags": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/tags",
+              "taxonomy": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/taxonomy",
+              "techniques_count": "https://mif-spec.dev/ns/ontology/software-security/attribute/techniques_count",
+              "threat_actor_types": "https://mif-spec.dev/ns/ontology/software-security/attribute/threat_actor_types",
+              "threat_name": "https://mif-spec.dev/ns/ontology/software-security/attribute/threat_name",
+              "timeline": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/timeline",
+              "tool_types": "https://mif-spec.dev/ns/ontology/software-security/attribute/tool_types",
+              "tool_version": "https://mif-spec.dev/ns/ontology/software-security/attribute/tool_version",
+              "transactions": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/transactions",
+              "unit": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/unit",
+              "updated_at": "https://mif-spec.dev/ns/ontology/mif-base/attribute/updated_at",
+              "uri": "https://mif-spec.dev/ns/ontology/engineering-base/attribute/uri",
+              "valid_from": "https://mif-spec.dev/ns/ontology/software-security/attribute/valid_from",
+              "valid_until": "https://mif-spec.dev/ns/ontology/software-security/attribute/valid_until",
+              "version": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/version",
+              "vulnerability_name": "https://mif-spec.dev/ns/ontology/software-security/attribute/vulnerability_name",
+              "weakness_class": "https://mif-spec.dev/ns/ontology/software-security/attribute/weakness_class",
+              "weakness_name": "https://mif-spec.dev/ns/ontology/software-security/attribute/weakness_name"
+            }
+          ]
+        },
+        "relationship": {
+          "@id": "mif:aboutRelationship",
+          "@context": {
+            "@vocab": "https://mif-spec.dev/ns/",
+            "type": {
+              "@id": "mif:relationshipType",
+              "@type": "@vocab",
+              "@context": {
+                "relates-to": "mif:RelatesTo",
+                "derived-from": "mif:DerivedFrom",
+                "supersedes": "mif:Supersedes",
+                "conflicts-with": "mif:ConflictsWith",
+                "part-of": "mif:PartOf",
+                "implements": "mif:Implements",
+                "uses": "mif:Uses",
+                "created": "mif:Created",
+                "mentioned-in": "mif:MentionedIn",
+                "attests": "https://mif-spec.dev/ns/ontology/engineering-base/relationship/attests",
+                "attributed-to": "https://mif-spec.dev/ns/ontology/software-security/relationship/attributed-to",
+                "categorizes": "https://mif-spec.dev/ns/ontology/software-security/relationship/categorizes",
+                "defines": "https://mif-spec.dev/ns/ontology/software-security/relationship/defines",
+                "depends-on-component": "https://mif-spec.dev/ns/ontology/engineering-base/relationship/depends-on-component",
+                "documents": "https://mif-spec.dev/ns/ontology/software-security/relationship/documents",
+                "exploits": "https://mif-spec.dev/ns/ontology/software-security/relationship/exploits",
+                "governs": "https://mif-spec.dev/ns/ontology/engineering-base/relationship/governs",
+                "hosts": "https://mif-spec.dev/ns/ontology/software-security/relationship/hosts",
+                "indicates": "https://mif-spec.dev/ns/ontology/software-security/relationship/indicates",
+                "mitigates": "https://mif-spec.dev/ns/ontology/software-security/relationship/mitigates",
+                "mitigates-threat": "https://mif-spec.dev/ns/ontology/software-security/relationship/mitigates-threat",
+                "realizes": "https://mif-spec.dev/ns/ontology/software-security/relationship/realizes",
+                "tracks": "https://mif-spec.dev/ns/ontology/software-security/relationship/tracks"
+              }
+            },
+            "target": {
+              "@id": "mif:target",
+              "@type": "@id"
+            }
+          }
+        }
+      }
+    }
+  }
+}

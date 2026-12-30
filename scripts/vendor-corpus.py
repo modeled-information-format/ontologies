@@ -2,8 +2,8 @@
 """Stage the released ontology corpus for the site build.
 
 The site publishes the corpus files at the addresses documents resolve:
-`/ontologies/index.json`, `/ontologies/<name>.ontology.{yaml,jsonld}`, one
-folder per corpus release (`/ontologies/0.5.1/...`), and the `latest/` and
+`/ontologies/index.json`, `/ontologies/<name>.ontology.{yaml,jsonld}`,
+`/ontologies/<name>.context.jsonld`, one folder per corpus release (`/ontologies/0.5.1/...`), and the `latest/` and
 `vMAJOR/` aliases. Those files are RELEASED content, not `main`: this script
 downloads every release tarball of this repository, verifies each one
 fail-closed with `gh attestation verify` (the same six checks `release.yml`'s
@@ -28,6 +28,8 @@ ways:
   alias names, also when `ref` picks an older target.
 - The release list fails the build if it reaches RELEASE_LIMIT; MIF's is cut
   at 100 without notice.
+- The version and alias folders hold the `*.context.jsonld` files too. MIF's
+  script puts them at the unversioned addresses only.
 - `CORPUS_RELEASE_TAG` (below) has no counterpart in MIF's script.
 
 On any failure or interrupt the script exits non-zero, removes its staging
@@ -256,10 +258,12 @@ def build_index(attested_core: dict, versions: list[str]) -> dict:
     return {**INDEX_META, "versions": versions, "aliases": aliases, "ontologies": ontologies}
 
 
-def _ontology_pairs(folder: Path) -> list[Path]:
+def _ontology_files(folder: Path) -> list[Path]:
+    """The YAML, the JSON-LD and the context of each ontology. Releases before the contexts
+    have only the first two."""
     return [
         p for p in folder.iterdir()
-        if p.is_file() and (p.name.endswith(".ontology.yaml") or p.name.endswith(".ontology.jsonld"))
+        if p.is_file() and p.name.endswith((".ontology.yaml", ".ontology.jsonld", ".context.jsonld"))
     ]
 
 
@@ -280,20 +284,20 @@ def _build(tag: str, all_tags: list[str]) -> dict:
             continue
         fetched_index_by_tag[version] = json.loads(idx_path.read_text())
 
-    # <target version>/ holds the target release's *.ontology.{yaml,jsonld}
-    # pairs and nothing else. So do latest/ and every vMAJOR/ the index lists,
-    # each filled from the release its alias names: the target's pairs are in
+    # <target version>/ holds the target release's ontology files
+    # and nothing else. So do latest/ and every vMAJOR/ the index lists,
+    # each filled from the release its alias names: the target's are in
     # ROOT, any other release's are in its <version>/ folder.
     latest_version = tag.lstrip("v")
     versions = list(fetched_index_by_tag.keys())
-    pairs_of = {v: _ontology_pairs(ROOT if v == latest_version else ROOT / v) for v in versions}
+    files_of = {v: _ontology_files(ROOT if v == latest_version else ROOT / v) for v in versions}
     folders = {latest_version: latest_version, **compute_aliases(versions)}
     for folder, version in folders.items():
         dst = ROOT / folder
         if dst.exists():
             shutil.rmtree(dst)
         dst.mkdir(parents=True)
-        for f in pairs_of[version]:
+        for f in files_of[version]:
             shutil.copy2(f, dst / f.name)
 
     attested_core = fetched_index_by_tag[latest_version]["ontologies"]

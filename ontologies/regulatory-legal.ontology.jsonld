@@ -20,6 +20,10 @@
       "@id": "rdfs:isDefinedBy",
       "@type": "@id"
     },
+    "base_uri": {
+      "@id": "mif:baseUri",
+      "@type": "@id"
+    },
     "extends": {
       "@id": "mif:extends",
       "@type": "@id",
@@ -85,6 +89,41 @@
       "@id": "mif:requiresField",
       "@container": "@list"
     },
+    "attributes": {
+      "@id": "mif:definesAttribute",
+      "@container": "@id"
+    },
+    "mappings": "@nest",
+    "exactMatch": {
+      "@id": "skos:exactMatch",
+      "@type": "@id",
+      "@container": "@set",
+      "@nest": "mappings"
+    },
+    "closeMatch": {
+      "@id": "skos:closeMatch",
+      "@type": "@id",
+      "@container": "@set",
+      "@nest": "mappings"
+    },
+    "broadMatch": {
+      "@id": "skos:broadMatch",
+      "@type": "@id",
+      "@container": "@set",
+      "@nest": "mappings"
+    },
+    "narrowMatch": {
+      "@id": "skos:narrowMatch",
+      "@type": "@id",
+      "@container": "@set",
+      "@nest": "mappings"
+    },
+    "relatedMatch": {
+      "@id": "skos:relatedMatch",
+      "@type": "@id",
+      "@container": "@set",
+      "@nest": "mappings"
+    },
     "relationships": {
       "@id": "mif:definesRelationship",
       "@container": "@id"
@@ -98,6 +137,10 @@
       "@container": "@set"
     },
     "symmetric": "owl:SymmetricProperty",
+    "metadata": {
+      "@id": "mif:takesMetadata",
+      "@type": "@json"
+    },
     "discovery": {
       "@id": "mif:discoveryConfig"
     },
@@ -1073,9 +1116,561 @@
       }
     }
   ],
+  "attributes": {
+    "act_name": {
+      "@id": "https://mif-spec.dev/ns/ontology/regulatory-legal/attribute/act_name",
+      "@type": "mif:Attribute",
+      "name": "act_name"
+    },
+    "act_type": {
+      "@id": "https://mif-spec.dev/ns/ontology/regulatory-legal/attribute/act_type",
+      "@type": "mif:Attribute",
+      "name": "act_type"
+    },
+    "issuing_body": {
+      "@id": "https://mif-spec.dev/ns/ontology/regulatory-legal/attribute/issuing_body",
+      "@type": "mif:Attribute",
+      "name": "issuing_body"
+    },
+    "date_publication": {
+      "@id": "https://mif-spec.dev/ns/ontology/regulatory-legal/attribute/date_publication",
+      "@type": "mif:Attribute",
+      "name": "date_publication"
+    },
+    "first_date_entry_in_force": {
+      "@id": "https://mif-spec.dev/ns/ontology/regulatory-legal/attribute/first_date_entry_in_force",
+      "@type": "mif:Attribute",
+      "name": "first_date_entry_in_force"
+    },
+    "date_no_longer_in_force": {
+      "@id": "https://mif-spec.dev/ns/ontology/regulatory-legal/attribute/date_no_longer_in_force",
+      "@type": "mif:Attribute",
+      "name": "date_no_longer_in_force"
+    },
+    "in_force": {
+      "@id": "https://mif-spec.dev/ns/ontology/regulatory-legal/attribute/in_force",
+      "@type": "mif:Attribute",
+      "name": "in_force"
+    },
+    "eli_uri": {
+      "@id": "https://mif-spec.dev/ns/ontology/regulatory-legal/attribute/eli_uri",
+      "@type": "mif:Attribute",
+      "name": "eli_uri"
+    },
+    "treaty_name": {
+      "@id": "https://mif-spec.dev/ns/ontology/regulatory-legal/attribute/treaty_name",
+      "@type": "mif:Attribute",
+      "name": "treaty_name"
+    },
+    "treaty_type": {
+      "@id": "https://mif-spec.dev/ns/ontology/regulatory-legal/attribute/treaty_type",
+      "@type": "mif:Attribute",
+      "name": "treaty_type"
+    },
+    "parties_states": {
+      "@id": "https://mif-spec.dev/ns/ontology/regulatory-legal/attribute/parties_states",
+      "@type": "mif:Attribute",
+      "name": "parties_states"
+    },
+    "date_signed": {
+      "@id": "https://mif-spec.dev/ns/ontology/regulatory-legal/attribute/date_signed",
+      "@type": "mif:Attribute",
+      "name": "date_signed"
+    },
+    "date_in_force": {
+      "@id": "https://mif-spec.dev/ns/ontology/regulatory-legal/attribute/date_in_force",
+      "@type": "mif:Attribute",
+      "name": "date_in_force"
+    },
+    "depository": {
+      "@id": "https://mif-spec.dev/ns/ontology/regulatory-legal/attribute/depository",
+      "@type": "mif:Attribute",
+      "name": "depository"
+    },
+    "subject_matter": {
+      "@id": "https://mif-spec.dev/ns/ontology/regulatory-legal/attribute/subject_matter",
+      "@type": "mif:Attribute",
+      "name": "subject_matter"
+    },
+    "un_registration_number": {
+      "@id": "https://mif-spec.dev/ns/ontology/regulatory-legal/attribute/un_registration_number",
+      "@type": "mif:Attribute",
+      "name": "un_registration_number"
+    },
+    "obligation_statement": {
+      "@id": "https://mif-spec.dev/ns/ontology/regulatory-legal/attribute/obligation_statement",
+      "@type": "mif:Attribute",
+      "name": "obligation_statement"
+    },
+    "obligation_type": {
+      "@id": "https://mif-spec.dev/ns/ontology/regulatory-legal/attribute/obligation_type",
+      "@type": "mif:Attribute",
+      "name": "obligation_type"
+    },
+    "bearer": {
+      "@id": "https://mif-spec.dev/ns/ontology/regulatory-legal/attribute/bearer",
+      "@type": "mif:Attribute",
+      "name": "bearer"
+    },
+    "condition": {
+      "@id": "https://mif-spec.dev/ns/ontology/regulatory-legal/attribute/condition",
+      "@type": "mif:Attribute",
+      "name": "condition"
+    },
+    "enforcement_mechanism": {
+      "@id": "https://mif-spec.dev/ns/ontology/regulatory-legal/attribute/enforcement_mechanism",
+      "@type": "mif:Attribute",
+      "name": "enforcement_mechanism"
+    },
+    "right_name": {
+      "@id": "https://mif-spec.dev/ns/ontology/regulatory-legal/attribute/right_name",
+      "@type": "mif:Attribute",
+      "name": "right_name"
+    },
+    "right_type": {
+      "@id": "https://mif-spec.dev/ns/ontology/regulatory-legal/attribute/right_type",
+      "@type": "mif:Attribute",
+      "name": "right_type"
+    },
+    "right_holder": {
+      "@id": "https://mif-spec.dev/ns/ontology/regulatory-legal/attribute/right_holder",
+      "@type": "mif:Attribute",
+      "name": "right_holder"
+    },
+    "right_bearer_type": {
+      "@id": "https://mif-spec.dev/ns/ontology/regulatory-legal/attribute/right_bearer_type",
+      "@type": "mif:Attribute",
+      "name": "right_bearer_type"
+    },
+    "right_source": {
+      "@id": "https://mif-spec.dev/ns/ontology/regulatory-legal/attribute/right_source",
+      "@type": "mif:Attribute",
+      "name": "right_source"
+    },
+    "conditions": {
+      "@id": "https://mif-spec.dev/ns/ontology/regulatory-legal/attribute/conditions",
+      "@type": "mif:Attribute",
+      "name": "conditions"
+    },
+    "capacity_name": {
+      "@id": "https://mif-spec.dev/ns/ontology/regulatory-legal/attribute/capacity_name",
+      "@type": "mif:Attribute",
+      "name": "capacity_name"
+    },
+    "capacity_type": {
+      "@id": "https://mif-spec.dev/ns/ontology/regulatory-legal/attribute/capacity_type",
+      "@type": "mif:Attribute",
+      "name": "capacity_type"
+    },
+    "conferred_on": {
+      "@id": "https://mif-spec.dev/ns/ontology/regulatory-legal/attribute/conferred_on",
+      "@type": "mif:Attribute",
+      "name": "conferred_on"
+    },
+    "conferred_by": {
+      "@id": "https://mif-spec.dev/ns/ontology/regulatory-legal/attribute/conferred_by",
+      "@type": "mif:Attribute",
+      "name": "conferred_by"
+    },
+    "scope_of_capacity": {
+      "@id": "https://mif-spec.dev/ns/ontology/regulatory-legal/attribute/scope_of_capacity",
+      "@type": "mif:Attribute",
+      "name": "scope_of_capacity"
+    },
+    "legal_basis": {
+      "@id": "https://mif-spec.dev/ns/ontology/regulatory-legal/attribute/legal_basis",
+      "@type": "mif:Attribute",
+      "name": "legal_basis"
+    },
+    "limitations": {
+      "@id": "https://mif-spec.dev/ns/ontology/regulatory-legal/attribute/limitations",
+      "@type": "mif:Attribute",
+      "name": "limitations"
+    },
+    "jurisdiction_name": {
+      "@id": "https://mif-spec.dev/ns/ontology/regulatory-legal/attribute/jurisdiction_name",
+      "@type": "mif:Attribute",
+      "name": "jurisdiction_name"
+    },
+    "jurisdiction_type": {
+      "@id": "https://mif-spec.dev/ns/ontology/regulatory-legal/attribute/jurisdiction_type",
+      "@type": "mif:Attribute",
+      "name": "jurisdiction_type"
+    },
+    "geographic_scope": {
+      "@id": "https://mif-spec.dev/ns/ontology/regulatory-legal/attribute/geographic_scope",
+      "@type": "mif:Attribute",
+      "name": "geographic_scope"
+    },
+    "legal_system": {
+      "@id": "https://mif-spec.dev/ns/ontology/regulatory-legal/attribute/legal_system",
+      "@type": "mif:Attribute",
+      "name": "legal_system"
+    },
+    "iso_code": {
+      "@id": "https://mif-spec.dev/ns/ontology/regulatory-legal/attribute/iso_code",
+      "@type": "mif:Attribute",
+      "name": "iso_code"
+    },
+    "authority_name": {
+      "@id": "https://mif-spec.dev/ns/ontology/regulatory-legal/attribute/authority_name",
+      "@type": "mif:Attribute",
+      "name": "authority_name"
+    },
+    "authority_type": {
+      "@id": "https://mif-spec.dev/ns/ontology/regulatory-legal/attribute/authority_type",
+      "@type": "mif:Attribute",
+      "name": "authority_type"
+    },
+    "mandate": {
+      "@id": "https://mif-spec.dev/ns/ontology/regulatory-legal/attribute/mandate",
+      "@type": "mif:Attribute",
+      "name": "mandate"
+    },
+    "parent_body": {
+      "@id": "https://mif-spec.dev/ns/ontology/regulatory-legal/attribute/parent_body",
+      "@type": "mif:Attribute",
+      "name": "parent_body"
+    },
+    "jurisdiction_ref": {
+      "@id": "https://mif-spec.dev/ns/ontology/regulatory-legal/attribute/jurisdiction_ref",
+      "@type": "mif:Attribute",
+      "name": "jurisdiction_ref"
+    },
+    "regulatory_capacity": {
+      "@id": "https://mif-spec.dev/ns/ontology/regulatory-legal/attribute/regulatory_capacity",
+      "@type": "mif:Attribute",
+      "name": "regulatory_capacity"
+    },
+    "person_name": {
+      "@id": "https://mif-spec.dev/ns/ontology/regulatory-legal/attribute/person_name",
+      "@type": "mif:Attribute",
+      "name": "person_name"
+    },
+    "person_type": {
+      "@id": "https://mif-spec.dev/ns/ontology/regulatory-legal/attribute/person_type",
+      "@type": "mif:Attribute",
+      "name": "person_type"
+    },
+    "jurisdiction_of_incorporation": {
+      "@id": "https://mif-spec.dev/ns/ontology/regulatory-legal/attribute/jurisdiction_of_incorporation",
+      "@type": "mif:Attribute",
+      "name": "jurisdiction_of_incorporation"
+    },
+    "legal_capacity_status": {
+      "@id": "https://mif-spec.dev/ns/ontology/regulatory-legal/attribute/legal_capacity_status",
+      "@type": "mif:Attribute",
+      "name": "legal_capacity_status"
+    },
+    "identifier": {
+      "@id": "https://mif-spec.dev/ns/ontology/regulatory-legal/attribute/identifier",
+      "@type": "mif:Attribute",
+      "name": "identifier"
+    },
+    "registered_address": {
+      "@id": "https://mif-spec.dev/ns/ontology/regulatory-legal/attribute/registered_address",
+      "@type": "mif:Attribute",
+      "name": "registered_address"
+    },
+    "role_name": {
+      "@id": "https://mif-spec.dev/ns/ontology/regulatory-legal/attribute/role_name",
+      "@type": "mif:Attribute",
+      "name": "role_name"
+    },
+    "role_bearer_type": {
+      "@id": "https://mif-spec.dev/ns/ontology/regulatory-legal/attribute/role_bearer_type",
+      "@type": "mif:Attribute",
+      "name": "role_bearer_type"
+    },
+    "role_source": {
+      "@id": "https://mif-spec.dev/ns/ontology/regulatory-legal/attribute/role_source",
+      "@type": "mif:Attribute",
+      "name": "role_source"
+    },
+    "rights_conferred": {
+      "@id": "https://mif-spec.dev/ns/ontology/regulatory-legal/attribute/rights_conferred",
+      "@type": "mif:Attribute",
+      "name": "rights_conferred"
+    },
+    "duties_imposed": {
+      "@id": "https://mif-spec.dev/ns/ontology/regulatory-legal/attribute/duties_imposed",
+      "@type": "mif:Attribute",
+      "name": "duties_imposed"
+    },
+    "contract_name": {
+      "@id": "https://mif-spec.dev/ns/ontology/regulatory-legal/attribute/contract_name",
+      "@type": "mif:Attribute",
+      "name": "contract_name"
+    },
+    "parties": {
+      "@id": "https://mif-spec.dev/ns/ontology/regulatory-legal/attribute/parties",
+      "@type": "mif:Attribute",
+      "name": "parties"
+    },
+    "contract_type": {
+      "@id": "https://mif-spec.dev/ns/ontology/regulatory-legal/attribute/contract_type",
+      "@type": "mif:Attribute",
+      "name": "contract_type"
+    },
+    "effective_date": {
+      "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/effective_date",
+      "@type": "mif:Attribute",
+      "name": "effective_date"
+    },
+    "governing_law": {
+      "@id": "https://mif-spec.dev/ns/ontology/regulatory-legal/attribute/governing_law",
+      "@type": "mif:Attribute",
+      "name": "governing_law"
+    },
+    "obligations_summary": {
+      "@id": "https://mif-spec.dev/ns/ontology/regulatory-legal/attribute/obligations_summary",
+      "@type": "mif:Attribute",
+      "name": "obligations_summary"
+    },
+    "term_expiry": {
+      "@id": "https://mif-spec.dev/ns/ontology/regulatory-legal/attribute/term_expiry",
+      "@type": "mif:Attribute",
+      "name": "term_expiry"
+    },
+    "license_name": {
+      "@id": "https://mif-spec.dev/ns/ontology/regulatory-legal/attribute/license_name",
+      "@type": "mif:Attribute",
+      "name": "license_name"
+    },
+    "license_type": {
+      "@id": "https://mif-spec.dev/ns/ontology/regulatory-legal/attribute/license_type",
+      "@type": "mif:Attribute",
+      "name": "license_type"
+    },
+    "issuing_authority": {
+      "@id": "https://mif-spec.dev/ns/ontology/regulatory-legal/attribute/issuing_authority",
+      "@type": "mif:Attribute",
+      "name": "issuing_authority"
+    },
+    "holder": {
+      "@id": "https://mif-spec.dev/ns/ontology/regulatory-legal/attribute/holder",
+      "@type": "mif:Attribute",
+      "name": "holder"
+    },
+    "expiration_date": {
+      "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/expiration_date",
+      "@type": "mif:Attribute",
+      "name": "expiration_date"
+    },
+    "obligation_ref": {
+      "@id": "https://mif-spec.dev/ns/ontology/regulatory-legal/attribute/obligation_ref",
+      "@type": "mif:Attribute",
+      "name": "obligation_ref"
+    },
+    "control_ref": {
+      "@id": "https://mif-spec.dev/ns/ontology/regulatory-legal/attribute/control_ref",
+      "@type": "mif:Attribute",
+      "name": "control_ref"
+    },
+    "mapping_relation": {
+      "@id": "https://mif-spec.dev/ns/ontology/regulatory-legal/attribute/mapping_relation",
+      "@type": "mif:Attribute",
+      "name": "mapping_relation"
+    },
+    "source": {
+      "@id": "https://mif-spec.dev/ns/ontology/mif-base/attribute/source",
+      "@type": "mif:Attribute",
+      "name": "source"
+    },
+    "coverage_note": {
+      "@id": "https://mif-spec.dev/ns/ontology/regulatory-legal/attribute/coverage_note",
+      "@type": "mif:Attribute",
+      "name": "coverage_note"
+    },
+    "mapping_date": {
+      "@id": "https://mif-spec.dev/ns/ontology/regulatory-legal/attribute/mapping_date",
+      "@type": "mif:Attribute",
+      "name": "mapping_date"
+    },
+    "case_name": {
+      "@id": "https://mif-spec.dev/ns/ontology/regulatory-legal/attribute/case_name",
+      "@type": "mif:Attribute",
+      "name": "case_name"
+    },
+    "court": {
+      "@id": "https://mif-spec.dev/ns/ontology/regulatory-legal/attribute/court",
+      "@type": "mif:Attribute",
+      "name": "court"
+    },
+    "decision_date": {
+      "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/decision_date",
+      "@type": "mif:Attribute",
+      "name": "decision_date"
+    },
+    "citation": {
+      "@id": "https://mif-spec.dev/ns/ontology/regulatory-legal/attribute/citation",
+      "@type": "mif:Attribute",
+      "name": "citation"
+    },
+    "legal_effect": {
+      "@id": "https://mif-spec.dev/ns/ontology/regulatory-legal/attribute/legal_effect",
+      "@type": "mif:Attribute",
+      "name": "legal_effect"
+    },
+    "akn_uri": {
+      "@id": "https://mif-spec.dev/ns/ontology/regulatory-legal/attribute/akn_uri",
+      "@type": "mif:Attribute",
+      "name": "akn_uri"
+    },
+    "sanction_name": {
+      "@id": "https://mif-spec.dev/ns/ontology/regulatory-legal/attribute/sanction_name",
+      "@type": "mif:Attribute",
+      "name": "sanction_name"
+    },
+    "sanction_type": {
+      "@id": "https://mif-spec.dev/ns/ontology/regulatory-legal/attribute/sanction_type",
+      "@type": "mif:Attribute",
+      "name": "sanction_type"
+    },
+    "imposing_authority": {
+      "@id": "https://mif-spec.dev/ns/ontology/regulatory-legal/attribute/imposing_authority",
+      "@type": "mif:Attribute",
+      "name": "imposing_authority"
+    },
+    "sanctioned_party": {
+      "@id": "https://mif-spec.dev/ns/ontology/regulatory-legal/attribute/sanctioned_party",
+      "@type": "mif:Attribute",
+      "name": "sanctioned_party"
+    },
+    "basis_regulation": {
+      "@id": "https://mif-spec.dev/ns/ontology/regulatory-legal/attribute/basis_regulation",
+      "@type": "mif:Attribute",
+      "name": "basis_regulation"
+    },
+    "penalty_amount": {
+      "@id": "https://mif-spec.dev/ns/ontology/regulatory-legal/attribute/penalty_amount",
+      "@type": "mif:Attribute",
+      "name": "penalty_amount"
+    },
+    "appeal_deadline": {
+      "@id": "https://mif-spec.dev/ns/ontology/regulatory-legal/attribute/appeal_deadline",
+      "@type": "mif:Attribute",
+      "name": "appeal_deadline"
+    },
+    "procedure_name": {
+      "@id": "https://mif-spec.dev/ns/ontology/regulatory-legal/attribute/procedure_name",
+      "@type": "mif:Attribute",
+      "name": "procedure_name"
+    },
+    "procedure_type": {
+      "@id": "https://mif-spec.dev/ns/ontology/regulatory-legal/attribute/procedure_type",
+      "@type": "mif:Attribute",
+      "name": "procedure_type"
+    },
+    "initiator": {
+      "@id": "https://mif-spec.dev/ns/ontology/regulatory-legal/attribute/initiator",
+      "@type": "mif:Attribute",
+      "name": "initiator"
+    },
+    "procedural_steps": {
+      "@id": "https://mif-spec.dev/ns/ontology/regulatory-legal/attribute/procedural_steps",
+      "@type": "mif:Attribute",
+      "name": "procedural_steps"
+    },
+    "assessment_title": {
+      "@id": "https://mif-spec.dev/ns/ontology/regulatory-legal/attribute/assessment_title",
+      "@type": "mif:Attribute",
+      "name": "assessment_title"
+    },
+    "assessment_type": {
+      "@id": "https://mif-spec.dev/ns/ontology/regulatory-legal/attribute/assessment_type",
+      "@type": "mif:Attribute",
+      "name": "assessment_type"
+    },
+    "system_ref": {
+      "@id": "https://mif-spec.dev/ns/ontology/regulatory-legal/attribute/system_ref",
+      "@type": "mif:Attribute",
+      "name": "system_ref"
+    },
+    "scope": {
+      "@id": "https://mif-spec.dev/ns/ontology/regulatory-legal/attribute/scope",
+      "@type": "mif:Attribute",
+      "name": "scope"
+    },
+    "assessment_date": {
+      "@id": "https://mif-spec.dev/ns/ontology/regulatory-legal/attribute/assessment_date",
+      "@type": "mif:Attribute",
+      "name": "assessment_date"
+    },
+    "assessor": {
+      "@id": "https://mif-spec.dev/ns/ontology/regulatory-legal/attribute/assessor",
+      "@type": "mif:Attribute",
+      "name": "assessor"
+    },
+    "findings_count": {
+      "@id": "https://mif-spec.dev/ns/ontology/regulatory-legal/attribute/findings_count",
+      "@type": "mif:Attribute",
+      "name": "findings_count"
+    },
+    "overall_result": {
+      "@id": "https://mif-spec.dev/ns/ontology/regulatory-legal/attribute/overall_result",
+      "@type": "mif:Attribute",
+      "name": "overall_result"
+    },
+    "associated_plan_ref": {
+      "@id": "https://mif-spec.dev/ns/ontology/regulatory-legal/attribute/associated_plan_ref",
+      "@type": "mif:Attribute",
+      "name": "associated_plan_ref"
+    },
+    "report_title": {
+      "@id": "https://mif-spec.dev/ns/ontology/regulatory-legal/attribute/report_title",
+      "@type": "mif:Attribute",
+      "name": "report_title"
+    },
+    "reporting_period": {
+      "@id": "https://mif-spec.dev/ns/ontology/regulatory-legal/attribute/reporting_period",
+      "@type": "mif:Attribute",
+      "name": "reporting_period"
+    },
+    "remediation_deadline": {
+      "@id": "https://mif-spec.dev/ns/ontology/regulatory-legal/attribute/remediation_deadline",
+      "@type": "mif:Attribute",
+      "name": "remediation_deadline"
+    },
+    "submission_date": {
+      "@id": "https://mif-spec.dev/ns/ontology/regulatory-legal/attribute/submission_date",
+      "@type": "mif:Attribute",
+      "name": "submission_date"
+    },
+    "regulation_name": {
+      "@id": "https://mif-spec.dev/ns/ontology/regulatory-legal/attribute/regulation_name",
+      "@type": "mif:Attribute",
+      "name": "regulation_name"
+    },
+    "jurisdiction": {
+      "@id": "https://mif-spec.dev/ns/ontology/regulatory-legal/attribute/jurisdiction",
+      "@type": "mif:Attribute",
+      "name": "jurisdiction"
+    },
+    "key_obligations": {
+      "@id": "https://mif-spec.dev/ns/ontology/regulatory-legal/attribute/key_obligations",
+      "@type": "mif:Attribute",
+      "name": "key_obligations"
+    },
+    "effective_dates": {
+      "@id": "https://mif-spec.dev/ns/ontology/regulatory-legal/attribute/effective_dates",
+      "@type": "mif:Attribute",
+      "name": "effective_dates"
+    },
+    "legal_source_type": {
+      "@id": "https://mif-spec.dev/ns/ontology/regulatory-legal/attribute/legal_source_type",
+      "@type": "mif:Attribute",
+      "name": "legal_source_type"
+    },
+    "citation_ref": {
+      "@id": "https://mif-spec.dev/ns/ontology/regulatory-legal/attribute/citation_ref",
+      "@type": "mif:Attribute",
+      "name": "citation_ref"
+    }
+  },
   "relationships": {
     "amends": {
-      "@id": "mif:relationship/amends",
+      "@id": "https://mif-spec.dev/ns/ontology/regulatory-legal/relationship/amends",
       "@type": "mif:Relationship",
       "name": "amends",
       "description": "A legal act amends another legal act (eli:amends)",
@@ -1088,7 +1683,7 @@
       "symmetric": false
     },
     "applies-in": {
-      "@id": "mif:relationship/applies-in",
+      "@id": "https://mif-spec.dev/ns/ontology/regulatory-legal/relationship/applies-in",
       "@type": "mif:Relationship",
       "name": "applies-in",
       "description": "A legal act applies in a jurisdiction (fibo-fnd-law-jur:hasJurisdiction)",
@@ -1101,7 +1696,7 @@
       "symmetric": false
     },
     "cites": {
-      "@id": "mif:relationship/cites",
+      "@id": "https://mif-spec.dev/ns/ontology/regulatory-legal/relationship/cites",
       "@type": "mif:Relationship",
       "name": "cites",
       "description": "A court decision cites a legal act (eli:cites)",
@@ -1114,7 +1709,7 @@
       "symmetric": false
     },
     "confers": {
-      "@id": "mif:relationship/confers",
+      "@id": "https://mif-spec.dev/ns/ontology/regulatory-legal/relationship/confers",
       "@type": "mif:Relationship",
       "name": "confers",
       "description": "A legal act confers a legal capacity (fibo-fnd-law-lcap:hasCapacity)",
@@ -1127,7 +1722,7 @@
       "symmetric": false
     },
     "governed-by": {
-      "@id": "mif:relationship/governed-by",
+      "@id": "https://mif-spec.dev/ns/ontology/regulatory-legal/relationship/governed-by",
       "@type": "mif:Relationship",
       "name": "governed-by",
       "description": "A contract is governed by a jurisdiction (fibo-fnd-agr-ctr:hasGoverningJurisdiction)",
@@ -1140,7 +1735,7 @@
       "symmetric": false
     },
     "has-jurisdiction-in": {
-      "@id": "mif:relationship/has-jurisdiction-in",
+      "@id": "https://mif-spec.dev/ns/ontology/regulatory-legal/relationship/has-jurisdiction-in",
       "@type": "mif:Relationship",
       "name": "has-jurisdiction-in",
       "description": "An authority has jurisdiction in a jurisdiction (fibo-fbc-fct-rga:hasJurisdiction)",
@@ -1153,7 +1748,7 @@
       "symmetric": false
     },
     "imposes": {
-      "@id": "mif:relationship/imposes",
+      "@id": "https://mif-spec.dev/ns/ontology/regulatory-legal/relationship/imposes",
       "@type": "mif:Relationship",
       "name": "imposes",
       "description": "A legal act imposes an obligation (lkif-norm: norm bears/creates obligations)",
@@ -1166,7 +1761,7 @@
       "symmetric": false
     },
     "regulates": {
-      "@id": "mif:relationship/regulates",
+      "@id": "https://mif-spec.dev/ns/ontology/regulatory-legal/relationship/regulates",
       "@type": "mif:Relationship",
       "name": "regulates",
       "description": "An authority regulates a legal act (fibo-fbc-fct-rga:regulates)",
@@ -1179,7 +1774,7 @@
       "symmetric": false
     },
     "satisfies": {
-      "@id": "mif:relationship/satisfies",
+      "@id": "https://mif-spec.dev/ns/ontology/regulatory-legal/relationship/satisfies",
       "@type": "mif:Relationship",
       "name": "satisfies",
       "description": "A control-mapping shows a control satisfies an obligation (oscal-mapping:equivalent-to / subset-of)",
@@ -1192,7 +1787,7 @@
       "symmetric": false
     },
     "transposes": {
-      "@id": "mif:relationship/transposes",
+      "@id": "https://mif-spec.dev/ns/ontology/regulatory-legal/relationship/transposes",
       "@type": "mif:Relationship",
       "name": "transposes",
       "description": "A legal act transposes a treaty into domestic law (eli:transposes)",
