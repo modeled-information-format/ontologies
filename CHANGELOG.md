@@ -67,8 +67,8 @@ this file tracks the corpus as a whole.
   chain. Nothing else in them changes.
 - **`observability` 0.4.2** and **`software-security` 0.4.2** correct their opening
   comments on where their types are declared. Nothing else in them changes.
-- **`mif-docs` 1.2.0**, a version that was never released before, extends `shared-traits`, which defines the `versioned` and
-  `documented` traits that 17 of its document types use. Documents of those types
+- **`mif-docs` 1.2.0**, a version that was never released before, extends
+  `shared-traits`, which defines the `versioned` and `documented` traits that 17 of its document types use. Documents of those types
   may now carry `version`, `changelog`, `documentation_url`, and `readme_path`. All
   four are optional, but one that is there must have the form that the trait gives.
   If you keep your own copies of ontologies, `mif-docs` now also needs

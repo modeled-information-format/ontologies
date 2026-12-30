@@ -26,8 +26,8 @@ of ancestor ontologies:
    unrelated parents, and one ontology that writes the path both with and
    without the underscore. A type_hint that is left out is inherited. MIF
    itself lets the nearest ontology decide (SPECIFICATION.md 10.8.7); this
-   corpus is stricter, because the same path resolving to a different memory-type category in ancestor vs. descendant
-   is exactly the kind of silent ambiguity a memory consumer can't detect on
+   corpus is stricter, because the same path resolving to a different
+   memory-type category in ancestor vs. descendant is exactly the kind of silent ambiguity a memory consumer can't detect on
    its own. A path may deliberately be *reused* with matching type_hint (a
    descendant re-describing the same category); it may not mean something
    different depending on which ontology in the extends chain you're
