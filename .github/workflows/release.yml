@@ -186,7 +186,6 @@ jobs:
           output-file: ${{ needs.meta.outputs.name }}-${{ needs.meta.outputs.version }}-sbom.cdx.json
           upload-artifact: false
           upload-release-assets: false
-          echo "Generated SBOM: ${NAME}-${VERSION}-sbom.cdx.json"
 
       # Attest SBOM: binds every artifact in dist/ to the SBOM document.
       - name: Attest SBOM

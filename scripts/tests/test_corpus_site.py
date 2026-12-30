@@ -23,6 +23,8 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
+import yaml
+
 SCRIPTS_DIR = Path(__file__).resolve().parent.parent
 NAMES = ("alpha", "beta")
 
@@ -316,6 +318,21 @@ class CheckCorpusDistTests(unittest.TestCase):
         code, err = self._run()
         self.assertNotEqual(code, 0)
         self.assertIn("alpha-renamed.ontology.yaml", err)
+
+
+class WorkflowInputTests(unittest.TestCase):
+    """A shell line left under `with:` becomes an input of the action. GitHub only warns."""
+
+    def test_every_input_of_a_step_has_the_form_of_a_name(self):
+        checked = 0
+        for path in sorted((SCRIPTS_DIR.parent / ".github" / "workflows").glob("*.yml")):
+            jobs = yaml.safe_load(path.read_text(encoding="utf-8"))["jobs"]
+            for name, job in jobs.items():
+                for part in [job, *job.get("steps", [])]:
+                    for key in part.get("with", {}):
+                        checked += 1
+                        self.assertRegex(key, r"\A[A-Za-z_][A-Za-z0-9_-]*\Z", f"{path.name}, job {name}")
+        self.assertGreater(checked, 20)
 
 
 if __name__ == "__main__":
