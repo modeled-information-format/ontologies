@@ -12,7 +12,7 @@ copies `.corpus/` into `dist/` (see `astro.config.mjs`), and
 `scripts/check-corpus-dist.py` checks the result.
 
 This script began as a port of `scripts/vendor-ontologies.py` in the MIF
-repository, which serves the same addresses from `mif-spec.dev`. For the
+repository. `mif-spec.dev/ontologies/` is this site (MIF's ADR-019, as amended). For the
 releases published so far the two write the same bytes. They differ in these
 ways:
 
@@ -28,8 +28,6 @@ ways:
   alias names, also when `ref` picks an older target.
 - The release list fails the build if it reaches RELEASE_LIMIT; MIF's is cut
   at 100 without notice.
-- The version and alias folders hold the `*.context.jsonld` files too. MIF's
-  script does not put them there for the newest release.
 - `CORPUS_RELEASE_TAG` (below) has no counterpart in MIF's script.
 
 On any failure or interrupt the script exits non-zero, removes its staging
@@ -271,7 +269,7 @@ def _build(tag: str, all_tags: list[str]) -> dict:
     fetched_index_by_tag: dict[str, dict] = {}
     for t in all_tags:
         version = t.lstrip("v")
-        dest = ROOT / version if t != tag else ROOT
+        dest = ROOT / version
         fetch_and_verify(t, dest)
         idx_path = dest / "index.json"
         if not idx_path.is_file():
@@ -284,20 +282,18 @@ def _build(tag: str, all_tags: list[str]) -> dict:
             continue
         fetched_index_by_tag[version] = json.loads(idx_path.read_text())
 
-    # <target version>/ holds the target release's ontology files
-    # and nothing else. So do latest/ and every vMAJOR/ the index lists,
-    # each filled from the release its alias names: the target's are in
-    # ROOT, any other release's are in its <version>/ folder.
+    # Each release has its whole content in <version>/ from the beginning, so that this folder
+    # never changes. The target's files are also directly in ROOT. latest/ and every vMAJOR/
+    # the index lists hold only the ontology files of the release that the alias names.
     latest_version = tag.lstrip("v")
     versions = list(fetched_index_by_tag.keys())
-    files_of = {v: _ontology_files(ROOT if v == latest_version else ROOT / v) for v in versions}
-    folders = {latest_version: latest_version, **compute_aliases(versions)}
-    for folder, version in folders.items():
-        dst = ROOT / folder
+    shutil.copytree(ROOT / latest_version, ROOT, dirs_exist_ok=True)
+    for alias, version in compute_aliases(versions).items():
+        dst = ROOT / alias
         if dst.exists():
             shutil.rmtree(dst)
         dst.mkdir(parents=True)
-        for f in files_of[version]:
+        for f in _ontology_files(ROOT / version):
             shutil.copy2(f, dst / f.name)
 
     attested_core = fetched_index_by_tag[latest_version]["ontologies"]

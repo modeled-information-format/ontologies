@@ -126,6 +126,17 @@ class VendorCorpusTests(unittest.TestCase):
             self.assertIn("v0.7.0", self._from(f"{folder}alpha.context.jsonld"), folder)
         self.assertFalse((self.out / "0.6.0/alpha.context.jsonld").exists())
 
+    def test_the_folder_of_a_release_never_changes(self):
+        def folder(*tags):
+            self.releases = [_release(t) for t in tags]
+            self.assertEqual(self._run(), 0)
+            return {str(p.relative_to(self.out / "0.7.0")): p.read_text()
+                    for p in (self.out / "0.7.0").rglob("*") if p.is_file()}
+
+        newest = folder("v0.7.0", "v0.6.0")
+        self.assertIn("README.md", newest)
+        self.assertEqual(newest, folder("v0.8.0", "v0.7.0", "v0.6.0"))
+
     # -- item 1: a vN/ folder for every major the index lists ---------------
 
     def test_every_major_alias_has_a_folder_filled_from_its_newest_release(self):
@@ -156,7 +167,7 @@ class VendorCorpusTests(unittest.TestCase):
         self.assertIn("v0.5.1", self._from("alpha.ontology.yaml"))
         self.assertIn("v0.5.1", self._from("v0/alpha.ontology.yaml"))
         self.assertTrue((self.out / "0.5.0" / "README.md").is_file())
-        self.assertFalse((self.out / "0.5.1" / "README.md").exists())
+        self.assertTrue((self.out / "0.5.1" / "README.md").is_file())
 
     # -- item 2: pre-releases and drafts are left out, not fatal ------------
 

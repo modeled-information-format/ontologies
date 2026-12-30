@@ -42,7 +42,7 @@ namespaces and the shared traits.
 
 Each release is published as files at `https://mif-spec.dev/ontologies/`:
 `index.json`, every `<name>.ontology.yaml`, `<name>.ontology.jsonld` and
-`<name>.context.jsonld`, and one folder per release. This repository's site publishes these files too; the
+`<name>.context.jsonld`, and one folder per release. This repository's site publishes the same files; the
 [published addresses](docs/reference/ontology-corpus.mdx#published-addresses)
 are listed in the corpus reference.
 

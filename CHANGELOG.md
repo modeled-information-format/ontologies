@@ -65,6 +65,9 @@ this file tracks the corpus as a whole.
 
 ### Changed
 
+- The folder of a corpus release on the site never changes. Before, the folder of the newest
+  release got `README.md` and `index.json` only when the next release came out. Now it has all
+  its files from the beginning.
 - **In every `.ontology.jsonld`, a relationship has another `@id`.** This is breaking for a
   tool that reads the RDF. `mif:relationship/<name>` is now
   `https://mif-spec.dev/ns/ontology/<id>/relationship/<name>`, with the id of the ontology
