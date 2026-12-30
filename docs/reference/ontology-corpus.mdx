@@ -194,8 +194,8 @@ relationships:
     symmetric: true | false
 
 discovery:
-  enabled: true | false
-  confidence_threshold: <number>
+  enabled: true | false             # default: false
+  confidence_threshold: <number>    # default: 0.8
   patterns:
     - content_pattern: "<regular expression>"   # or file_pattern
       suggest_entity: <entity-type-name>
@@ -223,6 +223,8 @@ The full list of keys is in
 | `entity_types` | `subtype_of` | list | Optional. Broader entity types, declared here or inherited. Each field that they require must be required here too. |
 | `entity_types` | `traits` | list | Trait names composed into the type. |
 | `entity_types` | `schema` | map | JSON Schema fragment with `required` and `properties`. |
+| `discovery` | `enabled` | boolean | Whether the ontology in use suggests entity types at all, with its own patterns and the inherited ones. Not inherited. |
+| `discovery` | `confidence_threshold` | number | The lowest confidence at which a pattern gives a suggestion. Not inherited. |
 | `discovery` | `patterns` | list | Text or file patterns, each with the entity type and the namespace that it suggests. |
 
 ### Inheritance via `extends`
@@ -233,23 +235,28 @@ the domain ontologies build on these. Some domains are parents too: `research`,
 `agriculture`, `clinical-health-base`, `physical-science-base`, and
 `regulatory-legal`.
 
+These are the rules of the MIF specification (§10.8.7), except where the table names a
+rule of this corpus.
+
 | Inherited through `extends` | How a child's own definition combines |
 | --- | --- |
-| `entity_types` | One of the same name replaces the inherited one as a whole (MIF 1.6.0, §10.8.7). In this corpus, use a name no ancestor uses: see below. |
-| `traits` | Fields combine (MIF §10.8.6). |
-| `relationships` | Use a name that no ancestor uses: the specification (§10.8.7) does not say how two definitions of one relationship combine. |
-| `namespaces` | The child can add namespaces and override a description. The `type_hint` of a path must be the one its ancestors declare. This corpus's rule; §10.8.7 leaves it open. |
-| `discovery` patterns | The child's pattern wins when the pattern string is the same. This corpus's rule; §10.8.7 leaves it open. |
+| `entity_types` | One of the same name replaces the inherited one as a whole. In this corpus, use a name no ancestor uses: see below. |
+| `traits` | One of the same name replaces the inherited one as a whole, also for inherited entity types that use it. To add a field, declare a trait with a new name that `extends` the inherited one. |
+| `relationships` | Each field that the child states holds; one that it leaves out is inherited. An empty `from` or `to` removes the inherited limit. |
+| `namespaces` | The child can add namespaces and override a description. What it leaves out is inherited. A `type_hint` that it states must be the one its ancestors declare: a rule of this corpus, stricter than MIF, where the nearest ontology decides. |
+| `discovery` patterns | The child's patterns add to the inherited ones. One with the same text, for the same purpose, replaces the inherited one with all that it suggests. |
 
 An ontology can use an entity type that any ontology in its `extends` chain
 declares, and declares the ones its own domain adds. A chain may be any depth.
 The JSON-LD projection gives every entity type the id `mif:entityType/<name>`,
 so an incompatible type needs a name of its own: `health` declares
 `fhir-observation` because its ancestor `research` declares `observation`.
-When two parents define the same entity type, the later `extends` entry applies; a
-parent that is reached twice counts at its first place only. The order decides nothing
-for relationships and traits. An entity type that combines two traits which define one
-field differently is an error, unless it defines that field itself (MIF §10.8.6).
+When two parents define the same entity type or trait, the later `extends` entry applies;
+a parent that is reached twice counts at its first place only. The order decides nothing
+where two parents that do not extend each other state one field of a relationship, or one
+`type_hint`, differently: that is a conflict until the child states the value itself. An
+entity type that combines two traits with different names which define one field
+differently is an error, unless it defines that field itself (MIF §10.8.6).
 
 The `extends` each released ontology declares is in the `Extends` column of the
 [Catalog](#catalog). `mif-base` declares no `extends`.

@@ -22,7 +22,9 @@ of ancestor ontologies:
    this. Detected here with a duplicate-key-raising loader.
 2. Cross-ontology type_hint consistency: if a full namespace path (e.g.
    "semantic/science") is declared both by an ontology and by one of its
-   `extends` ancestors, its `type_hint` must agree -- the same path
+   `extends` ancestors, its `type_hint` must agree, or be left out, in
+   which case it is inherited. MIF itself lets the nearest ontology decide
+   (SPECIFICATION.md 10.8.7); this corpus is stricter, because the same path
    resolving to a different memory-type category in ancestor vs. descendant
    is exactly the kind of silent ambiguity a memory consumer can't detect on
    its own. A path may deliberately be *reused* with matching type_hint (a
@@ -134,8 +136,8 @@ def load_corpus(repo_root: Path) -> dict[str, dict]:
 
 def ancestor_namespaces(oid: str, corpus: dict[str, dict], _seen: set | None = None) -> dict[str, dict]:
     """Full-path namespace map visible from oid's `extends` ancestors (NOT including
-    oid's own tree) -- own definitions of the nearer ancestor win on a name collision
-    among ancestors themselves, mirroring validate-ontologies.py's visible_types."""
+    oid's own tree). Of two ancestors, what the one read later states for a path holds,
+    field by field; a field that it leaves out keeps the earlier value."""
     _seen = _seen if _seen is not None else set()
     if oid in _seen or oid not in corpus:
         return {}
@@ -144,8 +146,10 @@ def ancestor_namespaces(oid: str, corpus: dict[str, dict], _seen: set | None = N
     for parent in corpus[oid]["extends"]:
         if parent not in corpus:
             continue
-        merged.update(ancestor_namespaces(parent, corpus, _seen))
-        merged.update(corpus[parent]["namespaces"])
+        for found in (ancestor_namespaces(parent, corpus, _seen), corpus[parent]["namespaces"]):
+            for path, entry in found.items():
+                stated = {field: value for field, value in entry.items() if value is not None}
+                merged[path] = {**merged.get(path, {}), **stated}
     return merged
 
 
@@ -176,10 +180,12 @@ def check_corpus(corpus: dict[str, dict]) -> dict[str, list[str]]:
         ancestors = ancestor_namespaces(oid, corpus)
         for path, own in info["namespaces"].items():
             ancestor = ancestors.get(path)
-            if ancestor is not None and ancestor.get("type_hint") != own.get("type_hint"):
+            hints = (own.get("type_hint"), (ancestor or {}).get("type_hint"))
+            # A `type_hint` that is left out is inherited (SPECIFICATION.md 10.8.7).
+            if None not in hints and hints[0] != hints[1]:
                 file_errors.append(
-                    f"  - namespace '{path}': type_hint '{own.get('type_hint')}' here "
-                    f"conflicts with type_hint '{ancestor.get('type_hint')}' declared by "
+                    f"  - namespace '{path}': type_hint '{hints[0]}' here "
+                    f"conflicts with type_hint '{hints[1]}' declared by "
                     f"an ontology this one extends"
                 )
             replaces = own.get("replaces")

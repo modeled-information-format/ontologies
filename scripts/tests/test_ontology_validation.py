@@ -484,6 +484,19 @@ namespaces:
         self.assertIn("child.ontology.yaml", errors)
         self.assertTrue(any("conflicts with type_hint" in e for e in errors["child.ontology.yaml"]))
 
+    def test_a_type_hint_that_is_left_out_is_inherited(self):
+        def entry(parents, hint, file):
+            return {"extends": parents, "file": file,
+                    "namespaces": {"semantic/foo": {"type_hint": hint, "replaces": None}}}
+        corpus = {
+            "root": entry([], "semantic", "root.ontology.yaml"),
+            "middle": entry(["root"], None, "middle.ontology.yaml"),
+            "leaf": entry(["middle"], "episodic", "leaf.ontology.yaml"),
+        }
+        errors = validate_namespaces.check_corpus(corpus)
+        self.assertEqual(list(errors), ["leaf.ontology.yaml"])
+        self.assertIn("conflicts with type_hint 'semantic'", errors["leaf.ontology.yaml"][0])
+
     def test_matching_type_hint_across_extends_passes(self):
         corpus = {
             "base": {

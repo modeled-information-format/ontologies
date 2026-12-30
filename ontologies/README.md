@@ -116,19 +116,22 @@ entity_types:
 
 When an ontology declares `extends`, the following inheritance rules apply:
 
-1. **Traits**: All traits from parent ontologies become available to entity types in the child ontology. Traits are inherited by reference and merged additively.
+The rules are those of the MIF specification (§10.8.7), except where one is called a rule of this corpus.
 
-2. **Relationships**: Relationship type definitions are inherited. Use a name that no ancestor uses: the specification (§10.8.7) does not say how two definitions of one relationship combine.
+1. **Traits**: All traits from parent ontologies become available to entity types in the child ontology. A trait the child declares under the same name replaces the inherited one as a whole, also for the inherited entity types that use it; their fields are not merged. To add a field and keep the others, declare a trait with a new name that `extends` the inherited one.
+
+2. **Relationships**: Relationship type definitions are inherited. When the child declares one again, each field is decided by itself: what the child states holds, and what it leaves out is inherited. An empty `from` or `to` is a statement and removes the inherited limit.
 
 3. **Namespaces**: Parent namespace hierarchies are inherited. Child ontologies can:
    - Add sibling namespaces at any level
    - Add child namespaces to inherited parents
-   - Override `description` for inherited namespaces; the `type_hint` of a namespace path must be the one its ancestors declare (`scripts/validate-namespaces.py` fails the corpus otherwise)
+   - Declare an inherited namespace again to override its `description`; what it leaves out is inherited
+   - Not change its `type_hint`. This is a rule of this corpus, which `scripts/validate-namespaces.py` checks; in MIF, the nearest ontology that states a `type_hint` decides
    - Cannot remove or rename inherited namespaces
 
-4. **Discovery Patterns**: Parent discovery patterns are inherited and merged with child patterns. When patterns conflict (same pattern string), the child pattern takes precedence.
+4. **Discovery Patterns**: Parent discovery patterns are inherited, and the child's own patterns add to them. A child pattern with the same text, for the same purpose (content or file paths), replaces the inherited one with all that it suggests. `enabled` and `confidence_threshold` are not inherited: those of the ontology in use hold for all its patterns, and the defaults are `false` and 0.8. An ontology without `enabled: true` therefore suggests nothing.
 
-5. **Entity Types**: Entity types are inherited (MIF 1.6.0, §10.8.7). A child ontology can use an entity type that an ontology in its `extends` chain declares, without declaring it again. An entity type the child declares under the same name replaces the inherited one as a whole; their fields are not merged. A chain of `extends` may be any depth. In this corpus, give an incompatible type a name of its own instead: the JSON-LD projection gives every entity type the id `mif:entityType/<name>`, so two definitions of one name collide there (`health` names its type `fhir-observation` for this reason).
+5. **Entity Types**: Entity types are inherited. A child ontology can use an entity type that an ontology in its `extends` chain declares, without declaring it again. An entity type the child declares under the same name replaces the inherited one as a whole; their fields are not merged. A chain of `extends` may be any depth. In this corpus, give an incompatible type a name of its own instead: the JSON-LD projection gives every entity type the id `mif:entityType/<name>`, so two definitions of one name collide there (`health` names its type `fhir-observation` for this reason).
 
 #### Inheritance Order
 
@@ -137,12 +140,15 @@ When multiple ontologies are listed in `extends`, they are processed in order:
 ```yaml
 extends:
   - mif-base        # Processed first
-  - shared-traits   # Processed second (its entity types replace those of the same name)
+  - shared-traits   # Processed second (its entity types and traits replace those of the same name)
 ```
 
-The order decides only between entity types of the same name: the later one applies. It
-does not decide between relationships (point 2), nor between two traits that define one
-field differently, which is an error in an entity type that uses both (MIF §10.8.6).
+The order decides between entity types of the same name, and between traits of the same
+name: the later one applies. It does not decide where two parents that do not extend each
+other state one field of a relationship, or one `type_hint`, differently. That is a conflict
+until the child states the value itself. Two traits with different names that define one field
+differently are an error in an entity type that uses both, unless the entity type defines
+the field itself (MIF §10.8.6).
 
 ## Using Ontologies
 

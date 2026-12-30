@@ -200,12 +200,12 @@ ontology:
     - shared-traits
 ```
 
-What the parents declare flows down through `extends`. MIF 1.6.0 (§10.8.7)
-says so for entity types, traits, and relationship types: a child can use an
-entity type its parents declare without declaring it again, and one it declares
-under the same name replaces the inherited one as a whole. This corpus inherits
-namespaces and discovery patterns as well, which that section leaves open. A
-domain still defines the entity types that are its own, composing the inherited
+What the parents declare flows down through `extends`: namespaces, entity types,
+traits, relationship types, and discovery patterns (MIF specification, §10.8.7).
+A child can use an entity type its parents declare without declaring it again,
+and one it declares under the same name replaces the inherited one as a whole. A
+trait works the same way. A relationship declared again changes only the fields
+that it states. A domain still defines the entity types that are its own, composing the inherited
 traits into them:
 
 ```yaml
@@ -227,8 +227,8 @@ compatible with an inherited one takes a name of its own, as `health` does with
 `fhir-observation`, because the JSON-LD projection gives every entity type the
 id `mif:entityType/<name>`. When more than one parent is listed, they are
 applied in order (`mif-base` first, then `shared-traits`). A later entry's
-entity type replaces one of the same name from an earlier entry. The layering is intentional: `mif-base` carries the triad
-and the core traits, `shared-traits` adds the industry-agnostic mixins, and a
+entity type or trait replaces one of the same name from an earlier entry. The
+layering is intentional: `mif-base` carries the triad and the core traits, `shared-traits` adds the industry-agnostic mixins, and a
 domain ontology adds the specifics. Each layer extends the one beneath without
 rewriting it.
 

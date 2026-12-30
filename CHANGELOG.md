@@ -73,6 +73,18 @@ this file tracks the corpus as a whole.
   four are optional, but one that is there must have the form that the trait gives.
   If you keep your own copies of ontologies, `mif-docs` now also needs
   `shared-traits`.
+  It also sets `discovery.enabled: true`. By the MIF specification (section 10.8.7),
+  the setting of the ontology in use decides for its inherited patterns too, and the
+  default is `false`. A tool that follows this rule can now suggest types and namespaces
+  for documents that use `mif-docs`, from the 19 patterns that it inherits from `mif-base`.
+- `scripts/validate-namespaces.py` accepts a namespace that an ontology declares again
+  without a `type_hint`: it is inherited. A different `type_hint` still fails, which is
+  stricter than MIF.
+- The documentation states the settled MIF rules on `extends` (specification sections
+  10.8.6 and 10.8.7, newer than MIF 1.6.0). A trait declared again replaces the inherited
+  one as a whole; the corpus reference said that their fields combine. A relationship
+  declared again changes only the fields that it states. Discovery patterns are
+  inherited, `enabled` and `confidence_threshold` are not.
 - **The RDF form of every ontology changes.** All 30 `.ontology.jsonld` files are
   generated again, with MIF commit `6a4c58e`. This is breaking for RDF queries:
   - The `schema` of an entity type and the `fields` of a trait are now one JSON value
