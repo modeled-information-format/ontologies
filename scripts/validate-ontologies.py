@@ -486,8 +486,10 @@ def check_content(ontology: Any, oid: str | None, schema_path: Path, corpus: dic
 
 def check_names(oid: str, corpus: dict[str, dict]) -> list[str]:
     """What is wrong with the names that one ontology of the corpus uses in its chain."""
-    return [f"  - {use} '{name}' is not defined in this ontology or any it extends"
-            for use, name in undefined_names(oid, corpus)] + check_conflicts(oid, corpus)
+    errors = [f"  - extends: the chain leads back to '{oid}'"] if _extends_itself(oid, corpus) else []
+    errors.extend(f"  - {use} '{name}' is not defined in this ontology or any it extends"
+                  for use, name in undefined_names(oid, corpus))
+    return errors + check_conflicts(oid, corpus)
 
 
 def validate_ontology(ontology_path: Path, schema_path: Path, corpus: dict[str, dict]) -> list[str]:
@@ -505,8 +507,6 @@ def validate_ontology(ontology_path: Path, schema_path: Path, corpus: dict[str, 
         if loaded and loaded["file"] != f"{oid}.ontology.yaml":
             # The site looks a released file up by its name, and the index by its id.
             errors.append(f"  - id '{oid}' needs the file name {oid}.ontology.yaml")
-        elif loaded and _extends_itself(oid, corpus):
-            errors.append(f"  - extends: the chain leads back to '{oid}'")
         if loaded:
             errors.extend(check_names(oid, corpus))
     except yaml.YAMLError as e:
@@ -516,20 +516,55 @@ def validate_ontology(ontology_path: Path, schema_path: Path, corpus: dict[str, 
     return errors
 
 
+def _by_name(value: Any) -> dict:
+    """The entries of a section by name. A section is a mapping or a list of named entries."""
+    if isinstance(value, dict):
+        return value
+    items = value if isinstance(value, list) else []
+    return {str(v.get("name", i)) if isinstance(v, dict) else str(i): v for i, v in enumerate(items)}
+
+
+def _joined(example: dict, block: dict) -> tuple[dict, bool]:
+    """The example with the sections of a further block, and whether that block shows
+    something again that the example has already."""
+    result, again = dict(example), False
+    for section, value in block.items():
+        before = result.get(section)
+        if not before or type(before) is not type(value):
+            again |= section in result
+            result[section] = value
+            continue
+        old, new = _by_name(before), _by_name(value)
+        again |= not old.keys().isdisjoint(new)
+        both = {**old, **new}
+        result[section] = both if isinstance(value, dict) else list(both.values())
+    return result, again
+
+
 def documentation_examples(text: str) -> Iterator[dict]:
     """The ontologies that the YAML blocks of a page show. A block without an `ontology`
-    header continues the one before it, as the steps of a tutorial do. A block with a
-    `namespace` is the front matter of a document that uses an ontology."""
+    header continues the one before it, as the steps of a tutorial do. Where it shows
+    something again, the example so far counts too. The front matter of a document, which
+    can also have the keys `ontology` and `relationships`, is left out."""
     example: dict = {}
-    for _, block in re.findall(r"(?ms)^([ \t]*)```ya?ml[^\n]*\n(.*?)^\1```", text):
+    for _, _, block in re.findall(r"(?ms)^([ \t]*)(```+|~~~+)[ \t]*ya?ml\b[^\n]*\n(.*?)^\1\2", text):
         block = textwrap.dedent(block)
-        if not re.search(rf"(?m)^({'|'.join(SECTIONS)}):", block) or re.search(r"(?m)^namespace:", block):
+        if not re.search(rf"(?m)^({'|'.join(SECTIONS)})\b", block):
             continue
-        data = yaml.load(block, Loader=_TextDateLoader)  # noqa: S506 -- a SafeLoader
+        documents = yaml.load_all(block, Loader=_TextDateLoader)  # noqa: S506 -- a SafeLoader
+        data = next((d for d in documents if d is not None), {})
+        if not isinstance(data, dict):
+            raise ValueError(f"a mapping was expected, not {data!r}")
+        if (isinstance(data.get("namespace"), str) or isinstance(data.get("relationships"), list)
+                or data.keys() & {"type", "created"}):
+            continue
         if "ontology" in data and example:
             yield example
             example = {}
-        example = {**example, **data}
+        joined, again = _joined(example, data)
+        if again:
+            yield example
+        example = joined
     if example:
         yield example
 
@@ -543,18 +578,17 @@ def check_documentation(repo_root: Path, schema_path: Path, corpus: dict[str, di
         errors: list[str] = []
         try:
             for example in documentation_examples(page.read_text(encoding="utf-8")):
-                oid = _ontology_id(example)
-                if oid and oid.startswith("<"):  # a template, with placeholders for its values
+                oid = _ontology_id(example) or "without an id"
+                if oid.startswith("<"):  # a template, with placeholders for its values
                     found = unknown_keys(example, schema_path)
                 else:
-                    known = {**corpus, oid: _corpus_entry(example, page.name)} if oid else corpus
-                    found = check_content(example, oid, schema_path, known)
-                    found += check_names(oid, known) if oid else []
+                    known = {**corpus, oid: _corpus_entry(example, page.name)}
+                    found = check_content(example, oid, schema_path, known) + check_names(oid, known)
                 errors.extend(f"  - example '{oid}': {error.removeprefix('  - ')}" for error in found)
-        except yaml.YAMLError as e:
-            errors.append(f"  - an ontology example is not valid YAML: {e}")
+        except Exception as e:  # noqa: BLE001 -- an example that cannot be checked fails, and only it
+            errors.append(f"  - an ontology example cannot be checked: {type(e).__name__}: {e}")
         if errors:
-            all_errors[str(page.relative_to(repo_root))] = errors
+            all_errors[str(page.relative_to(repo_root))] = list(dict.fromkeys(errors))
     return all_errors
 
 

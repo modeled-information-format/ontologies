@@ -445,9 +445,47 @@ relationships:
             "  - example 'second': relationship 'cited_by': no document can use this name; "
             "write it in lowercase with hyphens"])
 
-    def test_an_example_that_is_not_yaml_fails_closed(self):
-        errors = self.check_page("```yaml\nontology: {id: [\n```\n")
-        self.assertTrue(errors[0].startswith("  - an ontology example is not valid YAML"), errors)
+    def test_an_example_that_cannot_be_checked_fails_alone(self):
+        self.write("base", types={"report": ["ghost"]})
+        for block in ("ontology: {id: [", "ontology:x", "ontology: {id: a}\nentity_types: [{name: [a]}]"):
+            with self.subTest(block):
+                (self.root / "README.md").write_text(f"```yaml\n{block}\n```\n")
+                errors = self.check()
+                self.assertIn("an ontology example cannot be checked", errors["README.md"][0])
+                self.assertIn("ontologies/base.ontology.yaml", errors)
+
+    def blocks(self, *blocks, fence="```"):
+        return self.check_page("\n".join(f"{fence}yaml\n{b}\n{fence}\n" for b in blocks))
+
+    def test_blocks_that_continue_a_section_are_joined(self):
+        header, a, b = "ontology: {id: x}", "entity_types: [{name: a}]", "entity_types: [{name: b}]"
+        self.assertEqual(self.blocks(header, a, b, "relationships: {links: {from: [a], to: [b]}}"), [])
+        self.assertEqual(len(self.blocks(header, "relationships: {bad_name: {}}", "relationships: {good: {}}")), 1)
+
+    def test_a_fault_in_a_part_that_is_shown_again_fails_closed(self):
+        for later in ("relationships: {cites: {}}", "relationships: {}"):
+            with self.subTest(later):
+                self.assertEqual(self.blocks("ontology: {id: x}", "relationships: {cites: {from: [ghost]}}", later), [
+                    "  - example 'x': relationship 'cites': 'from' type 'ghost' is not defined "
+                    "in this ontology or any it extends"])
+
+    def test_an_example_that_extends_itself_fails_closed(self):
+        self.assertEqual(self.blocks("ontology: {id: x, extends: [x]}"), [
+            "  - example 'x': extends: the chain leads back to 'x'"])
+
+    def test_an_example_without_a_header_is_checked(self):
+        self.assertEqual(self.blocks("entity_types: [{name: report, traits: [ghost]}]", fence="~~~"), [
+            "  - example 'without an id': entity_type 'report': trait 'ghost' is not defined "
+            "in this ontology or any it extends"])
+
+    def test_a_misspelled_section_does_not_hide_an_example(self):
+        self.assertEqual(len(self.blocks("ontology: {id: x}\nnamespace: {a: {}}\nrelationships: {bad_name: {}}")), 1)
+
+    def test_the_front_matter_of_a_document_is_left_out(self):
+        for block in ("ontology: {id: ghost}\ntype: semantic", "relationships: [{type: uses, target: a.md}]",
+                      "---\nontology: {id: ghost, extends: [ghost]}\nnamespace: semantic\n---"):
+            with self.subTest(block):
+                self.assertEqual(self.blocks(block), [])
 
     def test_only_the_keys_of_a_template_are_checked(self):
         template = "```yaml\nontology:\n  id: <id>\nrelationships:\n  <name>:\n    from: [<type>]\n```\n"
