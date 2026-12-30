@@ -181,6 +181,9 @@ Otherwise the log names the failing file and the specific error(s):
   correct it in the YAML. `cannot be compared` means that one of the two files cannot
   be read. For a `JSONDecodeError`, generate the JSON-LD again; for any other error,
   correct the YAML first.
+- **Input of a workflow step** (`test_every_input_of_a_step_has_the_form_of_a_name`) — a line
+  that is no input stands under `with:` in the named workflow. Remove it, or move it to a
+  `run:` step.
 - **Index error** (from `gen-ontology-index.sh --check`) — run
   `bash scripts/gen-ontology-index.sh` and commit `ontologies/index.json`. The script
   needs [`yq` version 4 by mikefarah](https://github.com/mikefarah/yq) and `jq`.
