@@ -31,7 +31,9 @@ python3 scripts/tests/test_ontology_validation.py -v
 python3 scripts/tests/test_corpus_site.py -v
 
 # Every ontology conforms to the schema, and each name in it resolves: extends,
-# subtype_of, traits, link ends, and suggested types.
+# subtype_of, traits, link ends, and suggested types. Documents can use its relationship
+# names, no definitions contradict each other, and no key is unknown. The ontology
+# examples in the documentation pass the same checks.
 curl -fsSL -o /tmp/ontology.schema.json \
   https://mif-spec.dev/schema/ontology/ontology.schema.json
 ONTOLOGY_SCHEMA_PATH=/tmp/ontology.schema.json python3 scripts/validate-ontologies.py

@@ -119,9 +119,9 @@ class SubtypeOfIntegrityTests(unittest.TestCase):
         self.assertTrue(any("is not a declared" in e for e in errors), errors)
 
 
-class UndefinedNameTests(unittest.TestCase):
-    """validate-ontologies.py's check that every trait and link end an ontology
-    uses is defined by it or by an ontology it extends."""
+class RepositoryTestCase(unittest.TestCase):
+    """A repository in a temporary folder, for the checks of validate-ontologies.py that need
+    more than one file."""
 
     def setUp(self):
         self.root = Path(tempfile.mkdtemp())
@@ -142,6 +142,11 @@ class UndefinedNameTests(unittest.TestCase):
 
     def check(self):
         return validate_ontologies.check_repository(self.root, self.schema_path)
+
+
+class UndefinedNameTests(RepositoryTestCase):
+    """Every trait and link end an ontology uses is defined by it or by an ontology it
+    extends."""
 
     def test_undefined_trait_fails_closed(self):
         self.write("solo", types={"report": ["reviewed"]})
@@ -225,6 +230,289 @@ class UndefinedNameTests(unittest.TestCase):
         self.assertEqual(self.check(), expected)
         (self.root / "ontologies").rmdir()
         self.assertEqual(self.check(), expected)
+
+
+class UnusableNameTests(RepositoryTestCase):
+    """The name of a relationship must be one that a document can use as a type."""
+
+    def test_a_name_that_no_document_can_use_fails_closed(self):
+        for name in ("resolved_by", "ResolvedBy", "farm:resolved-by", "-resolved", ""):
+            with self.subTest(name):
+                self.write("solo", relationships={name: {}})
+                self.assertEqual(self.check(), {"ontologies/solo.ontology.yaml": [
+                    f"  - relationship '{name}': no document can use this name; "
+                    "write it in lowercase with hyphens"]})
+
+    def test_a_name_with_hyphens_passes(self):
+        self.write("solo", relationships={"resolved-by": {}, "uses": {}, "stage-2-of": {}})
+        self.assertEqual(self.check(), {})
+
+
+class ConflictTests(RepositoryTestCase):
+    """Two definitions that MIF does not let a tool choose between (10.8.6 and 10.8.7)."""
+
+    OPEN, DRAFT = {"status": {"enum": ["open"]}}, {"status": {"enum": ["draft"]}}
+
+    def test_traits_that_define_a_field_differently_fail_closed(self):
+        self.write("solo", types={"report": ["a", "b"]},
+                   traits={"a": {"fields": self.OPEN}, "b": {"fields": self.DRAFT}})
+        self.assertEqual(self.check(), {"ontologies/solo.ontology.yaml": [
+            "  - entity_type 'report': its traits ['a', 'b'] define the field 'status' differently; "
+            "define it in the entity type"]})
+
+    def test_traits_that_agree_pass(self):
+        for name, traits in {
+            "the same definition": {"a": {"fields": self.OPEN}, "b": {"fields": self.OPEN}},
+            "one shared ancestor": {"root": {"fields": self.OPEN}, "a": {"extends": ["root"]},
+                                    "b": {"extends": ["root"]}},
+            "overridden on one path": {"root": {"fields": self.OPEN}, "a": {"extends": ["root"]},
+                                       "b": {"extends": ["root"], "fields": self.DRAFT}},
+        }.items():
+            with self.subTest(name):
+                self.write("solo", types={"report": ["a", "b"]}, traits=traits)
+                self.assertEqual(self.check(), {})
+
+    def test_an_entity_type_that_defines_the_field_settles_the_conflict(self):
+        self.write("solo", types={"report": ["a", "b"]},
+                   traits={"a": {"fields": self.OPEN}, "b": {"fields": self.DRAFT}})
+        path = self.root / "ontologies" / "solo.ontology.yaml"
+        data = json.loads(path.read_text())
+        data["entity_types"][0]["schema"] = {"properties": {"status": {"type": "string"}}}
+        path.write_text(json.dumps(data))
+        self.assertEqual(self.check(), {})
+
+    def test_a_trait_replaced_further_down_conflicts_where_it_is_replaced(self):
+        self.write("base", types={"report": ["a", "b"]},
+                   traits={"a": {"fields": self.OPEN}, "b": {"fields": self.OPEN}})
+        self.write("child", extends=["base"], traits={"b": {"fields": self.DRAFT}})
+        self.write("leaf", extends=["child"])  # its parent reports it
+        self.assertEqual(list(self.check()), ["ontologies/child.ontology.yaml"])
+
+    def test_unrelated_parents_that_state_a_relationship_differently_fail_once(self):
+        for field, one, other in (("symmetric", True, False), ("to", ["report"], [])):
+            with self.subTest(field):
+                self.write("root", types={"report": []})
+                self.write("a", extends=["root"], relationships={"cites": {field: one}})
+                self.write("b", extends=["root"], relationships={"cites": {field: other}})
+                self.write("child", extends=["a", "b"])
+                self.write("leaf", extends=["child"])
+                self.assertEqual(self.check(), {"ontologies/child.ontology.yaml": [
+                    f"  - relationship 'cites': ['a', 'b'] state '{field}' differently; "
+                    "state it in this ontology"]})
+                self.write("child", extends=["a", "b"], relationships={"cites": {field: one}})
+                self.assertEqual(self.check(), {})
+
+    def test_relationships_that_agree_pass(self):
+        self.write("root", types={"report": [], "memo": []},
+                   relationships={"cites": {"symmetric": True}})
+        self.write("a", extends=["root"], relationships={
+            "cites": {"description": "One text", "to": ["report", "memo"], "symmetric": False}})
+        self.write("b", extends=["root"], relationships={
+            "cites": {"description": "Another text", "to": ["memo", "report"]}})
+        self.write("child", extends=["b", "a"])
+        self.assertEqual(self.check(), {})
+
+
+class UnknownKeyTests(RepositoryTestCase):
+    """A key that MIF's ontology schema does not define. The schema lets it pass."""
+
+    SCHEMA = {
+        "type": "object",
+        "properties": {
+            "ontology": {"properties": {"id": {}, "version": {}, "extends": {}}},
+            "entity_types": {"items": {"$ref": "#/$defs/entityType"}},
+            "traits": {"additionalProperties": {"$ref": "#/$defs/trait"}},
+            "relationships": {"additionalProperties": {"$ref": "#/$defs/relationship"}},
+            "discovery": {"properties": {"enabled": {}, "patterns": {"items": {"$ref": "#/$defs/pattern"}}}},
+        },
+        "$defs": {
+            "entityType": {"properties": {"name": {}, "traits": {}, "schema": {"properties": {
+                "required": {}, "properties": {"additionalProperties": {"$ref": "#/$defs/propertySchema"}}}}}},
+            "trait": {"properties": {"fields": {"additionalProperties": {"$ref": "#/$defs/propertySchema"}}}},
+            "relationship": {"properties": {"from": {}, "to": {}}},
+            "pattern": {"properties": {"content_pattern": {}}},
+            "propertySchema": {"properties": {"type": {}, "items": {}}},
+        },
+    }
+    ONTOLOGY = {
+        "ontology": {"id": "solo", "version": "1.0.0"},
+        "entity_types": [{"name": "report", "traits": [], "prior_art": "a note", "schema": {
+            "required": ["when"], "additionalProperties": False, "properties": {
+                "when": {"type": "string", "x-label": "When"},
+                "parts": {"type": "array", "items": {"type": "object", "properties": {"id": {"minLength": 1}}}}}}}],
+        "traits": {"dated": {"fields": {"made": {"type": "string", "anyOf": [{"minLength": 1}]}}}},
+        "relationships": {"cites": {"from": [], "to": []}},
+        "discovery": {"enabled": True, "strategies": [], "patterns": [{"content_pattern": "report"}]},
+    }
+
+    def setUp(self):
+        super().setUp()
+        self.schema_path.write_text(json.dumps(self.SCHEMA))
+
+    def write_with(self, *place):
+        """The ontology with the key 'colour' added at this place."""
+        data = copy.deepcopy(self.ONTOLOGY)
+        node = data
+        for step in place:
+            node = node[step]
+        node["colour"] = "red"
+        (self.root / "ontologies" / "solo.ontology.yaml").write_text(json.dumps(data))
+
+    def test_an_unknown_key_fails_closed_at_every_level(self):
+        for shown, place in {
+            "colour": (),
+            "ontology.colour": ("ontology",),
+            "entity_types.report.colour": ("entity_types", 0),
+            "entity_types.report.schema.colour": ("entity_types", 0, "schema"),
+            "entity_types.report.schema.properties.when.colour": ("entity_types", 0, "schema", "properties", "when"),
+            "entity_types.report.schema.properties.parts.items.properties.id.colour":
+                ("entity_types", 0, "schema", "properties", "parts", "items", "properties", "id"),
+            "traits.dated.colour": ("traits", "dated"),
+            "traits.dated.fields.made.colour": ("traits", "dated", "fields", "made"),
+            "traits.dated.fields.made.anyOf.0.colour": ("traits", "dated", "fields", "made", "anyOf", 0),
+            "relationships.cites.colour": ("relationships", "cites"),
+            "discovery.colour": ("discovery",),
+            "discovery.patterns.0.colour": ("discovery", "patterns", 0),
+        }.items():
+            with self.subTest(shown):
+                self.write_with(*place)
+                self.assertEqual(self.check(), {
+                    "ontologies/solo.ontology.yaml": [f"  - {shown}: unknown key"]})
+
+    def test_known_and_listed_keys_pass(self):
+        (self.root / "ontologies" / "solo.ontology.yaml").write_text(json.dumps(self.ONTOLOGY))
+        self.assertEqual(self.check(), {})
+
+
+class DocumentationExampleTests(RepositoryTestCase):
+    """The ontology examples in the documentation go through the checks of the corpus."""
+
+    PAGE = """# A page
+
+1. Write the header:
+
+   ```yaml
+   ontology:
+     id: example
+     extends: [base]
+   ```
+
+2. Add a type:
+
+   ```yaml
+   entity_types:
+     - name: report
+       traits: [reviewed]
+   ```
+
+A document that uses it, which is no ontology:
+
+```yaml
+ontology:
+  id: example
+namespace: semantic/reports
+```
+
+```yaml
+ontology: {id: second, extends: [base]}
+relationships:
+  cites: {from: [source], to: [source]}
+```
+"""
+
+    def setUp(self):
+        super().setUp()
+        self.write("base", types={"source": []}, traits={"reviewed": {}})
+        (self.root / "docs" / "how-to").mkdir(parents=True)
+
+    def check_page(self, text, name="docs/how-to/page.md"):
+        (self.root / name).write_text(text)
+        return self.check().get(name, [])
+
+    def test_right_examples_pass(self):
+        examples = list(validate_ontologies.documentation_examples(self.PAGE))
+        self.assertEqual([e["ontology"]["id"] for e in examples], ["example", "second"])
+        self.assertIn("entity_types", examples[0])  # the second block continues the first
+        self.assertEqual(self.check_page(self.PAGE), [])
+
+    def test_a_fault_in_an_example_fails_closed(self):
+        for name in ("README.md", "ontologies/README.md", "docs/how-to/page.md", "docs/page.mdx"):
+            with self.subTest(name):
+                self.assertEqual(self.check_page(self.PAGE.replace("[reviewed]", "[signed]"), name), [
+                    "  - example 'example': entity_type 'report': trait 'signed' is not defined "
+                    "in this ontology or any it extends"])
+        self.assertEqual(self.check_page(self.PAGE.replace("cites:", "cited_by:")), [
+            "  - example 'second': relationship 'cited_by': no document can use this name; "
+            "write it in lowercase with hyphens"])
+
+    def test_an_example_that_cannot_be_checked_fails_alone(self):
+        self.write("base", types={"report": ["ghost"]})
+        for block in ("ontology: {id: [", "ontology:x", "ontology: {id: a}\nentity_types: [{name: [a]}]"):
+            with self.subTest(block):
+                (self.root / "README.md").write_text(f"```yaml\n{block}\n```\n")
+                errors = self.check()
+                self.assertIn("an ontology example cannot be checked", errors["README.md"][0])
+                self.assertIn("ontologies/base.ontology.yaml", errors)
+
+    def test_the_other_examples_of_a_page_are_still_checked(self):
+        bad = "ontology: {id: x}\nrelationships: {bad_name: {}}"
+        self.assertEqual(len(self.blocks(bad, "ontology: {id: [", bad.replace("x", "y"))), 3)
+
+    def test_every_document_of_a_block_is_checked(self):
+        for second in ("ontology: {id: y}\nrelationships: {bad_name: {}}", "traits: {id: ["):
+            with self.subTest(second):
+                self.assertEqual(len(self.blocks(f"ontology: {{id: x}}\n---\n{second}")), 1)
+
+    def test_an_ontology_with_a_key_of_a_document_is_checked(self):
+        for wrong in ("relationships: [{name: a}]", "namespace: x", "type: x"):
+            with self.subTest(wrong):
+                errors = self.blocks(f"ontology: {{id: x}}\nentity_types: [{{name: r, traits: [ghost]}}]\n{wrong}")
+                self.assertIn("trait 'ghost' is not defined", "".join(errors))
+
+    def test_other_yaml_is_left_out(self):
+        self.assertEqual(self.blocks("ontology: {id: x}", "ontology-file: x"), [])
+
+    def test_a_type_that_is_listed_twice_keeps_both_entries(self):
+        errors = self.blocks("ontology: {id: x}", "entity_types: [{name: r, traits: [ghost]}, {name: r}]",
+                             "entity_types: [{name: s}]")
+        self.assertIn("trait 'ghost' is not defined", "".join(errors))
+
+    def blocks(self, *blocks, fence="```"):
+        return self.check_page("\n".join(f"{fence}yaml\n{b}\n{fence}\n" for b in blocks))
+
+    def test_blocks_that_continue_a_section_are_joined(self):
+        header, a, b = "ontology: {id: x}", "entity_types: [{name: a}]", "entity_types: [{name: b}]"
+        self.assertEqual(self.blocks(header, a, b, "relationships: {links: {from: [a], to: [b]}}"), [])
+        self.assertEqual(len(self.blocks(header, "relationships: {bad_name: {}}", "relationships: {good: {}}")), 1)
+
+    def test_a_fault_in_a_part_that_is_shown_again_fails_closed(self):
+        for later in ("relationships: {cites: {}}", "relationships: {}"):
+            with self.subTest(later):
+                self.assertEqual(self.blocks("ontology: {id: x}", "relationships: {cites: {from: [ghost]}}", later), [
+                    "  - example 'x': relationship 'cites': 'from' type 'ghost' is not defined "
+                    "in this ontology or any it extends"])
+
+    def test_an_example_that_extends_itself_fails_closed(self):
+        self.assertEqual(self.blocks("ontology: {id: x, extends: [x]}"), [
+            "  - example 'x': extends: the chain leads back to 'x'"])
+
+    def test_an_example_without_a_header_is_checked(self):
+        self.assertEqual(self.blocks("entity_types: [{name: report, traits: [ghost]}]", fence="~~~"), [
+            "  - example 'without an id': entity_type 'report': trait 'ghost' is not defined "
+            "in this ontology or any it extends"])
+
+    def test_a_misspelled_section_does_not_hide_an_example(self):
+        self.assertEqual(len(self.blocks("ontology: {id: x}\nnamespace: {a: {}}\nrelationships: {bad_name: {}}")), 1)
+
+    def test_the_front_matter_of_a_document_is_left_out(self):
+        for block in ("ontology: {id: ghost}\ntype: semantic", "relationships: [{type: uses, target: a.md}]",
+                      "---\nontology: {id: ghost, extends: [ghost]}\nnamespace: semantic\n---"):
+            with self.subTest(block):
+                self.assertEqual(self.blocks(block), [])
+
+    def test_only_the_keys_of_a_template_are_checked(self):
+        template = "```yaml\nontology:\n  id: <id>\nrelationships:\n  <name>:\n    from: [<type>]\n```\n"
+        self.assertEqual(self.check_page(template), [])
 
 
 class JsonldMatchesYamlTests(unittest.TestCase):

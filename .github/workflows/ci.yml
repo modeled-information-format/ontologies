@@ -70,8 +70,8 @@ jobs:
       modeled-information-format/.github/.github/workflows/reusable-actionlint.yml@4541f4e633aefa059d32972929176d47585636b5
 
   # ---------------------------------------------------------------------------
-  # Validate ontology content: schema conformance + subtype_of integrity + undefined names +
-  # namespace consistency across ontologies/*.ontology.yaml, and that each JSON-LD file and
+  # Validate ontology content: schema conformance + subtype_of integrity + names, conflicts and
+  # unknown keys (also in the examples of the documentation) + namespace consistency across ontologies/*.ontology.yaml, and that each JSON-LD file and
   # index.json match them. Closes the gap
   # left when ADR-018/ADR-019 moved ontology content here without the
   # validation that used to gate it in MIF following along (issue #51).
@@ -159,7 +159,7 @@ jobs:
           python3 scripts/tests/test_ontology_validation.py -v
           python3 scripts/tests/test_corpus_site.py -v
 
-      - name: Validate ontology files (schema, subtype_of, undefined names)
+      - name: Validate ontology files (schema, subtype_of, names, conflicts, keys)
         env:
           ONTOLOGY_SCHEMA_PATH: /tmp/ontology.schema.json
         run: python3 scripts/validate-ontologies.py

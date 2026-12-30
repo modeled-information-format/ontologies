@@ -2,7 +2,7 @@
 id: 8c1b06e5-0b7d-54e3-b6ea-4979ec8592fd
 type: procedural
 created: '2026-06-30T12:00:00Z'
-modified: '2026-12-29T00:00:00Z'
+modified: '2026-12-30T00:00:00Z'
 namespace: runbook/ontology-corpus
 title: Release the Ontology Corpus
 tags:
@@ -133,7 +133,7 @@ with deploy-time vendoring), so its own CI does not check this corpus.
    # from the root of this repo
    curl -fsSL -o /tmp/ontology.schema.json \
      https://mif-spec.dev/schema/ontology/ontology.schema.json
-   ONTOLOGY_SCHEMA_PATH=/tmp/ontology.schema.json python3 scripts/validate-ontologies.py   # schema conformance, subtype_of integrity, undefined names
+   ONTOLOGY_SCHEMA_PATH=/tmp/ontology.schema.json python3 scripts/validate-ontologies.py   # schema conformance, subtype_of integrity, names, conflicts, unknown keys
    python3 scripts/validate-namespaces.py                                                  # namespace trees agree across extends
    python3 scripts/check-jsonld.py                                                         # each JSON-LD file says what its YAML says
    bash scripts/gen-ontology-index.sh --check                                              # index.json matches the files

@@ -237,7 +237,8 @@ A clean exit from all four means the ontology is schema-conformant (`$id`
 `https://mif-spec.dev/schema/ontology/ontology.schema.json`), its namespace
 trees are consistent across the `extends` chain, its entity-type subsumption
 (`subtype_of`) holds across that chain, the chain defines each trait and type
-that it names, its JSON-LD says what its YAML says, and the index is up to date.
+that it names, documents can use the names of its relationships, no definitions
+contradict each other, no key is unknown, its JSON-LD says what its YAML says, and the index is up to date.
 This repo's CI runs the same four checks on every pull request (the
 `validate-ontologies` job in `ci.yml`).
 

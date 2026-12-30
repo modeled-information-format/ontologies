@@ -2,7 +2,7 @@
 id: 35be9e2e-aeda-5863-9a17-9e5b21b616f7
 type: procedural
 created: '2026-06-30T12:00:00Z'
-modified: '2026-12-29T00:00:00Z'
+modified: '2026-12-30T00:00:00Z'
 namespace: runbook/ontology-corpus
 title: CI or Release Gate Failure
 tags:
@@ -35,7 +35,7 @@ A gate just went red on the Modeled Information Format (MIF) ontology corpus. Th
 runbook takes you from the red check to a fix. Most gates here are **supply-chain
 security gates** (pinning, code, dependency, IaC, posture, attestation); one,
 `validate-ontologies`, validates the ontology content itself (schema conformance,
-`subtype_of` integrity, undefined names, namespace consistency) — see its own remediation section
+`subtype_of` integrity, names, conflicts, unknown keys, namespace consistency) — see its own remediation section
 below.
 
 Scope: one red gate, one path to green. Set the repo once:
@@ -77,7 +77,7 @@ Filter by `.tool.name`: `CodeQL`, `OSV-Scanner`, or `Trivy`.
 | `build` | `ci.yml` | The site does not build, or a released corpus file is missing or fails its attestation | `gh run view <run-id> --repo "$REPO" --log-failed`; then `npm run build` locally |
 | `style-gate` | `style-gate.yml` | The change breaks the organization's [style guide](https://github.com/modeled-information-format/.github/blob/main/STYLE-GUIDE.md) | `gh run view <run-id> --repo "$REPO" --log-failed` |
 | `changelog-check` | `release.yml` | `CHANGELOG.md` has no `## [X.Y.Z]` heading for the tag, or no text under it | `gh run view <run-id> --repo "$REPO" --log-failed` |
-| `validate-ontologies` | `ci.yml` | An `ontologies/*.ontology.yaml` file fails schema conformance, `subtype_of` integrity, or namespace consistency, or uses a name that its `extends` chain does not define; or its `.ontology.jsonld` or `index.json` is out of date | `gh run view <run-id> --repo "$REPO" --log-failed` |
+| `validate-ontologies` | `ci.yml` | An `ontologies/*.ontology.yaml` file fails schema conformance, `subtype_of` integrity, or namespace consistency, uses a name that its `extends` chain does not define or that no document can use, has definitions in conflict, or has an unknown key; an ontology example in the documentation has one of these faults; or its `.ontology.jsonld` or `index.json` is out of date | `gh run view <run-id> --repo "$REPO" --log-failed` |
 | `sast` (CodeQL) | `quality-gates.yml`, `gate-sast` in `release.yml` | SAST finding on the workflows/source (`languages: actions`) | Security tab → Code scanning → `tool=CodeQL`; or the `gh api` query above |
 | `sca` (OSV-Scanner) | `quality-gates.yml`, `gate-sca` in `release.yml` | A dependency advisory at severity `high` or above | Security tab → `tool=OSV-Scanner` |
 | `trivy` (IaC/license) | `quality-gates.yml`, `gate-trivy` in `release.yml` | Trivy filesystem scan flagged IaC misconfig or a license | Security tab → `tool=Trivy` |
@@ -110,7 +110,7 @@ re-runs on the PR.
 
 The log points at the file and line. Fix the YAML/expression, push, re-run.
 
-### `validate-ontologies`: schema, `subtype_of`, undefined name, namespace, JSON-LD, or index error
+### `validate-ontologies`: schema, `subtype_of`, name, conflict, key, namespace, JSON-LD, or index error
 
 If the log stops at an installation or at the download of the schema, no ontology was
 checked: run the job again. If `mif-spec.dev` still does not answer, tell a maintainer.
@@ -132,6 +132,20 @@ Otherwise the log names the failing file and the specific error(s):
   entity type uses a trait, a trait extends one, or a relationship (`from`, `to`) or a
   discovery pattern (`suggest_entity`) names an entity type, that the `extends` chain
   does not define. Correct the name, define it, or extend the ontology that defines it.
+- **Unusable name** (`relationship '...': no document can use this name`) — MIF allows
+  only lowercase letters, digits, and hyphens in the type of a relationship. Rename it, for
+  example `resolved_by` to `resolved-by`.
+- **Traits in conflict** (`its traits [...] define the field '...' differently`) — define
+  the field in the `schema.properties` of the entity type, or correct one of the traits.
+- **Relationship in conflict** (`[...] state '...' differently`) — two ontologies that this
+  one extends disagree on a field of the relationship. State that field in this ontology.
+- **Unknown key** (`...: unknown key`) — MIF's schema does not define the key, so tools
+  leave it out. Correct its spelling, or remove it. Inside `schema` and `fields`, the
+  keywords of JSON Schema and keys that begin with `x-` are allowed.
+- **Example in the documentation** (`example '...': ...`) — the named page shows an
+  ontology with one of these faults. Correct the example. `an ontology example cannot be
+  checked` means that the block is not valid YAML, or that a value has the wrong shape, such
+  as a list where a name belongs.
 - **Unknown parent** (`extends '...', but no ontology in the corpus has that id`) —
   correct the name under `extends`. If the name is right, look at that ontology's file:
   its name must end in `.ontology.yaml`, the `id` in it must be the same name, and its
