@@ -126,7 +126,7 @@
   "@id": "mif:ontology/software-security",
   "@type": "mif:Ontology",
   "identifier": "software-security",
-  "version": "0.4.2",
+  "version": "0.5.0",
   "description": "Software-security domain ontology \u2014 the software-facing slice of security: threats, vulnerabilities, controls, actors, indicators, supply-chain, incidents, frameworks",
   "extends": [
     "mif:ontology/engineering-base"
@@ -1338,10 +1338,10 @@
     }
   ],
   "relationships": {
-    "attributed_to": {
-      "@id": "mif:relationship/attributed_to",
+    "attributed-to": {
+      "@id": "mif:relationship/attributed-to",
       "@type": "mif:Relationship",
-      "name": "attributed_to",
+      "name": "attributed-to",
       "description": "A campaign is attributed to a threat actor (stix:attributed-to)",
       "from": [
         "mif:entityType/attack-campaign"
@@ -1429,10 +1429,10 @@
       ],
       "symmetric": false
     },
-    "mitigates_threat": {
-      "@id": "mif:relationship/mitigates_threat",
+    "mitigates-threat": {
+      "@id": "mif:relationship/mitigates-threat",
       "@type": "mif:Relationship",
-      "name": "mitigates_threat",
+      "name": "mitigates-threat",
       "description": "A mitigation mitigates a threat technique (stix:mitigates, course-of-action -> attack-pattern)",
       "from": [
         "mif:entityType/attack-mitigation"

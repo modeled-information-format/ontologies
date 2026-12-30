@@ -32,7 +32,7 @@
 
 ontology:
   id: non-ionizing-radiation
-  version: "0.1.1"
+  version: "0.2.0"
   description: "Non-ionizing radiation domain ontology: power-frequency and RF/microwave EMF exposure sources and quantities, regulatory exposure limits, IARC carcinogenicity classifications, and exposure/health-outcome findings"
   extends:
     - physical-science-base
@@ -206,7 +206,7 @@ relationships:
       - rf-field-exposure
       - specific-absorption-rate
     symmetric: false
-  bounded_by:
+  bounded-by:
     description: "A measured exposure quantity is compared against a named regulatory exposure limit"
     from:
       - power-frequency-field-strength

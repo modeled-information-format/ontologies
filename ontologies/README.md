@@ -200,7 +200,7 @@ type: semantic
 created: 2026-01-26T10:00:00Z
 ontology:
   id: regenerative-agriculture
-  version: "0.3.1"
+  version: "0.4.0"
   uri: https://mif-spec.dev/ontologies/regenerative-agriculture.ontology.yaml
 namespace: _semantic/entities
 ---
@@ -219,7 +219,7 @@ namespace: _semantic/entities
   "ontology": {
     "@type": "OntologyReference",
     "id": "regenerative-agriculture",
-    "version": "0.3.1",
+    "version": "0.4.0",
     "uri": "https://mif-spec.dev/ontologies/regenerative-agriculture.ontology.yaml"
   },
   "namespace": "_semantic/entities",

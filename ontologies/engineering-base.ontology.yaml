@@ -375,7 +375,7 @@ relationships:
       - architectural-decision
     symmetric: false
   # Cross-cutting universal edges. Domain types participate by referencing these in
-  # their OWN packs (e.g. data-engineering `governed_by` -> control/policy), resolved
+  # their OWN packs (e.g. data-engineering `governed-by` -> control/policy), resolved
   # through the extends chain.
   governs:
     description: "A control or policy governs a component or artifact"

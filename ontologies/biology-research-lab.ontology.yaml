@@ -21,7 +21,7 @@
 
 ontology:
   id: biology-research-lab
-  version: "0.1.1"
+  version: "0.2.0"
   description: "Biology research lab ontology with full lifecycle"
   schema_url: >-
     https://mif-spec.dev/schema/ontology/ontology.schema.json
@@ -1099,7 +1099,7 @@ relationships:
       - grant
     symmetric: false
 
-  funded_by:
+  funded-by:
     description: "Project funded by grant"
     from:
       - project
@@ -1108,7 +1108,7 @@ relationships:
       - grant
     symmetric: false
 
-  uses_protocol:
+  uses-protocol:
     description: "Experiment uses protocol"
     from:
       - experiment
@@ -1126,7 +1126,7 @@ relationships:
       - publication
     symmetric: false
 
-  covered_by:
+  covered-by:
     description: "Sample/experiment covered by compliance protocol"
     from:
       - sample
@@ -1137,7 +1137,7 @@ relationships:
       - ibc-protocol
     symmetric: false
 
-  collaborates_with:
+  collaborates-with:
     description: "PI collaborates with external party"
     from:
       - principal-investigator
@@ -1146,7 +1146,7 @@ relationships:
       - collaborator
     symmetric: true
 
-  cites_grant:
+  cites-grant:
     description: "Publication cites grant funding"
     from:
       - publication
@@ -1154,7 +1154,7 @@ relationships:
       - grant
     symmetric: false
 
-  uses_sample:
+  uses-sample:
     description: "Experiment uses sample"
     from:
       - experiment
@@ -1162,7 +1162,7 @@ relationships:
       - sample
     symmetric: false
 
-  uses_equipment:
+  uses-equipment:
     description: "Protocol uses equipment"
     from:
       - protocol

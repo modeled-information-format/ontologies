@@ -26,7 +26,7 @@
 
 ontology:
   id: heliophysics
-  version: "0.1.1"
+  version: "0.2.0"
   description: "Heliophysics domain ontology: space-weather phenomena (geomagnetic storms, solar flares, coronal mass ejections), their named indices and grid impacts, auroral observations, NOAA severity-scale alerts, and monitoring platforms"
   extends:
     - physical-science-base
@@ -229,7 +229,7 @@ relationships:
       - geomagnetic-storm
       - geomagnetically-induced-current
     symmetric: false
-  measured_by:
+  measured-by:
     description: "A heliophysics quantity or observation is measured by a space-weather observatory"
     from:
       - geomagnetic-index

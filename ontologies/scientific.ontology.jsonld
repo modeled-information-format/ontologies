@@ -126,7 +126,7 @@
   "@id": "mif:ontology/scientific",
   "@type": "mif:Ontology",
   "identifier": "scientific",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "Scientific research domain ontology \u2014 studies, methods, data, provenance",
   "extends": [
     "mif:ontology/research"
@@ -1181,10 +1181,10 @@
       ],
       "symmetric": false
     },
-    "uses_method": {
-      "@id": "mif:relationship/uses_method",
+    "uses-method": {
+      "@id": "mif:relationship/uses-method",
       "@type": "mif:Relationship",
-      "name": "uses_method",
+      "name": "uses-method",
       "description": "A study uses a method (RO:0000056 participates-in)",
       "from": [
         "mif:entityType/study"
@@ -1194,10 +1194,10 @@
       ],
       "symmetric": false
     },
-    "has_sample": {
-      "@id": "mif:relationship/has_sample",
+    "has-sample": {
+      "@id": "mif:relationship/has-sample",
       "@type": "mif:Relationship",
-      "name": "has_sample",
+      "name": "has-sample",
       "description": "A study has a sample (RO:0002233 has-input)",
       "from": [
         "mif:entityType/study"
@@ -1207,10 +1207,10 @@
       ],
       "symmetric": false
     },
-    "measured_on": {
-      "@id": "mif:relationship/measured_on",
+    "measured-on": {
+      "@id": "mif:relationship/measured-on",
       "@type": "mif:Relationship",
-      "name": "measured_on",
+      "name": "measured-on",
       "description": "A measurement is taken on a sample",
       "from": [
         "mif:entityType/measurement"
@@ -1233,10 +1233,10 @@
       ],
       "symmetric": false
     },
-    "uses_instrument": {
-      "@id": "mif:relationship/uses_instrument",
+    "uses-instrument": {
+      "@id": "mif:relationship/uses-instrument",
       "@type": "mif:Relationship",
-      "name": "uses_instrument",
+      "name": "uses-instrument",
       "description": "A protocol-application uses a research-instrument",
       "from": [
         "mif:entityType/protocol-application"

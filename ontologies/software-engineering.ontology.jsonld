@@ -126,7 +126,7 @@
   "@id": "mif:ontology/software-engineering",
   "@type": "mif:Ontology",
   "identifier": "software-engineering",
-  "version": "0.8.1",
+  "version": "0.9.0",
   "description": "Software engineering domain ontology \u2014 incidents and SDLC operational procedures",
   "extends": [
     "mif:ontology/engineering-base"
@@ -486,10 +486,10 @@
     }
   },
   "relationships": {
-    "caused_by": {
-      "@id": "mif:relationship/caused_by",
+    "caused-by": {
+      "@id": "mif:relationship/caused-by",
       "@type": "mif:Relationship",
-      "name": "caused_by",
+      "name": "caused-by",
       "description": "Incident causality",
       "from": [
         "mif:entityType/incident-report"

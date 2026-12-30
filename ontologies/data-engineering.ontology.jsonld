@@ -126,7 +126,7 @@
   "@id": "mif:ontology/data-engineering",
   "@type": "mif:Ontology",
   "identifier": "data-engineering",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "description": "Data engineering domain ontology",
   "extends": [
     "mif:ontology/engineering-base"
@@ -590,10 +590,10 @@
       ],
       "symmetric": false
     },
-    "governed_by": {
-      "@id": "mif:relationship/governed_by",
+    "governed-by": {
+      "@id": "mif:relationship/governed-by",
       "@type": "mif:Relationship",
-      "name": "governed_by",
+      "name": "governed-by",
       "description": "A data product or storage architecture is governed by a control or policy",
       "from": [
         "mif:entityType/data-product",

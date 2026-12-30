@@ -18,7 +18,7 @@
 
 ontology:
   id: software-engineering
-  version: "0.8.1"
+  version: "0.9.0"
   description: "Software engineering domain ontology — incidents and SDLC operational procedures"
   extends:
     - engineering-base
@@ -256,7 +256,7 @@ traits:
 # (component, architectural-decision) or the generic `technology` resolve through the
 # extends chain.
 relationships:
-  caused_by:
+  caused-by:
     description: "Incident causality"
     from:
       - incident-report

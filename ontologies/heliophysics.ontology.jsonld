@@ -126,7 +126,7 @@
   "@id": "mif:ontology/heliophysics",
   "@type": "mif:Ontology",
   "identifier": "heliophysics",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Heliophysics domain ontology: space-weather phenomena (geomagnetic storms, solar flares, coronal mass ejections), their named indices and grid impacts, auroral observations, NOAA severity-scale alerts, and monitoring platforms",
   "extends": [
     "mif:ontology/physical-science-base"
@@ -571,10 +571,10 @@
       ],
       "symmetric": false
     },
-    "measured_by": {
-      "@id": "mif:relationship/measured_by",
+    "measured-by": {
+      "@id": "mif:relationship/measured-by",
       "@type": "mif:Relationship",
-      "name": "measured_by",
+      "name": "measured-by",
       "description": "A heliophysics quantity or observation is measured by a space-weather observatory",
       "from": [
         "mif:entityType/geomagnetic-index",

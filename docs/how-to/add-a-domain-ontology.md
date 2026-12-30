@@ -2,7 +2,7 @@
 id: a6334c9d-e908-5403-8cce-27450d0a6c17
 type: procedural
 created: '2026-06-30T12:00:00Z'
-modified: '2026-12-29T00:00:00Z'
+modified: '2026-12-30T00:00:00Z'
 namespace: how-to/ontology-corpus
 title: Add a Domain Ontology to the Corpus
 tags:
@@ -189,8 +189,7 @@ The `base` of each entity type is unprefixed (`semantic`, `episodic`,
 `procedural`); namespace paths keep the underscore prefix (`_semantic/...`).
 Many ontologies in the corpus still declare them without it; do not copy that form.
 Write the name of a relationship in lowercase with hyphens: MIF rejects a document
-that uses a relationship type with an underscore. Some ontologies in the corpus still
-have such names; do not copy that form.
+that uses a relationship type with an underscore.
 Every name under `traits:` must resolve to a trait defined here or inherited
 through the `extends` chain.
 

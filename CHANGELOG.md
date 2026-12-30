@@ -2,7 +2,7 @@
 id: c2392ca7-de11-4d8d-826b-0f1a2cfd1481
 type: episodic
 created: '2026-06-30T12:00:00Z'
-modified: '2026-12-29T00:00:00Z'
+modified: '2026-12-30T00:00:00Z'
 namespace: changelog/ontology-corpus
 title: Changelog
 tags:
@@ -62,11 +62,40 @@ this file tracks the corpus as a whole.
   that is read last applies: the parents are read in the order of `extends`, and one
   that is reached twice only at its first place (MIF section 10.8.7). If you keep your
   own copies of ontologies, `engineering-base` now also needs `mif-generic`.
-- **`platform-engineering` 0.1.2** and **`software-engineering` 0.8.1** correct
+- **34 relationships in 14 ontologies are renamed: hyphens replace the underscores.** This
+  is breaking for a tool that reads the old names, such as `funded_by`, and there is no
+  period in which both names exist. No valid MIF document uses an old name, because the
+  specification (section 8.1.1) allows no underscore in the type of a relationship. Each ontology gets a new minor version:
+
+  | Ontology | Version | Relationships |
+  | --- | --- | --- |
+  | `biology-research-lab` | 0.2.0 | `funded-by`, `uses-protocol`, `covered-by`, `collaborates-with`, `cites-grant`, `uses-sample`, `uses-equipment` |
+  | `cardiology` | 0.2.0 | `occurs-within` |
+  | `data-engineering` | 0.6.0 | `governed-by` |
+  | `fitness` | 0.2.0 | `occurs-within` |
+  | `heliophysics` | 0.2.0 | `measured-by` |
+  | `non-ionizing-radiation` | 0.2.0 | `bounded-by` |
+  | `platform-engineering` | 0.2.0 | `extends-portal`, `bound-to` |
+  | `regenerative-agriculture` | 0.4.0 | `located-on`, `part-of`, `certified-by`, `supplies-to` |
+  | `regenerative-agriculture-research` | 0.8.0 | `has-part` |
+  | `regulatory-legal` | 0.4.0 | `applies-in`, `governed-by`, `has-jurisdiction-in` |
+  | `scientific` | 0.5.0 | `uses-method`, `has-sample`, `measured-on`, `uses-instrument` |
+  | `software-engineering` | 0.9.0 | `caused-by` |
+  | `software-security` | 0.5.0 | `attributed-to`, `mitigates-threat` |
+  | `trend-analysis` | 0.5.0 | `matures-into`, `placed-on`, `projected-as`, `shaped-by`, `incorporated-in` |
+
+  One of the new names can make a valid document fail: `part-of` is also a core type of
+  MIF. A document that uses `regenerative-agriculture` could use it between any two types.
+  Now the ontology limits it: from `field` or `animal`, to `farm` or `herd`. Use
+  `relates-to` for other ends
+  ([#156](https://github.com/modeled-information-format/ontologies/issues/156)).
+- **`clinical-health-base` 0.1.3** names `occurs-within` in a comment by its new name.
+  Nothing else in it changes.
+- `platform-engineering` 0.2.0 and `software-engineering` 0.9.0 also correct
   comments that said a relationship may name a type from outside the `extends`
-  chain. Nothing else in them changes.
-- **`observability` 0.4.2** and **`software-security` 0.4.2** correct their opening
-  comments on where their types are declared. Nothing else in them changes.
+  chain.
+- **`observability` 0.4.2** corrects its opening comment on where its types are declared.
+  Nothing else in it changes. `software-security` 0.5.0 corrects its own too.
 - **`mif-docs` 1.2.0**, a version that was never released before, extends
   `shared-traits`, which defines the `versioned` and `documented` traits that its document types use. Documents of those types
   may now carry `version`, `changelog`, `documentation_url`, and `readme_path`. All
