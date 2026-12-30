@@ -33,7 +33,7 @@ namespaces:
   procedural:
     children:
       operations:
-        description: "Runbooks, playbooks, task plans"
+        description: "Runbooks, playbooks, process documents, task plans"
         type_hint: procedural
       learning:
         description: "Tutorials and how-to guides"
@@ -63,6 +63,7 @@ entity_types:
   - { name: how-to-guide, description: "A Diataxis how-to guide", base: procedural, traits: [documented] }
   - { name: runbook, description: "An SRE operational runbook", base: procedural, traits: [versioned, documented] }
   - { name: playbook, description: "A strategic incident playbook", base: procedural, traits: [documented] }
+  - { name: process-document, description: "A business process document or standard operating procedure (SOP)", base: procedural, traits: [versioned, documented] }
   - { name: changelog, description: "A Keep a Changelog release history", base: episodic, traits: [versioned] }
 
 # Relationships — the typed edges the genres declare in `relationships[]`. These
