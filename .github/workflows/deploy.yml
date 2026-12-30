@@ -7,7 +7,7 @@ name: Deploy to GitHub Pages
 # GitHub-owned + allow-listed actions (setup-node), all SHA-pinned.
 
 # The build also publishes the released corpus files (index.json,
-# *.ontology.{yaml,jsonld}, the version and alias folders) at /ontologies/<file>:
+# *.ontology.{yaml,jsonld}, *.context.jsonld, the version and alias folders) at /ontologies/<file>:
 # scripts/vendor-corpus.py downloads every release tarball of this repository,
 # verifies each one fail-closed with `gh attestation verify`, and `astro build`
 # copies the result into dist/. On any failure the job stops before the upload,

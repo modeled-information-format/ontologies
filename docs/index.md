@@ -117,8 +117,9 @@ graph LR
   farm --> agri["regenerative-agriculture"]
 ```
 
-Each ontology is one pair of files: the `*.ontology.yaml` a person reads and the
-generated `*.ontology.jsonld` a parser resolves. Start with
+Each ontology is three files: the `*.ontology.yaml` a person reads, the generated
+`*.ontology.jsonld` a parser resolves, and the generated `*.context.jsonld`, the JSON-LD
+context for concepts that use the ontology. Start with
 [the ontology model](explanation/ontology-model/) for the why, then
 [author your first ontology](tutorials/author-your-first-ontology/) for the how.
 
@@ -133,4 +134,5 @@ tools resolve.
   the machine-readable index that runtimes read.
 
 Each ontology is published at `https://mif-spec.dev/ontologies/<name>.ontology.jsonld`
-and `https://mif-spec.dev/ontologies/<name>.ontology.yaml`.
+and `https://mif-spec.dev/ontologies/<name>.ontology.yaml`. From the first release after
+0.6.0, its context is at `https://mif-spec.dev/ontologies/<name>.context.jsonld`.

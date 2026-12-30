@@ -8,7 +8,7 @@ documentation site. Changes reach `main` through a pull request.
 
 | Change | Where | Read first |
 | --- | --- | --- |
-| A new ontology, or a change to one | `ontologies/<name>.ontology.yaml` and its generated `.ontology.jsonld`, then `ontologies/index.json` | [Submit an ontology](docs/how-to/submit-an-ontology.md) |
+| A new ontology, or a change to one | `ontologies/<name>.ontology.yaml` and its generated `.ontology.jsonld` and `.context.jsonld`, then `ontologies/index.json` | [Submit an ontology](docs/how-to/submit-an-ontology.md) |
 | Documentation | `docs/`, in the Diátaxis folder that fits | [Documentation index](docs/README.md) |
 | A decision record | `docs/adr/ADR-NNN-kebab-title.md`, with the next number | [Style guide](https://github.com/modeled-information-format/.github/blob/main/STYLE-GUIDE.md) |
 | Site theme | Nothing here: `src/styles/mif-brand.css` is a locked copy | [Style guide](https://github.com/modeled-information-format/.github/blob/main/STYLE-GUIDE.md) |

@@ -20,6 +20,10 @@
       "@id": "rdfs:isDefinedBy",
       "@type": "@id"
     },
+    "base_uri": {
+      "@id": "mif:baseUri",
+      "@type": "@id"
+    },
     "extends": {
       "@id": "mif:extends",
       "@type": "@id",
@@ -85,6 +89,41 @@
       "@id": "mif:requiresField",
       "@container": "@list"
     },
+    "attributes": {
+      "@id": "mif:definesAttribute",
+      "@container": "@id"
+    },
+    "mappings": "@nest",
+    "exactMatch": {
+      "@id": "skos:exactMatch",
+      "@type": "@id",
+      "@container": "@set",
+      "@nest": "mappings"
+    },
+    "closeMatch": {
+      "@id": "skos:closeMatch",
+      "@type": "@id",
+      "@container": "@set",
+      "@nest": "mappings"
+    },
+    "broadMatch": {
+      "@id": "skos:broadMatch",
+      "@type": "@id",
+      "@container": "@set",
+      "@nest": "mappings"
+    },
+    "narrowMatch": {
+      "@id": "skos:narrowMatch",
+      "@type": "@id",
+      "@container": "@set",
+      "@nest": "mappings"
+    },
+    "relatedMatch": {
+      "@id": "skos:relatedMatch",
+      "@type": "@id",
+      "@container": "@set",
+      "@nest": "mappings"
+    },
     "relationships": {
       "@id": "mif:definesRelationship",
       "@container": "@id"
@@ -98,6 +137,10 @@
       "@container": "@set"
     },
     "symmetric": "owl:SymmetricProperty",
+    "metadata": {
+      "@id": "mif:takesMetadata",
+      "@type": "@json"
+    },
     "discovery": {
       "@id": "mif:discoveryConfig"
     },
@@ -131,6 +174,293 @@
   "extends": [
     "mif:ontology/mif-base"
   ],
+  "attributes": {
+    "status": {
+      "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/status",
+      "@type": "mif:Attribute",
+      "name": "status"
+    },
+    "status_history": {
+      "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/status_history",
+      "@type": "mif:Attribute",
+      "name": "status_history"
+    },
+    "effective_date": {
+      "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/effective_date",
+      "@type": "mif:Attribute",
+      "name": "effective_date"
+    },
+    "expiration_date": {
+      "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/expiration_date",
+      "@type": "mif:Attribute",
+      "name": "expiration_date"
+    },
+    "renewal_date": {
+      "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/renewal_date",
+      "@type": "mif:Attribute",
+      "name": "renewal_date"
+    },
+    "auto_renew": {
+      "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/auto_renew",
+      "@type": "mif:Attribute",
+      "name": "auto_renew"
+    },
+    "audit_log": {
+      "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/audit_log",
+      "@type": "mif:Attribute",
+      "name": "audit_log"
+    },
+    "last_audit_date": {
+      "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/last_audit_date",
+      "@type": "mif:Attribute",
+      "name": "last_audit_date"
+    },
+    "next_audit_date": {
+      "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/next_audit_date",
+      "@type": "mif:Attribute",
+      "name": "next_audit_date"
+    },
+    "audit_status": {
+      "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/audit_status",
+      "@type": "mif:Attribute",
+      "name": "audit_status"
+    },
+    "certifications": {
+      "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/certifications",
+      "@type": "mif:Attribute",
+      "name": "certifications"
+    },
+    "regulations": {
+      "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/regulations",
+      "@type": "mif:Attribute",
+      "name": "regulations"
+    },
+    "location": {
+      "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/location",
+      "@type": "mif:Attribute",
+      "name": "location"
+    },
+    "boundary": {
+      "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/boundary",
+      "@type": "mif:Attribute",
+      "name": "boundary"
+    },
+    "owner": {
+      "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/owner",
+      "@type": "mif:Attribute",
+      "name": "owner"
+    },
+    "steward": {
+      "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/steward",
+      "@type": "mif:Attribute",
+      "name": "steward"
+    },
+    "contacts": {
+      "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/contacts",
+      "@type": "mif:Attribute",
+      "name": "contacts"
+    },
+    "budget": {
+      "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/budget",
+      "@type": "mif:Attribute",
+      "name": "budget"
+    },
+    "cost_center": {
+      "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/cost_center",
+      "@type": "mif:Attribute",
+      "name": "cost_center"
+    },
+    "transactions": {
+      "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/transactions",
+      "@type": "mif:Attribute",
+      "name": "transactions"
+    },
+    "schedule": {
+      "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/schedule",
+      "@type": "mif:Attribute",
+      "name": "schedule"
+    },
+    "season": {
+      "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/season",
+      "@type": "mif:Attribute",
+      "name": "season"
+    },
+    "cycle_start": {
+      "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/cycle_start",
+      "@type": "mif:Attribute",
+      "name": "cycle_start"
+    },
+    "cycle_end": {
+      "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/cycle_end",
+      "@type": "mif:Attribute",
+      "name": "cycle_end"
+    },
+    "cycle_type": {
+      "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/cycle_type",
+      "@type": "mif:Attribute",
+      "name": "cycle_type"
+    },
+    "measurements": {
+      "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/measurements",
+      "@type": "mif:Attribute",
+      "name": "measurements"
+    },
+    "scores": {
+      "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/scores",
+      "@type": "mif:Attribute",
+      "name": "scores"
+    },
+    "category": {
+      "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/category",
+      "@type": "mif:Attribute",
+      "name": "category"
+    },
+    "subcategory": {
+      "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/subcategory",
+      "@type": "mif:Attribute",
+      "name": "subcategory"
+    },
+    "taxonomy": {
+      "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/taxonomy",
+      "@type": "mif:Attribute",
+      "name": "taxonomy"
+    },
+    "tags": {
+      "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/tags",
+      "@type": "mif:Attribute",
+      "name": "tags"
+    },
+    "labels": {
+      "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/labels",
+      "@type": "mif:Attribute",
+      "name": "labels"
+    },
+    "inventory_id": {
+      "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/inventory_id",
+      "@type": "mif:Attribute",
+      "name": "inventory_id"
+    },
+    "serial_number": {
+      "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/serial_number",
+      "@type": "mif:Attribute",
+      "name": "serial_number"
+    },
+    "quantity": {
+      "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/quantity",
+      "@type": "mif:Attribute",
+      "name": "quantity"
+    },
+    "unit": {
+      "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/unit",
+      "@type": "mif:Attribute",
+      "name": "unit"
+    },
+    "location_code": {
+      "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/location_code",
+      "@type": "mif:Attribute",
+      "name": "location_code"
+    },
+    "last_inventory_date": {
+      "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/last_inventory_date",
+      "@type": "mif:Attribute",
+      "name": "last_inventory_date"
+    },
+    "maintenance_schedule": {
+      "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/maintenance_schedule",
+      "@type": "mif:Attribute",
+      "name": "maintenance_schedule"
+    },
+    "last_maintenance": {
+      "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/last_maintenance",
+      "@type": "mif:Attribute",
+      "name": "last_maintenance"
+    },
+    "next_maintenance": {
+      "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/next_maintenance",
+      "@type": "mif:Attribute",
+      "name": "next_maintenance"
+    },
+    "maintenance_log": {
+      "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/maintenance_log",
+      "@type": "mif:Attribute",
+      "name": "maintenance_log"
+    },
+    "review_status": {
+      "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/review_status",
+      "@type": "mif:Attribute",
+      "name": "review_status"
+    },
+    "reviewer": {
+      "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/reviewer",
+      "@type": "mif:Attribute",
+      "name": "reviewer"
+    },
+    "review_date": {
+      "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/review_date",
+      "@type": "mif:Attribute",
+      "name": "review_date"
+    },
+    "review_notes": {
+      "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/review_notes",
+      "@type": "mif:Attribute",
+      "name": "review_notes"
+    },
+    "approval_chain": {
+      "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/approval_chain",
+      "@type": "mif:Attribute",
+      "name": "approval_chain"
+    },
+    "qc_status": {
+      "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/qc_status",
+      "@type": "mif:Attribute",
+      "name": "qc_status"
+    },
+    "qc_checkpoints": {
+      "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/qc_checkpoints",
+      "@type": "mif:Attribute",
+      "name": "qc_checkpoints"
+    },
+    "decision_date": {
+      "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/decision_date",
+      "@type": "mif:Attribute",
+      "name": "decision_date"
+    },
+    "version": {
+      "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/version",
+      "@type": "mif:Attribute",
+      "name": "version"
+    },
+    "changelog": {
+      "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/changelog",
+      "@type": "mif:Attribute",
+      "name": "changelog"
+    },
+    "documentation_url": {
+      "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/documentation_url",
+      "@type": "mif:Attribute",
+      "name": "documentation_url"
+    },
+    "readme_path": {
+      "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/readme_path",
+      "@type": "mif:Attribute",
+      "name": "readme_path"
+    },
+    "timeline": {
+      "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/timeline",
+      "@type": "mif:Attribute",
+      "name": "timeline"
+    },
+    "stakeholders": {
+      "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/stakeholders",
+      "@type": "mif:Attribute",
+      "name": "stakeholders"
+    },
+    "attributed_to": {
+      "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/attributed_to",
+      "@type": "mif:Attribute",
+      "name": "attributed_to"
+    }
+  },
   "traits": {
     "lifecycle": {
       "@id": "mif:trait/lifecycle",

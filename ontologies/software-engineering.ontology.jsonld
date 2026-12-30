@@ -20,6 +20,10 @@
       "@id": "rdfs:isDefinedBy",
       "@type": "@id"
     },
+    "base_uri": {
+      "@id": "mif:baseUri",
+      "@type": "@id"
+    },
     "extends": {
       "@id": "mif:extends",
       "@type": "@id",
@@ -85,6 +89,41 @@
       "@id": "mif:requiresField",
       "@container": "@list"
     },
+    "attributes": {
+      "@id": "mif:definesAttribute",
+      "@container": "@id"
+    },
+    "mappings": "@nest",
+    "exactMatch": {
+      "@id": "skos:exactMatch",
+      "@type": "@id",
+      "@container": "@set",
+      "@nest": "mappings"
+    },
+    "closeMatch": {
+      "@id": "skos:closeMatch",
+      "@type": "@id",
+      "@container": "@set",
+      "@nest": "mappings"
+    },
+    "broadMatch": {
+      "@id": "skos:broadMatch",
+      "@type": "@id",
+      "@container": "@set",
+      "@nest": "mappings"
+    },
+    "narrowMatch": {
+      "@id": "skos:narrowMatch",
+      "@type": "@id",
+      "@container": "@set",
+      "@nest": "mappings"
+    },
+    "relatedMatch": {
+      "@id": "skos:relatedMatch",
+      "@type": "@id",
+      "@container": "@set",
+      "@nest": "mappings"
+    },
     "relationships": {
       "@id": "mif:definesRelationship",
       "@container": "@id"
@@ -98,6 +137,10 @@
       "@container": "@set"
     },
     "symmetric": "owl:SymmetricProperty",
+    "metadata": {
+      "@id": "mif:takesMetadata",
+      "@type": "@json"
+    },
     "discovery": {
       "@id": "mif:discoveryConfig"
     },
@@ -398,6 +441,123 @@
       }
     }
   ],
+  "attributes": {
+    "severity": {
+      "@id": "https://mif-spec.dev/ns/ontology/software-engineering/attribute/severity",
+      "@type": "mif:Attribute",
+      "name": "severity"
+    },
+    "impact": {
+      "@id": "https://mif-spec.dev/ns/ontology/software-engineering/attribute/impact",
+      "@type": "mif:Attribute",
+      "name": "impact"
+    },
+    "resolution": {
+      "@id": "https://mif-spec.dev/ns/ontology/software-engineering/attribute/resolution",
+      "@type": "mif:Attribute",
+      "name": "resolution"
+    },
+    "root_cause": {
+      "@id": "https://mif-spec.dev/ns/ontology/software-engineering/attribute/root_cause",
+      "@type": "mif:Attribute",
+      "name": "root_cause"
+    },
+    "prevention": {
+      "@id": "https://mif-spec.dev/ns/ontology/software-engineering/attribute/prevention",
+      "@type": "mif:Attribute",
+      "name": "prevention"
+    },
+    "duration_minutes": {
+      "@id": "https://mif-spec.dev/ns/ontology/software-engineering/attribute/duration_minutes",
+      "@type": "mif:Attribute",
+      "name": "duration_minutes"
+    },
+    "title": {
+      "@id": "https://mif-spec.dev/ns/ontology/software-engineering/attribute/title",
+      "@type": "mif:Attribute",
+      "name": "title"
+    },
+    "trigger": {
+      "@id": "https://mif-spec.dev/ns/ontology/software-engineering/attribute/trigger",
+      "@type": "mif:Attribute",
+      "name": "trigger"
+    },
+    "procedure": {
+      "@id": "https://mif-spec.dev/ns/ontology/software-engineering/attribute/procedure",
+      "@type": "mif:Attribute",
+      "name": "procedure"
+    },
+    "escalation": {
+      "@id": "https://mif-spec.dev/ns/ontology/software-engineering/attribute/escalation",
+      "@type": "mif:Attribute",
+      "name": "escalation"
+    },
+    "steps": {
+      "@id": "https://mif-spec.dev/ns/ontology/software-engineering/attribute/steps",
+      "@type": "mif:Attribute",
+      "name": "steps"
+    },
+    "target_environment": {
+      "@id": "https://mif-spec.dev/ns/ontology/software-engineering/attribute/target_environment",
+      "@type": "mif:Attribute",
+      "name": "target_environment"
+    },
+    "prerequisites": {
+      "@id": "https://mif-spec.dev/ns/ontology/software-engineering/attribute/prerequisites",
+      "@type": "mif:Attribute",
+      "name": "prerequisites"
+    },
+    "from_state": {
+      "@id": "https://mif-spec.dev/ns/ontology/software-engineering/attribute/from_state",
+      "@type": "mif:Attribute",
+      "name": "from_state"
+    },
+    "to_state": {
+      "@id": "https://mif-spec.dev/ns/ontology/software-engineering/attribute/to_state",
+      "@type": "mif:Attribute",
+      "name": "to_state"
+    },
+    "rollback_procedure": {
+      "@id": "https://mif-spec.dev/ns/ontology/software-engineering/attribute/rollback_procedure",
+      "@type": "mif:Attribute",
+      "name": "rollback_procedure"
+    },
+    "downtime_required": {
+      "@id": "https://mif-spec.dev/ns/ontology/software-engineering/attribute/downtime_required",
+      "@type": "mif:Attribute",
+      "name": "downtime_required"
+    },
+    "version": {
+      "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/version",
+      "@type": "mif:Attribute",
+      "name": "version"
+    },
+    "changelog": {
+      "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/changelog",
+      "@type": "mif:Attribute",
+      "name": "changelog"
+    },
+    "decision_date": {
+      "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/decision_date",
+      "@type": "mif:Attribute",
+      "name": "decision_date"
+    },
+    "review_date": {
+      "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/review_date",
+      "@type": "mif:Attribute",
+      "name": "review_date"
+    },
+    "timeline": {
+      "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/timeline",
+      "@type": "mif:Attribute",
+      "name": "timeline"
+    },
+    "stakeholders": {
+      "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/stakeholders",
+      "@type": "mif:Attribute",
+      "name": "stakeholders"
+    }
+  },
   "traits": {
     "versioned": {
       "@id": "mif:trait/versioned",
@@ -487,7 +647,7 @@
   },
   "relationships": {
     "caused-by": {
-      "@id": "mif:relationship/caused-by",
+      "@id": "https://mif-spec.dev/ns/ontology/software-engineering/relationship/caused-by",
       "@type": "mif:Relationship",
       "name": "caused-by",
       "description": "Incident causality",
@@ -501,7 +661,7 @@
       "symmetric": false
     },
     "resolves": {
-      "@id": "mif:relationship/resolves",
+      "@id": "https://mif-spec.dev/ns/ontology/software-engineering/relationship/resolves",
       "@type": "mif:Relationship",
       "name": "resolves",
       "description": "Decision resolves an issue",
@@ -514,7 +674,7 @@
       "symmetric": false
     },
     "documents": {
-      "@id": "mif:relationship/documents",
+      "@id": "https://mif-spec.dev/ns/ontology/software-engineering/relationship/documents",
       "@type": "mif:Relationship",
       "name": "documents",
       "description": "Procedure documents how to work with entity",
@@ -530,7 +690,7 @@
       "symmetric": false
     },
     "triggers": {
-      "@id": "mif:relationship/triggers",
+      "@id": "https://mif-spec.dev/ns/ontology/software-engineering/relationship/triggers",
       "@type": "mif:Relationship",
       "name": "triggers",
       "description": "Incident triggers runbook execution",

@@ -36,7 +36,7 @@ entity:
 You have a domain the corpus does not yet cover and a set of entity types you
 want to model. This guide adds one ontology to `ontologies/`. The corpus is
 flat: each ontology is a single `<name>.ontology.yaml` source file with a
-committed `<name>.ontology.jsonld` projection beside it, both directly under
+committed `<name>.ontology.jsonld` projection and `<name>.context.jsonld` beside it, all directly under
 `ontologies/`. Your ontology declares `extends:`, so you define only what is
 specific to your domain and inherit the rest from the foundations.
 
@@ -71,7 +71,7 @@ touch ontologies/customer-support.ontology.yaml
 ```
 
 This YAML is the source of record. The matching `customer-support.ontology.jsonld`
-is generated in step 3 and committed beside it.
+and `customer-support.context.jsonld` are generated in step 3 and committed beside it.
 
 ## 2. Author the ontology
 
@@ -202,17 +202,20 @@ the source file:
 
 ```bash
 python3 /path/to/MIF/scripts/yaml2jsonld.py ontologies/customer-support.ontology.yaml
+python3 /path/to/MIF/scripts/yaml2jsonld.py --context ontologies/customer-support.ontology.yaml
 ```
 
-This writes `ontologies/customer-support.ontology.jsonld`. Then list the ontology in
+This writes `ontologies/customer-support.ontology.jsonld`, and with `--context` (MIF 1.7.0
+or later) `ontologies/customer-support.context.jsonld`, the JSON-LD context for concepts
+that use the ontology. Then list the ontology in
 `ontologies/index.json`:
 
 ```bash
 bash scripts/gen-ontology-index.sh
 ```
 
-Commit the YAML, the JSON-LD, and the index; every ontology in the corpus carries its
-committed projection.
+Commit the YAML, both JSON-LD files, and the index; every ontology in the corpus carries
+its committed projection and context.
 
 ## 4. Validate against the ontology schema
 

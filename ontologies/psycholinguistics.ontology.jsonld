@@ -20,6 +20,10 @@
       "@id": "rdfs:isDefinedBy",
       "@type": "@id"
     },
+    "base_uri": {
+      "@id": "mif:baseUri",
+      "@type": "@id"
+    },
     "extends": {
       "@id": "mif:extends",
       "@type": "@id",
@@ -85,6 +89,41 @@
       "@id": "mif:requiresField",
       "@container": "@list"
     },
+    "attributes": {
+      "@id": "mif:definesAttribute",
+      "@container": "@id"
+    },
+    "mappings": "@nest",
+    "exactMatch": {
+      "@id": "skos:exactMatch",
+      "@type": "@id",
+      "@container": "@set",
+      "@nest": "mappings"
+    },
+    "closeMatch": {
+      "@id": "skos:closeMatch",
+      "@type": "@id",
+      "@container": "@set",
+      "@nest": "mappings"
+    },
+    "broadMatch": {
+      "@id": "skos:broadMatch",
+      "@type": "@id",
+      "@container": "@set",
+      "@nest": "mappings"
+    },
+    "narrowMatch": {
+      "@id": "skos:narrowMatch",
+      "@type": "@id",
+      "@container": "@set",
+      "@nest": "mappings"
+    },
+    "relatedMatch": {
+      "@id": "skos:relatedMatch",
+      "@type": "@id",
+      "@container": "@set",
+      "@nest": "mappings"
+    },
     "relationships": {
       "@id": "mif:definesRelationship",
       "@container": "@id"
@@ -98,6 +137,10 @@
       "@container": "@set"
     },
     "symmetric": "owl:SymmetricProperty",
+    "metadata": {
+      "@id": "mif:takesMetadata",
+      "@type": "@json"
+    },
     "discovery": {
       "@id": "mif:discoveryConfig"
     },
@@ -562,6 +605,173 @@
       }
     }
   ],
+  "attributes": {
+    "construct_family": {
+      "@id": "https://mif-spec.dev/ns/ontology/psycholinguistics/attribute/construct_family",
+      "@type": "mif:Attribute",
+      "name": "construct_family"
+    },
+    "measurement_instrument": {
+      "@id": "https://mif-spec.dev/ns/ontology/psycholinguistics/attribute/measurement_instrument",
+      "@type": "mif:Attribute",
+      "name": "measurement_instrument"
+    },
+    "dimension_count": {
+      "@id": "https://mif-spec.dev/ns/ontology/psycholinguistics/attribute/dimension_count",
+      "@type": "mif:Attribute",
+      "name": "dimension_count"
+    },
+    "corpus_application": {
+      "@id": "https://mif-spec.dev/ns/ontology/psycholinguistics/attribute/corpus_application",
+      "@type": "mif:Attribute",
+      "name": "corpus_application"
+    },
+    "feature_class": {
+      "@id": "https://mif-spec.dev/ns/ontology/psycholinguistics/attribute/feature_class",
+      "@type": "mif:Attribute",
+      "name": "feature_class"
+    },
+    "extraction_method": {
+      "@id": "https://mif-spec.dev/ns/ontology/psycholinguistics/attribute/extraction_method",
+      "@type": "mif:Attribute",
+      "name": "extraction_method"
+    },
+    "discriminating_power": {
+      "@id": "https://mif-spec.dev/ns/ontology/psycholinguistics/attribute/discriminating_power",
+      "@type": "mif:Attribute",
+      "name": "discriminating_power"
+    },
+    "prior_art": {
+      "@id": "https://mif-spec.dev/ns/ontology/psycholinguistics/attribute/prior_art",
+      "@type": "mif:Attribute",
+      "name": "prior_art"
+    },
+    "metric_name": {
+      "@id": "https://mif-spec.dev/ns/ontology/engineering-base/attribute/metric_name",
+      "@type": "mif:Attribute",
+      "name": "metric_name"
+    },
+    "index_type": {
+      "@id": "https://mif-spec.dev/ns/ontology/psycholinguistics/attribute/index_type",
+      "@type": "mif:Attribute",
+      "name": "index_type"
+    },
+    "formula": {
+      "@id": "https://mif-spec.dev/ns/ontology/psycholinguistics/attribute/formula",
+      "@type": "mif:Attribute",
+      "name": "formula"
+    },
+    "normative_range": {
+      "@id": "https://mif-spec.dev/ns/ontology/psycholinguistics/attribute/normative_range",
+      "@type": "mif:Attribute",
+      "name": "normative_range"
+    },
+    "tool": {
+      "@id": "https://mif-spec.dev/ns/ontology/psycholinguistics/attribute/tool",
+      "@type": "mif:Attribute",
+      "name": "tool"
+    },
+    "pattern_name": {
+      "@id": "https://mif-spec.dev/ns/ontology/engineering-base/attribute/pattern_name",
+      "@type": "mif:Attribute",
+      "name": "pattern_name"
+    },
+    "context": {
+      "@id": "https://mif-spec.dev/ns/ontology/engineering-base/attribute/context",
+      "@type": "mif:Attribute",
+      "name": "context"
+    },
+    "solution": {
+      "@id": "https://mif-spec.dev/ns/ontology/engineering-base/attribute/solution",
+      "@type": "mif:Attribute",
+      "name": "solution"
+    },
+    "elicitation_type": {
+      "@id": "https://mif-spec.dev/ns/ontology/psycholinguistics/attribute/elicitation_type",
+      "@type": "mif:Attribute",
+      "name": "elicitation_type"
+    },
+    "question_sequencing": {
+      "@id": "https://mif-spec.dev/ns/ontology/psycholinguistics/attribute/question_sequencing",
+      "@type": "mif:Attribute",
+      "name": "question_sequencing"
+    },
+    "respondent_burden": {
+      "@id": "https://mif-spec.dev/ns/ontology/psycholinguistics/attribute/respondent_burden",
+      "@type": "mif:Attribute",
+      "name": "respondent_burden"
+    },
+    "validity_notes": {
+      "@id": "https://mif-spec.dev/ns/ontology/psycholinguistics/attribute/validity_notes",
+      "@type": "mif:Attribute",
+      "name": "validity_notes"
+    },
+    "instrument_type": {
+      "@id": "https://mif-spec.dev/ns/ontology/psycholinguistics/attribute/instrument_type",
+      "@type": "mif:Attribute",
+      "name": "instrument_type"
+    },
+    "vendor_or_author": {
+      "@id": "https://mif-spec.dev/ns/ontology/psycholinguistics/attribute/vendor_or_author",
+      "@type": "mif:Attribute",
+      "name": "vendor_or_author"
+    },
+    "version": {
+      "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/version",
+      "@type": "mif:Attribute",
+      "name": "version"
+    },
+    "primary_use": {
+      "@id": "https://mif-spec.dev/ns/ontology/psycholinguistics/attribute/primary_use",
+      "@type": "mif:Attribute",
+      "name": "primary_use"
+    },
+    "licensing": {
+      "@id": "https://mif-spec.dev/ns/ontology/psycholinguistics/attribute/licensing",
+      "@type": "mif:Attribute",
+      "name": "licensing"
+    },
+    "framework_type": {
+      "@id": "https://mif-spec.dev/ns/ontology/psycholinguistics/attribute/framework_type",
+      "@type": "mif:Attribute",
+      "name": "framework_type"
+    },
+    "primary_author": {
+      "@id": "https://mif-spec.dev/ns/ontology/psycholinguistics/attribute/primary_author",
+      "@type": "mif:Attribute",
+      "name": "primary_author"
+    },
+    "publication": {
+      "@id": "https://mif-spec.dev/ns/ontology/psycholinguistics/attribute/publication",
+      "@type": "mif:Attribute",
+      "name": "publication"
+    },
+    "harness_application": {
+      "@id": "https://mif-spec.dev/ns/ontology/psycholinguistics/attribute/harness_application",
+      "@type": "mif:Attribute",
+      "name": "harness_application"
+    },
+    "framework_origin": {
+      "@id": "https://mif-spec.dev/ns/ontology/psycholinguistics/attribute/framework_origin",
+      "@type": "mif:Attribute",
+      "name": "framework_origin"
+    },
+    "capability": {
+      "@id": "https://mif-spec.dev/ns/ontology/psycholinguistics/attribute/capability",
+      "@type": "mif:Attribute",
+      "name": "capability"
+    },
+    "limitation": {
+      "@id": "https://mif-spec.dev/ns/ontology/psycholinguistics/attribute/limitation",
+      "@type": "mif:Attribute",
+      "name": "limitation"
+    },
+    "comparison_basis": {
+      "@id": "https://mif-spec.dev/ns/ontology/psycholinguistics/attribute/comparison_basis",
+      "@type": "mif:Attribute",
+      "name": "comparison_basis"
+    }
+  },
   "traits": {
     "cited": {
       "@id": "mif:trait/cited",
@@ -575,7 +785,7 @@
   },
   "relationships": {
     "measures": {
-      "@id": "mif:relationship/measures",
+      "@id": "https://mif-spec.dev/ns/ontology/psycholinguistics/relationship/measures",
       "@type": "mif:Relationship",
       "name": "measures",
       "description": "A research instrument measures a psycholinguistic construct, stylometric feature, or psychometric index (RO:0000056 participates-in)",
@@ -590,7 +800,7 @@
       "symmetric": false
     },
     "operationalizes": {
-      "@id": "mif:relationship/operationalizes",
+      "@id": "https://mif-spec.dev/ns/ontology/psycholinguistics/relationship/operationalizes",
       "@type": "mif:Relationship",
       "name": "operationalizes",
       "description": "An elicitation protocol operationalizes a psycholinguistic construct, making it empirically observable (RO:0002234 has-output)",
@@ -603,7 +813,7 @@
       "symmetric": false
     },
     "grounds": {
-      "@id": "mif:relationship/grounds",
+      "@id": "https://mif-spec.dev/ns/ontology/psycholinguistics/relationship/grounds",
       "@type": "mif:Relationship",
       "name": "grounds",
       "description": "A linguistic framework grounds a psycholinguistic construct, providing theoretical or categorical basis (IAO:0000136 is-about)",

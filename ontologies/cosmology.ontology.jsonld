@@ -20,6 +20,10 @@
       "@id": "rdfs:isDefinedBy",
       "@type": "@id"
     },
+    "base_uri": {
+      "@id": "mif:baseUri",
+      "@type": "@id"
+    },
     "extends": {
       "@id": "mif:extends",
       "@type": "@id",
@@ -85,6 +89,41 @@
       "@id": "mif:requiresField",
       "@container": "@list"
     },
+    "attributes": {
+      "@id": "mif:definesAttribute",
+      "@container": "@id"
+    },
+    "mappings": "@nest",
+    "exactMatch": {
+      "@id": "skos:exactMatch",
+      "@type": "@id",
+      "@container": "@set",
+      "@nest": "mappings"
+    },
+    "closeMatch": {
+      "@id": "skos:closeMatch",
+      "@type": "@id",
+      "@container": "@set",
+      "@nest": "mappings"
+    },
+    "broadMatch": {
+      "@id": "skos:broadMatch",
+      "@type": "@id",
+      "@container": "@set",
+      "@nest": "mappings"
+    },
+    "narrowMatch": {
+      "@id": "skos:narrowMatch",
+      "@type": "@id",
+      "@container": "@set",
+      "@nest": "mappings"
+    },
+    "relatedMatch": {
+      "@id": "skos:relatedMatch",
+      "@type": "@id",
+      "@container": "@set",
+      "@nest": "mappings"
+    },
     "relationships": {
       "@id": "mif:definesRelationship",
       "@container": "@id"
@@ -98,6 +137,10 @@
       "@container": "@set"
     },
     "symmetric": "owl:SymmetricProperty",
+    "metadata": {
+      "@id": "mif:takesMetadata",
+      "@type": "@json"
+    },
     "discovery": {
       "@id": "mif:discoveryConfig"
     },
@@ -602,6 +645,178 @@
       }
     }
   ],
+  "attributes": {
+    "ivoa_object_type": {
+      "@id": "https://mif-spec.dev/ns/ontology/cosmology/attribute/ivoa_object_type",
+      "@type": "mif:Attribute",
+      "name": "ivoa_object_type"
+    },
+    "object_name": {
+      "@id": "https://mif-spec.dev/ns/ontology/cosmology/attribute/object_name",
+      "@type": "mif:Attribute",
+      "name": "object_name"
+    },
+    "coordinates": {
+      "@id": "https://mif-spec.dev/ns/ontology/cosmology/attribute/coordinates",
+      "@type": "mif:Attribute",
+      "name": "coordinates"
+    },
+    "ivoa_product_type": {
+      "@id": "https://mif-spec.dev/ns/ontology/cosmology/attribute/ivoa_product_type",
+      "@type": "mif:Attribute",
+      "name": "ivoa_product_type"
+    },
+    "dataset_ref": {
+      "@id": "https://mif-spec.dev/ns/ontology/cosmology/attribute/dataset_ref",
+      "@type": "mif:Attribute",
+      "name": "dataset_ref"
+    },
+    "acronym": {
+      "@id": "https://mif-spec.dev/ns/ontology/cosmology/attribute/acronym",
+      "@type": "mif:Attribute",
+      "name": "acronym"
+    },
+    "sequence": {
+      "@id": "https://mif-spec.dev/ns/ontology/cosmology/attribute/sequence",
+      "@type": "mif:Attribute",
+      "name": "sequence"
+    },
+    "specifier": {
+      "@id": "https://mif-spec.dev/ns/ontology/cosmology/attribute/specifier",
+      "@type": "mif:Attribute",
+      "name": "specifier"
+    },
+    "catalog_ref": {
+      "@id": "https://mif-spec.dev/ns/ontology/cosmology/attribute/catalog_ref",
+      "@type": "mif:Attribute",
+      "name": "catalog_ref"
+    },
+    "expansion_rate_value": {
+      "@id": "https://mif-spec.dev/ns/ontology/cosmology/attribute/expansion_rate_value",
+      "@type": "mif:Attribute",
+      "name": "expansion_rate_value"
+    },
+    "unit": {
+      "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/unit",
+      "@type": "mif:Attribute",
+      "name": "unit"
+    },
+    "measurement_method": {
+      "@id": "https://mif-spec.dev/ns/ontology/cosmology/attribute/measurement_method",
+      "@type": "mif:Attribute",
+      "name": "measurement_method"
+    },
+    "frame_name": {
+      "@id": "https://mif-spec.dev/ns/ontology/cosmology/attribute/frame_name",
+      "@type": "mif:Attribute",
+      "name": "frame_name"
+    },
+    "epoch": {
+      "@id": "https://mif-spec.dev/ns/ontology/cosmology/attribute/epoch",
+      "@type": "mif:Attribute",
+      "name": "epoch"
+    },
+    "messenger_type": {
+      "@id": "https://mif-spec.dev/ns/ontology/cosmology/attribute/messenger_type",
+      "@type": "mif:Attribute",
+      "name": "messenger_type"
+    },
+    "facility_name": {
+      "@id": "https://mif-spec.dev/ns/ontology/cosmology/attribute/facility_name",
+      "@type": "mif:Attribute",
+      "name": "facility_name"
+    },
+    "facility_type": {
+      "@id": "https://mif-spec.dev/ns/ontology/cosmology/attribute/facility_type",
+      "@type": "mif:Attribute",
+      "name": "facility_type"
+    },
+    "location": {
+      "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/location",
+      "@type": "mif:Attribute",
+      "name": "location"
+    },
+    "processing_level": {
+      "@id": "https://mif-spec.dev/ns/ontology/cosmology/attribute/processing_level",
+      "@type": "mif:Attribute",
+      "name": "processing_level"
+    },
+    "uat_concept_id": {
+      "@id": "https://mif-spec.dev/ns/ontology/cosmology/attribute/uat_concept_id",
+      "@type": "mif:Attribute",
+      "name": "uat_concept_id"
+    },
+    "concept_name": {
+      "@id": "https://mif-spec.dev/ns/ontology/cosmology/attribute/concept_name",
+      "@type": "mif:Attribute",
+      "name": "concept_name"
+    },
+    "broader_concept": {
+      "@id": "https://mif-spec.dev/ns/ontology/cosmology/attribute/broader_concept",
+      "@type": "mif:Attribute",
+      "name": "broader_concept"
+    },
+    "pacs_code": {
+      "@id": "https://mif-spec.dev/ns/ontology/physical-science-base/attribute/pacs_code",
+      "@type": "mif:Attribute",
+      "name": "pacs_code"
+    },
+    "title": {
+      "@id": "https://mif-spec.dev/ns/ontology/research/attribute/title",
+      "@type": "mif:Attribute",
+      "name": "title"
+    },
+    "theory_class": {
+      "@id": "https://mif-spec.dev/ns/ontology/cosmology/attribute/theory_class",
+      "@type": "mif:Attribute",
+      "name": "theory_class"
+    },
+    "variable": {
+      "@id": "https://mif-spec.dev/ns/ontology/research/attribute/variable",
+      "@type": "mif:Attribute",
+      "name": "variable"
+    },
+    "value": {
+      "@id": "https://mif-spec.dev/ns/ontology/research/attribute/value",
+      "@type": "mif:Attribute",
+      "name": "value"
+    },
+    "uncertainty": {
+      "@id": "https://mif-spec.dev/ns/ontology/cosmology/attribute/uncertainty",
+      "@type": "mif:Attribute",
+      "name": "uncertainty"
+    },
+    "measurement_epoch": {
+      "@id": "https://mif-spec.dev/ns/ontology/cosmology/attribute/measurement_epoch",
+      "@type": "mif:Attribute",
+      "name": "measurement_epoch"
+    },
+    "structure_type": {
+      "@id": "https://mif-spec.dev/ns/ontology/cosmology/attribute/structure_type",
+      "@type": "mif:Attribute",
+      "name": "structure_type"
+    },
+    "scale": {
+      "@id": "https://mif-spec.dev/ns/ontology/cosmology/attribute/scale",
+      "@type": "mif:Attribute",
+      "name": "scale"
+    },
+    "process_type": {
+      "@id": "https://mif-spec.dev/ns/ontology/cosmology/attribute/process_type",
+      "@type": "mif:Attribute",
+      "name": "process_type"
+    },
+    "galaxy_class": {
+      "@id": "https://mif-spec.dev/ns/ontology/cosmology/attribute/galaxy_class",
+      "@type": "mif:Attribute",
+      "name": "galaxy_class"
+    },
+    "anisotropy_spectrum": {
+      "@id": "https://mif-spec.dev/ns/ontology/cosmology/attribute/anisotropy_spectrum",
+      "@type": "mif:Attribute",
+      "name": "anisotropy_spectrum"
+    }
+  },
   "discovery": {
     "enabled": true,
     "confidence_threshold": 0.8,

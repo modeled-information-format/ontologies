@@ -20,6 +20,10 @@
       "@id": "rdfs:isDefinedBy",
       "@type": "@id"
     },
+    "base_uri": {
+      "@id": "mif:baseUri",
+      "@type": "@id"
+    },
     "extends": {
       "@id": "mif:extends",
       "@type": "@id",
@@ -85,6 +89,41 @@
       "@id": "mif:requiresField",
       "@container": "@list"
     },
+    "attributes": {
+      "@id": "mif:definesAttribute",
+      "@container": "@id"
+    },
+    "mappings": "@nest",
+    "exactMatch": {
+      "@id": "skos:exactMatch",
+      "@type": "@id",
+      "@container": "@set",
+      "@nest": "mappings"
+    },
+    "closeMatch": {
+      "@id": "skos:closeMatch",
+      "@type": "@id",
+      "@container": "@set",
+      "@nest": "mappings"
+    },
+    "broadMatch": {
+      "@id": "skos:broadMatch",
+      "@type": "@id",
+      "@container": "@set",
+      "@nest": "mappings"
+    },
+    "narrowMatch": {
+      "@id": "skos:narrowMatch",
+      "@type": "@id",
+      "@container": "@set",
+      "@nest": "mappings"
+    },
+    "relatedMatch": {
+      "@id": "skos:relatedMatch",
+      "@type": "@id",
+      "@container": "@set",
+      "@nest": "mappings"
+    },
     "relationships": {
       "@id": "mif:definesRelationship",
       "@container": "@id"
@@ -98,6 +137,10 @@
       "@container": "@set"
     },
     "symmetric": "owl:SymmetricProperty",
+    "metadata": {
+      "@id": "mif:takesMetadata",
+      "@type": "@json"
+    },
     "discovery": {
       "@id": "mif:discoveryConfig"
     },
@@ -1643,9 +1686,691 @@
       }
     }
   ],
+  "attributes": {
+    "title": {
+      "@id": "https://mif-spec.dev/ns/ontology/biology-research-lab/attribute/title",
+      "@type": "mif:Attribute",
+      "name": "title"
+    },
+    "institution": {
+      "@id": "https://mif-spec.dev/ns/ontology/biology-research-lab/attribute/institution",
+      "@type": "mif:Attribute",
+      "name": "institution"
+    },
+    "department": {
+      "@id": "https://mif-spec.dev/ns/ontology/biology-research-lab/attribute/department",
+      "@type": "mif:Attribute",
+      "name": "department"
+    },
+    "orcid": {
+      "@id": "https://mif-spec.dev/ns/ontology/biology-research-lab/attribute/orcid",
+      "@type": "mif:Attribute",
+      "name": "orcid"
+    },
+    "era_commons_id": {
+      "@id": "https://mif-spec.dev/ns/ontology/biology-research-lab/attribute/era_commons_id",
+      "@type": "mif:Attribute",
+      "name": "era_commons_id"
+    },
+    "research_focus": {
+      "@id": "https://mif-spec.dev/ns/ontology/biology-research-lab/attribute/research_focus",
+      "@type": "mif:Attribute",
+      "name": "research_focus"
+    },
+    "h_index": {
+      "@id": "https://mif-spec.dev/ns/ontology/biology-research-lab/attribute/h_index",
+      "@type": "mif:Attribute",
+      "name": "h_index"
+    },
+    "start_date": {
+      "@id": "https://mif-spec.dev/ns/ontology/biology-research-lab/attribute/start_date",
+      "@type": "mif:Attribute",
+      "name": "start_date"
+    },
+    "role": {
+      "@id": "https://mif-spec.dev/ns/ontology/biology-research-lab/attribute/role",
+      "@type": "mif:Attribute",
+      "name": "role"
+    },
+    "pi_id": {
+      "@id": "https://mif-spec.dev/ns/ontology/biology-research-lab/attribute/pi_id",
+      "@type": "mif:Attribute",
+      "name": "pi_id"
+    },
+    "email": {
+      "@id": "https://mif-spec.dev/ns/ontology/biology-research-lab/attribute/email",
+      "@type": "mif:Attribute",
+      "name": "email"
+    },
+    "end_date": {
+      "@id": "https://mif-spec.dev/ns/ontology/biology-research-lab/attribute/end_date",
+      "@type": "mif:Attribute",
+      "name": "end_date"
+    },
+    "funding_source": {
+      "@id": "https://mif-spec.dev/ns/ontology/biology-research-lab/attribute/funding_source",
+      "@type": "mif:Attribute",
+      "name": "funding_source"
+    },
+    "projects": {
+      "@id": "https://mif-spec.dev/ns/ontology/biology-research-lab/attribute/projects",
+      "@type": "mif:Attribute",
+      "name": "projects"
+    },
+    "expertise": {
+      "@id": "https://mif-spec.dev/ns/ontology/biology-research-lab/attribute/expertise",
+      "@type": "mif:Attribute",
+      "name": "expertise"
+    },
+    "shared_projects": {
+      "@id": "https://mif-spec.dev/ns/ontology/biology-research-lab/attribute/shared_projects",
+      "@type": "mif:Attribute",
+      "name": "shared_projects"
+    },
+    "agency": {
+      "@id": "https://mif-spec.dev/ns/ontology/biology-research-lab/attribute/agency",
+      "@type": "mif:Attribute",
+      "name": "agency"
+    },
+    "grant_number": {
+      "@id": "https://mif-spec.dev/ns/ontology/biology-research-lab/attribute/grant_number",
+      "@type": "mif:Attribute",
+      "name": "grant_number"
+    },
+    "mechanism": {
+      "@id": "https://mif-spec.dev/ns/ontology/biology-research-lab/attribute/mechanism",
+      "@type": "mif:Attribute",
+      "name": "mechanism"
+    },
+    "co_pis": {
+      "@id": "https://mif-spec.dev/ns/ontology/biology-research-lab/attribute/co_pis",
+      "@type": "mif:Attribute",
+      "name": "co_pis"
+    },
+    "status": {
+      "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/status",
+      "@type": "mif:Attribute",
+      "name": "status"
+    },
+    "total_budget": {
+      "@id": "https://mif-spec.dev/ns/ontology/biology-research-lab/attribute/total_budget",
+      "@type": "mif:Attribute",
+      "name": "total_budget"
+    },
+    "direct_costs": {
+      "@id": "https://mif-spec.dev/ns/ontology/biology-research-lab/attribute/direct_costs",
+      "@type": "mif:Attribute",
+      "name": "direct_costs"
+    },
+    "indirect_rate": {
+      "@id": "https://mif-spec.dev/ns/ontology/biology-research-lab/attribute/indirect_rate",
+      "@type": "mif:Attribute",
+      "name": "indirect_rate"
+    },
+    "project_period": {
+      "@id": "https://mif-spec.dev/ns/ontology/biology-research-lab/attribute/project_period",
+      "@type": "mif:Attribute",
+      "name": "project_period"
+    },
+    "specific_aims": {
+      "@id": "https://mif-spec.dev/ns/ontology/biology-research-lab/attribute/specific_aims",
+      "@type": "mif:Attribute",
+      "name": "specific_aims"
+    },
+    "grant_id": {
+      "@id": "https://mif-spec.dev/ns/ontology/biology-research-lab/attribute/grant_id",
+      "@type": "mif:Attribute",
+      "name": "grant_id"
+    },
+    "submission_type": {
+      "@id": "https://mif-spec.dev/ns/ontology/biology-research-lab/attribute/submission_type",
+      "@type": "mif:Attribute",
+      "name": "submission_type"
+    },
+    "submission_date": {
+      "@id": "https://mif-spec.dev/ns/ontology/biology-research-lab/attribute/submission_date",
+      "@type": "mif:Attribute",
+      "name": "submission_date"
+    },
+    "deadline": {
+      "@id": "https://mif-spec.dev/ns/ontology/biology-research-lab/attribute/deadline",
+      "@type": "mif:Attribute",
+      "name": "deadline"
+    },
+    "study_section": {
+      "@id": "https://mif-spec.dev/ns/ontology/biology-research-lab/attribute/study_section",
+      "@type": "mif:Attribute",
+      "name": "study_section"
+    },
+    "review_date": {
+      "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/review_date",
+      "@type": "mif:Attribute",
+      "name": "review_date"
+    },
+    "priority_score": {
+      "@id": "https://mif-spec.dev/ns/ontology/biology-research-lab/attribute/priority_score",
+      "@type": "mif:Attribute",
+      "name": "priority_score"
+    },
+    "percentile": {
+      "@id": "https://mif-spec.dev/ns/ontology/biology-research-lab/attribute/percentile",
+      "@type": "mif:Attribute",
+      "name": "percentile"
+    },
+    "summary_statement": {
+      "@id": "https://mif-spec.dev/ns/ontology/biology-research-lab/attribute/summary_statement",
+      "@type": "mif:Attribute",
+      "name": "summary_statement"
+    },
+    "reviewer_critiques": {
+      "@id": "https://mif-spec.dev/ns/ontology/biology-research-lab/attribute/reviewer_critiques",
+      "@type": "mif:Attribute",
+      "name": "reviewer_critiques"
+    },
+    "report_type": {
+      "@id": "https://mif-spec.dev/ns/ontology/biology-research-lab/attribute/report_type",
+      "@type": "mif:Attribute",
+      "name": "report_type"
+    },
+    "due_date": {
+      "@id": "https://mif-spec.dev/ns/ontology/biology-research-lab/attribute/due_date",
+      "@type": "mif:Attribute",
+      "name": "due_date"
+    },
+    "submitted_date": {
+      "@id": "https://mif-spec.dev/ns/ontology/biology-research-lab/attribute/submitted_date",
+      "@type": "mif:Attribute",
+      "name": "submitted_date"
+    },
+    "key_accomplishments": {
+      "@id": "https://mif-spec.dev/ns/ontology/biology-research-lab/attribute/key_accomplishments",
+      "@type": "mif:Attribute",
+      "name": "key_accomplishments"
+    },
+    "publications_reported": {
+      "@id": "https://mif-spec.dev/ns/ontology/biology-research-lab/attribute/publications_reported",
+      "@type": "mif:Attribute",
+      "name": "publications_reported"
+    },
+    "description": {
+      "@id": "https://mif-spec.dev/ns/ontology/biology-research-lab/attribute/description",
+      "@type": "mif:Attribute",
+      "name": "description"
+    },
+    "grant_ids": {
+      "@id": "https://mif-spec.dev/ns/ontology/biology-research-lab/attribute/grant_ids",
+      "@type": "mif:Attribute",
+      "name": "grant_ids"
+    },
+    "hypothesis": {
+      "@id": "https://mif-spec.dev/ns/ontology/biology-research-lab/attribute/hypothesis",
+      "@type": "mif:Attribute",
+      "name": "hypothesis"
+    },
+    "objectives": {
+      "@id": "https://mif-spec.dev/ns/ontology/biology-research-lab/attribute/objectives",
+      "@type": "mif:Attribute",
+      "name": "objectives"
+    },
+    "team_members": {
+      "@id": "https://mif-spec.dev/ns/ontology/biology-research-lab/attribute/team_members",
+      "@type": "mif:Attribute",
+      "name": "team_members"
+    },
+    "protocol_type": {
+      "@id": "https://mif-spec.dev/ns/ontology/biology-research-lab/attribute/protocol_type",
+      "@type": "mif:Attribute",
+      "name": "protocol_type"
+    },
+    "version": {
+      "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/version",
+      "@type": "mif:Attribute",
+      "name": "version"
+    },
+    "author": {
+      "@id": "https://mif-spec.dev/ns/ontology/mif-base/attribute/author",
+      "@type": "mif:Attribute",
+      "name": "author"
+    },
+    "steps": {
+      "@id": "https://mif-spec.dev/ns/ontology/biology-research-lab/attribute/steps",
+      "@type": "mif:Attribute",
+      "name": "steps"
+    },
+    "reagents_required": {
+      "@id": "https://mif-spec.dev/ns/ontology/biology-research-lab/attribute/reagents_required",
+      "@type": "mif:Attribute",
+      "name": "reagents_required"
+    },
+    "equipment_required": {
+      "@id": "https://mif-spec.dev/ns/ontology/biology-research-lab/attribute/equipment_required",
+      "@type": "mif:Attribute",
+      "name": "equipment_required"
+    },
+    "safety_notes": {
+      "@id": "https://mif-spec.dev/ns/ontology/biology-research-lab/attribute/safety_notes",
+      "@type": "mif:Attribute",
+      "name": "safety_notes"
+    },
+    "troubleshooting": {
+      "@id": "https://mif-spec.dev/ns/ontology/biology-research-lab/attribute/troubleshooting",
+      "@type": "mif:Attribute",
+      "name": "troubleshooting"
+    },
+    "experiment_id": {
+      "@id": "https://mif-spec.dev/ns/ontology/biology-research-lab/attribute/experiment_id",
+      "@type": "mif:Attribute",
+      "name": "experiment_id"
+    },
+    "protocol_id": {
+      "@id": "https://mif-spec.dev/ns/ontology/biology-research-lab/attribute/protocol_id",
+      "@type": "mif:Attribute",
+      "name": "protocol_id"
+    },
+    "project_id": {
+      "@id": "https://mif-spec.dev/ns/ontology/biology-research-lab/attribute/project_id",
+      "@type": "mif:Attribute",
+      "name": "project_id"
+    },
+    "date": {
+      "@id": "https://mif-spec.dev/ns/ontology/biology-research-lab/attribute/date",
+      "@type": "mif:Attribute",
+      "name": "date"
+    },
+    "researcher": {
+      "@id": "https://mif-spec.dev/ns/ontology/biology-research-lab/attribute/researcher",
+      "@type": "mif:Attribute",
+      "name": "researcher"
+    },
+    "conditions": {
+      "@id": "https://mif-spec.dev/ns/ontology/biology-research-lab/attribute/conditions",
+      "@type": "mif:Attribute",
+      "name": "conditions"
+    },
+    "samples_used": {
+      "@id": "https://mif-spec.dev/ns/ontology/biology-research-lab/attribute/samples_used",
+      "@type": "mif:Attribute",
+      "name": "samples_used"
+    },
+    "data_files": {
+      "@id": "https://mif-spec.dev/ns/ontology/biology-research-lab/attribute/data_files",
+      "@type": "mif:Attribute",
+      "name": "data_files"
+    },
+    "outcome": {
+      "@id": "https://mif-spec.dev/ns/ontology/biology-research-lab/attribute/outcome",
+      "@type": "mif:Attribute",
+      "name": "outcome"
+    },
+    "observations": {
+      "@id": "https://mif-spec.dev/ns/ontology/biology-research-lab/attribute/observations",
+      "@type": "mif:Attribute",
+      "name": "observations"
+    },
+    "next_steps": {
+      "@id": "https://mif-spec.dev/ns/ontology/biology-research-lab/attribute/next_steps",
+      "@type": "mif:Attribute",
+      "name": "next_steps"
+    },
+    "sample_id": {
+      "@id": "https://mif-spec.dev/ns/ontology/biology-research-lab/attribute/sample_id",
+      "@type": "mif:Attribute",
+      "name": "sample_id"
+    },
+    "sample_type": {
+      "@id": "https://mif-spec.dev/ns/ontology/biology-research-lab/attribute/sample_type",
+      "@type": "mif:Attribute",
+      "name": "sample_type"
+    },
+    "organism": {
+      "@id": "https://mif-spec.dev/ns/ontology/biology-research-lab/attribute/organism",
+      "@type": "mif:Attribute",
+      "name": "organism"
+    },
+    "source": {
+      "@id": "https://mif-spec.dev/ns/ontology/mif-base/attribute/source",
+      "@type": "mif:Attribute",
+      "name": "source"
+    },
+    "collection_date": {
+      "@id": "https://mif-spec.dev/ns/ontology/biology-research-lab/attribute/collection_date",
+      "@type": "mif:Attribute",
+      "name": "collection_date"
+    },
+    "storage_location": {
+      "@id": "https://mif-spec.dev/ns/ontology/biology-research-lab/attribute/storage_location",
+      "@type": "mif:Attribute",
+      "name": "storage_location"
+    },
+    "storage_temp": {
+      "@id": "https://mif-spec.dev/ns/ontology/biology-research-lab/attribute/storage_temp",
+      "@type": "mif:Attribute",
+      "name": "storage_temp"
+    },
+    "quantity": {
+      "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/quantity",
+      "@type": "mif:Attribute",
+      "name": "quantity"
+    },
+    "unit": {
+      "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/unit",
+      "@type": "mif:Attribute",
+      "name": "unit"
+    },
+    "passage_number": {
+      "@id": "https://mif-spec.dev/ns/ontology/biology-research-lab/attribute/passage_number",
+      "@type": "mif:Attribute",
+      "name": "passage_number"
+    },
+    "irb_protocol": {
+      "@id": "https://mif-spec.dev/ns/ontology/biology-research-lab/attribute/irb_protocol",
+      "@type": "mif:Attribute",
+      "name": "irb_protocol"
+    },
+    "iacuc_protocol": {
+      "@id": "https://mif-spec.dev/ns/ontology/biology-research-lab/attribute/iacuc_protocol",
+      "@type": "mif:Attribute",
+      "name": "iacuc_protocol"
+    },
+    "catalog_number": {
+      "@id": "https://mif-spec.dev/ns/ontology/biology-research-lab/attribute/catalog_number",
+      "@type": "mif:Attribute",
+      "name": "catalog_number"
+    },
+    "vendor": {
+      "@id": "https://mif-spec.dev/ns/ontology/biology-research-lab/attribute/vendor",
+      "@type": "mif:Attribute",
+      "name": "vendor"
+    },
+    "lot_number": {
+      "@id": "https://mif-spec.dev/ns/ontology/biology-research-lab/attribute/lot_number",
+      "@type": "mif:Attribute",
+      "name": "lot_number"
+    },
+    "location": {
+      "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/location",
+      "@type": "mif:Attribute",
+      "name": "location"
+    },
+    "storage_conditions": {
+      "@id": "https://mif-spec.dev/ns/ontology/biology-research-lab/attribute/storage_conditions",
+      "@type": "mif:Attribute",
+      "name": "storage_conditions"
+    },
+    "expiration_date": {
+      "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/expiration_date",
+      "@type": "mif:Attribute",
+      "name": "expiration_date"
+    },
+    "hazard_class": {
+      "@id": "https://mif-spec.dev/ns/ontology/biology-research-lab/attribute/hazard_class",
+      "@type": "mif:Attribute",
+      "name": "hazard_class"
+    },
+    "msds_url": {
+      "@id": "https://mif-spec.dev/ns/ontology/biology-research-lab/attribute/msds_url",
+      "@type": "mif:Attribute",
+      "name": "msds_url"
+    },
+    "reorder_threshold": {
+      "@id": "https://mif-spec.dev/ns/ontology/biology-research-lab/attribute/reorder_threshold",
+      "@type": "mif:Attribute",
+      "name": "reorder_threshold"
+    },
+    "equipment_type": {
+      "@id": "https://mif-spec.dev/ns/ontology/biology-research-lab/attribute/equipment_type",
+      "@type": "mif:Attribute",
+      "name": "equipment_type"
+    },
+    "manufacturer": {
+      "@id": "https://mif-spec.dev/ns/ontology/biology-research-lab/attribute/manufacturer",
+      "@type": "mif:Attribute",
+      "name": "manufacturer"
+    },
+    "model": {
+      "@id": "https://mif-spec.dev/ns/ontology/biology-research-lab/attribute/model",
+      "@type": "mif:Attribute",
+      "name": "model"
+    },
+    "serial_number": {
+      "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/serial_number",
+      "@type": "mif:Attribute",
+      "name": "serial_number"
+    },
+    "purchase_date": {
+      "@id": "https://mif-spec.dev/ns/ontology/biology-research-lab/attribute/purchase_date",
+      "@type": "mif:Attribute",
+      "name": "purchase_date"
+    },
+    "service_contract": {
+      "@id": "https://mif-spec.dev/ns/ontology/biology-research-lab/attribute/service_contract",
+      "@type": "mif:Attribute",
+      "name": "service_contract"
+    },
+    "training_required": {
+      "@id": "https://mif-spec.dev/ns/ontology/biology-research-lab/attribute/training_required",
+      "@type": "mif:Attribute",
+      "name": "training_required"
+    },
+    "core_facility": {
+      "@id": "https://mif-spec.dev/ns/ontology/biology-research-lab/attribute/core_facility",
+      "@type": "mif:Attribute",
+      "name": "core_facility"
+    },
+    "hourly_rate": {
+      "@id": "https://mif-spec.dev/ns/ontology/biology-research-lab/attribute/hourly_rate",
+      "@type": "mif:Attribute",
+      "name": "hourly_rate"
+    },
+    "data_type": {
+      "@id": "https://mif-spec.dev/ns/ontology/biology-research-lab/attribute/data_type",
+      "@type": "mif:Attribute",
+      "name": "data_type"
+    },
+    "format": {
+      "@id": "https://mif-spec.dev/ns/ontology/biology-research-lab/attribute/format",
+      "@type": "mif:Attribute",
+      "name": "format"
+    },
+    "size_gb": {
+      "@id": "https://mif-spec.dev/ns/ontology/biology-research-lab/attribute/size_gb",
+      "@type": "mif:Attribute",
+      "name": "size_gb"
+    },
+    "repository": {
+      "@id": "https://mif-spec.dev/ns/ontology/biology-research-lab/attribute/repository",
+      "@type": "mif:Attribute",
+      "name": "repository"
+    },
+    "accession": {
+      "@id": "https://mif-spec.dev/ns/ontology/biology-research-lab/attribute/accession",
+      "@type": "mif:Attribute",
+      "name": "accession"
+    },
+    "license": {
+      "@id": "https://mif-spec.dev/ns/ontology/biology-research-lab/attribute/license",
+      "@type": "mif:Attribute",
+      "name": "license"
+    },
+    "fair_compliant": {
+      "@id": "https://mif-spec.dev/ns/ontology/biology-research-lab/attribute/fair_compliant",
+      "@type": "mif:Attribute",
+      "name": "fair_compliant"
+    },
+    "associated_publication": {
+      "@id": "https://mif-spec.dev/ns/ontology/biology-research-lab/attribute/associated_publication",
+      "@type": "mif:Attribute",
+      "name": "associated_publication"
+    },
+    "embargo_until": {
+      "@id": "https://mif-spec.dev/ns/ontology/biology-research-lab/attribute/embargo_until",
+      "@type": "mif:Attribute",
+      "name": "embargo_until"
+    },
+    "publication_type": {
+      "@id": "https://mif-spec.dev/ns/ontology/biology-research-lab/attribute/publication_type",
+      "@type": "mif:Attribute",
+      "name": "publication_type"
+    },
+    "authors": {
+      "@id": "https://mif-spec.dev/ns/ontology/biology-research-lab/attribute/authors",
+      "@type": "mif:Attribute",
+      "name": "authors"
+    },
+    "journal": {
+      "@id": "https://mif-spec.dev/ns/ontology/biology-research-lab/attribute/journal",
+      "@type": "mif:Attribute",
+      "name": "journal"
+    },
+    "doi": {
+      "@id": "https://mif-spec.dev/ns/ontology/biology-research-lab/attribute/doi",
+      "@type": "mif:Attribute",
+      "name": "doi"
+    },
+    "pmid": {
+      "@id": "https://mif-spec.dev/ns/ontology/biology-research-lab/attribute/pmid",
+      "@type": "mif:Attribute",
+      "name": "pmid"
+    },
+    "preprint_doi": {
+      "@id": "https://mif-spec.dev/ns/ontology/biology-research-lab/attribute/preprint_doi",
+      "@type": "mif:Attribute",
+      "name": "preprint_doi"
+    },
+    "publication_date": {
+      "@id": "https://mif-spec.dev/ns/ontology/biology-research-lab/attribute/publication_date",
+      "@type": "mif:Attribute",
+      "name": "publication_date"
+    },
+    "grant_citations": {
+      "@id": "https://mif-spec.dev/ns/ontology/biology-research-lab/attribute/grant_citations",
+      "@type": "mif:Attribute",
+      "name": "grant_citations"
+    },
+    "open_access": {
+      "@id": "https://mif-spec.dev/ns/ontology/biology-research-lab/attribute/open_access",
+      "@type": "mif:Attribute",
+      "name": "open_access"
+    },
+    "publication_id": {
+      "@id": "https://mif-spec.dev/ns/ontology/biology-research-lab/attribute/publication_id",
+      "@type": "mif:Attribute",
+      "name": "publication_id"
+    },
+    "submission_number": {
+      "@id": "https://mif-spec.dev/ns/ontology/biology-research-lab/attribute/submission_number",
+      "@type": "mif:Attribute",
+      "name": "submission_number"
+    },
+    "decision_date": {
+      "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/decision_date",
+      "@type": "mif:Attribute",
+      "name": "decision_date"
+    },
+    "reviewer_comments": {
+      "@id": "https://mif-spec.dev/ns/ontology/biology-research-lab/attribute/reviewer_comments",
+      "@type": "mif:Attribute",
+      "name": "reviewer_comments"
+    },
+    "response_due": {
+      "@id": "https://mif-spec.dev/ns/ontology/biology-research-lab/attribute/response_due",
+      "@type": "mif:Attribute",
+      "name": "response_due"
+    },
+    "protocol_number": {
+      "@id": "https://mif-spec.dev/ns/ontology/biology-research-lab/attribute/protocol_number",
+      "@type": "mif:Attribute",
+      "name": "protocol_number"
+    },
+    "review_type": {
+      "@id": "https://mif-spec.dev/ns/ontology/biology-research-lab/attribute/review_type",
+      "@type": "mif:Attribute",
+      "name": "review_type"
+    },
+    "approval_date": {
+      "@id": "https://mif-spec.dev/ns/ontology/biology-research-lab/attribute/approval_date",
+      "@type": "mif:Attribute",
+      "name": "approval_date"
+    },
+    "subjects_enrolled": {
+      "@id": "https://mif-spec.dev/ns/ontology/biology-research-lab/attribute/subjects_enrolled",
+      "@type": "mif:Attribute",
+      "name": "subjects_enrolled"
+    },
+    "subjects_approved": {
+      "@id": "https://mif-spec.dev/ns/ontology/biology-research-lab/attribute/subjects_approved",
+      "@type": "mif:Attribute",
+      "name": "subjects_approved"
+    },
+    "risk_level": {
+      "@id": "https://mif-spec.dev/ns/ontology/biology-research-lab/attribute/risk_level",
+      "@type": "mif:Attribute",
+      "name": "risk_level"
+    },
+    "species": {
+      "@id": "https://mif-spec.dev/ns/ontology/biology-research-lab/attribute/species",
+      "@type": "mif:Attribute",
+      "name": "species"
+    },
+    "animal_count": {
+      "@id": "https://mif-spec.dev/ns/ontology/biology-research-lab/attribute/animal_count",
+      "@type": "mif:Attribute",
+      "name": "animal_count"
+    },
+    "pain_category": {
+      "@id": "https://mif-spec.dev/ns/ontology/biology-research-lab/attribute/pain_category",
+      "@type": "mif:Attribute",
+      "name": "pain_category"
+    },
+    "housing_location": {
+      "@id": "https://mif-spec.dev/ns/ontology/biology-research-lab/attribute/housing_location",
+      "@type": "mif:Attribute",
+      "name": "housing_location"
+    },
+    "biosafety_level": {
+      "@id": "https://mif-spec.dev/ns/ontology/biology-research-lab/attribute/biosafety_level",
+      "@type": "mif:Attribute",
+      "name": "biosafety_level"
+    },
+    "agents": {
+      "@id": "https://mif-spec.dev/ns/ontology/biology-research-lab/attribute/agents",
+      "@type": "mif:Attribute",
+      "name": "agents"
+    },
+    "recombinant_dna": {
+      "@id": "https://mif-spec.dev/ns/ontology/biology-research-lab/attribute/recombinant_dna",
+      "@type": "mif:Attribute",
+      "name": "recombinant_dna"
+    },
+    "person_id": {
+      "@id": "https://mif-spec.dev/ns/ontology/biology-research-lab/attribute/person_id",
+      "@type": "mif:Attribute",
+      "name": "person_id"
+    },
+    "training_type": {
+      "@id": "https://mif-spec.dev/ns/ontology/biology-research-lab/attribute/training_type",
+      "@type": "mif:Attribute",
+      "name": "training_type"
+    },
+    "completion_date": {
+      "@id": "https://mif-spec.dev/ns/ontology/biology-research-lab/attribute/completion_date",
+      "@type": "mif:Attribute",
+      "name": "completion_date"
+    },
+    "certificate_id": {
+      "@id": "https://mif-spec.dev/ns/ontology/biology-research-lab/attribute/certificate_id",
+      "@type": "mif:Attribute",
+      "name": "certificate_id"
+    },
+    "provider": {
+      "@id": "https://mif-spec.dev/ns/ontology/biology-research-lab/attribute/provider",
+      "@type": "mif:Attribute",
+      "name": "provider"
+    }
+  },
   "relationships": {
     "leads": {
-      "@id": "mif:relationship/leads",
+      "@id": "https://mif-spec.dev/ns/ontology/biology-research-lab/relationship/leads",
       "@type": "mif:Relationship",
       "name": "leads",
       "description": "PI leads lab member or project",
@@ -1660,7 +2385,7 @@
       "symmetric": false
     },
     "funded-by": {
-      "@id": "mif:relationship/funded-by",
+      "@id": "https://mif-spec.dev/ns/ontology/biology-research-lab/relationship/funded-by",
       "@type": "mif:Relationship",
       "name": "funded-by",
       "description": "Project funded by grant",
@@ -1674,7 +2399,7 @@
       "symmetric": false
     },
     "uses-protocol": {
-      "@id": "mif:relationship/uses-protocol",
+      "@id": "https://mif-spec.dev/ns/ontology/biology-research-lab/relationship/uses-protocol",
       "@type": "mif:Relationship",
       "name": "uses-protocol",
       "description": "Experiment uses protocol",
@@ -1687,7 +2412,7 @@
       "symmetric": false
     },
     "produces": {
-      "@id": "mif:relationship/produces",
+      "@id": "https://mif-spec.dev/ns/ontology/biology-research-lab/relationship/produces",
       "@type": "mif:Relationship",
       "name": "produces",
       "description": "Experiment produces dataset",
@@ -1702,7 +2427,7 @@
       "symmetric": false
     },
     "covered-by": {
-      "@id": "mif:relationship/covered-by",
+      "@id": "https://mif-spec.dev/ns/ontology/biology-research-lab/relationship/covered-by",
       "@type": "mif:Relationship",
       "name": "covered-by",
       "description": "Sample/experiment covered by compliance protocol",
@@ -1718,7 +2443,7 @@
       "symmetric": false
     },
     "collaborates-with": {
-      "@id": "mif:relationship/collaborates-with",
+      "@id": "https://mif-spec.dev/ns/ontology/biology-research-lab/relationship/collaborates-with",
       "@type": "mif:Relationship",
       "name": "collaborates-with",
       "description": "PI collaborates with external party",
@@ -1732,7 +2457,7 @@
       "symmetric": true
     },
     "cites-grant": {
-      "@id": "mif:relationship/cites-grant",
+      "@id": "https://mif-spec.dev/ns/ontology/biology-research-lab/relationship/cites-grant",
       "@type": "mif:Relationship",
       "name": "cites-grant",
       "description": "Publication cites grant funding",
@@ -1745,7 +2470,7 @@
       "symmetric": false
     },
     "uses-sample": {
-      "@id": "mif:relationship/uses-sample",
+      "@id": "https://mif-spec.dev/ns/ontology/biology-research-lab/relationship/uses-sample",
       "@type": "mif:Relationship",
       "name": "uses-sample",
       "description": "Experiment uses sample",
@@ -1758,7 +2483,7 @@
       "symmetric": false
     },
     "uses-equipment": {
-      "@id": "mif:relationship/uses-equipment",
+      "@id": "https://mif-spec.dev/ns/ontology/biology-research-lab/relationship/uses-equipment",
       "@type": "mif:Relationship",
       "name": "uses-equipment",
       "description": "Protocol uses equipment",

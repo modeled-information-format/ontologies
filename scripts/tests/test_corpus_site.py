@@ -69,6 +69,7 @@ class VendorCorpusTests(unittest.TestCase):
         self.vendor.ROOT = self.out
         self.releases: list[dict] = []  # newest-created first, as gh lists them
         self.no_index: set[str] = set()
+        self.no_contexts: set[str] = set()
         self.fetched: list[str] = []
         self.vendor.gh_json = self._fake_gh_json
         self.vendor.fetch_and_verify = self._fake_fetch
@@ -86,6 +87,8 @@ class VendorCorpusTests(unittest.TestCase):
             yaml_bytes = f"# {name} from {tag}\n".encode()
             (dest / f"{name}.ontology.yaml").write_bytes(yaml_bytes)
             (dest / f"{name}.ontology.jsonld").write_text(f'{{"from": "{tag}"}}\n')
+            if tag not in self.no_contexts:
+                (dest / f"{name}.context.jsonld").write_text(f'{{"from": "{tag}"}}\n')
             core[name] = {
                 "version": "1.0.0",
                 "file": f"{name}.ontology.yaml",
@@ -115,6 +118,25 @@ class VendorCorpusTests(unittest.TestCase):
     def _from(self, rel: str) -> str:
         return (self.out / rel).read_text()
 
+    def test_the_context_of_each_ontology_is_served_beside_it(self):
+        self.releases = [_release(t) for t in ("v0.7.0", "v0.6.0")]
+        self.no_contexts = {"v0.6.0"}  # a release from before the contexts
+        self.assertEqual(self._run(), 0)
+        for folder in ("", "0.7.0/", "latest/", "v0/"):
+            self.assertIn("v0.7.0", self._from(f"{folder}alpha.context.jsonld"), folder)
+        self.assertFalse((self.out / "0.6.0/alpha.context.jsonld").exists())
+
+    def test_the_folder_of_a_release_never_changes(self):
+        def folder(*tags):
+            self.releases = [_release(t) for t in tags]
+            self.assertEqual(self._run(), 0)
+            return {str(p.relative_to(self.out / "0.7.0")): p.read_text()
+                    for p in (self.out / "0.7.0").rglob("*") if p.is_file()}
+
+        newest = folder("v0.7.0", "v0.6.0")
+        self.assertIn("README.md", newest)
+        self.assertEqual(newest, folder("v0.8.0", "v0.7.0", "v0.6.0"))
+
     # -- item 1: a vN/ folder for every major the index lists ---------------
 
     def test_every_major_alias_has_a_folder_filled_from_its_newest_release(self):
@@ -127,9 +149,9 @@ class VendorCorpusTests(unittest.TestCase):
         self.assertIn("v0.6.0", self._from("v0/alpha.ontology.yaml"))
         self.assertIn("v1.0.0", self._from("v1/alpha.ontology.yaml"))
         self.assertIn("v1.0.0", self._from("latest/alpha.ontology.yaml"))
-        # An alias folder holds the ontology pairs only, as today.
+        # An alias folder holds the files of the ontologies only.
         self.assertEqual(sorted(p.name for p in (self.out / "v0").iterdir()),
-                         sorted(f"{n}.ontology.{e}" for n in NAMES for e in ("yaml", "jsonld")))
+                         sorted(f"{n}.{e}" for n in NAMES for e in ("ontology.yaml", "ontology.jsonld", "context.jsonld")))
         self.assertIn("https://mif-spec.dev/ontologies/v0/alpha.ontology.jsonld",
                       index["ontologies"]["alpha"]["versioned"].values())
 
@@ -145,7 +167,7 @@ class VendorCorpusTests(unittest.TestCase):
         self.assertIn("v0.5.1", self._from("alpha.ontology.yaml"))
         self.assertIn("v0.5.1", self._from("v0/alpha.ontology.yaml"))
         self.assertTrue((self.out / "0.5.0" / "README.md").is_file())
-        self.assertFalse((self.out / "0.5.1" / "README.md").exists())
+        self.assertTrue((self.out / "0.5.1" / "README.md").is_file())
 
     # -- item 2: pre-releases and drafts are left out, not fatal ------------
 

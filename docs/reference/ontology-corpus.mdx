@@ -37,7 +37,8 @@ The MIF (Modeled Information Format) ontology corpus is the set of ontologies
 maintained in this repository. Every ontology is a flat file directly under
 `ontologies/`. Each `ontologies/<name>.ontology.yaml` is the source of record, and
 each has a committed `ontologies/<name>.ontology.jsonld` projection beside it,
-generated from the YAML. There are no subdirectories, and there is no separate
+generated from the YAML. A second generated file, `ontologies/<name>.context.jsonld`,
+is the JSON-LD context for the concepts that use the ontology. There are no subdirectories, and there is no separate
 examples tree.
 
 ## Catalog
@@ -290,7 +291,8 @@ publishes the same files, byte for byte, under its own `/ontologies/` path.
 | --- | --- |
 | `index.json` | The machine catalog: every ontology with its version, `sha256`, `extends`, and its canonical and versioned addresses; the corpus `versions` and the `aliases`. |
 | `<name>.ontology.yaml`, `<name>.ontology.jsonld` | The latest release of each ontology. These addresses do not change between releases. |
-| `<X.Y.Z>/<name>.ontology.{yaml,jsonld}` | One folder per corpus release. A release folder does not change once published. |
+| `<name>.context.jsonld` | The JSON-LD context of each ontology: it gives the attributes and relationships of a concept their addresses in RDF. Corpus releases up to 0.6.0 do not have these files. |
+| `<X.Y.Z>/` | One folder per corpus release, with all its files. A release folder does not change once published. |
 | `latest/`, `v<MAJOR>/` | Aliases: the newest release, and the newest release of a major version. |
 | `README.md` | The corpus README of the latest release. |
 
@@ -312,7 +314,8 @@ in, and Python 3.12 or later. The decision to publish here is
 | --- | --- |
 | Source of record | `ontologies/<name>.ontology.yaml` (hand-authored). |
 | Projection | `ontologies/<name>.ontology.jsonld` (generated, committed beside the YAML). |
-| Generator | `scripts/yaml2jsonld.py --all --path <dir>` in the `modeled-information-format/MIF` spec repo. |
+| Context | `ontologies/<name>.context.jsonld` (generated, committed beside the YAML). |
+| Generator | `scripts/yaml2jsonld.py --all --path <dir>`, and the same with `--context`, in the `modeled-information-format/MIF` spec repo. |
 | Validators | `scripts/validate-ontologies.py`, `scripts/validate-namespaces.py`, and `scripts/check-jsonld.py`, in this repository. |
 | Canonical schema | `ontology.schema.json`, `$id` `https://mif-spec.dev/schema/ontology/ontology.schema.json`. |
 

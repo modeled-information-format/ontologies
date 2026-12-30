@@ -20,6 +20,10 @@
       "@id": "rdfs:isDefinedBy",
       "@type": "@id"
     },
+    "base_uri": {
+      "@id": "mif:baseUri",
+      "@type": "@id"
+    },
     "extends": {
       "@id": "mif:extends",
       "@type": "@id",
@@ -85,6 +89,41 @@
       "@id": "mif:requiresField",
       "@container": "@list"
     },
+    "attributes": {
+      "@id": "mif:definesAttribute",
+      "@container": "@id"
+    },
+    "mappings": "@nest",
+    "exactMatch": {
+      "@id": "skos:exactMatch",
+      "@type": "@id",
+      "@container": "@set",
+      "@nest": "mappings"
+    },
+    "closeMatch": {
+      "@id": "skos:closeMatch",
+      "@type": "@id",
+      "@container": "@set",
+      "@nest": "mappings"
+    },
+    "broadMatch": {
+      "@id": "skos:broadMatch",
+      "@type": "@id",
+      "@container": "@set",
+      "@nest": "mappings"
+    },
+    "narrowMatch": {
+      "@id": "skos:narrowMatch",
+      "@type": "@id",
+      "@container": "@set",
+      "@nest": "mappings"
+    },
+    "relatedMatch": {
+      "@id": "skos:relatedMatch",
+      "@type": "@id",
+      "@container": "@set",
+      "@nest": "mappings"
+    },
     "relationships": {
       "@id": "mif:definesRelationship",
       "@container": "@id"
@@ -98,6 +137,10 @@
       "@container": "@set"
     },
     "symmetric": "owl:SymmetricProperty",
+    "metadata": {
+      "@id": "mif:takesMetadata",
+      "@type": "@json"
+    },
     "discovery": {
       "@id": "mif:discoveryConfig"
     },
@@ -789,9 +832,226 @@
       }
     }
   ],
+  "attributes": {
+    "description": {
+      "@id": "https://mif-spec.dev/ns/ontology/market-research/attribute/description",
+      "@type": "mif:Attribute",
+      "name": "description"
+    },
+    "geographic_area": {
+      "@id": "https://mif-spec.dev/ns/ontology/market-research/attribute/geographic_area",
+      "@type": "mif:Attribute",
+      "name": "geographic_area"
+    },
+    "audience_type": {
+      "@id": "https://mif-spec.dev/ns/ontology/market-research/attribute/audience_type",
+      "@type": "mif:Attribute",
+      "name": "audience_type"
+    },
+    "identifier": {
+      "@id": "https://mif-spec.dev/ns/ontology/market-research/attribute/identifier",
+      "@type": "mif:Attribute",
+      "name": "identifier"
+    },
+    "legal_name": {
+      "@id": "https://mif-spec.dev/ns/ontology/market-research/attribute/legal_name",
+      "@type": "mif:Attribute",
+      "name": "legal_name"
+    },
+    "url": {
+      "@id": "https://mif-spec.dev/ns/ontology/market-research/attribute/url",
+      "@type": "mif:Attribute",
+      "name": "url"
+    },
+    "area_served": {
+      "@id": "https://mif-spec.dev/ns/ontology/market-research/attribute/area_served",
+      "@type": "mif:Attribute",
+      "name": "area_served"
+    },
+    "number_of_employees": {
+      "@id": "https://mif-spec.dev/ns/ontology/market-research/attribute/number_of_employees",
+      "@type": "mif:Attribute",
+      "name": "number_of_employees"
+    },
+    "founding_date": {
+      "@id": "https://mif-spec.dev/ns/ontology/market-research/attribute/founding_date",
+      "@type": "mif:Attribute",
+      "name": "founding_date"
+    },
+    "makes_offer": {
+      "@id": "https://mif-spec.dev/ns/ontology/market-research/attribute/makes_offer",
+      "@type": "mif:Attribute",
+      "name": "makes_offer"
+    },
+    "logo": {
+      "@id": "https://mif-spec.dev/ns/ontology/market-research/attribute/logo",
+      "@type": "mif:Attribute",
+      "name": "logo"
+    },
+    "slogan": {
+      "@id": "https://mif-spec.dev/ns/ontology/market-research/attribute/slogan",
+      "@type": "mif:Attribute",
+      "name": "slogan"
+    },
+    "aggregate_rating": {
+      "@id": "https://mif-spec.dev/ns/ontology/market-research/attribute/aggregate_rating",
+      "@type": "mif:Attribute",
+      "name": "aggregate_rating"
+    },
+    "review": {
+      "@id": "https://mif-spec.dev/ns/ontology/market-research/attribute/review",
+      "@type": "mif:Attribute",
+      "name": "review"
+    },
+    "required_gender": {
+      "@id": "https://mif-spec.dev/ns/ontology/market-research/attribute/required_gender",
+      "@type": "mif:Attribute",
+      "name": "required_gender"
+    },
+    "required_min_age": {
+      "@id": "https://mif-spec.dev/ns/ontology/market-research/attribute/required_min_age",
+      "@type": "mif:Attribute",
+      "name": "required_min_age"
+    },
+    "required_max_age": {
+      "@id": "https://mif-spec.dev/ns/ontology/market-research/attribute/required_max_age",
+      "@type": "mif:Attribute",
+      "name": "required_max_age"
+    },
+    "estimated_value": {
+      "@id": "https://mif-spec.dev/ns/ontology/market-research/attribute/estimated_value",
+      "@type": "mif:Attribute",
+      "name": "estimated_value"
+    },
+    "valid_through": {
+      "@id": "https://mif-spec.dev/ns/ontology/market-research/attribute/valid_through",
+      "@type": "mif:Attribute",
+      "name": "valid_through"
+    },
+    "eligible_region": {
+      "@id": "https://mif-spec.dev/ns/ontology/market-research/attribute/eligible_region",
+      "@type": "mif:Attribute",
+      "name": "eligible_region"
+    },
+    "force_type": {
+      "@id": "https://mif-spec.dev/ns/ontology/market-research/attribute/force_type",
+      "@type": "mif:Attribute",
+      "name": "force_type"
+    },
+    "intensity": {
+      "@id": "https://mif-spec.dev/ns/ontology/market-research/attribute/intensity",
+      "@type": "mif:Attribute",
+      "name": "intensity"
+    },
+    "industry_scope": {
+      "@id": "https://mif-spec.dev/ns/ontology/market-research/attribute/industry_scope",
+      "@type": "mif:Attribute",
+      "name": "industry_scope"
+    },
+    "key_drivers": {
+      "@id": "https://mif-spec.dev/ns/ontology/market-research/attribute/key_drivers",
+      "@type": "mif:Attribute",
+      "name": "key_drivers"
+    },
+    "trend_direction": {
+      "@id": "https://mif-spec.dev/ns/ontology/market-research/attribute/trend_direction",
+      "@type": "mif:Attribute",
+      "name": "trend_direction"
+    },
+    "provider": {
+      "@id": "https://mif-spec.dev/ns/ontology/market-research/attribute/provider",
+      "@type": "mif:Attribute",
+      "name": "provider"
+    },
+    "audience": {
+      "@id": "https://mif-spec.dev/ns/ontology/market-research/attribute/audience",
+      "@type": "mif:Attribute",
+      "name": "audience"
+    },
+    "brand": {
+      "@id": "https://mif-spec.dev/ns/ontology/market-research/attribute/brand",
+      "@type": "mif:Attribute",
+      "name": "brand"
+    },
+    "service_type": {
+      "@id": "https://mif-spec.dev/ns/ontology/market-research/attribute/service_type",
+      "@type": "mif:Attribute",
+      "name": "service_type"
+    },
+    "offers": {
+      "@id": "https://mif-spec.dev/ns/ontology/market-research/attribute/offers",
+      "@type": "mif:Attribute",
+      "name": "offers"
+    },
+    "item_offered": {
+      "@id": "https://mif-spec.dev/ns/ontology/market-research/attribute/item_offered",
+      "@type": "mif:Attribute",
+      "name": "item_offered"
+    },
+    "seller": {
+      "@id": "https://mif-spec.dev/ns/ontology/market-research/attribute/seller",
+      "@type": "mif:Attribute",
+      "name": "seller"
+    },
+    "business_function": {
+      "@id": "https://mif-spec.dev/ns/ontology/market-research/attribute/business_function",
+      "@type": "mif:Attribute",
+      "name": "business_function"
+    },
+    "valid_from": {
+      "@id": "https://mif-spec.dev/ns/ontology/market-research/attribute/valid_from",
+      "@type": "mif:Attribute",
+      "name": "valid_from"
+    },
+    "date_published": {
+      "@id": "https://mif-spec.dev/ns/ontology/market-research/attribute/date_published",
+      "@type": "mif:Attribute",
+      "name": "date_published"
+    },
+    "publisher": {
+      "@id": "https://mif-spec.dev/ns/ontology/market-research/attribute/publisher",
+      "@type": "mif:Attribute",
+      "name": "publisher"
+    },
+    "about": {
+      "@id": "https://mif-spec.dev/ns/ontology/market-research/attribute/about",
+      "@type": "mif:Attribute",
+      "name": "about"
+    },
+    "mentions": {
+      "@id": "https://mif-spec.dev/ns/ontology/market-research/attribute/mentions",
+      "@type": "mif:Attribute",
+      "name": "mentions"
+    },
+    "is_based_on": {
+      "@id": "https://mif-spec.dev/ns/ontology/market-research/attribute/is_based_on",
+      "@type": "mif:Attribute",
+      "name": "is_based_on"
+    },
+    "dataset": {
+      "@id": "https://mif-spec.dev/ns/ontology/market-research/attribute/dataset",
+      "@type": "mif:Attribute",
+      "name": "dataset"
+    },
+    "measurement_technique": {
+      "@id": "https://mif-spec.dev/ns/ontology/market-research/attribute/measurement_technique",
+      "@type": "mif:Attribute",
+      "name": "measurement_technique"
+    },
+    "date_modified": {
+      "@id": "https://mif-spec.dev/ns/ontology/market-research/attribute/date_modified",
+      "@type": "mif:Attribute",
+      "name": "date_modified"
+    },
+    "date_created": {
+      "@id": "https://mif-spec.dev/ns/ontology/market-research/attribute/date_created",
+      "@type": "mif:Attribute",
+      "name": "date_created"
+    }
+  },
   "relationships": {
     "analyzes-competitor": {
-      "@id": "mif:relationship/analyzes-competitor",
+      "@id": "https://mif-spec.dev/ns/ontology/market-research/relationship/analyzes-competitor",
       "@type": "mif:Relationship",
       "name": "analyzes-competitor",
       "description": "A win-loss-analysis analyzes a competitor (schema:about)",
@@ -804,7 +1064,7 @@
       "symmetric": false
     },
     "based-on-source": {
-      "@id": "mif:relationship/based-on-source",
+      "@id": "https://mif-spec.dev/ns/ontology/market-research/relationship/based-on-source",
       "@type": "mif:Relationship",
       "name": "based-on-source",
       "description": "A market-intelligence-report is based on a market-data-source (schema:isBasedOn)",
@@ -817,7 +1077,7 @@
       "symmetric": false
     },
     "covers-segment": {
-      "@id": "mif:relationship/covers-segment",
+      "@id": "https://mif-spec.dev/ns/ontology/market-research/relationship/covers-segment",
       "@type": "mif:Relationship",
       "name": "covers-segment",
       "description": "A market-intelligence-report covers a segment (schema:about)",
@@ -830,7 +1090,7 @@
       "symmetric": false
     },
     "targets-audience": {
-      "@id": "mif:relationship/targets-audience",
+      "@id": "https://mif-spec.dev/ns/ontology/market-research/relationship/targets-audience",
       "@type": "mif:Relationship",
       "name": "targets-audience",
       "description": "A value-proposition targets a buyer-persona (schema:audience)",
@@ -843,7 +1103,7 @@
       "symmetric": false
     },
     "tracks-competitive-force": {
-      "@id": "mif:relationship/tracks-competitive-force",
+      "@id": "https://mif-spec.dev/ns/ontology/market-research/relationship/tracks-competitive-force",
       "@type": "mif:Relationship",
       "name": "tracks-competitive-force",
       "description": "A competitor tracks a competitive-force (schema:knowsAbout)",
@@ -856,7 +1116,7 @@
       "symmetric": false
     },
     "item-offered": {
-      "@id": "mif:relationship/item-offered",
+      "@id": "https://mif-spec.dev/ns/ontology/market-research/relationship/item-offered",
       "@type": "mif:Relationship",
       "name": "item-offered",
       "description": "Market-demand is for an offered service-offering (schema:itemOffered)",
@@ -869,7 +1129,7 @@
       "symmetric": false
     },
     "maintains-brand": {
-      "@id": "mif:relationship/maintains-brand",
+      "@id": "https://mif-spec.dev/ns/ontology/market-research/relationship/maintains-brand",
       "@type": "mif:Relationship",
       "name": "maintains-brand",
       "description": "A competitor maintains a brand (schema:brand / gr:hasBrand)",
@@ -882,7 +1142,7 @@
       "symmetric": false
     },
     "operates-in": {
-      "@id": "mif:relationship/operates-in",
+      "@id": "https://mif-spec.dev/ns/ontology/market-research/relationship/operates-in",
       "@type": "mif:Relationship",
       "name": "operates-in",
       "description": "A service-offering operates in a segment (schema:areaServed, extended to segment)",
@@ -895,7 +1155,7 @@
       "symmetric": false
     },
     "provides-service": {
-      "@id": "mif:relationship/provides-service",
+      "@id": "https://mif-spec.dev/ns/ontology/market-research/relationship/provides-service",
       "@type": "mif:Relationship",
       "name": "provides-service",
       "description": "A competitor provides a service-offering (inverse of schema:provider)",

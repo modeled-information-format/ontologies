@@ -20,6 +20,10 @@
       "@id": "rdfs:isDefinedBy",
       "@type": "@id"
     },
+    "base_uri": {
+      "@id": "mif:baseUri",
+      "@type": "@id"
+    },
     "extends": {
       "@id": "mif:extends",
       "@type": "@id",
@@ -85,6 +89,41 @@
       "@id": "mif:requiresField",
       "@container": "@list"
     },
+    "attributes": {
+      "@id": "mif:definesAttribute",
+      "@container": "@id"
+    },
+    "mappings": "@nest",
+    "exactMatch": {
+      "@id": "skos:exactMatch",
+      "@type": "@id",
+      "@container": "@set",
+      "@nest": "mappings"
+    },
+    "closeMatch": {
+      "@id": "skos:closeMatch",
+      "@type": "@id",
+      "@container": "@set",
+      "@nest": "mappings"
+    },
+    "broadMatch": {
+      "@id": "skos:broadMatch",
+      "@type": "@id",
+      "@container": "@set",
+      "@nest": "mappings"
+    },
+    "narrowMatch": {
+      "@id": "skos:narrowMatch",
+      "@type": "@id",
+      "@container": "@set",
+      "@nest": "mappings"
+    },
+    "relatedMatch": {
+      "@id": "skos:relatedMatch",
+      "@type": "@id",
+      "@container": "@set",
+      "@nest": "mappings"
+    },
     "relationships": {
       "@id": "mif:definesRelationship",
       "@container": "@id"
@@ -98,6 +137,10 @@
       "@container": "@set"
     },
     "symmetric": "owl:SymmetricProperty",
+    "metadata": {
+      "@id": "mif:takesMetadata",
+      "@type": "@json"
+    },
     "discovery": {
       "@id": "mif:discoveryConfig"
     },
@@ -533,6 +576,113 @@
       }
     }
   ],
+  "attributes": {
+    "scope": {
+      "@id": "https://mif-spec.dev/ns/ontology/engineering-base/attribute/scope",
+      "@type": "mif:Attribute",
+      "name": "scope"
+    },
+    "parties": {
+      "@id": "https://mif-spec.dev/ns/ontology/data-engineering/attribute/parties",
+      "@type": "mif:Attribute",
+      "name": "parties"
+    },
+    "enforcement": {
+      "@id": "https://mif-spec.dev/ns/ontology/engineering-base/attribute/enforcement",
+      "@type": "mif:Attribute",
+      "name": "enforcement"
+    },
+    "domain": {
+      "@id": "https://mif-spec.dev/ns/ontology/data-engineering/attribute/domain",
+      "@type": "mif:Attribute",
+      "name": "domain"
+    },
+    "interface": {
+      "@id": "https://mif-spec.dev/ns/ontology/data-engineering/attribute/interface",
+      "@type": "mif:Attribute",
+      "name": "interface"
+    },
+    "sla": {
+      "@id": "https://mif-spec.dev/ns/ontology/data-engineering/attribute/sla",
+      "@type": "mif:Attribute",
+      "name": "sla"
+    },
+    "policy_name": {
+      "@id": "https://mif-spec.dev/ns/ontology/engineering-base/attribute/policy_name",
+      "@type": "mif:Attribute",
+      "name": "policy_name"
+    },
+    "control": {
+      "@id": "https://mif-spec.dev/ns/ontology/data-engineering/attribute/control",
+      "@type": "mif:Attribute",
+      "name": "control"
+    },
+    "rule_name": {
+      "@id": "https://mif-spec.dev/ns/ontology/data-engineering/attribute/rule_name",
+      "@type": "mif:Attribute",
+      "name": "rule_name"
+    },
+    "dimension": {
+      "@id": "https://mif-spec.dev/ns/ontology/data-engineering/attribute/dimension",
+      "@type": "mif:Attribute",
+      "name": "dimension"
+    },
+    "check": {
+      "@id": "https://mif-spec.dev/ns/ontology/data-engineering/attribute/check",
+      "@type": "mif:Attribute",
+      "name": "check"
+    },
+    "action": {
+      "@id": "https://mif-spec.dev/ns/ontology/data-engineering/attribute/action",
+      "@type": "mif:Attribute",
+      "name": "action"
+    },
+    "pattern": {
+      "@id": "https://mif-spec.dev/ns/ontology/data-engineering/attribute/pattern",
+      "@type": "mif:Attribute",
+      "name": "pattern"
+    },
+    "scaling_model": {
+      "@id": "https://mif-spec.dev/ns/ontology/data-engineering/attribute/scaling_model",
+      "@type": "mif:Attribute",
+      "name": "scaling_model"
+    },
+    "tradeoffs": {
+      "@id": "https://mif-spec.dev/ns/ontology/data-engineering/attribute/tradeoffs",
+      "@type": "mif:Attribute",
+      "name": "tradeoffs"
+    },
+    "pattern_name": {
+      "@id": "https://mif-spec.dev/ns/ontology/engineering-base/attribute/pattern_name",
+      "@type": "mif:Attribute",
+      "name": "pattern_name"
+    },
+    "context": {
+      "@id": "https://mif-spec.dev/ns/ontology/engineering-base/attribute/context",
+      "@type": "mif:Attribute",
+      "name": "context"
+    },
+    "solution": {
+      "@id": "https://mif-spec.dev/ns/ontology/engineering-base/attribute/solution",
+      "@type": "mif:Attribute",
+      "name": "solution"
+    },
+    "category": {
+      "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/category",
+      "@type": "mif:Attribute",
+      "name": "category"
+    },
+    "vendor": {
+      "@id": "https://mif-spec.dev/ns/ontology/data-engineering/attribute/vendor",
+      "@type": "mif:Attribute",
+      "name": "vendor"
+    },
+    "use_case": {
+      "@id": "https://mif-spec.dev/ns/ontology/data-engineering/attribute/use_case",
+      "@type": "mif:Attribute",
+      "name": "use_case"
+    }
+  },
   "traits": {
     "cited": {
       "@id": "mif:trait/cited",
@@ -546,7 +696,7 @@
   },
   "relationships": {
     "enforces": {
-      "@id": "mif:relationship/enforces",
+      "@id": "https://mif-spec.dev/ns/ontology/data-engineering/relationship/enforces",
       "@type": "mif:Relationship",
       "name": "enforces",
       "description": "A governance policy or contract enforces a quality rule",
@@ -560,7 +710,7 @@
       "symmetric": false
     },
     "governs-data": {
-      "@id": "mif:relationship/governs-data",
+      "@id": "https://mif-spec.dev/ns/ontology/data-engineering/relationship/governs-data",
       "@type": "mif:Relationship",
       "name": "governs-data",
       "description": "A policy or platform governs a data product or architecture",
@@ -575,7 +725,7 @@
       "symmetric": false
     },
     "implements-data-design": {
-      "@id": "mif:relationship/implements-data-design",
+      "@id": "https://mif-spec.dev/ns/ontology/data-engineering/relationship/implements-data-design",
       "@type": "mif:Relationship",
       "name": "implements-data-design",
       "description": "A platform or architecture implements a pattern or decision",
@@ -591,7 +741,7 @@
       "symmetric": false
     },
     "governed-by": {
-      "@id": "mif:relationship/governed-by",
+      "@id": "https://mif-spec.dev/ns/ontology/data-engineering/relationship/governed-by",
       "@type": "mif:Relationship",
       "name": "governed-by",
       "description": "A data product or storage architecture is governed by a control or policy",

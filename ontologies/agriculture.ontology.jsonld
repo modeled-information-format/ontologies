@@ -20,6 +20,10 @@
       "@id": "rdfs:isDefinedBy",
       "@type": "@id"
     },
+    "base_uri": {
+      "@id": "mif:baseUri",
+      "@type": "@id"
+    },
     "extends": {
       "@id": "mif:extends",
       "@type": "@id",
@@ -85,6 +89,41 @@
       "@id": "mif:requiresField",
       "@container": "@list"
     },
+    "attributes": {
+      "@id": "mif:definesAttribute",
+      "@container": "@id"
+    },
+    "mappings": "@nest",
+    "exactMatch": {
+      "@id": "skos:exactMatch",
+      "@type": "@id",
+      "@container": "@set",
+      "@nest": "mappings"
+    },
+    "closeMatch": {
+      "@id": "skos:closeMatch",
+      "@type": "@id",
+      "@container": "@set",
+      "@nest": "mappings"
+    },
+    "broadMatch": {
+      "@id": "skos:broadMatch",
+      "@type": "@id",
+      "@container": "@set",
+      "@nest": "mappings"
+    },
+    "narrowMatch": {
+      "@id": "skos:narrowMatch",
+      "@type": "@id",
+      "@container": "@set",
+      "@nest": "mappings"
+    },
+    "relatedMatch": {
+      "@id": "skos:relatedMatch",
+      "@type": "@id",
+      "@container": "@set",
+      "@nest": "mappings"
+    },
     "relationships": {
       "@id": "mif:definesRelationship",
       "@container": "@id"
@@ -98,6 +137,10 @@
       "@container": "@set"
     },
     "symmetric": "owl:SymmetricProperty",
+    "metadata": {
+      "@id": "mif:takesMetadata",
+      "@type": "@json"
+    },
     "discovery": {
       "@id": "mif:discoveryConfig"
     },
@@ -404,6 +447,93 @@
       }
     }
   ],
+  "attributes": {
+    "location": {
+      "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/location",
+      "@type": "mif:Attribute",
+      "name": "location"
+    },
+    "operation_type": {
+      "@id": "https://mif-spec.dev/ns/ontology/agriculture/attribute/operation_type",
+      "@type": "mif:Attribute",
+      "name": "operation_type"
+    },
+    "size": {
+      "@id": "https://mif-spec.dev/ns/ontology/agriculture/attribute/size",
+      "@type": "mif:Attribute",
+      "name": "size"
+    },
+    "area": {
+      "@id": "https://mif-spec.dev/ns/ontology/agriculture/attribute/area",
+      "@type": "mif:Attribute",
+      "name": "area"
+    },
+    "soil_type": {
+      "@id": "https://mif-spec.dev/ns/ontology/agriculture/attribute/soil_type",
+      "@type": "mif:Attribute",
+      "name": "soil_type"
+    },
+    "organic_matter": {
+      "@id": "https://mif-spec.dev/ns/ontology/agriculture/attribute/organic_matter",
+      "@type": "mif:Attribute",
+      "name": "organic_matter"
+    },
+    "species": {
+      "@id": "https://mif-spec.dev/ns/ontology/agriculture/attribute/species",
+      "@type": "mif:Attribute",
+      "name": "species"
+    },
+    "variety": {
+      "@id": "https://mif-spec.dev/ns/ontology/agriculture/attribute/variety",
+      "@type": "mif:Attribute",
+      "name": "variety"
+    },
+    "count": {
+      "@id": "https://mif-spec.dev/ns/ontology/agriculture/attribute/count",
+      "@type": "mif:Attribute",
+      "name": "count"
+    },
+    "input_type": {
+      "@id": "https://mif-spec.dev/ns/ontology/agriculture/attribute/input_type",
+      "@type": "mif:Attribute",
+      "name": "input_type"
+    },
+    "equipment_type": {
+      "@id": "https://mif-spec.dev/ns/ontology/agriculture/attribute/equipment_type",
+      "@type": "mif:Attribute",
+      "name": "equipment_type"
+    },
+    "cultivar_ref": {
+      "@id": "https://mif-spec.dev/ns/ontology/agriculture/attribute/cultivar_ref",
+      "@type": "mif:Attribute",
+      "name": "cultivar_ref"
+    },
+    "harvest_date": {
+      "@id": "https://mif-spec.dev/ns/ontology/agriculture/attribute/harvest_date",
+      "@type": "mif:Attribute",
+      "name": "harvest_date"
+    },
+    "yield": {
+      "@id": "https://mif-spec.dev/ns/ontology/agriculture/attribute/yield",
+      "@type": "mif:Attribute",
+      "name": "yield"
+    },
+    "event_type": {
+      "@id": "https://mif-spec.dev/ns/ontology/agriculture/attribute/event_type",
+      "@type": "mif:Attribute",
+      "name": "event_type"
+    },
+    "event_date": {
+      "@id": "https://mif-spec.dev/ns/ontology/agriculture/attribute/event_date",
+      "@type": "mif:Attribute",
+      "name": "event_date"
+    },
+    "impact": {
+      "@id": "https://mif-spec.dev/ns/ontology/agriculture/attribute/impact",
+      "@type": "mif:Attribute",
+      "name": "impact"
+    }
+  },
   "traits": {
     "cited": {
       "@id": "mif:trait/cited",
@@ -429,7 +559,7 @@
   },
   "relationships": {
     "sited-in": {
-      "@id": "mif:relationship/sited-in",
+      "@id": "https://mif-spec.dev/ns/ontology/agriculture/relationship/sited-in",
       "@type": "mif:Relationship",
       "name": "sited-in",
       "description": "A parcel is sited in a holding",
@@ -442,7 +572,7 @@
       "symmetric": false
     },
     "cultivates": {
-      "@id": "mif:relationship/cultivates",
+      "@id": "https://mif-spec.dev/ns/ontology/agriculture/relationship/cultivates",
       "@type": "mif:Relationship",
       "name": "cultivates",
       "description": "A parcel cultivates a cultivar",
@@ -455,7 +585,7 @@
       "symmetric": false
     },
     "amends": {
-      "@id": "mif:relationship/amends",
+      "@id": "https://mif-spec.dev/ns/ontology/agriculture/relationship/amends",
       "@type": "mif:Relationship",
       "name": "amends",
       "description": "An input is applied to a parcel or cultivar",

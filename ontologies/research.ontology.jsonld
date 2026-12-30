@@ -20,6 +20,10 @@
       "@id": "rdfs:isDefinedBy",
       "@type": "@id"
     },
+    "base_uri": {
+      "@id": "mif:baseUri",
+      "@type": "@id"
+    },
     "extends": {
       "@id": "mif:extends",
       "@type": "@id",
@@ -85,6 +89,41 @@
       "@id": "mif:requiresField",
       "@container": "@list"
     },
+    "attributes": {
+      "@id": "mif:definesAttribute",
+      "@container": "@id"
+    },
+    "mappings": "@nest",
+    "exactMatch": {
+      "@id": "skos:exactMatch",
+      "@type": "@id",
+      "@container": "@set",
+      "@nest": "mappings"
+    },
+    "closeMatch": {
+      "@id": "skos:closeMatch",
+      "@type": "@id",
+      "@container": "@set",
+      "@nest": "mappings"
+    },
+    "broadMatch": {
+      "@id": "skos:broadMatch",
+      "@type": "@id",
+      "@container": "@set",
+      "@nest": "mappings"
+    },
+    "narrowMatch": {
+      "@id": "skos:narrowMatch",
+      "@type": "@id",
+      "@container": "@set",
+      "@nest": "mappings"
+    },
+    "relatedMatch": {
+      "@id": "skos:relatedMatch",
+      "@type": "@id",
+      "@container": "@set",
+      "@nest": "mappings"
+    },
     "relationships": {
       "@id": "mif:definesRelationship",
       "@container": "@id"
@@ -98,6 +137,10 @@
       "@container": "@set"
     },
     "symmetric": "owl:SymmetricProperty",
+    "metadata": {
+      "@id": "mif:takesMetadata",
+      "@type": "@json"
+    },
     "discovery": {
       "@id": "mif:discoveryConfig"
     },
@@ -434,6 +477,133 @@
       }
     }
   ],
+  "attributes": {
+    "title": {
+      "@id": "https://mif-spec.dev/ns/ontology/research/attribute/title",
+      "@type": "mif:Attribute",
+      "name": "title"
+    },
+    "design": {
+      "@id": "https://mif-spec.dev/ns/ontology/research/attribute/design",
+      "@type": "mif:Attribute",
+      "name": "design"
+    },
+    "objective": {
+      "@id": "https://mif-spec.dev/ns/ontology/research/attribute/objective",
+      "@type": "mif:Attribute",
+      "name": "objective"
+    },
+    "status": {
+      "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/status",
+      "@type": "mif:Attribute",
+      "name": "status"
+    },
+    "procedure": {
+      "@id": "https://mif-spec.dev/ns/ontology/research/attribute/procedure",
+      "@type": "mif:Attribute",
+      "name": "procedure"
+    },
+    "instrument": {
+      "@id": "https://mif-spec.dev/ns/ontology/research/attribute/instrument",
+      "@type": "mif:Attribute",
+      "name": "instrument"
+    },
+    "variable": {
+      "@id": "https://mif-spec.dev/ns/ontology/research/attribute/variable",
+      "@type": "mif:Attribute",
+      "name": "variable"
+    },
+    "value": {
+      "@id": "https://mif-spec.dev/ns/ontology/research/attribute/value",
+      "@type": "mif:Attribute",
+      "name": "value"
+    },
+    "unit": {
+      "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/unit",
+      "@type": "mif:Attribute",
+      "name": "unit"
+    },
+    "method_ref": {
+      "@id": "https://mif-spec.dev/ns/ontology/research/attribute/method_ref",
+      "@type": "mif:Attribute",
+      "name": "method_ref"
+    },
+    "statement": {
+      "@id": "https://mif-spec.dev/ns/ontology/research/attribute/statement",
+      "@type": "mif:Attribute",
+      "name": "statement"
+    },
+    "artifact_kind": {
+      "@id": "https://mif-spec.dev/ns/ontology/research/attribute/artifact_kind",
+      "@type": "mif:Attribute",
+      "name": "artifact_kind"
+    },
+    "license": {
+      "@id": "https://mif-spec.dev/ns/ontology/research/attribute/license",
+      "@type": "mif:Attribute",
+      "name": "license"
+    },
+    "output_type": {
+      "@id": "https://mif-spec.dev/ns/ontology/research/attribute/output_type",
+      "@type": "mif:Attribute",
+      "name": "output_type"
+    },
+    "doi": {
+      "@id": "https://mif-spec.dev/ns/ontology/research/attribute/doi",
+      "@type": "mif:Attribute",
+      "name": "doi"
+    },
+    "funder": {
+      "@id": "https://mif-spec.dev/ns/ontology/research/attribute/funder",
+      "@type": "mif:Attribute",
+      "name": "funder"
+    },
+    "grant_id": {
+      "@id": "https://mif-spec.dev/ns/ontology/research/attribute/grant_id",
+      "@type": "mif:Attribute",
+      "name": "grant_id"
+    },
+    "amount": {
+      "@id": "https://mif-spec.dev/ns/ontology/research/attribute/amount",
+      "@type": "mif:Attribute",
+      "name": "amount"
+    },
+    "apparatus_type": {
+      "@id": "https://mif-spec.dev/ns/ontology/research/attribute/apparatus_type",
+      "@type": "mif:Attribute",
+      "name": "apparatus_type"
+    },
+    "manufacturer": {
+      "@id": "https://mif-spec.dev/ns/ontology/research/attribute/manufacturer",
+      "@type": "mif:Attribute",
+      "name": "manufacturer"
+    },
+    "evidence": {
+      "@id": "https://mif-spec.dev/ns/ontology/research/attribute/evidence",
+      "@type": "mif:Attribute",
+      "name": "evidence"
+    },
+    "confidence": {
+      "@id": "https://mif-spec.dev/ns/ontology/mif-base/attribute/confidence",
+      "@type": "mif:Attribute",
+      "name": "confidence"
+    },
+    "observed_date": {
+      "@id": "https://mif-spec.dev/ns/ontology/research/attribute/observed_date",
+      "@type": "mif:Attribute",
+      "name": "observed_date"
+    },
+    "version": {
+      "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/version",
+      "@type": "mif:Attribute",
+      "name": "version"
+    },
+    "documentation_url": {
+      "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/documentation_url",
+      "@type": "mif:Attribute",
+      "name": "documentation_url"
+    }
+  },
   "traits": {
     "cited": {
       "@id": "mif:trait/cited",
@@ -483,7 +653,7 @@
   },
   "relationships": {
     "conducts": {
-      "@id": "mif:relationship/conducts",
+      "@id": "https://mif-spec.dev/ns/ontology/research/relationship/conducts",
       "@type": "mif:Relationship",
       "name": "conducts",
       "description": "An inquiry conducts a procedure",
@@ -496,7 +666,7 @@
       "symmetric": false
     },
     "produces": {
-      "@id": "mif:relationship/produces",
+      "@id": "https://mif-spec.dev/ns/ontology/research/relationship/produces",
       "@type": "mif:Relationship",
       "name": "produces",
       "description": "A procedure produces an observation",
@@ -509,7 +679,7 @@
       "symmetric": false
     },
     "tests": {
-      "@id": "mif:relationship/tests",
+      "@id": "https://mif-spec.dev/ns/ontology/research/relationship/tests",
       "@type": "mif:Relationship",
       "name": "tests",
       "description": "An inquiry tests a proposition",
@@ -522,7 +692,7 @@
       "symmetric": false
     },
     "yields": {
-      "@id": "mif:relationship/yields",
+      "@id": "https://mif-spec.dev/ns/ontology/research/relationship/yields",
       "@type": "mif:Relationship",
       "name": "yields",
       "description": "An inquiry yields a research artifact",
@@ -535,7 +705,7 @@
       "symmetric": false
     },
     "reports-in": {
-      "@id": "mif:relationship/reports-in",
+      "@id": "https://mif-spec.dev/ns/ontology/research/relationship/reports-in",
       "@type": "mif:Relationship",
       "name": "reports-in",
       "description": "An inquiry is reported in a scholarly output",
@@ -548,7 +718,7 @@
       "symmetric": false
     },
     "funded-by": {
-      "@id": "mif:relationship/funded-by",
+      "@id": "https://mif-spec.dev/ns/ontology/research/relationship/funded-by",
       "@type": "mif:Relationship",
       "name": "funded-by",
       "description": "An inquiry is funded by a funding instrument",

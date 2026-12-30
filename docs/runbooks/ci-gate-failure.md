@@ -77,7 +77,7 @@ Filter by `.tool.name`: `CodeQL`, `OSV-Scanner`, or `Trivy`.
 | `build` | `ci.yml` | The site does not build, or a released corpus file is missing or fails its attestation | `gh run view <run-id> --repo "$REPO" --log-failed`; then `npm run build` locally |
 | `style-gate` | `style-gate.yml` | The change breaks the organization's [style guide](https://github.com/modeled-information-format/.github/blob/main/STYLE-GUIDE.md) | `gh run view <run-id> --repo "$REPO" --log-failed` |
 | `changelog-check` | `release.yml` | `CHANGELOG.md` has no `## [X.Y.Z]` heading for the tag, or no text under it | `gh run view <run-id> --repo "$REPO" --log-failed` |
-| `validate-ontologies` | `ci.yml` | An `ontologies/*.ontology.yaml` file fails schema conformance, `subtype_of` integrity, or namespace consistency, uses a name that its `extends` chain does not define or that no document can use, has definitions in conflict, or has an unknown key; an ontology example in the documentation has one of these faults; or its `.ontology.jsonld` or `index.json` is out of date | `gh run view <run-id> --repo "$REPO" --log-failed` |
+| `validate-ontologies` | `ci.yml` | An `ontologies/*.ontology.yaml` file fails schema conformance, `subtype_of` integrity, or namespace consistency, uses a name that its `extends` chain does not define or that no document can use, has definitions in conflict, or has an unknown key; an ontology example in the documentation has one of these faults; or its `.ontology.jsonld`, `.context.jsonld` or `index.json` is out of date | `gh run view <run-id> --repo "$REPO" --log-failed` |
 | `sast` (CodeQL) | `quality-gates.yml`, `gate-sast` in `release.yml` | SAST finding on the workflows/source (`languages: actions`) | Security tab → Code scanning → `tool=CodeQL`; or the `gh api` query above |
 | `sca` (OSV-Scanner) | `quality-gates.yml`, `gate-sca` in `release.yml` | A dependency advisory at severity `high` or above | Security tab → `tool=OSV-Scanner` |
 | `trivy` (IaC/license) | `quality-gates.yml`, `gate-trivy` in `release.yml` | Trivy filesystem scan flagged IaC misconfig or a license | Security tab → `tool=Trivy` |
@@ -172,14 +172,17 @@ Otherwise the log names the failing file and the specific error(s):
   names its own path, or one that neither this ontology nor its ancestors declare. Fix the
   `namespaces:` block named in the error. A `duplicate key '...'` can be in any part of
   the file: search for that key, and remove one of the two.
-- **JSON-LD error** (from `check-jsonld.py`) — a `.ontology.jsonld` file is missing,
+- **JSON-LD error** (from `check-jsonld.py`) — a `.ontology.jsonld` or `.context.jsonld` file is missing,
   has no YAML, or does not say what its YAML says. If the YAML was renamed or removed,
-  delete the old `.ontology.jsonld`. Otherwise update your MIF checkout to its
+  delete the old files. Otherwise update your MIF checkout to its
   `main` branch, because an older generator leaves out keys such as `extends`. Then
-  generate the file again with `scripts/yaml2jsonld.py` from that checkout; do not
+  generate the file again with `scripts/yaml2jsonld.py` from that checkout, a
+  `.context.jsonld` with its option `--context`. A change to an ontology can change the files
+  of those that extend it, so use `--all --path`. Do not
   edit it by hand. Only if a key is still missing, the generator does not know it:
   correct it in the YAML. `cannot be compared` means that one of the two files cannot
-  be read. For a `JSONDecodeError`, generate the JSON-LD again; for any other error,
+  be read, or that a `.context.jsonld` is damaged. For a `JSONDecodeError`, and for a
+  `KeyError` or `ValueError` in a `.context.jsonld`, generate the JSON-LD again; for any other error,
   correct the YAML first.
 - **Input of a workflow step** (`test_every_input_of_a_step_has_the_form_of_a_name`) — a line
   that is no input stands under `with:` in the named workflow. Remove it, or move it to a

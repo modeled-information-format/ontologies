@@ -20,6 +20,10 @@
       "@id": "rdfs:isDefinedBy",
       "@type": "@id"
     },
+    "base_uri": {
+      "@id": "mif:baseUri",
+      "@type": "@id"
+    },
     "extends": {
       "@id": "mif:extends",
       "@type": "@id",
@@ -85,6 +89,41 @@
       "@id": "mif:requiresField",
       "@container": "@list"
     },
+    "attributes": {
+      "@id": "mif:definesAttribute",
+      "@container": "@id"
+    },
+    "mappings": "@nest",
+    "exactMatch": {
+      "@id": "skos:exactMatch",
+      "@type": "@id",
+      "@container": "@set",
+      "@nest": "mappings"
+    },
+    "closeMatch": {
+      "@id": "skos:closeMatch",
+      "@type": "@id",
+      "@container": "@set",
+      "@nest": "mappings"
+    },
+    "broadMatch": {
+      "@id": "skos:broadMatch",
+      "@type": "@id",
+      "@container": "@set",
+      "@nest": "mappings"
+    },
+    "narrowMatch": {
+      "@id": "skos:narrowMatch",
+      "@type": "@id",
+      "@container": "@set",
+      "@nest": "mappings"
+    },
+    "relatedMatch": {
+      "@id": "skos:relatedMatch",
+      "@type": "@id",
+      "@container": "@set",
+      "@nest": "mappings"
+    },
     "relationships": {
       "@id": "mif:definesRelationship",
       "@container": "@id"
@@ -98,6 +137,10 @@
       "@container": "@set"
     },
     "symmetric": "owl:SymmetricProperty",
+    "metadata": {
+      "@id": "mif:takesMetadata",
+      "@type": "@json"
+    },
     "discovery": {
       "@id": "mif:discoveryConfig"
     },
@@ -428,6 +471,143 @@
       }
     }
   ],
+  "attributes": {
+    "responsibility": {
+      "@id": "https://mif-spec.dev/ns/ontology/engineering-base/attribute/responsibility",
+      "@type": "mif:Attribute",
+      "name": "responsibility"
+    },
+    "build": {
+      "@id": "https://mif-spec.dev/ns/ontology/platform-engineering/attribute/build",
+      "@type": "mif:Attribute",
+      "name": "build"
+    },
+    "hosting": {
+      "@id": "https://mif-spec.dev/ns/ontology/platform-engineering/attribute/hosting",
+      "@type": "mif:Attribute",
+      "name": "hosting"
+    },
+    "catalog_kinds": {
+      "@id": "https://mif-spec.dev/ns/ontology/platform-engineering/attribute/catalog_kinds",
+      "@type": "mif:Attribute",
+      "name": "catalog_kinds"
+    },
+    "owner": {
+      "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/owner",
+      "@type": "mif:Attribute",
+      "name": "owner"
+    },
+    "plugin_type": {
+      "@id": "https://mif-spec.dev/ns/ontology/platform-engineering/attribute/plugin_type",
+      "@type": "mif:Attribute",
+      "name": "plugin_type"
+    },
+    "capability": {
+      "@id": "https://mif-spec.dev/ns/ontology/platform-engineering/attribute/capability",
+      "@type": "mif:Attribute",
+      "name": "capability"
+    },
+    "integrates_system": {
+      "@id": "https://mif-spec.dev/ns/ontology/platform-engineering/attribute/integrates_system",
+      "@type": "mif:Attribute",
+      "name": "integrates_system"
+    },
+    "source": {
+      "@id": "https://mif-spec.dev/ns/ontology/mif-base/attribute/source",
+      "@type": "mif:Attribute",
+      "name": "source"
+    },
+    "template_name": {
+      "@id": "https://mif-spec.dev/ns/ontology/platform-engineering/attribute/template_name",
+      "@type": "mif:Attribute",
+      "name": "template_name"
+    },
+    "instantiates": {
+      "@id": "https://mif-spec.dev/ns/ontology/platform-engineering/attribute/instantiates",
+      "@type": "mif:Attribute",
+      "name": "instantiates"
+    },
+    "inputs": {
+      "@id": "https://mif-spec.dev/ns/ontology/platform-engineering/attribute/inputs",
+      "@type": "mif:Attribute",
+      "name": "inputs"
+    },
+    "steps": {
+      "@id": "https://mif-spec.dev/ns/ontology/platform-engineering/attribute/steps",
+      "@type": "mif:Attribute",
+      "name": "steps"
+    },
+    "path_name": {
+      "@id": "https://mif-spec.dev/ns/ontology/platform-engineering/attribute/path_name",
+      "@type": "mif:Attribute",
+      "name": "path_name"
+    },
+    "scope": {
+      "@id": "https://mif-spec.dev/ns/ontology/engineering-base/attribute/scope",
+      "@type": "mif:Attribute",
+      "name": "scope"
+    },
+    "stages": {
+      "@id": "https://mif-spec.dev/ns/ontology/platform-engineering/attribute/stages",
+      "@type": "mif:Attribute",
+      "name": "stages"
+    },
+    "guardrails": {
+      "@id": "https://mif-spec.dev/ns/ontology/platform-engineering/attribute/guardrails",
+      "@type": "mif:Attribute",
+      "name": "guardrails"
+    },
+    "integration_name": {
+      "@id": "https://mif-spec.dev/ns/ontology/platform-engineering/attribute/integration_name",
+      "@type": "mif:Attribute",
+      "name": "integration_name"
+    },
+    "integration_category": {
+      "@id": "https://mif-spec.dev/ns/ontology/platform-engineering/attribute/integration_category",
+      "@type": "mif:Attribute",
+      "name": "integration_category"
+    },
+    "external_system": {
+      "@id": "https://mif-spec.dev/ns/ontology/platform-engineering/attribute/external_system",
+      "@type": "mif:Attribute",
+      "name": "external_system"
+    },
+    "auth_mechanism": {
+      "@id": "https://mif-spec.dev/ns/ontology/platform-engineering/attribute/auth_mechanism",
+      "@type": "mif:Attribute",
+      "name": "auth_mechanism"
+    },
+    "surface": {
+      "@id": "https://mif-spec.dev/ns/ontology/platform-engineering/attribute/surface",
+      "@type": "mif:Attribute",
+      "name": "surface"
+    },
+    "plugin_ref": {
+      "@id": "https://mif-spec.dev/ns/ontology/platform-engineering/attribute/plugin_ref",
+      "@type": "mif:Attribute",
+      "name": "plugin_ref"
+    },
+    "version": {
+      "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/version",
+      "@type": "mif:Attribute",
+      "name": "version"
+    },
+    "changelog": {
+      "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/changelog",
+      "@type": "mif:Attribute",
+      "name": "changelog"
+    },
+    "documentation_url": {
+      "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/documentation_url",
+      "@type": "mif:Attribute",
+      "name": "documentation_url"
+    },
+    "readme_path": {
+      "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/readme_path",
+      "@type": "mif:Attribute",
+      "name": "readme_path"
+    }
+  },
   "traits": {
     "versioned": {
       "@id": "mif:trait/versioned",
@@ -474,7 +654,7 @@
   },
   "relationships": {
     "integrates": {
-      "@id": "mif:relationship/integrates",
+      "@id": "https://mif-spec.dev/ns/ontology/platform-engineering/relationship/integrates",
       "@type": "mif:Relationship",
       "name": "integrates",
       "description": "A developer portal exposes a typed integration to an external system",
@@ -487,7 +667,7 @@
       "symmetric": false
     },
     "extends-portal": {
-      "@id": "mif:relationship/extends-portal",
+      "@id": "https://mif-spec.dev/ns/ontology/platform-engineering/relationship/extends-portal",
       "@type": "mif:Relationship",
       "name": "extends-portal",
       "description": "A plugin extends a developer portal",
@@ -500,7 +680,7 @@
       "symmetric": false
     },
     "provides": {
-      "@id": "mif:relationship/provides",
+      "@id": "https://mif-spec.dev/ns/ontology/platform-engineering/relationship/provides",
       "@type": "mif:Relationship",
       "name": "provides",
       "description": "A developer portal provides golden paths and software templates",
@@ -514,7 +694,7 @@
       "symmetric": false
     },
     "scaffolds": {
-      "@id": "mif:relationship/scaffolds",
+      "@id": "https://mif-spec.dev/ns/ontology/platform-engineering/relationship/scaffolds",
       "@type": "mif:Relationship",
       "name": "scaffolds",
       "description": "A software template scaffolds a component",
@@ -527,7 +707,7 @@
       "symmetric": false
     },
     "bound-to": {
-      "@id": "mif:relationship/bound-to",
+      "@id": "https://mif-spec.dev/ns/ontology/platform-engineering/relationship/bound-to",
       "@type": "mif:Relationship",
       "name": "bound-to",
       "description": "A portal integration binds the portal to an external technology",

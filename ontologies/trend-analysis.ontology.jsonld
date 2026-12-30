@@ -20,6 +20,10 @@
       "@id": "rdfs:isDefinedBy",
       "@type": "@id"
     },
+    "base_uri": {
+      "@id": "mif:baseUri",
+      "@type": "@id"
+    },
     "extends": {
       "@id": "mif:extends",
       "@type": "@id",
@@ -85,6 +89,41 @@
       "@id": "mif:requiresField",
       "@container": "@list"
     },
+    "attributes": {
+      "@id": "mif:definesAttribute",
+      "@container": "@id"
+    },
+    "mappings": "@nest",
+    "exactMatch": {
+      "@id": "skos:exactMatch",
+      "@type": "@id",
+      "@container": "@set",
+      "@nest": "mappings"
+    },
+    "closeMatch": {
+      "@id": "skos:closeMatch",
+      "@type": "@id",
+      "@container": "@set",
+      "@nest": "mappings"
+    },
+    "broadMatch": {
+      "@id": "skos:broadMatch",
+      "@type": "@id",
+      "@container": "@set",
+      "@nest": "mappings"
+    },
+    "narrowMatch": {
+      "@id": "skos:narrowMatch",
+      "@type": "@id",
+      "@container": "@set",
+      "@nest": "mappings"
+    },
+    "relatedMatch": {
+      "@id": "skos:relatedMatch",
+      "@type": "@id",
+      "@container": "@set",
+      "@nest": "mappings"
+    },
     "relationships": {
       "@id": "mif:definesRelationship",
       "@container": "@id"
@@ -98,6 +137,10 @@
       "@container": "@set"
     },
     "symmetric": "owl:SymmetricProperty",
+    "metadata": {
+      "@id": "mif:takesMetadata",
+      "@type": "@json"
+    },
     "discovery": {
       "@id": "mif:discoveryConfig"
     },
@@ -1092,9 +1135,406 @@
       }
     }
   ],
+  "attributes": {
+    "observation": {
+      "@id": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/observation",
+      "@type": "mif:Attribute",
+      "name": "observation"
+    },
+    "source_url": {
+      "@id": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/source_url",
+      "@type": "mif:Attribute",
+      "name": "source_url"
+    },
+    "observed_date": {
+      "@id": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/observed_date",
+      "@type": "mif:Attribute",
+      "name": "observed_date"
+    },
+    "steep_category": {
+      "@id": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/steep_category",
+      "@type": "mif:Attribute",
+      "name": "steep_category"
+    },
+    "novelty": {
+      "@id": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/novelty",
+      "@type": "mif:Attribute",
+      "name": "novelty"
+    },
+    "geographic_scope": {
+      "@id": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/geographic_scope",
+      "@type": "mif:Attribute",
+      "name": "geographic_scope"
+    },
+    "related_driver": {
+      "@id": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/related_driver",
+      "@type": "mif:Attribute",
+      "name": "related_driver"
+    },
+    "description": {
+      "@id": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/description",
+      "@type": "mif:Attribute",
+      "name": "description"
+    },
+    "time_horizon": {
+      "@id": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/time_horizon",
+      "@type": "mif:Attribute",
+      "name": "time_horizon"
+    },
+    "impact_level": {
+      "@id": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/impact_level",
+      "@type": "mif:Attribute",
+      "name": "impact_level"
+    },
+    "evidence_signals": {
+      "@id": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/evidence_signals",
+      "@type": "mif:Attribute",
+      "name": "evidence_signals"
+    },
+    "certainty_level": {
+      "@id": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/certainty_level",
+      "@type": "mif:Attribute",
+      "name": "certainty_level"
+    },
+    "direction": {
+      "@id": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/direction",
+      "@type": "mif:Attribute",
+      "name": "direction"
+    },
+    "evidence": {
+      "@id": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/evidence",
+      "@type": "mif:Attribute",
+      "name": "evidence"
+    },
+    "maturity": {
+      "@id": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/maturity",
+      "@type": "mif:Attribute",
+      "name": "maturity"
+    },
+    "scope": {
+      "@id": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/scope",
+      "@type": "mif:Attribute",
+      "name": "scope"
+    },
+    "strength": {
+      "@id": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/strength",
+      "@type": "mif:Attribute",
+      "name": "strength"
+    },
+    "first_observed": {
+      "@id": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/first_observed",
+      "@type": "mif:Attribute",
+      "name": "first_observed"
+    },
+    "temporal_scale": {
+      "@id": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/temporal_scale",
+      "@type": "mif:Attribute",
+      "name": "temporal_scale"
+    },
+    "sub_trends": {
+      "@id": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/sub_trends",
+      "@type": "mif:Attribute",
+      "name": "sub_trends"
+    },
+    "related_megatrends": {
+      "@id": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/related_megatrends",
+      "@type": "mif:Attribute",
+      "name": "related_megatrends"
+    },
+    "policy_domains_affected": {
+      "@id": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/policy_domains_affected",
+      "@type": "mif:Attribute",
+      "name": "policy_domains_affected"
+    },
+    "last_reviewed": {
+      "@id": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/last_reviewed",
+      "@type": "mif:Attribute",
+      "name": "last_reviewed"
+    },
+    "novelty_stage": {
+      "@id": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/novelty_stage",
+      "@type": "mif:Attribute",
+      "name": "novelty_stage"
+    },
+    "recognition_level": {
+      "@id": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/recognition_level",
+      "@type": "mif:Attribute",
+      "name": "recognition_level"
+    },
+    "competing_issues": {
+      "@id": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/competing_issues",
+      "@type": "mif:Attribute",
+      "name": "competing_issues"
+    },
+    "first_identified": {
+      "@id": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/first_identified",
+      "@type": "mif:Attribute",
+      "name": "first_identified"
+    },
+    "source_signal": {
+      "@id": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/source_signal",
+      "@type": "mif:Attribute",
+      "name": "source_signal"
+    },
+    "policy_relevance": {
+      "@id": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/policy_relevance",
+      "@type": "mif:Attribute",
+      "name": "policy_relevance"
+    },
+    "probability_estimate": {
+      "@id": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/probability_estimate",
+      "@type": "mif:Attribute",
+      "name": "probability_estimate"
+    },
+    "impact_domain": {
+      "@id": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/impact_domain",
+      "@type": "mif:Attribute",
+      "name": "impact_domain"
+    },
+    "trigger_conditions": {
+      "@id": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/trigger_conditions",
+      "@type": "mif:Attribute",
+      "name": "trigger_conditions"
+    },
+    "preparedness_notes": {
+      "@id": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/preparedness_notes",
+      "@type": "mif:Attribute",
+      "name": "preparedness_notes"
+    },
+    "uncertainty_level": {
+      "@id": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/uncertainty_level",
+      "@type": "mif:Attribute",
+      "name": "uncertainty_level"
+    },
+    "axis_pole_low": {
+      "@id": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/axis_pole_low",
+      "@type": "mif:Attribute",
+      "name": "axis_pole_low"
+    },
+    "axis_pole_high": {
+      "@id": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/axis_pole_high",
+      "@type": "mif:Attribute",
+      "name": "axis_pole_high"
+    },
+    "related_drivers": {
+      "@id": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/related_drivers",
+      "@type": "mif:Attribute",
+      "name": "related_drivers"
+    },
+    "scenarios_generated": {
+      "@id": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/scenarios_generated",
+      "@type": "mif:Attribute",
+      "name": "scenarios_generated"
+    },
+    "subject": {
+      "@id": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/subject",
+      "@type": "mif:Attribute",
+      "name": "subject"
+    },
+    "model": {
+      "@id": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/model",
+      "@type": "mif:Attribute",
+      "name": "model"
+    },
+    "current_phase": {
+      "@id": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/current_phase",
+      "@type": "mif:Attribute",
+      "name": "current_phase"
+    },
+    "adopter_segment": {
+      "@id": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/adopter_segment",
+      "@type": "mif:Attribute",
+      "name": "adopter_segment"
+    },
+    "time_to_plateau": {
+      "@id": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/time_to_plateau",
+      "@type": "mif:Attribute",
+      "name": "time_to_plateau"
+    },
+    "critical_mass_reached": {
+      "@id": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/critical_mass_reached",
+      "@type": "mif:Attribute",
+      "name": "critical_mass_reached"
+    },
+    "statement": {
+      "@id": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/statement",
+      "@type": "mif:Attribute",
+      "name": "statement"
+    },
+    "horizon": {
+      "@id": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/horizon",
+      "@type": "mif:Attribute",
+      "name": "horizon"
+    },
+    "confidence_level": {
+      "@id": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/confidence_level",
+      "@type": "mif:Attribute",
+      "name": "confidence_level"
+    },
+    "basis_signals": {
+      "@id": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/basis_signals",
+      "@type": "mif:Attribute",
+      "name": "basis_signals"
+    },
+    "basis_drivers": {
+      "@id": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/basis_drivers",
+      "@type": "mif:Attribute",
+      "name": "basis_drivers"
+    },
+    "scenario_type": {
+      "@id": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/scenario_type",
+      "@type": "mif:Attribute",
+      "name": "scenario_type"
+    },
+    "created_date": {
+      "@id": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/created_date",
+      "@type": "mif:Attribute",
+      "name": "created_date"
+    },
+    "author": {
+      "@id": "https://mif-spec.dev/ns/ontology/mif-base/attribute/author",
+      "@type": "mif:Attribute",
+      "name": "author"
+    },
+    "narrative": {
+      "@id": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/narrative",
+      "@type": "mif:Attribute",
+      "name": "narrative"
+    },
+    "critical_uncertainties_used": {
+      "@id": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/critical_uncertainties_used",
+      "@type": "mif:Attribute",
+      "name": "critical_uncertainties_used"
+    },
+    "key_drivers": {
+      "@id": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/key_drivers",
+      "@type": "mif:Attribute",
+      "name": "key_drivers"
+    },
+    "plausibility_rationale": {
+      "@id": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/plausibility_rationale",
+      "@type": "mif:Attribute",
+      "name": "plausibility_rationale"
+    },
+    "world_state": {
+      "@id": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/world_state",
+      "@type": "mif:Attribute",
+      "name": "world_state"
+    },
+    "label": {
+      "@id": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/label",
+      "@type": "mif:Attribute",
+      "name": "label"
+    },
+    "horizon_type": {
+      "@id": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/horizon_type",
+      "@type": "mif:Attribute",
+      "name": "horizon_type"
+    },
+    "time_span": {
+      "@id": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/time_span",
+      "@type": "mif:Attribute",
+      "name": "time_span"
+    },
+    "dominant_system": {
+      "@id": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/dominant_system",
+      "@type": "mif:Attribute",
+      "name": "dominant_system"
+    },
+    "key_innovations": {
+      "@id": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/key_innovations",
+      "@type": "mif:Attribute",
+      "name": "key_innovations"
+    },
+    "mindset_type": {
+      "@id": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/mindset_type",
+      "@type": "mif:Attribute",
+      "name": "mindset_type"
+    },
+    "transition_triggers": {
+      "@id": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/transition_triggers",
+      "@type": "mif:Attribute",
+      "name": "transition_triggers"
+    },
+    "order": {
+      "@id": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/order",
+      "@type": "mif:Attribute",
+      "name": "order"
+    },
+    "parent_change": {
+      "@id": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/parent_change",
+      "@type": "mif:Attribute",
+      "name": "parent_change"
+    },
+    "valence": {
+      "@id": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/valence",
+      "@type": "mif:Attribute",
+      "name": "valence"
+    },
+    "target_horizon": {
+      "@id": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/target_horizon",
+      "@type": "mif:Attribute",
+      "name": "target_horizon"
+    },
+    "normative_basis": {
+      "@id": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/normative_basis",
+      "@type": "mif:Attribute",
+      "name": "normative_basis"
+    },
+    "stakeholders": {
+      "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/stakeholders",
+      "@type": "mif:Attribute",
+      "name": "stakeholders"
+    },
+    "backcasting_pathway": {
+      "@id": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/backcasting_pathway",
+      "@type": "mif:Attribute",
+      "name": "backcasting_pathway"
+    },
+    "key_milestones": {
+      "@id": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/key_milestones",
+      "@type": "mif:Attribute",
+      "name": "key_milestones"
+    },
+    "values_underpinning": {
+      "@id": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/values_underpinning",
+      "@type": "mif:Attribute",
+      "name": "values_underpinning"
+    },
+    "target_vision": {
+      "@id": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/target_vision",
+      "@type": "mif:Attribute",
+      "name": "target_vision"
+    },
+    "milestones": {
+      "@id": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/milestones",
+      "@type": "mif:Attribute",
+      "name": "milestones"
+    },
+    "technology_areas": {
+      "@id": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/technology_areas",
+      "@type": "mif:Attribute",
+      "name": "technology_areas"
+    },
+    "resource_requirements": {
+      "@id": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/resource_requirements",
+      "@type": "mif:Attribute",
+      "name": "resource_requirements"
+    },
+    "dependencies": {
+      "@id": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/dependencies",
+      "@type": "mif:Attribute",
+      "name": "dependencies"
+    },
+    "last_updated": {
+      "@id": "https://mif-spec.dev/ns/ontology/trend-analysis/attribute/last_updated",
+      "@type": "mif:Attribute",
+      "name": "last_updated"
+    }
+  },
   "relationships": {
     "causes": {
-      "@id": "mif:relationship/causes",
+      "@id": "https://mif-spec.dev/ns/ontology/trend-analysis/relationship/causes",
       "@type": "mif:Relationship",
       "name": "causes",
       "description": "A driver causes a trend (IFTF: drivers produce trends/signals)",
@@ -1107,7 +1547,7 @@
       "symmetric": false
     },
     "matures-into": {
-      "@id": "mif:relationship/matures-into",
+      "@id": "https://mif-spec.dev/ns/ontology/trend-analysis/relationship/matures-into",
       "@type": "mif:Relationship",
       "name": "matures-into",
       "description": "A signal matures into a trend (IFTF: weak signal strengthens into a visible trend)",
@@ -1120,7 +1560,7 @@
       "symmetric": false
     },
     "indicates": {
-      "@id": "mif:relationship/indicates",
+      "@id": "https://mif-spec.dev/ns/ontology/trend-analysis/relationship/indicates",
       "@type": "mif:Relationship",
       "name": "indicates",
       "description": "A signal indicates a driver (IFTF: signals are symptoms of drivers)",
@@ -1133,7 +1573,7 @@
       "symmetric": false
     },
     "placed-on": {
-      "@id": "mif:relationship/placed-on",
+      "@id": "https://mif-spec.dev/ns/ontology/trend-analysis/relationship/placed-on",
       "@type": "mif:Relationship",
       "name": "placed-on",
       "description": "A trend is placed on an adoption-curve (Rogers/Gartner: a trend is positioned on an S-curve or hype cycle)",
@@ -1146,7 +1586,7 @@
       "symmetric": false
     },
     "projected-as": {
-      "@id": "mif:relationship/projected-as",
+      "@id": "https://mif-spec.dev/ns/ontology/trend-analysis/relationship/projected-as",
       "@type": "mif:Relationship",
       "name": "projected-as",
       "description": "A trend is projected as a forecast",
@@ -1159,7 +1599,7 @@
       "symmetric": false
     },
     "shaped-by": {
-      "@id": "mif:relationship/shaped-by",
+      "@id": "https://mif-spec.dev/ns/ontology/trend-analysis/relationship/shaped-by",
       "@type": "mif:Relationship",
       "name": "shaped-by",
       "description": "A megatrend is shaped by a driver (a megatrend aggregates structural drivers)",
@@ -1172,7 +1612,7 @@
       "symmetric": false
     },
     "contains": {
-      "@id": "mif:relationship/contains",
+      "@id": "https://mif-spec.dev/ns/ontology/trend-analysis/relationship/contains",
       "@type": "mif:Relationship",
       "name": "contains",
       "description": "A megatrend contains a trend (near-term trends express a megatrend)",
@@ -1185,7 +1625,7 @@
       "symmetric": false
     },
     "synthesizes": {
-      "@id": "mif:relationship/synthesizes",
+      "@id": "https://mif-spec.dev/ns/ontology/trend-analysis/relationship/synthesizes",
       "@type": "mif:Relationship",
       "name": "synthesizes",
       "description": "A scenario synthesizes its driving forces (built from drivers and megatrends)",
@@ -1199,7 +1639,7 @@
       "symmetric": false
     },
     "incorporated-in": {
-      "@id": "mif:relationship/incorporated-in",
+      "@id": "https://mif-spec.dev/ns/ontology/trend-analysis/relationship/incorporated-in",
       "@type": "mif:Relationship",
       "name": "incorporated-in",
       "description": "A wild-card is incorporated in a scenario (wild-card scenarios are a planning technique)",
@@ -1212,7 +1652,7 @@
       "symmetric": false
     },
     "disrupts": {
-      "@id": "mif:relationship/disrupts",
+      "@id": "https://mif-spec.dev/ns/ontology/trend-analysis/relationship/disrupts",
       "@type": "mif:Relationship",
       "name": "disrupts",
       "description": "A wild-card disrupts a trend or megatrend (it ruptures established trajectories)",
@@ -1226,7 +1666,7 @@
       "symmetric": false
     },
     "constrains": {
-      "@id": "mif:relationship/constrains",
+      "@id": "https://mif-spec.dev/ns/ontology/trend-analysis/relationship/constrains",
       "@type": "mif:Relationship",
       "name": "constrains",
       "description": "A critical-uncertainty constrains and differentiates the scenario space (Shell/GBN 2x2 axis)",
@@ -1239,7 +1679,7 @@
       "symmetric": false
     },
     "generates": {
-      "@id": "mif:relationship/generates",
+      "@id": "https://mif-spec.dev/ns/ontology/trend-analysis/relationship/generates",
       "@type": "mif:Relationship",
       "name": "generates",
       "description": "A driver produces a trend (IFTF: drivers precipitate visible trends)",
@@ -1252,7 +1692,7 @@
       "symmetric": false
     },
     "grounds": {
-      "@id": "mif:relationship/grounds",
+      "@id": "https://mif-spec.dev/ns/ontology/trend-analysis/relationship/grounds",
       "@type": "mif:Relationship",
       "name": "grounds",
       "description": "A driver grounds a forecast (IFTF: drivers/trends are building blocks of forecasts)",
@@ -1265,7 +1705,7 @@
       "symmetric": false
     },
     "informs": {
-      "@id": "mif:relationship/informs",
+      "@id": "https://mif-spec.dev/ns/ontology/trend-analysis/relationship/informs",
       "@type": "mif:Relationship",
       "name": "informs",
       "description": "A scenario informs a vision (OECD-OPSI: scenarios reveal futures from which a preferred future is selected)",
@@ -1278,7 +1718,7 @@
       "symmetric": false
     },
     "operationalizes": {
-      "@id": "mif:relationship/operationalizes",
+      "@id": "https://mif-spec.dev/ns/ontology/trend-analysis/relationship/operationalizes",
       "@type": "mif:Relationship",
       "name": "operationalizes",
       "description": "A vision operationalizes into a roadmap (backcasting works backward from a vision to a time-sequenced roadmap)",
@@ -1291,7 +1731,7 @@
       "symmetric": false
     },
     "produces": {
-      "@id": "mif:relationship/produces",
+      "@id": "https://mif-spec.dev/ns/ontology/trend-analysis/relationship/produces",
       "@type": "mif:Relationship",
       "name": "produces",
       "description": "A trend produces an implication (Futures Wheel: a trend produces cascading implications)",
@@ -1304,7 +1744,7 @@
       "symmetric": false
     },
     "specializes": {
-      "@id": "mif:relationship/specializes",
+      "@id": "https://mif-spec.dev/ns/ontology/trend-analysis/relationship/specializes",
       "@type": "mif:Relationship",
       "name": "specializes",
       "description": "A megatrend specializes a trend (rdfs:subClassOf \u2014 megatrend is a structural subtype of trend)",
@@ -1317,7 +1757,7 @@
       "symmetric": false
     },
     "intensifies": {
-      "@id": "mif:relationship/intensifies",
+      "@id": "https://mif-spec.dev/ns/ontology/trend-analysis/relationship/intensifies",
       "@type": "mif:Relationship",
       "name": "intensifies",
       "description": "A wild-card intensifies a critical-uncertainty (rdfs:subClassOf \u2014 a wild card is a low-probability, very-high-impact subtype of critical uncertainty)",

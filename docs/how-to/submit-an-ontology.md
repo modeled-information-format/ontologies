@@ -43,12 +43,13 @@ trait composition, entity types, and how `extends` resolves) live in
 [Add a domain ontology](https://modeled-information-format.github.io/ontologies/how-to/add-a-domain-ontology/); follow that recipe, then
 return here to submit.
 
-The deliverable is three files, directly under `ontologies/`, and a line in
+The deliverable is four files, directly under `ontologies/`, and a line in
 `CHANGELOG.md`:
 
 ```text
 ontologies/<your-domain>.ontology.yaml     # the source you author by hand
 ontologies/<your-domain>.ontology.jsonld   # the projection a parser resolves
+ontologies/<your-domain>.context.jsonld    # the context for concepts that use it
 ontologies/index.json                      # the list of every ontology, regenerated
 ```
 
@@ -107,8 +108,9 @@ from. Do not duplicate the authoring recipe here. Come back from
 
 ### 3. Generate the JSON-LD projection
 
-The corpus commits each ontology twice: the `*.ontology.yaml` a person reads and
-the `*.ontology.jsonld` a parser resolves. They are the same model, but the
+The corpus commits each ontology twice, the `*.ontology.yaml` a person reads and
+the `*.ontology.jsonld` a parser resolves, and a `*.context.jsonld` for the concepts
+that use it. The first two are the same model, but the
 JSON-LD leaves out a few keys: `abstract`, `disposition`, `prior_art`,
 `source_class`, and `source_vocab` of an entity type, and `description` and
 `strategies` of `discovery`. Generate the projection from your MIF checkout:
@@ -116,17 +118,23 @@ JSON-LD leaves out a few keys: `abstract`, `disposition`, `prior_art`,
 ```bash
 python3 /path/to/MIF/scripts/yaml2jsonld.py \
   ontologies/<your-domain>.ontology.yaml
+python3 /path/to/MIF/scripts/yaml2jsonld.py --context \
+  ontologies/<your-domain>.ontology.yaml
 ```
 
-This writes `ontologies/<your-domain>.ontology.jsonld` beside the YAML. Then list
+This writes `ontologies/<your-domain>.ontology.jsonld` beside the YAML, and
+`ontologies/<your-domain>.context.jsonld`, the JSON-LD context that gives the
+attributes and relationships of a concept their addresses in RDF. The context needs
+MIF 1.7.0 or later. Then list
 your ontology in `ontologies/index.json`:
 
 ```bash
 bash scripts/gen-ontology-index.sh
 ```
 
-You will commit all three files. Run both commands again after each change to the
-YAML.
+You will commit all four files. Run all commands again after each change to the
+YAML. If other ontologies extend the one that you change, their files can change too:
+use `--all --path ontologies` in place of the file name, with and without `--context`.
 
 ### 4. Validate locally
 
@@ -166,7 +174,8 @@ fields that it requires. Entity types and traits must not lead back to themselve
 the namespace trees: no duplicate namespace key within an ontology, the same
 `type_hint` wherever the ontologies of one `extends` chain state one for a namespace
 path (one that is left out is inherited), and no `replaces` reference to an undeclared path.
-`check-jsonld.py` checks that each `.ontology.jsonld` says what its YAML says, and
+`check-jsonld.py` checks that each `.ontology.jsonld` and each `.context.jsonld` says
+what its YAML says, and
 `gen-ontology-index.sh --check` that `ontologies/index.json` is up to date. Each
 validator prints a success line and exits `0` when clean. Fix anything they
 report before you open the pull request;
@@ -185,13 +194,14 @@ everything in one change:
 ```bash
 git add ontologies/<your-domain>.ontology.yaml \
         ontologies/<your-domain>.ontology.jsonld \
+        ontologies/<your-domain>.context.jsonld \
         ontologies/index.json \
         CHANGELOG.md
 git commit -m "feat(ontologies): add the <your-domain> ontology"
 ```
 
 The YAML and the JSON-LD are the same model read two ways, and the index lists them;
-CI rejects a pull request where one of the three is missing or out of date.
+CI rejects a pull request where one of the generated files is missing or out of date.
 
 ### 6. Open a pull request
 
@@ -249,12 +259,12 @@ projection, reviewed, merged, and released.
       `_` prefix (`_semantic`, `_episodic`, `_procedural`); domain namespaces do
       not. Many older ontologies here lack the `_`; do not copy that. See
       [Underscore-prefixed base namespaces](https://modeled-information-format.github.io/ontologies/adr/adr-001-underscore-prefixed-base-namespaces/).
-- [ ] `ontologies/<your-domain>.ontology.jsonld` is regenerated and committed
-      beside the YAML.
+- [ ] `ontologies/<your-domain>.ontology.jsonld` and `<your-domain>.context.jsonld` are
+      regenerated and committed beside the YAML.
 - [ ] `ontologies/index.json` is regenerated and committed too.
 - [ ] `CHANGELOG.md` has a line for your ontology under `[Unreleased]`.
 - [ ] No `pack.json`, no per-ontology directory, and no per-ontology README; the
-      submission is the two flat files, the index, and the changelog line only.
+      submission is the three flat files, the index, and the changelog line only.
 - [ ] `validate-ontologies.py`, `validate-namespaces.py`, `check-jsonld.py` and
       `gen-ontology-index.sh --check` pass.
 - [ ] Pull request gates are green.

@@ -20,6 +20,10 @@
       "@id": "rdfs:isDefinedBy",
       "@type": "@id"
     },
+    "base_uri": {
+      "@id": "mif:baseUri",
+      "@type": "@id"
+    },
     "extends": {
       "@id": "mif:extends",
       "@type": "@id",
@@ -85,6 +89,41 @@
       "@id": "mif:requiresField",
       "@container": "@list"
     },
+    "attributes": {
+      "@id": "mif:definesAttribute",
+      "@container": "@id"
+    },
+    "mappings": "@nest",
+    "exactMatch": {
+      "@id": "skos:exactMatch",
+      "@type": "@id",
+      "@container": "@set",
+      "@nest": "mappings"
+    },
+    "closeMatch": {
+      "@id": "skos:closeMatch",
+      "@type": "@id",
+      "@container": "@set",
+      "@nest": "mappings"
+    },
+    "broadMatch": {
+      "@id": "skos:broadMatch",
+      "@type": "@id",
+      "@container": "@set",
+      "@nest": "mappings"
+    },
+    "narrowMatch": {
+      "@id": "skos:narrowMatch",
+      "@type": "@id",
+      "@container": "@set",
+      "@nest": "mappings"
+    },
+    "relatedMatch": {
+      "@id": "skos:relatedMatch",
+      "@type": "@id",
+      "@container": "@set",
+      "@nest": "mappings"
+    },
     "relationships": {
       "@id": "mif:definesRelationship",
       "@container": "@id"
@@ -98,6 +137,10 @@
       "@container": "@set"
     },
     "symmetric": "owl:SymmetricProperty",
+    "metadata": {
+      "@id": "mif:takesMetadata",
+      "@type": "@json"
+    },
     "discovery": {
       "@id": "mif:discoveryConfig"
     },
@@ -555,9 +598,116 @@
       }
     }
   ],
+  "attributes": {
+    "pacs_code": {
+      "@id": "https://mif-spec.dev/ns/ontology/physical-science-base/attribute/pacs_code",
+      "@type": "mif:Attribute",
+      "name": "pacs_code"
+    },
+    "title": {
+      "@id": "https://mif-spec.dev/ns/ontology/research/attribute/title",
+      "@type": "mif:Attribute",
+      "name": "title"
+    },
+    "storm_phase": {
+      "@id": "https://mif-spec.dev/ns/ontology/heliophysics/attribute/storm_phase",
+      "@type": "mif:Attribute",
+      "name": "storm_phase"
+    },
+    "variable": {
+      "@id": "https://mif-spec.dev/ns/ontology/research/attribute/variable",
+      "@type": "mif:Attribute",
+      "name": "variable"
+    },
+    "symbol": {
+      "@id": "https://mif-spec.dev/ns/ontology/physical-science-base/attribute/symbol",
+      "@type": "mif:Attribute",
+      "name": "symbol"
+    },
+    "value": {
+      "@id": "https://mif-spec.dev/ns/ontology/research/attribute/value",
+      "@type": "mif:Attribute",
+      "name": "value"
+    },
+    "unit": {
+      "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/unit",
+      "@type": "mif:Attribute",
+      "name": "unit"
+    },
+    "index_family": {
+      "@id": "https://mif-spec.dev/ns/ontology/heliophysics/attribute/index_family",
+      "@type": "mif:Attribute",
+      "name": "index_family"
+    },
+    "flare_class": {
+      "@id": "https://mif-spec.dev/ns/ontology/heliophysics/attribute/flare_class",
+      "@type": "mif:Attribute",
+      "name": "flare_class"
+    },
+    "asset_type": {
+      "@id": "https://mif-spec.dev/ns/ontology/heliophysics/attribute/asset_type",
+      "@type": "mif:Attribute",
+      "name": "asset_type"
+    },
+    "visibility_forecast_model": {
+      "@id": "https://mif-spec.dev/ns/ontology/heliophysics/attribute/visibility_forecast_model",
+      "@type": "mif:Attribute",
+      "name": "visibility_forecast_model"
+    },
+    "latitude": {
+      "@id": "https://mif-spec.dev/ns/ontology/heliophysics/attribute/latitude",
+      "@type": "mif:Attribute",
+      "name": "latitude"
+    },
+    "longitude": {
+      "@id": "https://mif-spec.dev/ns/ontology/heliophysics/attribute/longitude",
+      "@type": "mif:Attribute",
+      "name": "longitude"
+    },
+    "reported_at": {
+      "@id": "https://mif-spec.dev/ns/ontology/heliophysics/attribute/reported_at",
+      "@type": "mif:Attribute",
+      "name": "reported_at"
+    },
+    "scale": {
+      "@id": "https://mif-spec.dev/ns/ontology/heliophysics/attribute/scale",
+      "@type": "mif:Attribute",
+      "name": "scale"
+    },
+    "level": {
+      "@id": "https://mif-spec.dev/ns/ontology/heliophysics/attribute/level",
+      "@type": "mif:Attribute",
+      "name": "level"
+    },
+    "event_name": {
+      "@id": "https://mif-spec.dev/ns/ontology/heliophysics/attribute/event_name",
+      "@type": "mif:Attribute",
+      "name": "event_name"
+    },
+    "issued_at": {
+      "@id": "https://mif-spec.dev/ns/ontology/heliophysics/attribute/issued_at",
+      "@type": "mif:Attribute",
+      "name": "issued_at"
+    },
+    "platform_type": {
+      "@id": "https://mif-spec.dev/ns/ontology/heliophysics/attribute/platform_type",
+      "@type": "mif:Attribute",
+      "name": "platform_type"
+    },
+    "operator": {
+      "@id": "https://mif-spec.dev/ns/ontology/heliophysics/attribute/operator",
+      "@type": "mif:Attribute",
+      "name": "operator"
+    },
+    "orbit_or_location": {
+      "@id": "https://mif-spec.dev/ns/ontology/heliophysics/attribute/orbit_or_location",
+      "@type": "mif:Attribute",
+      "name": "orbit_or_location"
+    }
+  },
   "relationships": {
     "triggers": {
-      "@id": "mif:relationship/triggers",
+      "@id": "https://mif-spec.dev/ns/ontology/heliophysics/relationship/triggers",
       "@type": "mif:Relationship",
       "name": "triggers",
       "description": "A solar/heliophysical event triggers a downstream geomagnetic or grid effect",
@@ -572,7 +722,7 @@
       "symmetric": false
     },
     "measured-by": {
-      "@id": "mif:relationship/measured-by",
+      "@id": "https://mif-spec.dev/ns/ontology/heliophysics/relationship/measured-by",
       "@type": "mif:Relationship",
       "name": "measured-by",
       "description": "A heliophysics quantity or observation is measured by a space-weather observatory",

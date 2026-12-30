@@ -20,6 +20,10 @@
       "@id": "rdfs:isDefinedBy",
       "@type": "@id"
     },
+    "base_uri": {
+      "@id": "mif:baseUri",
+      "@type": "@id"
+    },
     "extends": {
       "@id": "mif:extends",
       "@type": "@id",
@@ -85,6 +89,41 @@
       "@id": "mif:requiresField",
       "@container": "@list"
     },
+    "attributes": {
+      "@id": "mif:definesAttribute",
+      "@container": "@id"
+    },
+    "mappings": "@nest",
+    "exactMatch": {
+      "@id": "skos:exactMatch",
+      "@type": "@id",
+      "@container": "@set",
+      "@nest": "mappings"
+    },
+    "closeMatch": {
+      "@id": "skos:closeMatch",
+      "@type": "@id",
+      "@container": "@set",
+      "@nest": "mappings"
+    },
+    "broadMatch": {
+      "@id": "skos:broadMatch",
+      "@type": "@id",
+      "@container": "@set",
+      "@nest": "mappings"
+    },
+    "narrowMatch": {
+      "@id": "skos:narrowMatch",
+      "@type": "@id",
+      "@container": "@set",
+      "@nest": "mappings"
+    },
+    "relatedMatch": {
+      "@id": "skos:relatedMatch",
+      "@type": "@id",
+      "@container": "@set",
+      "@nest": "mappings"
+    },
     "relationships": {
       "@id": "mif:definesRelationship",
       "@container": "@id"
@@ -98,6 +137,10 @@
       "@container": "@set"
     },
     "symmetric": "owl:SymmetricProperty",
+    "metadata": {
+      "@id": "mif:takesMetadata",
+      "@type": "@json"
+    },
     "discovery": {
       "@id": "mif:discoveryConfig"
     },
@@ -508,9 +551,121 @@
       }
     }
   ],
+  "attributes": {
+    "device_category": {
+      "@id": "https://mif-spec.dev/ns/ontology/non-ionizing-radiation/attribute/device_category",
+      "@type": "mif:Attribute",
+      "name": "device_category"
+    },
+    "nominal_frequency_hz": {
+      "@id": "https://mif-spec.dev/ns/ontology/non-ionizing-radiation/attribute/nominal_frequency_hz",
+      "@type": "mif:Attribute",
+      "name": "nominal_frequency_hz"
+    },
+    "operating_frequency_hz": {
+      "@id": "https://mif-spec.dev/ns/ontology/non-ionizing-radiation/attribute/operating_frequency_hz",
+      "@type": "mif:Attribute",
+      "name": "operating_frequency_hz"
+    },
+    "variable": {
+      "@id": "https://mif-spec.dev/ns/ontology/research/attribute/variable",
+      "@type": "mif:Attribute",
+      "name": "variable"
+    },
+    "symbol": {
+      "@id": "https://mif-spec.dev/ns/ontology/physical-science-base/attribute/symbol",
+      "@type": "mif:Attribute",
+      "name": "symbol"
+    },
+    "value": {
+      "@id": "https://mif-spec.dev/ns/ontology/research/attribute/value",
+      "@type": "mif:Attribute",
+      "name": "value"
+    },
+    "unit": {
+      "@id": "https://mif-spec.dev/ns/ontology/shared-traits/attribute/unit",
+      "@type": "mif:Attribute",
+      "name": "unit"
+    },
+    "field_type": {
+      "@id": "https://mif-spec.dev/ns/ontology/non-ionizing-radiation/attribute/field_type",
+      "@type": "mif:Attribute",
+      "name": "field_type"
+    },
+    "metric_type": {
+      "@id": "https://mif-spec.dev/ns/ontology/non-ionizing-radiation/attribute/metric_type",
+      "@type": "mif:Attribute",
+      "name": "metric_type"
+    },
+    "averaging_mass_g": {
+      "@id": "https://mif-spec.dev/ns/ontology/non-ionizing-radiation/attribute/averaging_mass_g",
+      "@type": "mif:Attribute",
+      "name": "averaging_mass_g"
+    },
+    "standard_body": {
+      "@id": "https://mif-spec.dev/ns/ontology/non-ionizing-radiation/attribute/standard_body",
+      "@type": "mif:Attribute",
+      "name": "standard_body"
+    },
+    "limit_type": {
+      "@id": "https://mif-spec.dev/ns/ontology/non-ionizing-radiation/attribute/limit_type",
+      "@type": "mif:Attribute",
+      "name": "limit_type"
+    },
+    "frequency_range": {
+      "@id": "https://mif-spec.dev/ns/ontology/non-ionizing-radiation/attribute/frequency_range",
+      "@type": "mif:Attribute",
+      "name": "frequency_range"
+    },
+    "agent": {
+      "@id": "https://mif-spec.dev/ns/ontology/non-ionizing-radiation/attribute/agent",
+      "@type": "mif:Attribute",
+      "name": "agent"
+    },
+    "group": {
+      "@id": "https://mif-spec.dev/ns/ontology/non-ionizing-radiation/attribute/group",
+      "@type": "mif:Attribute",
+      "name": "group"
+    },
+    "monograph_volume": {
+      "@id": "https://mif-spec.dev/ns/ontology/non-ionizing-radiation/attribute/monograph_volume",
+      "@type": "mif:Attribute",
+      "name": "monograph_volume"
+    },
+    "evaluation_year": {
+      "@id": "https://mif-spec.dev/ns/ontology/non-ionizing-radiation/attribute/evaluation_year",
+      "@type": "mif:Attribute",
+      "name": "evaluation_year"
+    },
+    "code": {
+      "@id": "https://mif-spec.dev/ns/ontology/clinical-health-base/attribute/code",
+      "@type": "mif:Attribute",
+      "name": "code"
+    },
+    "observation_id": {
+      "@id": "https://mif-spec.dev/ns/ontology/clinical-health-base/attribute/observation_id",
+      "@type": "mif:Attribute",
+      "name": "observation_id"
+    },
+    "exposure_source": {
+      "@id": "https://mif-spec.dev/ns/ontology/non-ionizing-radiation/attribute/exposure_source",
+      "@type": "mif:Attribute",
+      "name": "exposure_source"
+    },
+    "outcome": {
+      "@id": "https://mif-spec.dev/ns/ontology/non-ionizing-radiation/attribute/outcome",
+      "@type": "mif:Attribute",
+      "name": "outcome"
+    },
+    "association_strength": {
+      "@id": "https://mif-spec.dev/ns/ontology/non-ionizing-radiation/attribute/association_strength",
+      "@type": "mif:Attribute",
+      "name": "association_strength"
+    }
+  },
   "relationships": {
     "exposes": {
-      "@id": "mif:relationship/exposes",
+      "@id": "https://mif-spec.dev/ns/ontology/non-ionizing-radiation/relationship/exposes",
       "@type": "mif:Relationship",
       "name": "exposes",
       "description": "An EMF source produces an exposure quantity a subject may be exposed to",
@@ -526,7 +681,7 @@
       "symmetric": false
     },
     "bounded-by": {
-      "@id": "mif:relationship/bounded-by",
+      "@id": "https://mif-spec.dev/ns/ontology/non-ionizing-radiation/relationship/bounded-by",
       "@type": "mif:Relationship",
       "name": "bounded-by",
       "description": "A measured exposure quantity is compared against a named regulatory exposure limit",
