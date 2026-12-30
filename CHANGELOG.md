@@ -68,7 +68,7 @@ this file tracks the corpus as a whole.
 - **`observability` 0.4.2** and **`software-security` 0.4.2** correct their opening
   comments on where their types are declared. Nothing else in them changes.
 - **`mif-docs` 1.2.0**, a version that was never released before, extends
-  `shared-traits`, which defines the `versioned` and `documented` traits that 17 of its document types use. Documents of those types
+  `shared-traits`, which defines the `versioned` and `documented` traits that its document types use. Documents of those types
   may now carry `version`, `changelog`, `documentation_url`, and `readme_path`. All
   four are optional, but one that is there must have the form that the trait gives.
   If you keep your own copies of ontologies, `mif-docs` now also needs
@@ -77,6 +77,8 @@ this file tracks the corpus as a whole.
   the setting of the ontology in use decides for its inherited patterns too, and the
   default is `false`. A tool that follows this rule can now suggest namespaces
   for documents that use `mif-docs`, from the 19 patterns that it inherits from `mif-base`.
+  It also has a new document type, `process-document`, for a business process document
+  or a standard operating procedure.
 - `scripts/validate-namespaces.py` accepts a namespace that an ontology declares again
   without a `type_hint`: it is inherited. Different ones in one `extends` chain still
   fail, which is stricter than MIF. That now includes two parents that do not extend each

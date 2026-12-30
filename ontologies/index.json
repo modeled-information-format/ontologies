@@ -116,7 +116,7 @@
         "shared-traits"
       ],
       "file": "mif-docs.ontology.yaml",
-      "sha256": "99e2e46504d99b02921a3d529c385ccf44cc1f2f73866016f59f107426548b54",
+      "sha256": "5147b8878d833a0cc7d19407ad68da2470abc06adae67ed668c4c8e16a0f8132",
       "version": "1.2.0"
     },
     "mif-generic": {

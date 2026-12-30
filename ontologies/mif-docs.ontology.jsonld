@@ -177,7 +177,7 @@
           "@id": "mif:namespace/procedural/operations",
           "@type": "mif:Namespace",
           "name": "operations",
-          "description": "Runbooks, playbooks, task plans",
+          "description": "Runbooks, playbooks, process documents, task plans",
           "type_hint": "procedural"
         },
         "learning": {
@@ -365,6 +365,17 @@
       "base": "procedural",
       "description": "A strategic incident playbook",
       "traits": [
+        "mif:trait/documented"
+      ]
+    },
+    {
+      "@id": "mif:entityType/process-document",
+      "@type": "mif:EntityType",
+      "name": "process-document",
+      "base": "procedural",
+      "description": "A business process document or standard operating procedure (SOP)",
+      "traits": [
+        "mif:trait/versioned",
         "mif:trait/documented"
       ]
     },
