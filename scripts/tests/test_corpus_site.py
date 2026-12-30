@@ -331,7 +331,8 @@ class PageIdTests(unittest.TestCase):
         found: dict[str, str] = {}
         for page in pages:
             with self.subTest(str(page.relative_to(root))):
-                match = re.match(r"---\n(?:.*\n)*?id: (\S+)\n", page.read_text(encoding="utf-8"))
+                front = page.read_text(encoding="utf-8").split("\n---\n")[0]  # not an example below it
+                match = re.search(r"(?m)^id: (\S+)$", front)
                 assert match is not None, "the page has no id"
                 self.assertEqual(str(uuid.UUID(match[1])), match[1])
                 self.assertNotIn(match[1], found)

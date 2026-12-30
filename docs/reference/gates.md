@@ -2,7 +2,7 @@
 id: e7e7dd86-9a7b-56d3-8e17-32dbd57e505c
 type: semantic
 created: '2026-06-30T12:00:00Z'
-modified: '2026-12-29T00:00:00Z'
+modified: '2026-12-30T00:00:00Z'
 namespace: reference/attested-pipeline
 title: Quality Gates and Workflows
 tags:
@@ -72,6 +72,9 @@ Trigger: every push and pull request to `main`; `workflow_dispatch`.
 | `scripts/validate-namespaces.py` | The namespace trees agree across the `extends` graph |
 | `scripts/check-jsonld.py` | Each `.ontology.jsonld` says what its YAML says |
 | `scripts/gen-ontology-index.sh --check` | `ontologies/index.json` matches the files |
+
+`test_corpus_site.py` also checks that each page of the documentation has a UUID of its own as
+its `id`.
 
 ---
 
