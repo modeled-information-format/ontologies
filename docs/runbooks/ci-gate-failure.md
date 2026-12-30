@@ -139,6 +139,12 @@ Otherwise the log names the failing file and the specific error(s):
   the field in the `schema.properties` of the entity type, or correct one of the traits.
 - **Relationship in conflict** (`[...] state '...' differently`) — two ontologies that this
   one extends disagree on a field of the relationship. State that field in this ontology.
+- **Replaced type** (`inherited entity_type '...': does not require the field ...`) — an
+  entity type that replaces an inherited one requires a field that an inherited subtype does
+  not. Do not require it, or declare that subtype here too, with the field. If two parents
+  cause it together, declare one of the two types here.
+- **Circle of types or traits** (`... leads back to each of them`) — take one of the
+  `subtype_of` or `extends` entries out.
 - **Unknown key** (`...: unknown key`) — MIF's schema does not define the key, so tools
   leave it out. Correct its spelling, or remove it. Inside `schema` and `fields`, the
   keywords of JSON Schema and keys that begin with `x-` are allowed.

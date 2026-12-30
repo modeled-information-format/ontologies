@@ -51,6 +51,9 @@ this file tracks the corpus as a whole.
   state one field of a relationship differently, and a key that MIF's schema does not
   define. The ontology examples in the documentation go through all of its checks
   ([#156](https://github.com/modeled-information-format/ontologies/issues/156)).
+- `scripts/validate-ontologies.py` also reports an entity type that replaces an inherited
+  one and requires a field that an inherited subtype does not, and entity types or traits
+  that lead back to themselves, also across a chain of ontologies.
 - `scripts/check-jsonld.py` reports a `.ontology.jsonld` file that is missing, has
   no YAML, or does not say what its YAML says. CI runs it, and now also checks
   that `ontologies/index.json` matches the ontology files.
