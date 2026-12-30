@@ -174,7 +174,7 @@ entity_types:
               action:
                 type: string
 # Relationships and discovery patterns are optional; inherited ones still apply.
-# Patterns, inherited ones too, suggest types only with `discovery: {enabled: true}` here.
+# Patterns, inherited ones too, suggest nothing without `discovery: {enabled: true}` here.
 relationships:
   resolved-by:
     description: "A ticket is resolved by following a runbook"

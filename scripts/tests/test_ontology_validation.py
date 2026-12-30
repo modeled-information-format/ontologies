@@ -497,6 +497,34 @@ namespaces:
         self.assertEqual(list(errors), ["leaf.ontology.yaml"])
         self.assertIn("conflicts with type_hint 'semantic'", errors["leaf.ontology.yaml"][0])
 
+    def test_unrelated_parents_with_different_type_hints_fail_once(self):
+        def entry(oid, parents, hint):
+            tree = {"semantic/foo": {"type_hint": hint, "replaces": None}} if hint else {}
+            return {"extends": parents, "file": oid, "namespaces": tree}
+        for own in (None, "semantic", "episodic"):
+            for parents in (["a", "b"], ["b", "a"]):
+                corpus = {
+                    "a": entry("a", [], "semantic"),
+                    "b": entry("b", [], "episodic"),
+                    "child": entry("child", parents, own),
+                    "leaf": entry("leaf", ["child"], None),
+                }
+                errors = validate_namespaces.check_corpus(corpus)
+                self.assertEqual(list(errors), ["child"])
+                self.assertEqual(len(errors["child"]), 1)
+                self.assertIn("different type_hints", errors["child"][0])
+
+    def test_a_path_is_the_same_with_and_without_the_underscore(self):
+        def entry(oid, parents, path, hint, replaces=None):
+            return {"extends": parents, "file": oid,
+                    "namespaces": {path: {"type_hint": hint, "replaces": replaces}}}
+        corpus = {
+            "base": entry("base", [], "semantic/foo", "semantic"),
+            "child": entry("child", ["base"], "_semantic/foo", "episodic"),
+            "moved": entry("moved", ["base"], "_semantic/bar", "semantic", "_semantic/foo"),
+        }
+        self.assertEqual(list(validate_namespaces.check_corpus(corpus)), ["child"])
+
     def test_matching_type_hint_across_extends_passes(self):
         corpus = {
             "base": {

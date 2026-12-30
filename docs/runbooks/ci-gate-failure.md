@@ -144,7 +144,8 @@ Otherwise the log names the failing file and the specific error(s):
   `id` in it.
 - **Namespace error** (from `validate-namespaces.py`) — a duplicate namespace
   key within one ontology's own tree, a `type_hint` that conflicts with an
-  ontology this one `extends` (leave it out to inherit it), or a `replaces` reference that doesn't resolve
+  ontology this one `extends` (leave it out to inherit it), parents that state different
+  `type_hint` values for one path (change one of them), or a `replaces` reference that doesn't resolve
   to any namespace declared by this ontology or its ancestors. Fix the
   `namespaces:` block named in the error. A `duplicate key '...'` can be in any part of
   the file: search for that key, and remove one of the two.

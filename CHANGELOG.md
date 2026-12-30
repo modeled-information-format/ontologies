@@ -75,11 +75,13 @@ this file tracks the corpus as a whole.
   `shared-traits`.
   It also sets `discovery.enabled: true`. By the MIF specification (section 10.8.7),
   the setting of the ontology in use decides for its inherited patterns too, and the
-  default is `false`. A tool that follows this rule can now suggest types and namespaces
+  default is `false`. A tool that follows this rule can now suggest namespaces
   for documents that use `mif-docs`, from the 19 patterns that it inherits from `mif-base`.
 - `scripts/validate-namespaces.py` accepts a namespace that an ontology declares again
-  without a `type_hint`: it is inherited. A different `type_hint` still fails, which is
-  stricter than MIF.
+  without a `type_hint`: it is inherited. Different ones in one `extends` chain still
+  fail, which is stricter than MIF. That now includes two parents that do not extend each
+  other, and paths that differ only in the underscore, such as `semantic/x` and
+  `_semantic/x`.
 - The documentation states the settled MIF rules on `extends` (specification sections
   10.8.6 and 10.8.7, newer than MIF 1.6.0). A trait declared again replaces the inherited
   one as a whole; the corpus reference said that their fields combine. A relationship
