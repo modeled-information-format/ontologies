@@ -1,8 +1,8 @@
 ---
-id: adr-0002-object-keyed-hash-pinned-vendoring-index
+id: 6e9e0eeb-bd69-4f82-bdd2-0c692cc3b986
 type: semantic
 created: '2026-06-30T16:00:00Z'
-modified: '2026-06-30T16:00:00Z'
+modified: '2026-12-30T00:00:00Z'
 namespace: decisions/ontology-corpus
 title: Object-Keyed, Hash-Pinned Ontology Vendoring Index
 tags:

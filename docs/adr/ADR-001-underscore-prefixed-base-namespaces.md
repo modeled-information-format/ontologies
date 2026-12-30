@@ -1,8 +1,8 @@
 ---
-id: adr-0001-underscore-prefixed-base-namespaces
+id: b08bdc59-0d84-4545-99af-a1e8a3edecbd
 type: semantic
 created: '2026-06-30T12:00:00Z'
-modified: '2026-06-30T12:00:00Z'
+modified: '2026-12-30T00:00:00Z'
 namespace: decisions/ontology-corpus
 title: Underscore-Prefixed Base-Type Namespaces
 tags:
