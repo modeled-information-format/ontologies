@@ -159,6 +159,9 @@ that a relationship names in `from` or `to`, or a discovery pattern in
 `suggest_entity`. A relationship needs a name in lowercase with hyphens, two traits of an
 entity type must not define one field differently, two parents must not state one field of a
 relationship differently, and a key that the schema does not define is an error.
+If you replace an inherited entity type, the inherited subtypes must still require all the
+fields that it requires. Entity types and traits must not lead back to themselves through
+`subtype_of` or `extends`.
 `validate-namespaces.py` checks
 the namespace trees: no duplicate namespace key within an ontology, the same
 `type_hint` wherever the ontologies of one `extends` chain state one for a namespace
