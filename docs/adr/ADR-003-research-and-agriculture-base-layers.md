@@ -1,8 +1,8 @@
 ---
-id: adr-0003-research-and-agriculture-base-layers
+id: 284c28b8-4516-4a4f-990c-67cd06ad0486
 type: semantic
 created: '2026-06-30T18:00:00Z'
-modified: '2026-06-30T18:00:00Z'
+modified: '2026-12-30T00:00:00Z'
 namespace: decisions/ontology-corpus
 title: Research and Agriculture Base Layers in the Ontology Spine
 tags:

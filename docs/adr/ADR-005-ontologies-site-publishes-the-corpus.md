@@ -1,8 +1,8 @@
 ---
-id: adr-005-ontologies-site-publishes-the-corpus
+id: eda05cbd-016c-4704-9e14-d7fd728cb964
 type: semantic
 created: '2026-12-24T00:00:00Z'
-modified: '2026-12-24T00:00:00Z'
+modified: '2026-12-30T00:00:00Z'
 namespace: decisions/ontology-corpus
 title: The Ontologies Site Publishes the Corpus
 tags:

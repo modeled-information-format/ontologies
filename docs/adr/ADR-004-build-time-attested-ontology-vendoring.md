@@ -1,8 +1,8 @@
 ---
-id: adr-0004-build-time-attested-ontology-vendoring
+id: b76adbd6-f9ca-410a-bc8c-c9010d53453a
 type: semantic
 created: '2026-06-30T22:00:00Z'
-modified: '2026-12-24T00:00:00Z'
+modified: '2026-12-30T00:00:00Z'
 namespace: decisions/ontology-corpus
 title: Build-Time, Attestation-Verified Ontology Vendoring
 tags:

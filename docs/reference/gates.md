@@ -73,6 +73,9 @@ Trigger: every push and pull request to `main`; `workflow_dispatch`.
 | `scripts/check-jsonld.py` | Each `.ontology.jsonld` says what its YAML says |
 | `scripts/gen-ontology-index.sh --check` | `ontologies/index.json` matches the files |
 
+`test_corpus_site.py` also checks that each page of the documentation has a UUID of its own as
+its `id`.
+
 ---
 
 ## `style-gate.yml` — Organization style

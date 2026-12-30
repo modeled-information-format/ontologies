@@ -116,6 +116,9 @@ If the log stops at an installation or at the download of the schema, no ontolog
 checked: run the job again. If `mif-spec.dev` still does not answer, tell a maintainer.
 Otherwise the log names the failing file and the specific error(s):
 
+- **Page without a UUID** (`test_every_page_has_a_uuid_of_its_own`) — the named page has no
+  `id`, one that is not a UUID in lowercase, or the `id` of another page. Give it a new one
+  with `uuidgen | tr A-Z a-z`.
 - **YAML parse error** — the file is not valid YAML. Correct this first: the other
   errors of that file follow from it, and so do errors in ontologies that extend it.
 - **No file** (`no *.ontology.yaml file found`) — the `ontologies/` folder is missing

@@ -16,10 +16,12 @@ import importlib.util
 import io
 import json
 import os
+import re
 import shutil
 import sys
 import tempfile
 import unittest
+import uuid
 from pathlib import Path
 from unittest import mock
 
@@ -316,6 +318,25 @@ class CheckCorpusDistTests(unittest.TestCase):
         code, err = self._run()
         self.assertNotEqual(code, 0)
         self.assertIn("alpha-renamed.ontology.yaml", err)
+
+
+class PageIdTests(unittest.TestCase):
+    """MIF requires a UUID as the id of a document, and forms its `urn:mif:` from it."""
+
+    def test_every_page_has_a_uuid_of_its_own(self):
+        root = SCRIPTS_DIR.parent
+        pages = [root / "CHANGELOG.md", root / "ontologies" / "README.md", *(root / "docs").rglob("*.md*")]
+        pages = [p for p in pages if p.suffix in (".md", ".mdx")]
+        self.assertGreater(len(pages), 15)
+        found: dict[str, str] = {}
+        for page in pages:
+            with self.subTest(str(page.relative_to(root))):
+                front = page.read_text(encoding="utf-8").split("\n---\n")[0]  # not an example below it
+                match = re.search(r"(?m)^id: (\S+)$", front)
+                assert match is not None, "the page has no id"
+                self.assertEqual(str(uuid.UUID(match[1])), match[1])
+                self.assertNotIn(match[1], found)
+                found[match[1]] = page.name
 
 
 if __name__ == "__main__":
