@@ -2,7 +2,7 @@
 id: e7e7dd86-9a7b-56d3-8e17-32dbd57e505c
 type: semantic
 created: '2026-06-30T12:00:00Z'
-modified: '2026-12-29T00:00:00Z'
+modified: '2026-12-30T00:00:00Z'
 namespace: reference/attested-pipeline
 title: Quality Gates and Workflows
 tags:
@@ -63,7 +63,8 @@ Trigger: every push and pull request to `main`; `workflow_dispatch`.
 | `build` | Stages the released corpus files, builds the site, and checks that the site holds each file that the index names |
 | `validate-ontologies` | Checks the ontologies and their generated files, as listed below |
 
-`validate-ontologies` runs these scripts in order, and stops at the first that fails:
+`validate-ontologies` runs these scripts in order, and stops at the first that fails.
+`test_corpus_site.py` also checks that the inputs of each workflow step have the form of a name:
 
 | Script | What it checks |
 |---|---|
