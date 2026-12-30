@@ -292,9 +292,13 @@ publishes the same files, byte for byte, under its own `/ontologies/` path.
 | `index.json` | The machine catalog: every ontology with its version, `sha256`, `extends`, and its canonical and versioned addresses; the corpus `versions` and the `aliases`. |
 | `<name>.ontology.yaml`, `<name>.ontology.jsonld` | The latest release of each ontology. These addresses do not change between releases. |
 | `<name>.context.jsonld` | The JSON-LD context of each ontology: it gives the attributes and relationships of a concept their addresses in RDF. Corpus releases up to 0.6.0 do not have these files. |
-| `<X.Y.Z>/` with the same files | One folder per corpus release. A release folder does not change once published. |
+| `<X.Y.Z>/` with the files of each ontology | One folder per corpus release. A release folder does not change once published. |
 | `latest/`, `v<MAJOR>/` | Aliases: the newest release, and the newest release of a major version. |
 | `README.md` | The corpus README of the latest release. |
+
+One difference: only this repository's site has the `.context.jsonld` files in the release and
+alias folders. At `mif-spec.dev`, use the address without a version, which is also the one
+that records name.
 
 The files come from the **releases** of this repository, not from `main`: a
 change merged to `main` reaches these addresses when the next corpus release is

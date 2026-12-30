@@ -43,12 +43,13 @@ trait composition, entity types, and how `extends` resolves) live in
 [Add a domain ontology](https://modeled-information-format.github.io/ontologies/how-to/add-a-domain-ontology/); follow that recipe, then
 return here to submit.
 
-The deliverable is three files, directly under `ontologies/`, and a line in
+The deliverable is four files, directly under `ontologies/`, and a line in
 `CHANGELOG.md`:
 
 ```text
 ontologies/<your-domain>.ontology.yaml     # the source you author by hand
 ontologies/<your-domain>.ontology.jsonld   # the projection a parser resolves
+ontologies/<your-domain>.context.jsonld    # the context for concepts that use it
 ontologies/index.json                      # the list of every ontology, regenerated
 ```
 
@@ -131,7 +132,8 @@ bash scripts/gen-ontology-index.sh
 ```
 
 You will commit all four files. Run all commands again after each change to the
-YAML.
+YAML. If other ontologies extend the one that you change, their files can change too:
+use `--all --path ontologies` in place of the file name, with and without `--context`.
 
 ### 4. Validate locally
 
@@ -256,12 +258,12 @@ projection, reviewed, merged, and released.
       `_` prefix (`_semantic`, `_episodic`, `_procedural`); domain namespaces do
       not. Many older ontologies here lack the `_`; do not copy that. See
       [Underscore-prefixed base namespaces](https://modeled-information-format.github.io/ontologies/adr/adr-001-underscore-prefixed-base-namespaces/).
-- [ ] `ontologies/<your-domain>.ontology.jsonld` is regenerated and committed
-      beside the YAML.
+- [ ] `ontologies/<your-domain>.ontology.jsonld` and `<your-domain>.context.jsonld` are
+      regenerated and committed beside the YAML.
 - [ ] `ontologies/index.json` is regenerated and committed too.
 - [ ] `CHANGELOG.md` has a line for your ontology under `[Unreleased]`.
 - [ ] No `pack.json`, no per-ontology directory, and no per-ontology README; the
-      submission is the two flat files, the index, and the changelog line only.
+      submission is the three flat files, the index, and the changelog line only.
 - [ ] `validate-ontologies.py`, `validate-namespaces.py`, `check-jsonld.py` and
       `gen-ontology-index.sh --check` pass.
 - [ ] Pull request gates are green.

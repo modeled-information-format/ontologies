@@ -638,15 +638,22 @@ discovery:
     @staticmethod
     def context(attributes: dict, relationships: dict) -> dict:
         """The context file that defines these names, without the parts that the check leaves out."""
+        fields = {
+            "name": "https://schema.org/name", "entity_type": "https://mif-spec.dev/ns/entity_type",
+            "entity_id": "https://mif-spec.dev/ns/entity_id"}
         address = {n: t["@id"] if isinstance(t, dict) else t for n, t in attributes.items()}
+        relationships = {
+            "relates-to": "mif:RelatesTo", "derived-from": "mif:DerivedFrom", "supersedes": "mif:Supersedes",
+            "conflicts-with": "mif:ConflictsWith", "part-of": "mif:PartOf", "implements": "mif:Implements",
+            "uses": "mif:Uses", "created": "mif:Created", "mentioned-in": "mif:MentionedIn", **relationships}
         return {"@context": {
-            "entity": {"@context": [None, {"name": "https://schema.org/name", **attributes}]},
-            "relationships": {"@context": {"type": {"@context": {"uses": "mif:Uses", **relationships}}}},
+            "entity": {"@context": [None, {**fields, **attributes}]},
+            "relationships": {"@context": {"type": {"@context": relationships}}},
             "statements": {"@context": {
                 "attribute": {"@context": [None, {
-                    "@vocab": "https://mif-spec.dev/ns/undefined/", "name": "https://schema.org/name",
+                    "@vocab": "https://mif-spec.dev/ns/undefined/", **fields,
                     "attribute": {"@id": "https://mif-spec.dev/ns/undefined/attribute", "@type": "@vocab"}, **address}]},
-                "relationship": {"@context": {"type": {"@context": {"uses": "mif:Uses", **relationships}}}}}},
+                "relationship": {"@context": {"type": {"@context": relationships}}}}},
         }}
 
     def setUp(self):
@@ -659,6 +666,10 @@ discovery:
         own = "https://mif-spec.dev/ns/ontology/demo/"
         self.names = self.context({"reviewed_on": f"{own}attribute/reviewed_on"}, {"cites": f"{own}relationship/cites"})
         (self.folder / "demo.context.jsonld").write_text(json.dumps(self.names))
+        base = {"ontology": {"id": "base", "version": "1.0.0"}}
+        (self.folder / "base.ontology.yaml").write_text(json.dumps(base))
+        (self.folder / "base.ontology.jsonld").write_text(json.dumps({"@context": {}, **check_jsonld.expected_jsonld(base, {})}))
+        (self.folder / "base.context.jsonld").write_text(json.dumps(self.context({}, {})))
 
     def check(self):
         (self.folder / "demo.ontology.jsonld").write_text(json.dumps(self.document))
@@ -775,12 +786,19 @@ discovery:
             (self.context({"reviewed_on": {"@id": good["reviewed_on"], "@type": "@json"}}, cites), "  - entity.reviewed_on.form: is"),
             (self.context(good, {}), "  - relationships.cites: missing"),
             (self.context(good, {"cites": "mif:cites"}), "  - relationships.cites: is"),
+            (self.context({**good, "name": "https://example.org/bad"}, cites), "  - entity.name.@id: is"),
+            (self.context(good, {**cites, "uses": "mif:Bad"}), "  - relationships.uses: is"),
             ({}, "  - cannot be compared: KeyError"),
         ]
         no_null = copy.deepcopy(self.names)
         no_null["@context"]["entity"]["@context"][0] = {}
         no_confidence = copy.deepcopy(self.names)
         del no_confidence["@context"]["statements"]["@context"]["attribute"]["@context"][1]["reviewed_on"]
+        no_second_null = copy.deepcopy(self.names)
+        no_second_null["@context"]["statements"]["@context"]["attribute"]["@context"][0] = {}
+        as_text = copy.deepcopy(self.names)
+        del as_text["@context"]["statements"]["@context"]["attribute"]["@context"][1]["attribute"]["@type"]
+        faults += [(no_second_null, "  - cannot be compared: ValueError"), (as_text, "  - cannot be compared: KeyError")]
         faults += [(no_null, "  - cannot be compared: ValueError"), (no_confidence, "  - statements.attribute.reviewed_on: missing")]
         for document, message in faults:
             with self.subTest(message):
@@ -795,6 +813,21 @@ discovery:
             "ontologies/demo.context.jsonld": ["  - missing; generate it from the YAML"],
             "ontologies/gone.context.jsonld": ["  - has no YAML file"]})
 
+    def test_a_parent_that_cannot_be_read_is_named_alone(self):
+        (self.folder / "base.ontology.yaml").write_text("ontology: [")
+        errors = self.check()
+        for kind in ("ontology", "context"):
+            self.assertEqual(errors[f"ontologies/demo.{kind}.jsonld"],
+                             ["  - not compared: base, which it extends, is missing or cannot be read; correct that first"])
+            self.assertIn("cannot be compared", errors[f"ontologies/base.{kind}.jsonld"][0])
+
+    def test_an_attribute_name_that_json_ld_cannot_use_is_reported(self):
+        for name in ("dc:title", "a/b", "@id"):
+            with self.subTest(name):
+                data = {"ontology": {"id": "x"}, "traits": {"t": {"fields": {name: {"type": "string"}, "a@b": {}}}}}
+                self.assertEqual(check_jsonld._obstacles(data, {}),
+                                 [f"  - attribute '{name}': JSON-LD cannot use this name; rename it in the YAML"])
+
     def test_the_address_of_an_inherited_name(self):
         """SPECIFICATION.md 10.8.9 of MIF: the parent's, or one's own where parents differ."""
         def ontology(oid, extends=(), names=("tends",), **meta):
@@ -803,7 +836,9 @@ discovery:
             ontology("harbor"), ontology("coast", ["harbor"]), ontology("orchard"),
             ontology("island", ["coast", "orchard"], []), ontology("cove", ["island", "orchard"]),
             ontology("both", ["harbor", "coast"], []), ontology("own", base_uri="https://example.org/own/"),
-            ontology("core", ["own"], ["uses", "a b"]), ontology("one", ["two"], ["x"]), ontology("two", ["one"], ["y"]))}
+            ontology("core", ["own"], ["uses", "a b"]), ontology("one", ["two"], ["x"]), ontology("two", ["one"], ["y"]),
+            ontology("same1", base_uri="https://e.org/"), ontology("same2", base_uri="https://e.org/"),
+            ontology("heir", ["same1", "same2"], []))}
         ns = "https://mif-spec.dev/ns/"
         for oid, name, address in (
             ("coast", "tends", f"{ns}ontology/harbor/relationship/tends"),
@@ -813,6 +848,7 @@ discovery:
             ("core", "tends", "https://example.org/own/relationship/tends"),
             ("core", "uses", f"{ns}Uses"),
             ("core", "a b", f"{ns}ontology/core/relationship/a%20b"),
+            ("heir", "tends", "https://e.org/relationship/tends"),  # the parents give one address
             ("one", "y", f"{ns}ontology/two/relationship/y"),  # a circle ends
         ):
             with self.subTest(f"{oid} {name}"):
@@ -827,7 +863,8 @@ discovery:
                 self.assertEqual(check_jsonld._form(definition), form)
 
     def test_no_ontology_at_all_fails_closed(self):
-        (self.folder / "demo.ontology.yaml").unlink()
+        for file in self.folder.glob("*.ontology.yaml"):
+            file.unlink()
         self.assertEqual(check_jsonld.check_repository(self.root),
                          {"ontologies": ["  - no *.ontology.yaml file found"]})
 

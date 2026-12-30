@@ -36,7 +36,7 @@ entity:
 You have a domain the corpus does not yet cover and a set of entity types you
 want to model. This guide adds one ontology to `ontologies/`. The corpus is
 flat: each ontology is a single `<name>.ontology.yaml` source file with a
-committed `<name>.ontology.jsonld` projection beside it, both directly under
+committed `<name>.ontology.jsonld` projection and `<name>.context.jsonld` beside it, all directly under
 `ontologies/`. Your ontology declares `extends:`, so you define only what is
 specific to your domain and inherit the rest from the foundations.
 

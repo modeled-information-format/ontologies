@@ -119,13 +119,13 @@ with deploy-time vendoring), so its own CI does not check this corpus.
 
    Commit any regenerated `.jsonld` and `ontologies/index.json`. A drifted
    projection is a release blocker, and `python3 scripts/check-jsonld.py` finds one,
-   except in the `@context` of a projection and the parts of a context that MIF gives. If the generator comes from a MIF commit that no MIF
+   except in the `@context` of a projection. If the generator comes from a MIF commit that no MIF
    release contains yet, release MIF first: the changelog of that release explains
    the form of the files. This command, run in the MIF checkout,
    prints nothing in that case:
 
    ```bash
-   git tag --contains "$(git log -1 --format=%H -- scripts/yaml2jsonld.py scripts/_ontology_addresses.py scripts/_ontology_context.py schema/ontology/ontology.context.jsonld)"
+   git tag --contains "$(git log -1 --format=%H -- scripts/yaml2jsonld.py scripts/_ontology_addresses.py scripts/_ontology_context.py scripts/_ontology_files.py schema/context.jsonld schema/ontology/ontology.context.jsonld)"
    ```
 
 3. **Validate the corpus.** All must pass:

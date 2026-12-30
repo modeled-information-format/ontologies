@@ -6,7 +6,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-// The released corpus files (index.json, *.ontology.{yaml,jsonld}, the
+// The released corpus files (index.json, *.ontology.{yaml,jsonld}, *.context.jsonld, the
 // version and alias folders) are staged in .corpus/ by
 // scripts/vendor-corpus.py and copied into the build output here, so the site
 // serves them at /ontologies/<file>. The build fails if nothing is staged, and

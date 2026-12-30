@@ -191,7 +191,7 @@ publishes the schema.
 Next:
 
 - Add another ontology to the corpus as a flat `ontologies/<name>.ontology.yaml`
-  file (and its generated `.ontology.jsonld`): see
+  file (and its generated `.ontology.jsonld` and `.context.jsonld`): see
   [Add a domain ontology](https://modeled-information-format.github.io/ontologies/how-to/add-a-domain-ontology/).
 - Understand *why* the model is shaped this way (the triad, `extends:`, and what
   it inherits) in [The ontology model](https://modeled-information-format.github.io/ontologies/explanation/ontology-model/).

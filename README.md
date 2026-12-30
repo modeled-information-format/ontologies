@@ -25,9 +25,9 @@ for the how.
 
 ## What's in the corpus
 
-Every ontology is one flat pair of files under `ontologies/`: the
-`<name>.ontology.yaml` a person reads and the generated `<name>.ontology.jsonld`
-a parser resolves.
+Every ontology is three flat files under `ontologies/`: the `<name>.ontology.yaml` a
+person reads, the generated `<name>.ontology.jsonld` a parser resolves, and the generated
+`<name>.context.jsonld`, the JSON-LD context for concepts that use the ontology.
 
 | Layer | Files | What it is |
 | --- | --- | --- |
