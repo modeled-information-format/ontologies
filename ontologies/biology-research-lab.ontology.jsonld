@@ -126,7 +126,7 @@
   "@id": "mif:ontology/biology-research-lab",
   "@type": "mif:Ontology",
   "identifier": "biology-research-lab",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Biology research lab ontology with full lifecycle",
   "schema_url": "https://mif-spec.dev/schema/ontology/ontology.schema.json",
   "extends": [
@@ -1659,10 +1659,10 @@
       ],
       "symmetric": false
     },
-    "funded_by": {
-      "@id": "mif:relationship/funded_by",
+    "funded-by": {
+      "@id": "mif:relationship/funded-by",
       "@type": "mif:Relationship",
-      "name": "funded_by",
+      "name": "funded-by",
       "description": "Project funded by grant",
       "from": [
         "mif:entityType/project",
@@ -1673,10 +1673,10 @@
       ],
       "symmetric": false
     },
-    "uses_protocol": {
-      "@id": "mif:relationship/uses_protocol",
+    "uses-protocol": {
+      "@id": "mif:relationship/uses-protocol",
       "@type": "mif:Relationship",
-      "name": "uses_protocol",
+      "name": "uses-protocol",
       "description": "Experiment uses protocol",
       "from": [
         "mif:entityType/experiment"
@@ -1701,10 +1701,10 @@
       ],
       "symmetric": false
     },
-    "covered_by": {
-      "@id": "mif:relationship/covered_by",
+    "covered-by": {
+      "@id": "mif:relationship/covered-by",
       "@type": "mif:Relationship",
-      "name": "covered_by",
+      "name": "covered-by",
       "description": "Sample/experiment covered by compliance protocol",
       "from": [
         "mif:entityType/sample",
@@ -1717,10 +1717,10 @@
       ],
       "symmetric": false
     },
-    "collaborates_with": {
-      "@id": "mif:relationship/collaborates_with",
+    "collaborates-with": {
+      "@id": "mif:relationship/collaborates-with",
       "@type": "mif:Relationship",
-      "name": "collaborates_with",
+      "name": "collaborates-with",
       "description": "PI collaborates with external party",
       "from": [
         "mif:entityType/principal-investigator",
@@ -1731,10 +1731,10 @@
       ],
       "symmetric": true
     },
-    "cites_grant": {
-      "@id": "mif:relationship/cites_grant",
+    "cites-grant": {
+      "@id": "mif:relationship/cites-grant",
       "@type": "mif:Relationship",
-      "name": "cites_grant",
+      "name": "cites-grant",
       "description": "Publication cites grant funding",
       "from": [
         "mif:entityType/publication"
@@ -1744,10 +1744,10 @@
       ],
       "symmetric": false
     },
-    "uses_sample": {
-      "@id": "mif:relationship/uses_sample",
+    "uses-sample": {
+      "@id": "mif:relationship/uses-sample",
       "@type": "mif:Relationship",
-      "name": "uses_sample",
+      "name": "uses-sample",
       "description": "Experiment uses sample",
       "from": [
         "mif:entityType/experiment"
@@ -1757,10 +1757,10 @@
       ],
       "symmetric": false
     },
-    "uses_equipment": {
-      "@id": "mif:relationship/uses_equipment",
+    "uses-equipment": {
+      "@id": "mif:relationship/uses-equipment",
       "@type": "mif:Relationship",
-      "name": "uses_equipment",
+      "name": "uses-equipment",
       "description": "Protocol uses equipment",
       "from": [
         "mif:entityType/protocol",

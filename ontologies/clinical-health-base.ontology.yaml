@@ -28,7 +28,7 @@
 
 ontology:
   id: clinical-health-base
-  version: "0.1.2"
+  version: "0.1.3"
   description: "Shared clinical supertypes — the MIF-compliant intermediate layer cardiology, health, and fitness extend"
   extends:
     - research
@@ -172,7 +172,7 @@ entity_types:
     prior_art: "mint -- the general ICD-11 stem-code shape, promoted to clinical-health-base because health's clinical-diagnosis/diagnosis-extension-qualifier and cardiology's 13 circulatory-chapter disease types independently converged on the same pattern"
     disposition: mint
 
-# No relationships declared here. The `occurs_within` relationship
+# No relationships declared here. The `occurs-within` relationship
 # (finding-intermediary-layering-spec.json: "cardiology's cardiac-
 # catheterization-study and fitness's exercise-prescription both occur WITHIN
 # a clinical-encounter") is declared in cardiology.ontology.yaml and

@@ -21,7 +21,7 @@
 
 ontology:
   id: regenerative-agriculture
-  version: "0.3.1"
+  version: "0.4.0"
   description: "Regenerative agriculture ontology with ecosystem coverage"
   schema_url: >-
     https://mif-spec.dev/schema/ontology/ontology.schema.json
@@ -902,7 +902,7 @@ entity_types:
 # RELATIONSHIPS
 # ==============================================================================
 relationships:
-  located_on:
+  located-on:
     description: "Entity is located on a field or farm"
     from:
       - herd
@@ -912,7 +912,7 @@ relationships:
       - field
       - farm
     symmetric: false
-  part_of:
+  part-of:
     description: "Entity is part of a larger entity"
     from:
       - field
@@ -921,7 +921,7 @@ relationships:
       - farm
       - herd
     symmetric: false
-  certified_by:
+  certified-by:
     description: "Entity holds certification"
     from:
       - farm
@@ -930,7 +930,7 @@ relationships:
     to:
       - certification
     symmetric: false
-  supplies_to:
+  supplies-to:
     description: "Farm supplies products to buyer"
     from:
       - farm

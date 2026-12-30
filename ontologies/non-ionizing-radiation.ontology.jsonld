@@ -126,7 +126,7 @@
   "@id": "mif:ontology/non-ionizing-radiation",
   "@type": "mif:Ontology",
   "identifier": "non-ionizing-radiation",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Non-ionizing radiation domain ontology: power-frequency and RF/microwave EMF exposure sources and quantities, regulatory exposure limits, IARC carcinogenicity classifications, and exposure/health-outcome findings",
   "extends": [
     "mif:ontology/physical-science-base",
@@ -525,10 +525,10 @@
       ],
       "symmetric": false
     },
-    "bounded_by": {
-      "@id": "mif:relationship/bounded_by",
+    "bounded-by": {
+      "@id": "mif:relationship/bounded-by",
       "@type": "mif:Relationship",
-      "name": "bounded_by",
+      "name": "bounded-by",
       "description": "A measured exposure quantity is compared against a named regulatory exposure limit",
       "from": [
         "mif:entityType/power-frequency-field-strength",

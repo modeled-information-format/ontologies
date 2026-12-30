@@ -126,7 +126,7 @@
   "@id": "mif:ontology/cardiology",
   "@type": "mif:Ontology",
   "identifier": "cardiology",
-  "version": "0.1.2",
+  "version": "0.2.0",
   "description": "Cardiology domain ontology: circulatory disease classification, structured cardiac studies, and functional-status assessment",
   "extends": [
     "mif:ontology/clinical-health-base"
@@ -931,10 +931,10 @@
     }
   ],
   "relationships": {
-    "occurs_within": {
-      "@id": "mif:relationship/occurs_within",
+    "occurs-within": {
+      "@id": "mif:relationship/occurs-within",
       "@type": "mif:Relationship",
-      "name": "occurs_within",
+      "name": "occurs-within",
       "description": "A clinical activity occurs within a clinical encounter (finding-intermediary-layering-spec.json)",
       "from": [
         "mif:entityType/cardiac-catheterization-study"

@@ -17,7 +17,7 @@
 
 ontology:
   id: data-engineering
-  version: "0.5.0"
+  version: "0.6.0"
   description: "Data engineering domain ontology"
   extends:
     - engineering-base
@@ -337,7 +337,7 @@ relationships:
   # control or policy (the data-governance / security cross-cut the corpus surfaced —
   # tag-driven ABAC, policy-as-code on data assets). Endpoints in the ancestor layer
   # resolve via the extends chain.
-  governed_by:
+  governed-by:
     description: "A data product or storage architecture is governed by a control or policy"
     from:
       - data-product

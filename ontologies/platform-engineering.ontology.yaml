@@ -21,7 +21,7 @@
 
 ontology:
   id: platform-engineering
-  version: "0.1.2"
+  version: "0.2.0"
   description: "Platform engineering domain ontology — internal developer portals, plugins, software templates, golden paths, and typed integrations"
   extends:
     - engineering-base
@@ -267,7 +267,7 @@ relationships:
     to:
       - portal-integration
     symmetric: false
-  extends_portal:
+  extends-portal:
     description: "A plugin extends a developer portal"
     from:
       - portal-plugin
@@ -289,7 +289,7 @@ relationships:
     to:
       - component
     symmetric: false
-  bound_to:
+  bound-to:
     description: "A portal integration binds the portal to an external technology"
     from:
       - portal-integration

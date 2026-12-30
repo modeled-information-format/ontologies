@@ -126,7 +126,7 @@
   "@id": "mif:ontology/regulatory-legal",
   "@type": "mif:Ontology",
   "identifier": "regulatory-legal",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Regulatory and legal domain ontology \u2014 acts, obligations, authorities, jurisdictions, contracts, sanctions",
   "extends": [
     "mif:ontology/mif-base",
@@ -1087,10 +1087,10 @@
       ],
       "symmetric": false
     },
-    "applies_in": {
-      "@id": "mif:relationship/applies_in",
+    "applies-in": {
+      "@id": "mif:relationship/applies-in",
       "@type": "mif:Relationship",
-      "name": "applies_in",
+      "name": "applies-in",
       "description": "A legal act applies in a jurisdiction (fibo-fnd-law-jur:hasJurisdiction)",
       "from": [
         "mif:entityType/legal-act"
@@ -1126,10 +1126,10 @@
       ],
       "symmetric": false
     },
-    "governed_by": {
-      "@id": "mif:relationship/governed_by",
+    "governed-by": {
+      "@id": "mif:relationship/governed-by",
       "@type": "mif:Relationship",
-      "name": "governed_by",
+      "name": "governed-by",
       "description": "A contract is governed by a jurisdiction (fibo-fnd-agr-ctr:hasGoverningJurisdiction)",
       "from": [
         "mif:entityType/contract"
@@ -1139,10 +1139,10 @@
       ],
       "symmetric": false
     },
-    "has_jurisdiction_in": {
-      "@id": "mif:relationship/has_jurisdiction_in",
+    "has-jurisdiction-in": {
+      "@id": "mif:relationship/has-jurisdiction-in",
       "@type": "mif:Relationship",
-      "name": "has_jurisdiction_in",
+      "name": "has-jurisdiction-in",
       "description": "An authority has jurisdiction in a jurisdiction (fibo-fbc-fct-rga:hasJurisdiction)",
       "from": [
         "mif:entityType/authority"

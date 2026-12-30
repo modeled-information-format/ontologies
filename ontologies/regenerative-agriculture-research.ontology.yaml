@@ -5,6 +5,9 @@
 # findings. Types describe RESEARCH OBSERVATIONS about farming practices,
 # infrastructure, funding, and technology — not farm records.
 #
+# 0.8.0: Renamed the relationship has_part to has-part, because no MIF document can use a
+# relationship type with an underscore.
+#
 # 0.4.0 (research+agriculture base layers): re-parented onto the new `research` and
 # `agriculture` base layers (extends now [research, agriculture, engineering-base,
 # mif-generic]); leaf types subtype_of the inherited research/agriculture supertypes.
@@ -31,7 +34,7 @@
 
 ontology:
   id: regenerative-agriculture-research
-  version: "0.7.0"
+  version: "0.8.0"
   description: >-
     Agriculture / farm research ontology — research-oriented entity types for husbandry, agronomy, farm infrastructure, grants, and equipment, organized as an IS-A tree rooted in the inherited generic/engineering supertypes.
   schema_url: >-
@@ -856,7 +859,7 @@ relationships:
       - agronomic-practice
       - husbandry-practice
     symmetric: false
-  has_part:
+  has-part:
     description: "A fencing system has a fencing component as a constituent part (RO:0001019 has-part)"
     from:
       - fencing-system

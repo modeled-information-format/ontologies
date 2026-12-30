@@ -33,7 +33,7 @@
 
 ontology:
   id: software-security
-  version: "0.4.2"
+  version: "0.5.0"
   description: "Software-security domain ontology — the software-facing slice of security: threats, vulnerabilities, controls, actors, indicators, supply-chain, incidents, frameworks"
   extends:
     - engineering-base
@@ -957,10 +957,10 @@ entity_types:
 # ===========================================================================
 # All relationship endpoints now resolve WITHIN this pack: the security-threat /
 # security-framework / security-incident supertypes were moved here in 0.2.0
-# (fork-b), so the formerly cross-pack edges (defines, mitigates_threat, realizes)
+# (fork-b), so the formerly cross-pack edges (defines, mitigates-threat, realizes)
 # are local.
 relationships:
-  attributed_to:
+  attributed-to:
     description: "A campaign is attributed to a threat actor (stix:attributed-to)"
     from:
       - attack-campaign
@@ -1009,7 +1009,7 @@ relationships:
     to:
       - malware
     symmetric: false
-  mitigates_threat:
+  mitigates-threat:
     # Inventory relationship `mitigates` (attack-mitigation -> security-threat); renamed
     # to avoid a name collision with the control->vulnerability `mitigates` edge below,
     # since `relationships` is a name-keyed map. Source: stix:mitigates (course-of-action

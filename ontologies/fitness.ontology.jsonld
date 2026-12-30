@@ -126,7 +126,7 @@
   "@id": "mif:ontology/fitness",
   "@type": "mif:Ontology",
   "identifier": "fitness",
-  "version": "0.1.2",
+  "version": "0.2.0",
   "description": "Fitness domain ontology: exercise physiology, physical-activity taxonomy, and wearable-device fitness data",
   "extends": [
     "mif:ontology/clinical-health-base"
@@ -602,10 +602,10 @@
     }
   ],
   "relationships": {
-    "occurs_within": {
-      "@id": "mif:relationship/occurs_within",
+    "occurs-within": {
+      "@id": "mif:relationship/occurs-within",
       "@type": "mif:Relationship",
-      "name": "occurs_within",
+      "name": "occurs-within",
       "description": "A clinical activity occurs within a clinical encounter (finding-intermediary-layering-spec.json)",
       "from": [
         "mif:entityType/exercise-prescription"

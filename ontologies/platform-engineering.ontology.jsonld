@@ -126,7 +126,7 @@
   "@id": "mif:ontology/platform-engineering",
   "@type": "mif:Ontology",
   "identifier": "platform-engineering",
-  "version": "0.1.2",
+  "version": "0.2.0",
   "description": "Platform engineering domain ontology \u2014 internal developer portals, plugins, software templates, golden paths, and typed integrations",
   "extends": [
     "mif:ontology/engineering-base"
@@ -486,10 +486,10 @@
       ],
       "symmetric": false
     },
-    "extends_portal": {
-      "@id": "mif:relationship/extends_portal",
+    "extends-portal": {
+      "@id": "mif:relationship/extends-portal",
       "@type": "mif:Relationship",
-      "name": "extends_portal",
+      "name": "extends-portal",
       "description": "A plugin extends a developer portal",
       "from": [
         "mif:entityType/portal-plugin"
@@ -526,10 +526,10 @@
       ],
       "symmetric": false
     },
-    "bound_to": {
-      "@id": "mif:relationship/bound_to",
+    "bound-to": {
+      "@id": "mif:relationship/bound-to",
       "@type": "mif:Relationship",
-      "name": "bound_to",
+      "name": "bound-to",
       "description": "A portal integration binds the portal to an external technology",
       "from": [
         "mif:entityType/portal-integration"

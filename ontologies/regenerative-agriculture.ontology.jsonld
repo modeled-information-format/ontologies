@@ -126,7 +126,7 @@
   "@id": "mif:ontology/regenerative-agriculture",
   "@type": "mif:Ontology",
   "identifier": "regenerative-agriculture",
-  "version": "0.3.1",
+  "version": "0.4.0",
   "description": "Regenerative agriculture ontology with ecosystem coverage",
   "schema_url": "https://mif-spec.dev/schema/ontology/ontology.schema.json",
   "extends": [
@@ -1408,10 +1408,10 @@
     }
   ],
   "relationships": {
-    "located_on": {
-      "@id": "mif:relationship/located_on",
+    "located-on": {
+      "@id": "mif:relationship/located-on",
       "@type": "mif:Relationship",
-      "name": "located_on",
+      "name": "located-on",
       "description": "Entity is located on a field or farm",
       "from": [
         "mif:entityType/herd",
@@ -1424,10 +1424,10 @@
       ],
       "symmetric": false
     },
-    "part_of": {
-      "@id": "mif:relationship/part_of",
+    "part-of": {
+      "@id": "mif:relationship/part-of",
       "@type": "mif:Relationship",
-      "name": "part_of",
+      "name": "part-of",
       "description": "Entity is part of a larger entity",
       "from": [
         "mif:entityType/field",
@@ -1439,10 +1439,10 @@
       ],
       "symmetric": false
     },
-    "certified_by": {
-      "@id": "mif:relationship/certified_by",
+    "certified-by": {
+      "@id": "mif:relationship/certified-by",
       "@type": "mif:Relationship",
-      "name": "certified_by",
+      "name": "certified-by",
       "description": "Entity holds certification",
       "from": [
         "mif:entityType/farm",
@@ -1454,10 +1454,10 @@
       ],
       "symmetric": false
     },
-    "supplies_to": {
-      "@id": "mif:relationship/supplies_to",
+    "supplies-to": {
+      "@id": "mif:relationship/supplies-to",
       "@type": "mif:Relationship",
-      "name": "supplies_to",
+      "name": "supplies-to",
       "description": "Farm supplies products to buyer",
       "from": [
         "mif:entityType/farm",

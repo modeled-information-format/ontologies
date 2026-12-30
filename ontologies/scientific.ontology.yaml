@@ -1,7 +1,7 @@
 ---
 ontology:
   id: scientific
-  version: 0.4.0
+  version: 0.5.0
   description: Scientific research domain ontology — studies, methods, data, provenance
   extends:
     - research
@@ -735,21 +735,21 @@ relationships:
     to:
       - protocol-application
     symmetric: false
-  uses_method:
+  uses-method:
     description: A study uses a method (RO:0000056 participates-in)
     from:
       - study
     to:
       - method
     symmetric: false
-  has_sample:
+  has-sample:
     description: A study has a sample (RO:0002233 has-input)
     from:
       - study
     to:
       - sample-organism
     symmetric: false
-  measured_on:
+  measured-on:
     description: A measurement is taken on a sample
     from:
       - measurement
@@ -763,7 +763,7 @@ relationships:
     to:
       - protocol-application
     symmetric: false
-  uses_instrument:
+  uses-instrument:
     description: A protocol-application uses a research-instrument
     from:
       - protocol-application

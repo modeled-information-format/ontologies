@@ -15,24 +15,24 @@
         "shared-traits"
       ],
       "file": "biology-research-lab.ontology.yaml",
-      "sha256": "f385986849c2fe70cac6c14ba67797022ce77e03cb1385e5ab6335196adcf484",
-      "version": "0.1.1"
+      "sha256": "d557539b9c938897d8350c301de3987af0d2368569efb6a78cf767f3f68f14ad",
+      "version": "0.2.0"
     },
     "cardiology": {
       "extends": [
         "clinical-health-base"
       ],
       "file": "cardiology.ontology.yaml",
-      "sha256": "e23ae182b51ed49e5bc5eb66dfadf2407ecded95c634cec095baf75779a016fb",
-      "version": "0.1.2"
+      "sha256": "e9f7fa4dfb5a836c1dac82dfcdcb6c12c55d096ee4f6d55055432957861884b4",
+      "version": "0.2.0"
     },
     "clinical-health-base": {
       "extends": [
         "research"
       ],
       "file": "clinical-health-base.ontology.yaml",
-      "sha256": "a06cba95596ccf8e4f2c140d98c9ff0b74d47e80010f967a2db332dbbe910ad1",
-      "version": "0.1.2"
+      "sha256": "d33b3de00adf667665854ef5a271f699c607183517d104e50e91fe92329beed9",
+      "version": "0.1.3"
     },
     "cosmology": {
       "extends": [
@@ -47,8 +47,8 @@
         "engineering-base"
       ],
       "file": "data-engineering.ontology.yaml",
-      "sha256": "15765361c16654e42d0a315173857f711b39f83e57a8703eae956f6d2e9a5270",
-      "version": "0.5.0"
+      "sha256": "1d70e64aea14c6873a05cb0244d210a7d0ccc6040c51194b3024c417d14ec572",
+      "version": "0.6.0"
     },
     "engineering-base": {
       "extends": [
@@ -57,7 +57,7 @@
         "shared-traits"
       ],
       "file": "engineering-base.ontology.yaml",
-      "sha256": "2f0211c86b0816ba9025f370746444cdbe7430b8ebfc0819593d6b3fafd11dc5",
+      "sha256": "d22e7817f051da548b5e73121d43750a54fb0b3ff56d376e37066fbe7598d646",
       "version": "0.4.0"
     },
     "enterprise-architecture": {
@@ -76,8 +76,8 @@
         "clinical-health-base"
       ],
       "file": "fitness.ontology.yaml",
-      "sha256": "bf638d949ea7e0caaf2adaa65505df4794494a81d14d0d717ca30942638257e6",
-      "version": "0.1.2"
+      "sha256": "5169d7bd4bc8404e7460cbe8fe3d3b148fe5fa0e6205d10679a6f2d396e02d0b",
+      "version": "0.2.0"
     },
     "health": {
       "extends": [
@@ -92,8 +92,8 @@
         "physical-science-base"
       ],
       "file": "heliophysics.ontology.yaml",
-      "sha256": "d8b1a3f72da3403e348201bf3bb6735624376aafbf286a254047b6d6a512ad82",
-      "version": "0.1.1"
+      "sha256": "ab8255109235dc8925775a4e1b5d36123204f7e5d2c55be3e1a8ddcde8915b25",
+      "version": "0.2.0"
     },
     "market-research": {
       "extends": [
@@ -133,8 +133,8 @@
         "clinical-health-base"
       ],
       "file": "non-ionizing-radiation.ontology.yaml",
-      "sha256": "c46e6b7eadd8a7eca71d48619cb892a337e68a3be300bf5e889335d2c55563a3",
-      "version": "0.1.1"
+      "sha256": "15788fc8a39bd923ef09d23243007beb812fcfdc178d66822be54a3e7c778b0e",
+      "version": "0.2.0"
     },
     "observability": {
       "extends": [
@@ -166,8 +166,8 @@
         "engineering-base"
       ],
       "file": "platform-engineering.ontology.yaml",
-      "sha256": "72bebef56525e545cdbc1c162d67c389ff5950c212eec70b1d9a67f81207cf16",
-      "version": "0.1.2"
+      "sha256": "c51e74f1f26efcc676ec322f9a08504eacc249dd05915314fc64d9561955fda9",
+      "version": "0.2.0"
     },
     "psycholinguistics": {
       "extends": [
@@ -183,8 +183,8 @@
         "agriculture"
       ],
       "file": "regenerative-agriculture.ontology.yaml",
-      "sha256": "a5037a08939f85c87346eade05c99b87b4959ee03415027dfc666d62a342dcc5",
-      "version": "0.3.1"
+      "sha256": "702e36a5918627e02204967d2fc8f022d40f8cc0a4fb712f1938dc219c45ad74",
+      "version": "0.4.0"
     },
     "regenerative-agriculture-research": {
       "extends": [
@@ -194,8 +194,8 @@
         "mif-generic"
       ],
       "file": "regenerative-agriculture-research.ontology.yaml",
-      "sha256": "46a03c8e8e22ac8d130af2b1c1d69b228027c9d119309cd21b12ccc86a9e50ec",
-      "version": "0.7.0"
+      "sha256": "0f188cd65336e1ff2365ad3115582cacbb42fd3255166339ee32101d272f6b1a",
+      "version": "0.8.0"
     },
     "regulatory-legal": {
       "extends": [
@@ -203,8 +203,8 @@
         "shared-traits"
       ],
       "file": "regulatory-legal.ontology.yaml",
-      "sha256": "b8648edcb0677d4b34fad252b80ec07fc9a4199e2e5f44f59d72f75b3c03d732",
-      "version": "0.3.0"
+      "sha256": "a4daba5853e911295eebed359158f83634fa67e6e85f22f9eccd98fdaeef2612",
+      "version": "0.4.0"
     },
     "research": {
       "extends": [
@@ -220,8 +220,8 @@
         "research"
       ],
       "file": "scientific.ontology.yaml",
-      "sha256": "0ed0654d20050234a9179989e36b2a620fba8f6e48389b5de78cf7dab472164f",
-      "version": "0.4.0"
+      "sha256": "e70b29717aa9fb0003d45e8a764e54e223a1aab9646346be18078fe82ea26434",
+      "version": "0.5.0"
     },
     "shared-traits": {
       "extends": [
@@ -236,16 +236,16 @@
         "engineering-base"
       ],
       "file": "software-engineering.ontology.yaml",
-      "sha256": "decbc333b9d3dad81b091629d5fd48a80ca71cc4c093ee4d29a253246c4e70aa",
-      "version": "0.8.1"
+      "sha256": "de29f9fa6b98fdbc28d378b582231a6c317daf2336a6ce1230fe55ac71ccdd04",
+      "version": "0.9.0"
     },
     "software-security": {
       "extends": [
         "engineering-base"
       ],
       "file": "software-security.ontology.yaml",
-      "sha256": "8c4051f1e20e780561d51ed3f3c089f61389511204ef3d4dc5b1862723d09449",
-      "version": "0.4.2"
+      "sha256": "6e0f0beff5c3dfba81fb6727ca14765027915b35d18a22b83115b70958cec134",
+      "version": "0.5.0"
     },
     "trend-analysis": {
       "extends": [
@@ -253,8 +253,8 @@
         "shared-traits"
       ],
       "file": "trend-analysis.ontology.yaml",
-      "sha256": "1125c582c981e949dc7b7e2319469557109eabc3cb05d64a5276946f8489c39e",
-      "version": "0.4.0"
+      "sha256": "7cb7ab0a1562c55d655ee6db88ff8261163d521ab25be68641a408bfe386ff79",
+      "version": "0.5.0"
     }
   },
   "schema": "mif-ontology-index/v1",

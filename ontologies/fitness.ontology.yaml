@@ -20,7 +20,7 @@
 
 ontology:
   id: fitness
-  version: "0.1.2"
+  version: "0.2.0"
   description: "Fitness domain ontology: exercise physiology, physical-activity taxonomy, and wearable-device fitness data"
   extends:
     - clinical-health-base
@@ -243,7 +243,7 @@ entity_types:
     subtype_of: [clinical-observation]
 
 relationships:
-  occurs_within:
+  occurs-within:
     description: "A clinical activity occurs within a clinical encounter (finding-intermediary-layering-spec.json)"
     from:
       - exercise-prescription

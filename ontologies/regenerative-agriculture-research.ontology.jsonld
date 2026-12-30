@@ -126,7 +126,7 @@
   "@id": "mif:ontology/regenerative-agriculture-research",
   "@type": "mif:Ontology",
   "identifier": "regenerative-agriculture-research",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "description": "Agriculture / farm research ontology \u2014 research-oriented entity types for husbandry, agronomy, farm infrastructure, grants, and equipment, organized as an IS-A tree rooted in the inherited generic/engineering supertypes.",
   "schema_url": "https://mif-spec.dev/schema/ontology/ontology.schema.json",
   "extends": [
@@ -1311,10 +1311,10 @@
       ],
       "symmetric": false
     },
-    "has_part": {
-      "@id": "mif:relationship/has_part",
+    "has-part": {
+      "@id": "mif:relationship/has-part",
       "@type": "mif:Relationship",
-      "name": "has_part",
+      "name": "has-part",
       "description": "A fencing system has a fencing component as a constituent part (RO:0001019 has-part)",
       "from": [
         "mif:entityType/fencing-system"

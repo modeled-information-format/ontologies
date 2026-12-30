@@ -16,7 +16,7 @@
 
 ontology:
   id: cardiology
-  version: "0.1.2"
+  version: "0.2.0"
   description: "Cardiology domain ontology: circulatory disease classification, structured cardiac studies, and functional-status assessment"
   extends:
     - clinical-health-base
@@ -369,7 +369,7 @@ entity_types:
     subtype_of: [clinical-observation]
 
 relationships:
-  occurs_within:
+  occurs-within:
     description: "A clinical activity occurs within a clinical encounter (finding-intermediary-layering-spec.json)"
     from:
       - cardiac-catheterization-study
