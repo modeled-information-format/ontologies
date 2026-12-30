@@ -71,7 +71,7 @@ touch ontologies/customer-support.ontology.yaml
 ```
 
 This YAML is the source of record. The matching `customer-support.ontology.jsonld`
-is generated in step 3 and committed beside it.
+and `customer-support.context.jsonld` are generated in step 3 and committed beside it.
 
 ## 2. Author the ontology
 

@@ -71,7 +71,8 @@ this file tracks the corpus as a whole.
   that first defines it. The nine core relationships have their MIF terms, such as
   `mif:Uses`. Before, relationships of different ontologies with one name had one address.
   The YAML files, their versions and all valid documents stay the same. The files come from
-  the generator of MIF 1.7.0 (commit `fafe32a`, before its merge).
+  the generator of MIF 1.7.0
+  (commit `2d54524`).
 - **`engineering-base` 0.4.0** extends `mif-generic`, which defines the
   `technology` type that its `depends-on-component` relationship names. The eight
   ontologies that build on `engineering-base` therefore inherit `concept`,

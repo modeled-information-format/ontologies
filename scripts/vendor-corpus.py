@@ -29,7 +29,7 @@ ways:
 - The release list fails the build if it reaches RELEASE_LIMIT; MIF's is cut
   at 100 without notice.
 - The version and alias folders hold the `*.context.jsonld` files too. MIF's
-  script puts them at the unversioned addresses only.
+  script does not put them there for the newest release.
 - `CORPUS_RELEASE_TAG` (below) has no counterpart in MIF's script.
 
 On any failure or interrupt the script exits non-zero, removes its staging

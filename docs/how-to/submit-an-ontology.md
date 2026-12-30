@@ -108,8 +108,9 @@ from. Do not duplicate the authoring recipe here. Come back from
 
 ### 3. Generate the JSON-LD projection
 
-The corpus commits each ontology twice: the `*.ontology.yaml` a person reads and
-the `*.ontology.jsonld` a parser resolves. They are the same model, but the
+The corpus commits each ontology twice, the `*.ontology.yaml` a person reads and
+the `*.ontology.jsonld` a parser resolves, and a `*.context.jsonld` for the concepts
+that use it. The first two are the same model, but the
 JSON-LD leaves out a few keys: `abstract`, `disposition`, `prior_art`,
 `source_class`, and `source_vocab` of an entity type, and `description` and
 `strategies` of `discovery`. Generate the projection from your MIF checkout:

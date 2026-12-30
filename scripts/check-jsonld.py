@@ -9,8 +9,8 @@ YAML changed, a missing file, and one whose YAML is gone. It needs no network an
 checkout.
 
 Of an ontology it compares the data, not the `@context`: that comes from MIF, so a change
-there does not show here. Of a context it compares every name with its address: those of the
-ontology and of all that it extends, and the fixed ones of MIF.
+there does not show here. A context it compares as a whole. If MIF changes the
+context form, expected_context() must change too.
 
 The addresses follow SPECIFICATION.md 10.8.9 and 14.3 of MIF. They are worked out here a
 second time, on purpose: a check that called the generator would repeat its faults.
@@ -195,58 +195,44 @@ def _form(definition: dict) -> str:
 
 
 def expected_context(data: dict, corpus: dict[str, dict]) -> dict:
-    """What the context of the ontology `data` has to say about each name."""
+    """The whole context file of the ontology `data` (SPECIFICATION.md 14.3 of MIF)."""
     oid = data["ontology"]["id"]
     corpus = {**corpus, oid: data}
     forms: dict[str, set[str]] = {}
     for one in {oid, *_ancestors(corpus, oid)}:
         for name, definition in _attributes(corpus[one]):
             forms.setdefault(name, set()).add(_form(definition))
-    attributes = {**_addresses(corpus, oid, "attribute"), **ENTITY_FIELDS}
-    relationships = {**_addresses(corpus, oid, "relationship"), **{n: MIF + t for n, t in CORE_RELATIONSHIPS.items()}}
-    return {
-        "entity": {
-            n: {"@id": a, "form": "literal" if n in ENTITY_FIELDS else min(forms[n]) if len(forms[n]) == 1 else "json"}
-            for n, a in attributes.items()
-        },
-        "relationships": relationships,
-        # `attribute` is always there: it says that its value is a name, not a text.
-        "statements.attribute": {"attribute": f"{MIF}undefined/attribute", **attributes},
-        "statements.relationship": relationships,
+    attributes = {n: a for n, a in _addresses(corpus, oid, "attribute").items() if n not in ENTITY_FIELDS}
+
+    def term(name: str) -> str | dict:
+        form = min(forms[name]) if len(forms[name]) == 1 else "json"
+        extra = {"literal": {}, "list": {"@container": "@list"}, "json": {"@type": "@json"}}[form]
+        return {"@id": attributes[name], **extra} if extra else attributes[name]
+
+    types: dict[str, Any] = {name: f"mif:{core}" for name, core in CORE_RELATIONSHIPS.items()}
+    types |= {n: a for n, a in _addresses(corpus, oid, "relationship").items() if n not in CORE_RELATIONSHIPS}
+    if "type" in types:  # it also says how to read the values of `type`
+        types["type"] = {"@id": types["type"], "@type": "@vocab"}
+    relationship = {
+        "@vocab": MIF,
+        "type": {"@id": "mif:relationshipType", "@type": "@vocab", "@context": types},
+        "target": {"@id": "mif:target", "@type": "@id"},
     }
-
-
-def _names(terms: dict) -> dict:
-    """{name: full address} of the terms of a context."""
-    found = {n: t["@id"] if isinstance(t, dict) else t for n, t in terms.items() if not n.startswith("@")}
-    return {n: MIF + a.removeprefix("mif:") if a.startswith("mif:") else a for n, a in found.items()}
-
-
-def _after_null(context: Any, place: str) -> dict:
-    if not (isinstance(context, list) and len(context) == 2 and context[0] is None):
-        raise ValueError(f"the context of {place} must begin with null, or other names get a meaning of MIF")
-    return context[1]
-
-
-def _context_names(document: dict) -> dict:
-    """What a context file says about each name, in the form of expected_context()."""
-    context = document["@context"]
-    entity = {n: t for n, t in _after_null(context["entity"]["@context"], "entity").items() if n != "EntityData"}
-    about = context["statements"]["@context"]
-    attributes = _after_null(about["attribute"]["@context"], "statements.attribute")
-    if attributes["attribute"]["@type"] != "@vocab":
-        raise ValueError("statements.attribute must read the value of `attribute` as a name (@vocab)")
-    forms = {"{}": "literal", '{"@container": "@list"}': "list", '{"@type": "@json"}': "json"}
-    form = {
-        n: forms.get(json.dumps({k: v for k, v in t.items() if k != "@id"}) if isinstance(t, dict) else "{}", "unknown")
-        for n, t in entity.items()
-    }
-    return {
-        "entity": {n: {"@id": address, "form": form[n]} for n, address in _names(entity).items()},
-        "relationships": _names(context["relationships"]["@context"]["type"]["@context"]),
-        "statements.attribute": _names(attributes),
-        "statements.relationship": _names(about["relationship"]["@context"]["type"]["@context"]),
-    }
+    # The same holds for `attribute`, which is therefore always there.
+    about = {**attributes, "attribute": {"@id": attributes.get("attribute", f"{MIF}undefined/attribute"), "@type": "@vocab"}}
+    return {"@context": {
+        "@version": 1.1,
+        "mif": MIF,
+        # After null, a name that the ontology does not define has no meaning, and `mif:` neither.
+        "entity": {"@id": "mif:entity", "@type": "@id", "@context": [
+            None, {"EntityData": f"{MIF}EntityData", **ENTITY_FIELDS, **{name: term(name) for name in attributes}}]},
+        "relationships": {"@id": "mif:relationships", "@container": "@set", "@context": {
+            **relationship, "metadata": {"@id": "mif:metadata", "@type": "@json"}}},
+        "statements": {"@id": "mif:statements", "@container": "@set", "@context": {
+            "attribute": {"@id": "mif:aboutAttribute", "@type": "@vocab", "@context": [
+                None, {"@vocab": f"{MIF}undefined/", **ENTITY_FIELDS, **about}]},
+            "relationship": {"@id": "mif:aboutRelationship", "@context": relationship}}},
+    }}
 
 
 def _obstacles(data: dict, corpus: dict[str, dict]) -> list[str]:
@@ -256,10 +242,15 @@ def _obstacles(data: dict, corpus: dict[str, dict]) -> list[str]:
     chain = [oid, *_ancestors(corpus, oid)]
     missing = {p for one in chain for p in corpus[one]["ontology"].get("extends") or [] if p not in corpus}
     # JSON-LD reads "a:b" and "a/b" as addresses, and "@a" as a keyword.
-    unusable = {n for n, _ in _attributes(data) if not n or re.search("[:/]", n) or re.fullmatch("@[A-Za-z]+", n)}
+    unusable = {
+        (kind, name, one) for one in chain
+        for kind, names in (("attribute", [n for n, _ in _attributes(corpus[one])]),
+                            ("relationship", corpus[one].get("relationships") or {}))
+        for name in names if not name or re.search("[:/]", name) or re.fullmatch("@[A-Za-z]+", name)
+    }
     return [
         *(f"  - not compared: {p}, which it extends, is missing or cannot be read; correct that first" for p in sorted(missing)),
-        *(f"  - attribute '{n}': JSON-LD cannot use this name; rename it in the YAML" for n in sorted(unusable)),
+        *(f"  - {kind} '{name}' of {one}: JSON-LD cannot use this name; rename it in the YAML" for kind, name, one in sorted(unusable)),
     ]
 
 
@@ -304,12 +295,36 @@ def differences(expected: Any, actual: Any, path: str = "") -> list[str]:
     return [f"  - {path}: is {_short(actual)}; the YAML has {_short(expected)}"]
 
 
+def _read(path: Path) -> Any:
+    """The YAML of a file, with every key as text, as in JSON: an attribute can have the name
+    2024 or `on`."""
+    loader = yaml.SafeLoader(path.read_text(encoding="utf-8"))
+    try:
+        root = loader.get_single_node()
+        todo, done = [root], set()
+        while todo:
+            node = todo.pop()
+            if id(node) in done:  # an alias
+                continue
+            done.add(id(node))
+            if isinstance(node, yaml.MappingNode):
+                for key, value in node.value:
+                    if isinstance(key, yaml.ScalarNode) and key.tag != "tag:yaml.org,2002:merge":
+                        key.tag = "tag:yaml.org,2002:str"
+                    todo.append(value)
+            elif isinstance(node, yaml.SequenceNode):
+                todo += node.value
+        return loader.construct_document(root) if root else None
+    finally:
+        loader.dispose()
+
+
 def _corpus(paths: list[Path]) -> dict[str, dict]:
     """The ontologies by id. One that cannot be read is left out; check_file() names it."""
     found = {}
     for path in paths:
         try:
-            data = yaml.safe_load(path.read_text(encoding="utf-8"))
+            data = _read(path)
             found[data["ontology"]["id"]] = data
         except Exception:  # noqa: BLE001 -- reported for its own file
             continue
@@ -318,18 +333,18 @@ def _corpus(paths: list[Path]) -> dict[str, dict]:
 
 def check_context(yaml_path: Path, context_path: Path, corpus: dict[str, dict]) -> list[str]:
     try:
-        data = yaml.safe_load(yaml_path.read_text(encoding="utf-8"))
+        data = _read(yaml_path)
         if obstacles := _obstacles(data, corpus):
             return obstacles
         expected = expected_context(data, corpus)
-        return differences(expected, _context_names(json.loads(context_path.read_text(encoding="utf-8"))))
+        return differences(expected, json.loads(context_path.read_text(encoding="utf-8")))
     except Exception as e:  # noqa: BLE001 -- a file that cannot be read or compared fails
         return [f"  - cannot be compared: {type(e).__name__}: {e}"]
 
 
 def check_file(yaml_path: Path, jsonld_path: Path, corpus: dict[str, dict]) -> list[str]:
     try:
-        data = yaml.safe_load(yaml_path.read_text(encoding="utf-8"))
+        data = _read(yaml_path)
         if obstacles := _obstacles(data, corpus):
             return obstacles
         expected = expected_jsonld(data, corpus)

@@ -125,7 +125,7 @@ with deploy-time vendoring), so its own CI does not check this corpus.
    prints nothing in that case:
 
    ```bash
-   git tag --contains "$(git log -1 --format=%H -- scripts/yaml2jsonld.py scripts/_ontology_addresses.py scripts/_ontology_context.py scripts/_ontology_files.py schema/context.jsonld schema/ontology/ontology.context.jsonld)"
+   git tag --contains "$(git log -1 --format=%H -- scripts/yaml2jsonld.py scripts/_ontology_addresses.py scripts/_ontology_context.py scripts/_ontology_files.py scripts/mif_convert.py schema/context.jsonld schema/ontology/ontology.context.jsonld)"
    ```
 
 3. **Validate the corpus.** All must pass:

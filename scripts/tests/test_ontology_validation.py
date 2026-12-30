@@ -637,24 +637,29 @@ discovery:
 
     @staticmethod
     def context(attributes: dict, relationships: dict) -> dict:
-        """The context file that defines these names, without the parts that the check leaves out."""
-        fields = {
-            "name": "https://schema.org/name", "entity_type": "https://mif-spec.dev/ns/entity_type",
-            "entity_id": "https://mif-spec.dev/ns/entity_id"}
+        """The context file that defines these names."""
+        ns = "https://mif-spec.dev/ns/"
+        fields = {"name": "https://schema.org/name", "entity_type": f"{ns}entity_type", "entity_id": f"{ns}entity_id"}
         address = {n: t["@id"] if isinstance(t, dict) else t for n, t in attributes.items()}
-        relationships = {
+        types = {
             "relates-to": "mif:RelatesTo", "derived-from": "mif:DerivedFrom", "supersedes": "mif:Supersedes",
             "conflicts-with": "mif:ConflictsWith", "part-of": "mif:PartOf", "implements": "mif:Implements",
             "uses": "mif:Uses", "created": "mif:Created", "mentioned-in": "mif:MentionedIn", **relationships}
-        return {"@context": {
-            "entity": {"@context": [None, {**fields, **attributes}]},
-            "relationships": {"@context": {"type": {"@context": relationships}}},
-            "statements": {"@context": {
-                "attribute": {"@context": [None, {
-                    "@vocab": "https://mif-spec.dev/ns/undefined/", **fields,
-                    "attribute": {"@id": "https://mif-spec.dev/ns/undefined/attribute", "@type": "@vocab"}, **address}]},
-                "relationship": {"@context": {"type": {"@context": relationships}}}}},
-        }}
+        relationship = {
+            "@vocab": ns, "type": {"@id": "mif:relationshipType", "@type": "@vocab", "@context": types},
+            "target": {"@id": "mif:target", "@type": "@id"}}
+        return copy.deepcopy({"@context": {
+            "@version": 1.1, "mif": ns,
+            "entity": {"@id": "mif:entity", "@type": "@id",
+                       "@context": [None, {"EntityData": f"{ns}EntityData", **fields, **attributes}]},
+            "relationships": {"@id": "mif:relationships", "@container": "@set", "@context": {
+                **relationship, "metadata": {"@id": "mif:metadata", "@type": "@json"}}},
+            "statements": {"@id": "mif:statements", "@container": "@set", "@context": {
+                "attribute": {"@id": "mif:aboutAttribute", "@type": "@vocab", "@context": [None, {
+                    "@vocab": f"{ns}undefined/", **fields,
+                    "attribute": {"@id": f"{ns}undefined/attribute", "@type": "@vocab"}, **address}]},
+                "relationship": {"@id": "mif:aboutRelationship", "@context": relationship}}},
+        }})
 
     def setUp(self):
         self.root = Path(tempfile.mkdtemp())
@@ -776,36 +781,40 @@ discovery:
         self.assertTrue(errors[0].startswith("  - cannot be compared: JSONDecodeError"), errors)
 
     def test_each_fault_of_a_context_is_reported(self):
-        own = "https://mif-spec.dev/ns/ontology/demo/"
-        good = {"reviewed_on": f"{own}attribute/reviewed_on"}
-        cites = {"cites": f"{own}relationship/cites"}
-        faults = [
-            (self.context({}, cites), "  - entity.reviewed_on: missing"),
-            (self.context({**good, "gone": f"{own}attribute/gone"}, cites), "  - entity.gone: not expected"),
-            (self.context({"reviewed_on": f"{own}attribute/other"}, cites), "  - entity.reviewed_on.@id: is"),
-            (self.context({"reviewed_on": {"@id": good["reviewed_on"], "@type": "@json"}}, cites), "  - entity.reviewed_on.form: is"),
-            (self.context(good, {}), "  - relationships.cites: missing"),
-            (self.context(good, {"cites": "mif:cites"}), "  - relationships.cites: is"),
-            (self.context({**good, "name": "https://example.org/bad"}, cites), "  - entity.name.@id: is"),
-            (self.context(good, {**cites, "uses": "mif:Bad"}), "  - relationships.uses: is"),
-            ({}, "  - cannot be compared: KeyError"),
-        ]
-        no_null = copy.deepcopy(self.names)
-        no_null["@context"]["entity"]["@context"][0] = {}
-        no_confidence = copy.deepcopy(self.names)
-        del no_confidence["@context"]["statements"]["@context"]["attribute"]["@context"][1]["reviewed_on"]
-        no_second_null = copy.deepcopy(self.names)
-        no_second_null["@context"]["statements"]["@context"]["attribute"]["@context"][0] = {}
-        as_text = copy.deepcopy(self.names)
-        del as_text["@context"]["statements"]["@context"]["attribute"]["@context"][1]["attribute"]["@type"]
-        faults += [(no_second_null, "  - cannot be compared: ValueError"), (as_text, "  - cannot be compared: KeyError")]
-        faults += [(no_null, "  - cannot be compared: ValueError"), (no_confidence, "  - statements.attribute.reviewed_on: missing")]
-        for document, message in faults:
-            with self.subTest(message):
-                (self.folder / "demo.context.jsonld").write_text(json.dumps(document))
-                errors = self.check()
-                self.assertEqual(list(errors), ["ontologies/demo.context.jsonld"])
-                self.assertTrue(errors["ontologies/demo.context.jsonld"][0].startswith(message), errors)
+        def leaves(value, path=()):
+            """The path of every key and list item."""
+            for key, one in value.items() if isinstance(value, dict) else enumerate(value) if isinstance(value, list) else ():
+                yield (*path, key)
+                yield from leaves(one, (*path, key))
+
+        paths = list(leaves(self.names))
+        self.assertGreater(len(paths), 60)
+        for path in paths:
+            for change in ("removed", "changed"):
+                with self.subTest(change=change, path=path):
+                    document = copy.deepcopy(self.names)
+                    place = document
+                    for key in path[:-1]:
+                        place = place[key]
+                    if change == "removed":
+                        del place[path[-1]]
+                    else:
+                        place[path[-1]] = "https://example.org/other"
+                    (self.folder / "demo.context.jsonld").write_text(json.dumps(document))
+                    self.assertEqual(list(self.check()), ["ontologies/demo.context.jsonld"])
+
+    def test_the_fault_of_a_context_is_named_with_its_place(self):
+        self.names["@context"]["entity"]["@context"][1]["gone"] = "https://example.org/gone"
+        (self.folder / "demo.context.jsonld").write_text(json.dumps(self.names))
+        self.assertEqual(self.check(), {
+            "ontologies/demo.context.jsonld": ["  - @context.entity.@context.1.gone: not expected from the YAML"]})
+
+    def test_a_key_that_yaml_does_not_read_as_text_is_a_name(self):
+        path = self.folder / "numbers.ontology.yaml"
+        path.write_text("ontology: {id: numbers}\ntraits: {t: {fields: {2024: {type: string}, on: {type: string}}}}\n")
+        names = check_jsonld.expected_context(check_jsonld._read(path), {})["@context"]["entity"]["@context"][1]
+        for name in ("2024", "on"):
+            self.assertEqual(names[name], f"https://mif-spec.dev/ns/ontology/numbers/attribute/{name}")
 
     def test_a_missing_context_and_one_without_yaml_are_reported(self):
         (self.folder / "demo.context.jsonld").rename(self.folder / "gone.context.jsonld")
@@ -824,9 +833,11 @@ discovery:
     def test_an_attribute_name_that_json_ld_cannot_use_is_reported(self):
         for name in ("dc:title", "a/b", "@id"):
             with self.subTest(name):
-                data = {"ontology": {"id": "x"}, "traits": {"t": {"fields": {name: {"type": "string"}, "a@b": {}}}}}
-                self.assertEqual(check_jsonld._obstacles(data, {}),
-                                 [f"  - attribute '{name}': JSON-LD cannot use this name; rename it in the YAML"])
+                parent = {"ontology": {"id": "x"}, "traits": {"t": {"fields": {name: {"type": "string"}, "a@b": {}}}}}
+                child = {"ontology": {"id": "y", "extends": ["x"]}}
+                message = [f"  - attribute '{name}' of x: JSON-LD cannot use this name; rename it in the YAML"]
+                self.assertEqual(check_jsonld._obstacles(parent, {}), message)
+                self.assertEqual(check_jsonld._obstacles(child, {"x": parent}), message)
 
     def test_the_address_of_an_inherited_name(self):
         """SPECIFICATION.md 10.8.9 of MIF: the parent's, or one's own where parents differ."""

@@ -210,7 +210,10 @@ namespace: _semantic/entities
 
 ```json
 {
-  "@context": "https://mif-spec.dev/schema/context.jsonld",
+  "@context": [
+    "https://mif-spec.dev/schema/context.jsonld",
+    "https://mif-spec.dev/ontologies/regenerative-agriculture.context.jsonld"
+  ],
   "@type": "Concept",
   "@id": "urn:mif:550e8400-e29b-41d4-a716-446655440000",
   "conceptType": "semantic",
@@ -226,6 +229,9 @@ namespace: _semantic/entities
   "content": "..."
 }
 ```
+
+The second context gives the attributes and relationships of the ontology their addresses in
+RDF; without it, attributes that MIF does not know are lost (MIF §14.3).
 
 The JSON-LD form is the derived projection of the Markdown concept (MIF §6.1):
 `@type` is `Concept`, `@id` is `urn:mif:` followed by the full frontmatter `id`
@@ -246,7 +252,7 @@ UUID, the frontmatter `type` surfaces as `conceptType`, and `timestamp` mirrors
 
 Domain ontologies are flat `ontologies/<name>.ontology.yaml` files beside the base
 ontologies (`mif-base`, `shared-traits`, `engineering-base`, `mif-generic`), each
-with a committed `.ontology.jsonld` projection. Some domains are parents too:
+with a committed `.ontology.jsonld` projection and `.context.jsonld`. Some domains are parents too:
 `research`, `agriculture`, `clinical-health-base`, `physical-science-base`, and
 `regulatory-legal`. For the full catalog, see the
 [ontology corpus reference](../docs/reference/ontology-corpus.mdx).

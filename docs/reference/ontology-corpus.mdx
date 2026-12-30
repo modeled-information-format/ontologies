@@ -285,7 +285,8 @@ declared ontology defines.
 
 The released corpus is published as files that documents and tools resolve. The
 canonical base is `https://mif-spec.dev/ontologies/`. This repository's site
-publishes the same files, byte for byte, under its own `/ontologies/` path.
+publishes the same files, byte for byte, under its own `/ontologies/` path, and the
+context files in more folders, as noted below the table.
 
 | Address under `/ontologies/` | What it is |
 | --- | --- |
@@ -296,9 +297,8 @@ publishes the same files, byte for byte, under its own `/ontologies/` path.
 | `latest/`, `v<MAJOR>/` | Aliases: the newest release, and the newest release of a major version. |
 | `README.md` | The corpus README of the latest release. |
 
-One difference: only this repository's site has the `.context.jsonld` files in the release and
-alias folders. At `mif-spec.dev`, use the address without a version, which is also the one
-that records name.
+At `mif-spec.dev`, use the `.context.jsonld` address without a version, which is also the
+one that records name: its release and alias folders can lack these files.
 
 The files come from the **releases** of this repository, not from `main`: a
 change merged to `main` reaches these addresses when the next corpus release is
