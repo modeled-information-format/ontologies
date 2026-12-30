@@ -143,9 +143,10 @@ Otherwise the log names the failing file and the specific error(s):
 - **File name** (`id '...' needs the file name ...`) — rename the file, or correct the
   `id` in it.
 - **Namespace error** (from `validate-namespaces.py`) — a duplicate namespace
-  key within one ontology's own tree, a `type_hint` that conflicts with an
-  ontology this one `extends`, or a `replaces` reference that doesn't resolve
-  to any namespace declared by this ontology or its ancestors. Fix the
+  key within one ontology's own tree, a `type_hint` that conflicts with another
+  one for the same path in the `extends` chain (the message names both ontologies; leave
+  yours out to inherit it, or change one of the parents), or a `replaces` reference that
+  names its own path, or one that neither this ontology nor its ancestors declare. Fix the
   `namespaces:` block named in the error. A `duplicate key '...'` can be in any part of
   the file: search for that key, and remove one of the two.
 - **JSON-LD error** (from `check-jsonld.py`) — a `.ontology.jsonld` file is missing,

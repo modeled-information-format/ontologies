@@ -158,8 +158,8 @@ ontology, or one it `extends`, defines each trait that it uses and each entity t
 that a relationship names in `from` or `to`, or a discovery pattern in
 `suggest_entity`. `validate-namespaces.py` checks
 the namespace trees: no duplicate namespace key within an ontology, the same
-`type_hint` for a namespace path declared by an ontology and by one of its
-`extends` ancestors, and no `replaces` reference to an undeclared path.
+`type_hint` wherever the ontologies of one `extends` chain state one for a namespace
+path (one that is left out is inherited), and no `replaces` reference to an undeclared path.
 `check-jsonld.py` checks that each `.ontology.jsonld` says what its YAML says, and
 `gen-ontology-index.sh --check` that `ontologies/index.json` is up to date. Each
 validator prints a success line and exits `0` when clean. Fix anything they

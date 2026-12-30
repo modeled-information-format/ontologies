@@ -107,8 +107,8 @@ namespaces:
         description: "Support tickets and their handling history"
         type_hint: episodic
 # Entity types: domain-specific. Each names its base type and composes
-# inherited traits. Entity types of the parents are inherited too (MIF 1.6.0,
-# section 10.8.7); define here the ones your domain adds. Give a type a name
+# inherited traits. Entity types of the parents are inherited too (MIF
+# specification, section 10.8.7); define here the ones your domain adds. Give a type a name
 # no ancestor uses: the JSON-LD projection ids are global (mif:entityType/<name>).
 entity_types:
   - name: known-issue
@@ -174,6 +174,7 @@ entity_types:
               action:
                 type: string
 # Relationships and discovery patterns are optional; inherited ones still apply.
+# Patterns, inherited ones too, suggest nothing without `discovery: {enabled: true}` here.
 relationships:
   resolved-by:
     description: "A ticket is resolved by following a runbook"

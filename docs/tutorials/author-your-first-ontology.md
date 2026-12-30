@@ -74,7 +74,7 @@ three in Step 3 without copying a single field.
 
 **Checkpoint.** Your file now opens with one `ontology:` block whose `extends:`
 names `mif-base` and `shared-traits`. The order matters when
-both define an entity type of the same name: the later one applies.
+both define an entity type or a trait of the same name: the later one applies.
 
 ## Step 2: Declare one namespace
 
@@ -102,7 +102,7 @@ sensor.
 
 ## Step 3: Define one entity type that composes inherited traits
 
-`extends:` hands you the entity types of its parents too (MIF 1.6.0, §10.8.7),
+`extends:` hands you the entity types of its parents too (MIF specification, §10.8.7),
 but neither parent here has a soil sensor, so you add one. That is the point of
 this step: you declare `soil-sensor` and list the inherited traits it should
 carry. Append this:

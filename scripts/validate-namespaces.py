@@ -20,11 +20,14 @@ of ancestor ontologies:
    mistake would otherwise vanish before schema validation ever saw it --
    ajv validates the parsed (already-collapsed) structure and cannot catch
    this. Detected here with a duplicate-key-raising loader.
-2. Cross-ontology type_hint consistency: if a full namespace path (e.g.
-   "semantic/science") is declared both by an ontology and by one of its
-   `extends` ancestors, its `type_hint` must agree -- the same path
-   resolving to a different memory-type category in ancestor vs. descendant
-   is exactly the kind of silent ambiguity a memory consumer can't detect on
+2. Cross-ontology type_hint consistency: within one `extends` chain, every
+   ontology that states a `type_hint` for a full namespace path (e.g.
+   "semantic/science") must state the same one. That includes two
+   unrelated parents, and one ontology that writes the path both with and
+   without the underscore. A type_hint that is left out is inherited. MIF
+   itself lets the nearest ontology decide (SPECIFICATION.md 10.8.7); this
+   corpus is stricter, because the same path resolving to a different
+   memory-type category in ancestor vs. descendant is exactly the kind of silent ambiguity a memory consumer can't detect on
    its own. A path may deliberately be *reused* with matching type_hint (a
    descendant re-describing the same category); it may not mean something
    different depending on which ontology in the extends chain you're
@@ -32,7 +35,7 @@ of ancestor ontologies:
 3. Dangling `replaces` references: `replaces` names the namespace path a
    given entry supersedes for migration purposes -- if that path isn't
    actually declared by any ontology in the `extends` closure, the
-   "migration" points nowhere.
+   "migration" points nowhere. One that names the entry's own path fails too.
 """
 
 import sys
@@ -76,6 +79,12 @@ _UniqueKeyLoader.add_constructor(
 def load_yaml_strict(yaml_path: Path) -> Any:
     with open(yaml_path) as f:
         return yaml.load(f, Loader=_UniqueKeyLoader)
+
+
+def _same(path: str) -> str:
+    """`semantic/x` and `_semantic/x` are one namespace (SPECIFICATION.md 10.2)."""
+    root = path.split("/")[0]
+    return f"_{path}" if root in ("semantic", "episodic", "procedural") else path
 
 
 def _flatten_namespaces(tree: Any, prefix: str = "") -> dict[str, dict]:
@@ -132,21 +141,27 @@ def load_corpus(repo_root: Path) -> dict[str, dict]:
     return corpus
 
 
-def ancestor_namespaces(oid: str, corpus: dict[str, dict], _seen: set | None = None) -> dict[str, dict]:
-    """Full-path namespace map visible from oid's `extends` ancestors (NOT including
-    oid's own tree) -- own definitions of the nearer ancestor win on a name collision
-    among ancestors themselves, mirroring validate-ontologies.py's visible_types."""
-    _seen = _seen if _seen is not None else set()
-    if oid in _seen or oid not in corpus:
-        return {}
-    _seen.add(oid)
-    merged: dict[str, dict] = {}
-    for parent in corpus[oid]["extends"]:
-        if parent not in corpus:
-            continue
-        merged.update(ancestor_namespaces(parent, corpus, _seen))
-        merged.update(corpus[parent]["namespaces"])
-    return merged
+def ancestors(oid: str, corpus: dict[str, dict]) -> list[str]:
+    """The ids that oid extends, directly or not, each once; oid itself is left out."""
+    found: list[str] = []
+    waiting = list(corpus[oid]["extends"])
+    while waiting:
+        one = waiting.pop(0)
+        if one in corpus and one != oid and one not in found:
+            found.append(one)
+            waiting += corpus[one]["extends"]
+    return found
+
+
+def stated_type_hints(ids: list[str], corpus: dict[str, dict]) -> dict[str, dict[str, str]]:
+    """{path: {type_hint: the first of these ontologies that states it}}. A `type_hint`
+    that is left out is inherited (SPECIFICATION.md 10.8.7), so it states nothing."""
+    stated: dict[str, dict[str, str]] = {}
+    for one in ids:
+        for path, entry in corpus[one]["namespaces"].items():
+            if entry.get("type_hint") is not None:
+                stated.setdefault(_same(path), {}).setdefault(str(entry["type_hint"]), one)
+    return stated
 
 
 def check_duplicate_keys(repo_root: Path) -> dict[str, list[str]]:
@@ -173,22 +188,22 @@ def check_corpus(corpus: dict[str, dict]) -> dict[str, list[str]]:
     errors: dict[str, list[str]] = {}
     for oid, info in corpus.items():
         file_errors: list[str] = []
-        ancestors = ancestor_namespaces(oid, corpus)
-        for path, own in info["namespaces"].items():
-            ancestor = ancestors.get(path)
-            if ancestor is not None and ancestor.get("type_hint") != own.get("type_hint"):
-                file_errors.append(
-                    f"  - namespace '{path}': type_hint '{own.get('type_hint')}' here "
-                    f"conflicts with type_hint '{ancestor.get('type_hint')}' declared by "
-                    f"an ontology this one extends"
-                )
-            replaces = own.get("replaces")
-            if (
-                isinstance(replaces, str)
-                and replaces
-                and replaces not in ancestors
-                and replaces not in info["namespaces"]
+        above = ancestors(oid, corpus)
+        declared = {_same(path) for one in [oid, *above] for path in corpus[one]["namespaces"]}
+        for path, hints in stated_type_hints([oid, *above], corpus).items():
+            # An ancestor whose own chain already disagrees has this error itself.
+            if len(hints) > 1 and not any(
+                len(stated_type_hints([one, *ancestors(one, corpus)], corpus).get(path, {})) > 1 for one in above
             ):
+                listed = " conflicts with ".join(f"type_hint '{hint}' in '{one}'" for hint, one in hints.items())
+                file_errors.append(f"  - namespace '{path}': {listed}; one `extends` chain must state the same")
+        for path, own in info["namespaces"].items():
+            replaces = own.get("replaces")
+            if not isinstance(replaces, str) or not replaces:
+                continue
+            if _same(replaces) == _same(path):
+                file_errors.append(f"  - namespace '{path}': replaces itself ('{replaces}')")
+            elif _same(replaces) not in declared:
                 file_errors.append(
                     f"  - namespace '{path}': replaces '{replaces}', which is not "
                     f"declared by this ontology or any it extends"

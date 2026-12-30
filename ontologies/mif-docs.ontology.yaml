@@ -81,6 +81,7 @@ relationships:
 
 # Discovery — how an agent traverses the graph to find related knowledge.
 discovery:
+  enabled: true   # holds for the inherited patterns too; `enabled` itself is not inherited
   description: "Traversal rules for knowledge discovery across documentation."
   strategies:
     - name: decision-lineage
