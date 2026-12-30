@@ -2,7 +2,7 @@
 id: eff55f6b-2664-54db-a34d-d6ba14b37ad8
 type: procedural
 created: '2026-06-30T12:00:00Z'
-modified: '2026-12-29T00:00:00Z'
+modified: '2026-12-30T00:00:00Z'
 namespace: how-to/ontology-corpus
 title: Submit an Ontology to the Corpus
 tags:
@@ -156,7 +156,10 @@ subsumption integrity across the whole corpus. It also checks that each ontology
 in `extends` is in the corpus, that no `extends` chain is a circle, and that your
 ontology, or one it `extends`, defines each trait that it uses and each entity type
 that a relationship names in `from` or `to`, or a discovery pattern in
-`suggest_entity`. `validate-namespaces.py` checks
+`suggest_entity`. A relationship needs a name in lowercase with hyphens, two traits of an
+entity type must not define one field differently, two parents must not state one field of a
+relationship differently, and a key that the schema does not define is an error.
+`validate-namespaces.py` checks
 the namespace trees: no duplicate namespace key within an ontology, the same
 `type_hint` wherever the ontologies of one `extends` chain state one for a namespace
 path (one that is left out is inherited), and no `replaces` reference to an undeclared path.

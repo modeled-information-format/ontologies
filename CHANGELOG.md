@@ -46,6 +46,11 @@ this file tracks the corpus as a whole.
   files share, and a file whose name is not `<id>.ontology.yaml`. A missing or empty `ontologies/`
   folder now fails too
   ([#155](https://github.com/modeled-information-format/ontologies/issues/155)).
+- `scripts/validate-ontologies.py` also reports the name of a relationship that no document
+  can use, two traits of an entity type that define one field differently, two parents that
+  state one field of a relationship differently, and a key that MIF's schema does not
+  define. The ontology examples in the documentation go through all of its checks
+  ([#156](https://github.com/modeled-information-format/ontologies/issues/156)).
 - `scripts/check-jsonld.py` reports a `.ontology.jsonld` file that is missing, has
   no YAML, or does not say what its YAML says. CI runs it, and now also checks
   that `ontologies/index.json` matches the ontology files.

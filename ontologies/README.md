@@ -2,7 +2,7 @@
 id: dd393c31-6c92-4ebf-8fef-9752e79274c3
 type: semantic
 created: '2026-06-30T12:00:00Z'
-modified: '2026-12-29T00:00:00Z'
+modified: '2026-12-30T00:00:00Z'
 namespace: reference/ontology-corpus
 title: MIF Ontologies
 tags:
