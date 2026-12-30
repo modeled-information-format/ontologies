@@ -512,7 +512,7 @@ namespaces:
                 errors = validate_namespaces.check_corpus(corpus)
                 self.assertEqual(list(errors), ["child"])
                 self.assertEqual(len(errors["child"]), 1)
-                self.assertIn("different type_hints", errors["child"][0])
+                self.assertIn("conflicts with type_hint", errors["child"][0])
 
     def test_a_path_is_the_same_with_and_without_the_underscore(self):
         def entry(oid, parents, path, hint, replaces=None):
@@ -524,6 +524,26 @@ namespaces:
             "moved": entry("moved", ["base"], "_semantic/bar", "semantic", "_semantic/foo"),
         }
         self.assertEqual(list(validate_namespaces.check_corpus(corpus)), ["child"])
+
+    def test_two_hints_for_one_path_in_one_ontology_fail_once(self):
+        def entry(oid, parents, **hints):
+            return {"extends": parents, "file": oid,
+                    "namespaces": {p: {"type_hint": h, "replaces": None} for p, h in hints.items()}}
+        corpus = {
+            "a": entry("a", [], semantic="semantic", _semantic="episodic"),
+            "b": entry("b", ["a"]),
+            "c": entry("c", ["a"], _semantic="procedural"),
+        }
+        errors = validate_namespaces.check_corpus(corpus)
+        self.assertEqual(list(errors), ["a"])
+        self.assertEqual(len(errors["a"]), 1)
+
+    def test_a_namespace_that_replaces_itself_fails(self):
+        for replaces in ("semantic/foo", "_semantic/foo"):
+            corpus = {"solo": {"file": "solo", "extends": [], "namespaces": {
+                "_semantic/foo": {"type_hint": "semantic", "replaces": replaces}}}}
+            errors = validate_namespaces.check_corpus(corpus)
+            self.assertIn("replaces itself", errors.get("solo", [""])[0])
 
     def test_matching_type_hint_across_extends_passes(self):
         corpus = {

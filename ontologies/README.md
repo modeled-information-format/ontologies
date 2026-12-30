@@ -114,9 +114,7 @@ entity_types:
 
 ### Inheritance Semantics
 
-When an ontology declares `extends`, the following inheritance rules apply:
-
-The rules are those of the MIF specification (§10.8.7), except where one is called a rule of this corpus.
+When an ontology declares `extends`, the following inheritance rules apply. They are those of the MIF specification (§10.8.7), except where one is called a rule of this corpus.
 
 1. **Traits**: All traits from parent ontologies become available to entity types in the child ontology. A trait the child declares under the same name replaces the inherited one as a whole, also for the inherited entity types that use it; their fields are not merged. To add a field and keep the others, declare a trait with a new name that `extends` the inherited one.
 
@@ -126,8 +124,8 @@ The rules are those of the MIF specification (§10.8.7), except where one is cal
    - Add sibling namespaces at any level
    - Add child namespaces to inherited parents
    - Declare an inherited namespace again to override its `description`; what it leaves out is inherited
-   - Not change its `type_hint`: all ontologies of a chain that state one for a path must state the same. This is a rule of this corpus, which `scripts/validate-namespaces.py` checks; in MIF, the nearest ontology that states a `type_hint` decides
-   - Cannot remove or rename inherited namespaces
+
+   Child ontologies cannot remove or rename an inherited namespace, and must not change its `type_hint`: all ontologies of a chain that state a `type_hint` for a path must state the same. The `type_hint` rule is one of this corpus, which `scripts/validate-namespaces.py` checks; in MIF, the nearest ontology that states a `type_hint` decides.
 
 4. **Discovery Patterns**: Parent discovery patterns are inherited, and the child's own patterns add to them. A child pattern with the same text, for the same purpose (content or file paths), replaces the inherited one with all that it suggests. `enabled` and `confidence_threshold` are not inherited: those of the ontology in use hold for all its patterns, and the defaults are `false` and 0.8. An ontology without `enabled: true` therefore suggests nothing.
 

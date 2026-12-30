@@ -67,7 +67,7 @@ this file tracks the corpus as a whole.
   chain. Nothing else in them changes.
 - **`observability` 0.4.2** and **`software-security` 0.4.2** correct their opening
   comments on where their types are declared. Nothing else in them changes.
-- **`mif-docs` 1.2.0** extends `shared-traits`, which defines the `versioned` and
+- **`mif-docs` 1.2.0**, a version that was never released before, extends `shared-traits`, which defines the `versioned` and
   `documented` traits that 17 of its document types use. Documents of those types
   may now carry `version`, `changelog`, `documentation_url`, and `readme_path`. All
   four are optional, but one that is there must have the form that the trait gives.
@@ -81,7 +81,7 @@ this file tracks the corpus as a whole.
   without a `type_hint`: it is inherited. Different ones in one `extends` chain still
   fail, which is stricter than MIF. That now includes two parents that do not extend each
   other, and paths that differ only in the underscore, such as `semantic/x` and
-  `_semantic/x`.
+  `_semantic/x`. A namespace whose `replaces` names itself fails now too.
 - The documentation states the settled MIF rules on `extends` (specification sections
   10.8.6 and 10.8.7, newer than MIF 1.6.0). A trait declared again replaces the inherited
   one as a whole; the corpus reference said that their fields combine. A relationship

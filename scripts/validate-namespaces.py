@@ -22,10 +22,11 @@ of ancestor ontologies:
    this. Detected here with a duplicate-key-raising loader.
 2. Cross-ontology type_hint consistency: within one `extends` chain, every
    ontology that states a `type_hint` for a full namespace path (e.g.
-   "semantic/science") must state the same one, two unrelated parents
-   included. One that is left out is inherited. MIF itself lets the nearest ontology decide
-   (SPECIFICATION.md 10.8.7); this corpus is stricter, because the same path
-   resolving to a different memory-type category in ancestor vs. descendant
+   "semantic/science") must state the same one. That includes two
+   unrelated parents, and one ontology that writes the path both with and
+   without the underscore. A type_hint that is left out is inherited. MIF
+   itself lets the nearest ontology decide (SPECIFICATION.md 10.8.7); this
+   corpus is stricter, because the same path resolving to a different memory-type category in ancestor vs. descendant
    is exactly the kind of silent ambiguity a memory consumer can't detect on
    its own. A path may deliberately be *reused* with matching type_hint (a
    descendant re-describing the same category); it may not mean something
@@ -34,7 +35,7 @@ of ancestor ontologies:
 3. Dangling `replaces` references: `replaces` names the namespace path a
    given entry supersedes for migration purposes -- if that path isn't
    actually declared by any ontology in the `extends` closure, the
-   "migration" points nowhere.
+   "migration" points nowhere. One that names the entry's own path fails too.
 """
 
 import sys
@@ -188,33 +189,21 @@ def check_corpus(corpus: dict[str, dict]) -> dict[str, list[str]]:
     for oid, info in corpus.items():
         file_errors: list[str] = []
         above = ancestors(oid, corpus)
-        inherited = stated_type_hints(above, corpus)
         declared = {_same(path) for one in [oid, *above] for path in corpus[one]["namespaces"]}
-        for path, hints in inherited.items():
+        for path, hints in stated_type_hints([oid, *above], corpus).items():
             # An ancestor whose own chain already disagrees has this error itself.
             if len(hints) > 1 and not any(
                 len(stated_type_hints([one, *ancestors(one, corpus)], corpus).get(path, {})) > 1 for one in above
             ):
-                listed = " and ".join(f"'{hint}' in '{one}'" for hint, one in hints.items())
-                file_errors.append(
-                    f"  - namespace '{path}': the ontologies this one extends state "
-                    f"different type_hints: {listed}. Change one of them"
-                )
+                listed = " conflicts with ".join(f"type_hint '{hint}' in '{one}'" for hint, one in hints.items())
+                file_errors.append(f"  - namespace '{path}': {listed}; one `extends` chain must state the same")
         for path, own in info["namespaces"].items():
-            hint = own.get("type_hint")
-            hints = inherited.get(_same(path), {})
-            if hint is not None and len(hints) == 1 and str(hint) not in hints:
-                file_errors.append(
-                    f"  - namespace '{path}': type_hint '{hint}' here "
-                    f"conflicts with type_hint '{next(iter(hints))}' declared by "
-                    f"an ontology this one extends"
-                )
             replaces = own.get("replaces")
-            if (
-                isinstance(replaces, str)
-                and replaces
-                and _same(replaces) not in declared
-            ):
+            if not isinstance(replaces, str) or not replaces:
+                continue
+            if _same(replaces) == _same(path):
+                file_errors.append(f"  - namespace '{path}': replaces itself ('{replaces}')")
+            elif _same(replaces) not in declared:
                 file_errors.append(
                     f"  - namespace '{path}': replaces '{replaces}', which is not "
                     f"declared by this ontology or any it extends"
