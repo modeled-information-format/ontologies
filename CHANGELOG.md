@@ -64,9 +64,8 @@ this file tracks the corpus as a whole.
   own copies of ontologies, `engineering-base` now also needs `mif-generic`.
 - **34 relationships in 14 ontologies are renamed: hyphens replace the underscores.** This
   is breaking for a tool that reads the old names, such as `funded_by`, and there is no
-  period in which both names exist. No valid MIF document is affected, because the
-  specification (section 8.1.1) allows no underscore in the type of a relationship, so
-  none could use the old names. Each ontology gets a new minor version:
+  period in which both names exist. No valid MIF document uses an old name, because the
+  specification (section 8.1.1) allows no underscore in the type of a relationship. Each ontology gets a new minor version:
 
   | Ontology | Version | Relationships |
   | --- | --- | --- |
@@ -85,9 +84,10 @@ this file tracks the corpus as a whole.
   | `software-security` | 0.5.0 | `attributed-to`, `mitigates-threat` |
   | `trend-analysis` | 0.5.0 | `matures-into`, `placed-on`, `projected-as`, `shaped-by`, `incorporated-in` |
 
-  `part-of` is also a core type of MIF. A document that uses `regenerative-agriculture`
-  could use it between any two types. Now the ontology limits it: from `field` or
-  `animal`, to `farm` or `herd`
+  One of the new names can make a valid document fail: `part-of` is also a core type of
+  MIF. A document that uses `regenerative-agriculture` could use it between any two types.
+  Now the ontology limits it: from `field` or `animal`, to `farm` or `herd`. Use
+  `relates-to` for other ends
   ([#156](https://github.com/modeled-information-format/ontologies/issues/156)).
 - **`clinical-health-base` 0.1.3** names `occurs-within` in a comment by its new name.
   Nothing else in it changes.
