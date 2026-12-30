@@ -356,6 +356,12 @@ class ReplacedDefinitionTests(RepositoryTestCase):
         self.assertEqual(self.check(), {"ontologies/child.ontology.yaml": [
             "  - entity types ['document', 'report']: subtype_of leads back to each of them"]})
 
+    def test_a_type_in_two_circles_is_named(self):
+        self.write_types("base", a=([], []), c=([], ["a"]))
+        self.write_types("child", ["base"], a=([], ["b", "c"]), b=([], ["a"]))
+        self.assertIn("  - entity types ['a', 'b', 'c']: subtype_of leads back to each of them",
+                      self.check()["ontologies/child.ontology.yaml"])
+
     def test_traits_that_extend_each_other_fail_once(self):
         for traits, shown in (
             ({"a": {"extends": ["b"]}, "b": {"extends": ["a"]}, "below": {"extends": ["a"]}}, ["a", "b"]),

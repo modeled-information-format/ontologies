@@ -524,8 +524,8 @@ def check_chain(oid: str, corpus: dict[str, dict]) -> list[str]:
     def trait_circles(one: str) -> set[str]:
         return _in_circles({n: _names(t, "extends") for n, t in visible_traits(one, corpus).items()})
 
-    circles = type_circles(types).difference(type_circles(own), *map(type_circles, above))
-    if circles:
+    circles = type_circles(types).difference(*map(type_circles, above))
+    if circles - type_circles(own):  # name all of them: one of the own types can close it
         errors.append(f"  - entity types {sorted(circles)}: subtype_of leads back to each of them")
     circles = trait_circles(oid).difference(*map(trait_circles, parents))
     if circles:
