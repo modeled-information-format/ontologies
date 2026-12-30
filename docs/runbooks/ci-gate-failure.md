@@ -143,7 +143,9 @@ Otherwise the log names the failing file and the specific error(s):
   leave it out. Correct its spelling, or remove it. Inside `schema` and `fields`, the
   keywords of JSON Schema and keys that begin with `x-` are allowed.
 - **Example in the documentation** (`example '...': ...`) — the named page shows an
-  ontology with one of these faults. Correct the example.
+  ontology with one of these faults. Correct the example. `an ontology example cannot be
+  checked` means that the block is not valid YAML, or that a value has the wrong shape, such
+  as a list where a name belongs.
 - **Unknown parent** (`extends '...', but no ontology in the corpus has that id`) —
   correct the name under `extends`. If the name is right, look at that ontology's file:
   its name must end in `.ontology.yaml`, the `id` in it must be the same name, and its

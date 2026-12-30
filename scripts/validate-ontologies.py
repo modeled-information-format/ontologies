@@ -536,35 +536,50 @@ def _joined(example: dict, block: dict) -> tuple[dict, bool]:
             continue
         old, new = _by_name(before), _by_name(value)
         again |= not old.keys().isdisjoint(new)
-        both = {**old, **new}
-        result[section] = both if isinstance(value, dict) else list(both.values())
+        if isinstance(value, dict):
+            result[section] = {**old, **new}
+        else:  # a name that one block lists twice stays there twice
+            result[section] = [v for v in before if v not in [old[n] for n in old.keys() & new.keys()]] + value
     return result, again
 
 
-def documentation_examples(text: str) -> Iterator[dict]:
-    """The ontologies that the YAML blocks of a page show. A block without an `ontology`
-    header continues the one before it, as the steps of a tutorial do. Where it shows
-    something again, the example so far counts too. The front matter of a document, which
-    can also have the keys `ontology` and `relationships`, is left out."""
+def _is_front_matter(data: dict) -> bool:
+    """Whether a mapping is the front matter of a document, which can also have the keys
+    `ontology` and `relationships`. No document has the other sections of an ontology."""
+    if data.keys() & (set(SECTIONS) - {"ontology", "relationships"}) or isinstance(data.get("relationships"), dict):
+        return False
+    return (isinstance(data.get("namespace"), str) or isinstance(data.get("relationships"), list)
+            or bool(data.keys() & {"type", "created"}))
+
+
+def documentation_examples(text: str) -> Iterator[dict | Exception]:
+    """The ontologies that the YAML blocks of a page show, and an error for each block that
+    cannot be read. A block without an `ontology` header continues the one before it, as the
+    steps of a tutorial do. Where it shows something again, the example so far counts too.
+    The front matter of a document is left out."""
     example: dict = {}
     for _, _, block in re.findall(r"(?ms)^([ \t]*)(```+|~~~+)[ \t]*ya?ml\b[^\n]*\n(.*?)^\1\2", text):
         block = textwrap.dedent(block)
         if not re.search(rf"(?m)^({'|'.join(SECTIONS)})\b", block):
             continue
-        documents = yaml.load_all(block, Loader=_TextDateLoader)  # noqa: S506 -- a SafeLoader
-        data = next((d for d in documents if d is not None), {})
-        if not isinstance(data, dict):
-            raise ValueError(f"a mapping was expected, not {data!r}")
-        if (isinstance(data.get("namespace"), str) or isinstance(data.get("relationships"), list)
-                or data.keys() & {"type", "created"}):
+        try:
+            documents = list(yaml.load_all(block, Loader=_TextDateLoader))  # noqa: S506 -- a SafeLoader
+        except yaml.YAMLError as e:
+            yield e
             continue
-        if "ontology" in data and example:
-            yield example
-            example = {}
-        joined, again = _joined(example, data)
-        if again:
-            yield example
-        example = joined
+        for data in documents:
+            if data is not None and not isinstance(data, dict):
+                yield ValueError(f"a mapping was expected, not {data!r}")
+                continue
+            if not data or not data.keys() & set(SECTIONS) or _is_front_matter(data):
+                continue
+            if "ontology" in data and example:
+                yield example
+                example = {}
+            joined, again = _joined(example, data)
+            if again:
+                yield example
+            example = joined
     if example:
         yield example
 
@@ -576,8 +591,10 @@ def check_documentation(repo_root: Path, schema_path: Path, corpus: dict[str, di
     all_errors: dict[str, list[str]] = {}
     for page in sorted(pages):
         errors: list[str] = []
-        try:
-            for example in documentation_examples(page.read_text(encoding="utf-8")):
+        for example in documentation_examples(page.read_text(encoding="utf-8")):
+            try:
+                if isinstance(example, Exception):
+                    raise example
                 oid = _ontology_id(example) or "without an id"
                 if oid.startswith("<"):  # a template, with placeholders for its values
                     found = unknown_keys(example, schema_path)
@@ -585,8 +602,8 @@ def check_documentation(repo_root: Path, schema_path: Path, corpus: dict[str, di
                     known = {**corpus, oid: _corpus_entry(example, page.name)}
                     found = check_content(example, oid, schema_path, known) + check_names(oid, known)
                 errors.extend(f"  - example '{oid}': {error.removeprefix('  - ')}" for error in found)
-        except Exception as e:  # noqa: BLE001 -- an example that cannot be checked fails, and only it
-            errors.append(f"  - an ontology example cannot be checked: {type(e).__name__}: {e}")
+            except Exception as e:  # noqa: BLE001 -- an example that cannot be checked fails, and only it
+                errors.append(f"  - an ontology example cannot be checked: {type(e).__name__}: {e}")
         if errors:
             all_errors[str(page.relative_to(repo_root))] = list(dict.fromkeys(errors))
     return all_errors

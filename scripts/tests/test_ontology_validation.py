@@ -454,6 +454,29 @@ relationships:
                 self.assertIn("an ontology example cannot be checked", errors["README.md"][0])
                 self.assertIn("ontologies/base.ontology.yaml", errors)
 
+    def test_the_other_examples_of_a_page_are_still_checked(self):
+        bad = "ontology: {id: x}\nrelationships: {bad_name: {}}"
+        self.assertEqual(len(self.blocks(bad, "ontology: {id: [", bad.replace("x", "y"))), 3)
+
+    def test_every_document_of_a_block_is_checked(self):
+        for second in ("ontology: {id: y}\nrelationships: {bad_name: {}}", "traits: {id: ["):
+            with self.subTest(second):
+                self.assertEqual(len(self.blocks(f"ontology: {{id: x}}\n---\n{second}")), 1)
+
+    def test_an_ontology_with_a_key_of_a_document_is_checked(self):
+        for wrong in ("relationships: [{name: a}]", "namespace: x", "type: x"):
+            with self.subTest(wrong):
+                errors = self.blocks(f"ontology: {{id: x}}\nentity_types: [{{name: r, traits: [ghost]}}]\n{wrong}")
+                self.assertIn("trait 'ghost' is not defined", "".join(errors))
+
+    def test_other_yaml_is_left_out(self):
+        self.assertEqual(self.blocks("ontology: {id: x}", "ontology-file: x"), [])
+
+    def test_a_type_that_is_listed_twice_keeps_both_entries(self):
+        errors = self.blocks("ontology: {id: x}", "entity_types: [{name: r, traits: [ghost]}, {name: r}]",
+                             "entity_types: [{name: s}]")
+        self.assertIn("trait 'ghost' is not defined", "".join(errors))
+
     def blocks(self, *blocks, fence="```"):
         return self.check_page("\n".join(f"{fence}yaml\n{b}\n{fence}\n" for b in blocks))
 
