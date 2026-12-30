@@ -180,8 +180,9 @@ pre-release tag (e.g. `v1.0.0-rc.1`, any tag containing `-`) is published as a
 GitHub pre-release automatically.
 
 > To rehearse without publishing, run `release.yml` via `workflow_dispatch` from
-> any branch. It exercises the full build, attest, and verify chain; the
-> `publish` job is tag-gated and is skipped on dispatch.
+> any branch. It builds the tarball, generates the SBOM and runs the gates. It never
+> attests, verifies or publishes, on any ref: those jobs and steps need the push of a
+> tag.
 
 ---
 
@@ -208,12 +209,20 @@ The job graph, in dependency order:
 | `gate-trivy` / `attest-iac-license` | Trivy IaC/license verdict, seam-signed |
 | `vex` | OpenVEX disposition from `.vex/openvex.json`, self-signed |
 | `verify` | **Fail-closed** `gh attestation verify` of all six predicates |
-| `publish` | Creates the GitHub Release with checksums; **tag-gated, runs only after `verify` passes** |
-| `republish-site` | Starts this repository's `deploy.yml` on `main` (`workflow_dispatch`, carrying the tag), so the site republishes the corpus files with the new release; tag-gated, skipped for a pre-release tag, runs only after `publish` succeeds |
+| `publish` | Creates the GitHub Release with checksums; **runs only when a tag is pushed, and after `verify` passes** |
+| `republish-site` | Starts this repository's `deploy.yml` on `main` (`workflow_dispatch`, carrying the tag), so the site republishes the corpus files with the new release; runs only when a tag is pushed, skipped for a pre-release tag, runs only after `publish` succeeds |
 
-`publish` declares `needs: [meta, verify]` and `if: startsWith(github.ref,
-'refs/tags/')`. If `verify` fails, `publish` never runs and nothing is released.
-A tag publishes nothing unattested.
+`publish` declares `needs: [meta, verify]`, and its `if` needs the push of a tag. If
+`verify` fails, `publish` never runs and nothing is released. A tag publishes nothing
+unattested.
+
+If a job fails and its cause was temporary, re-run the failed jobs of the run that the
+tag started. Do not start `release.yml` by hand on the tag: such a run is a dry run and
+publishes nothing.
+
+```bash
+gh run rerun <run-id> --failed --repo modeled-information-format/ontologies
+```
 
 `republish-site` carries a release to the addresses under `/ontologies/`. It
 starts this repository's own `deploy.yml`. This repository's site publishes the

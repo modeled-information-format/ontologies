@@ -12,8 +12,11 @@ name: Release
 # at every hop, and publication is fail-closed on that verification. A tag
 # publishes nothing unattested.
 #
-# Dry-run: workflow_dispatch from any branch exercises the full
-# build → attest → verify chain; the publish job is tag-gated and skipped.
+# Dry-run: workflow_dispatch builds, generates the SBOM and runs the gates. It
+# never signs, attests, verifies or publishes, on any ref: those jobs and steps need
+# the push of a tag, so a run by hand on a version tag publishes nothing either.
+# To repeat a release that failed, re-run the run that the tag started
+# (gh run rerun <run-id> --failed): it keeps its push event.
 #
 # Adapt the "build" job's "Build artifact" step to your toolchain.
 # Everything else — attestation, verification, publish — is toolchain-agnostic.
@@ -134,6 +137,7 @@ jobs:
       # This binds the artifact bytes to the workflow run that produced them.
       # -----------------------------------------------------------------------
       - name: Attest build provenance
+        if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/')
         # v2.4.0
         uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8
         with:
@@ -189,6 +193,7 @@ jobs:
 
       # Attest SBOM: binds every artifact in dist/ to the SBOM document.
       - name: Attest SBOM
+        if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/')
         # v2.3.0
         uses: actions/attest-sbom@c604332985a26aa8cf1bdc465b92731239ec6b9e
         with:
@@ -227,6 +232,7 @@ jobs:
 
   attest-sast:
     name: Attest — SAST
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/')
     needs: [meta, build, gate-sast]
     permissions:
       id-token: write
@@ -260,6 +266,7 @@ jobs:
 
   attest-sca:
     name: Attest — SCA
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/')
     needs: [meta, build, gate-sca]
     permissions:
       id-token: write
@@ -292,6 +299,7 @@ jobs:
 
   attest-iac-license:
     name: Attest — IaC/license
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/')
     needs: [meta, build, gate-trivy]
     permissions:
       id-token: write
@@ -313,6 +321,7 @@ jobs:
   # ---------------------------------------------------------------------------
   vex:
     name: Gate — VEX (OpenVEX)
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/')
     needs: [meta, build]
     permissions:
       id-token: write
@@ -335,6 +344,7 @@ jobs:
   # ---------------------------------------------------------------------------
   verify:
     name: Verify Attestations (fail-closed)
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/')
     needs: [meta, build, sbom, attest-sast, attest-sca, attest-iac-license, vex]
     runs-on: ubuntu-latest
     permissions:
@@ -419,12 +429,12 @@ jobs:
 
   # ---------------------------------------------------------------------------
   # Publish: create a GitHub Release.
-  # GATED: requires verify to succeed AND the ref must be a tag.
-  # Nothing is published on workflow_dispatch (dry-run) or non-tag pushes.
+  # GATED: requires verify to succeed AND the event must be the push of a tag.
+  # Nothing is published on workflow_dispatch (dry-run), not even on a tag.
   # ---------------------------------------------------------------------------
   publish:
     name: Publish Release
-    if: startsWith(github.ref, 'refs/tags/')
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/')
     needs: [meta, verify]
     runs-on: ubuntu-latest
     permissions:
@@ -493,7 +503,7 @@ jobs:
   # ---------------------------------------------------------------------------
   republish-site:
     name: Republish the site (corpus files)
-    if: startsWith(github.ref, 'refs/tags/') && !contains(github.ref_name, '-')
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/') && !contains(github.ref_name, '-')
     needs: [publish]
     runs-on: ubuntu-latest
     permissions:

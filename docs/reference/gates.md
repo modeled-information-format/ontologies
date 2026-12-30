@@ -106,26 +106,29 @@ Each job is a thin caller of the corresponding central reusable, pinned by the `
 
 ## `release.yml` — Attested release pipeline
 
-Trigger: tag push matching `v*.*.*`; `workflow_dispatch` (dry-run — `publish` is tag-gated).
+Trigger: tag push matching `v*.*.*`; `workflow_dispatch` for a dry-run. A dry-run builds, generates
+the SBOM and runs the gates. It never attests, verifies or publishes, on any ref: those jobs and
+steps need the push of a tag. To repeat a release that failed, re-run the run that the tag started:
+`gh run rerun <run-id> --failed`.
 
-The invariant: `build → attest-provenance → generate+attest-SBOM → fail-closed-verify → [tag-gated] publish`.
+The invariant: `build → attest-provenance → generate+attest-SBOM → fail-closed-verify → publish`, and from the first attestation on, only when a tag is pushed.
 
 | Job | Depends on | Key permissions | What it produces |
 |---|---|---|---|
 | `changelog-check` | — | `contents: read` | Fails a tag that has no entry in `CHANGELOG.md` |
 | `meta` | `changelog-check` | `contents: read` | Artifact name and version outputs |
-| `build` | `meta` | `id-token: write`, `attestations: write` | Tarball in `dist/`; SLSA build provenance attestation; subject digest output |
-| `sbom` | `meta`, `build` | `id-token: write`, `attestations: write` | CycloneDX SBOM (Syft via `anchore/sbom-action`); SBOM attestation bound to `dist/*` |
+| `build` | `meta` | `id-token: write`, `attestations: write` | Tarball in `dist/`; SLSA build provenance attestation (tag push only); subject digest output |
+| `sbom` | `meta`, `build` | `id-token: write`, `attestations: write` | CycloneDX SBOM (Syft via `anchore/sbom-action`); SBOM attestation bound to `dist/*` (tag push only) |
 | `gate-sast` | `meta` | `security-events: write` | CodeQL SARIF for `languages: actions` |
-| `attest-sast` | `meta`, `build`, `gate-sast` | `attestations: write` | Seam-signed attestation, predicate `sast/v1`, bound to subject digest |
+| `attest-sast` | `meta`, `build`, `gate-sast` (tag push only) | `attestations: write` | Seam-signed attestation, predicate `sast/v1`, bound to subject digest |
 | `gate-sca` | `meta` | `security-events: write` | OSV-Scanner SARIF |
-| `attest-sca` | `meta`, `build`, `gate-sca` | `attestations: write` | Seam-signed attestation, predicate `sca/v1`, bound to subject digest |
+| `attest-sca` | `meta`, `build`, `gate-sca` (tag push only) | `attestations: write` | Seam-signed attestation, predicate `sca/v1`, bound to subject digest |
 | `gate-trivy` | `meta` | `security-events: write` | Trivy IaC/license SARIF |
-| `attest-iac-license` | `meta`, `build`, `gate-trivy` | `attestations: write` | Seam-signed attestation, predicate `iac-license/v1`, bound to subject digest |
-| `vex` | `meta`, `build` | `id-token: write`, `attestations: write` | OpenVEX disposition, self-signed by `reusable-vex.yml`, predicate `openvex.dev/ns/v0.2.0`, bound to subject digest |
-| `verify` | `meta`, `build`, `sbom`, `attest-sast`, `attest-sca`, `attest-iac-license`, `vex` | `attestations: read` | Fail-closed `gh attestation verify` for all six predicates; job failure blocks `publish` |
-| `publish` | `meta`, `verify` (tag-gated) | `contents: read`; the token of the `release` App creates the release | GitHub Release with checksums; skipped on `workflow_dispatch` |
-| `republish-site` | `publish` (tag-gated) | `actions: write` | Starts `deploy.yml`, so that the site serves the new release; skipped for a pre-release tag |
+| `attest-iac-license` | `meta`, `build`, `gate-trivy` (tag push only) | `attestations: write` | Seam-signed attestation, predicate `iac-license/v1`, bound to subject digest |
+| `vex` | `meta`, `build` (tag push only) | `id-token: write`, `attestations: write` | OpenVEX disposition, self-signed by `reusable-vex.yml`, predicate `openvex.dev/ns/v0.2.0`, bound to subject digest |
+| `verify` | `meta`, `build`, `sbom`, `attest-sast`, `attest-sca`, `attest-iac-license`, `vex` (tag push only) | `attestations: read` | Fail-closed `gh attestation verify` for all six predicates; job failure blocks `publish` |
+| `publish` | `meta`, `verify` (tag push only) | `contents: read`; the token of the `release` App creates the release | GitHub Release with checksums |
+| `republish-site` | `publish` (tag push only) | `actions: write` | Starts `deploy.yml`, so that the site serves the new release; skipped for a pre-release tag |
 
 ### Predicate types produced by `release.yml`
 

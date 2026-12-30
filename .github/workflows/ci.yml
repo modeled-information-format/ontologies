@@ -158,6 +158,7 @@ jobs:
         run: |
           python3 scripts/tests/test_ontology_validation.py -v
           python3 scripts/tests/test_corpus_site.py -v
+          python3 scripts/tests/test_release_workflow.py -v
 
       - name: Validate ontology files (schema, subtype_of, names, conflicts, keys)
         env:
