@@ -79,6 +79,14 @@ this file tracks the corpus as a whole.
   for documents that use `mif-docs`, from the 19 patterns that it inherits from `mif-base`.
   It also has a new document type, `process-document`, for a business process document
   or a standard operating procedure.
+- **`mif-docs` 1.2.0** also defines the 19 document types that templates of the `mif-docs`
+  plugin already name, and that no ontology defined: `academic-paper`, `briefing-note`,
+  `business-plan`, `clinical-study-report`, `competitive-quadrant-report`,
+  `compliance-audit-report`, `computing-paper`, `engineering-report`, `executive-summary`,
+  `humanities-essay`, `humanities-paper`, `legal-memorandum`, `market-research-report`,
+  `pentest-report`, `regulatory-disclosure`, `special-publication`, `sustainability-report`,
+  `systematic-review`, and `trend-analysis-report`. A document of one of these types now
+  passes a check against its ontology.
 - `scripts/validate-namespaces.py` accepts a namespace that an ontology declares again
   without a `type_hint`: it is inherited. Different ones in one `extends` chain still
   fail, which is stricter than MIF. That now includes two parents that do not extend each

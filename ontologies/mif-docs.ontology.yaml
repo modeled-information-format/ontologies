@@ -64,6 +64,25 @@ entity_types:
   - { name: runbook, description: "An SRE operational runbook", base: procedural, traits: [versioned, documented] }
   - { name: playbook, description: "A strategic incident playbook", base: procedural, traits: [documented] }
   - { name: process-document, description: "A business process document or standard operating procedure (SOP)", base: procedural, traits: [versioned, documented] }
+  - { name: academic-paper, description: "An academic research report in IMRaD form", base: semantic, traits: [documented] }
+  - { name: computing-paper, description: "An ACM or IEEE style computing paper", base: semantic, traits: [documented] }
+  - { name: systematic-review, description: "A PRISMA 2020 systematic review", base: semantic, traits: [documented] }
+  - { name: humanities-essay, description: "An argumentative essay in Chicago notes and bibliography style", base: semantic, traits: [documented] }
+  - { name: humanities-paper, description: "An argumentative essay in MLA style", base: semantic, traits: [documented] }
+  - { name: clinical-study-report, description: "A clinical study report on the ICH E3 skeleton", base: semantic, traits: [documented] }
+  - { name: legal-memorandum, description: "A predictive legal memorandum", base: semantic, traits: [documented] }
+  - { name: regulatory-disclosure, description: "An SEC-style annual disclosure report", base: semantic, traits: [documented] }
+  - { name: compliance-audit-report, description: "A compliance audit report, such as one shaped like SOC 2 Type II", base: semantic, traits: [documented] }
+  - { name: pentest-report, description: "A penetration test report", base: semantic, traits: [documented] }
+  - { name: special-publication, description: "A NIST Special Publication style standards or guidance document", base: semantic, traits: [documented] }
+  - { name: sustainability-report, description: "A GRI Standards sustainability or ESG report", base: semantic, traits: [documented] }
+  - { name: engineering-report, description: "An engineering evaluation with an options and criteria comparison", base: semantic, traits: [documented] }
+  - { name: business-plan, description: "A business plan for investors or lenders", base: semantic, traits: [documented] }
+  - { name: executive-summary, description: "A short summary for a decision", base: semantic, traits: [documented] }
+  - { name: market-research-report, description: "A market research report", base: semantic, traits: [documented] }
+  - { name: competitive-quadrant-report, description: "A two-axis comparison of the vendors in a market", base: semantic, traits: [documented] }
+  - { name: trend-analysis-report, description: "A report on the trajectory and scenarios of a trend", base: semantic, traits: [documented] }
+  - { name: briefing-note, description: "A one-page briefing or standup update for a stated period", base: episodic, traits: [documented] }
   - { name: changelog, description: "A Keep a Changelog release history", base: episodic, traits: [versioned] }
 
 # Relationships — the typed edges the genres declare in `relationships[]`. These
