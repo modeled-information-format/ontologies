@@ -1035,6 +1035,67 @@ namespaces:
             errors = validate_namespaces.check_corpus(corpus)
             self.assertIn("replaces itself", errors.get("solo", [""])[0])
 
+    def test_a_message_names_the_path_without_the_underscore(self):
+        def entry(oid, parents, path, hint, replaces=None):
+            return {"extends": parents, "file": oid,
+                    "namespaces": {path: {"type_hint": hint, "replaces": replaces}}}
+        corpus = {
+            "base": entry("base", [], "_semantic/foo", "semantic"),
+            "child": entry("child", ["base"], "_semantic/foo", "episodic"),
+        }
+        message = validate_namespaces.check_corpus(corpus)["child"][0]
+        self.assertIn("namespace 'semantic/foo'", message)
+        self.assertNotIn("_semantic", message)
+
+    def test_only_the_three_base_types_lose_the_underscore(self):
+        for path in ("_semantic/x", "_episodic/x", "_procedural/x"):
+            self.assertEqual(validate_namespaces._same(path), path[1:])
+        for path in ("_public/x", "_shared/x", "_local/x", "_system/x", "semantic/x", "team/_semantic"):
+            self.assertEqual(validate_namespaces._same(path), path)
+
+    def test_an_outside_ontology_resolves_against_mif_base_in_either_form(self):
+        """An ontology of somebody else that extends `mif-base` may write `_semantic` or
+        `semantic`, whichever of the two `mif-base` itself writes."""
+        outside = """
+ontology:
+  id: {id}
+  version: "1.0.0"
+  extends:
+    - mif-base
+namespaces:
+  {root}:
+    type_hint: semantic
+    children:
+      decisions:
+        type_hint: semantic
+      harbors:
+        type_hint: semantic
+        replaces: {replaces}
+"""
+        with tempfile.TemporaryDirectory() as folder:
+            ontologies = Path(folder) / "ontologies"
+            ontologies.mkdir()
+            shutil.copy(SCRIPTS_DIR.parent / "ontologies" / "mif-base.ontology.yaml", ontologies)
+            for oid, root, replaces in (("old-form", "_semantic", "_semantic/knowledge"),
+                                        ("new-form", "semantic", "semantic/knowledge"),
+                                        ("old-to-new", "_semantic", "semantic/knowledge"),
+                                        ("new-to-old", "semantic", "_semantic/knowledge")):
+                (ontologies / f"{oid}.ontology.yaml").write_text(
+                    outside.format(id=oid, root=root, replaces=replaces))
+            self.assertEqual(validate_namespaces.check_duplicate_keys(Path(folder)), {})
+            corpus = validate_namespaces.load_corpus(Path(folder))
+            self.assertEqual(len(corpus), 5)
+            self.assertEqual(validate_namespaces.check_corpus(corpus), {})
+            # Both forms are one name, so a different type_hint is still found in either.
+            for oid, root in (("old-wrong", "_semantic"), ("new-wrong", "semantic")):
+                (ontologies / f"{oid}.ontology.yaml").write_text(
+                    outside.format(id=oid, root=root, replaces="semantic/knowledge").replace(
+                        "      decisions:\n        type_hint: semantic", "      decisions:\n        type_hint: episodic"))
+            errors = validate_namespaces.check_corpus(validate_namespaces.load_corpus(Path(folder)))
+            self.assertEqual(sorted(errors), ["new-wrong.ontology.yaml", "old-wrong.ontology.yaml"])
+            for found in errors.values():
+                self.assertIn("namespace 'semantic/decisions'", found[0])
+
     def test_matching_type_hint_across_extends_passes(self):
         corpus = {
             "base": {

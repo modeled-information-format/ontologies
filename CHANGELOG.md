@@ -42,6 +42,9 @@ this file tracks the corpus as a whole.
 - **`mif-docs` 1.3.0** lets a `design-spec` start a `realized-by` relationship. The route
   `kiro-traceability` goes from a design to its task plan that way, but the check refused such a
   relationship. Nothing else in it changes.
+- `scripts/validate-namespaces.py` names a base-type namespace without the underscore in its
+  messages: `semantic/x`, also where the ontology writes `_semantic/x`. Both forms are still
+  read as one namespace, and neither fails or gives a warning.
 
 ## [0.7.0] - 2026-12-30
 

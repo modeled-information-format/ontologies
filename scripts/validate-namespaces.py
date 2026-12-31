@@ -82,9 +82,10 @@ def load_yaml_strict(yaml_path: Path) -> Any:
 
 
 def _same(path: str) -> str:
-    """`semantic/x` and `_semantic/x` are one namespace (SPECIFICATION.md 10.2)."""
+    """`semantic/x` and `_semantic/x` are one namespace (SPECIFICATION.md 10.2). The form
+    without the underscore is the one to write (ADR-006), so the messages show that one."""
     root = path.split("/")[0]
-    return f"_{path}" if root in ("semantic", "episodic", "procedural") else path
+    return path[1:] if root in ("_semantic", "_episodic", "_procedural") else path
 
 
 def _flatten_namespaces(tree: Any, prefix: str = "") -> dict[str, dict]:
