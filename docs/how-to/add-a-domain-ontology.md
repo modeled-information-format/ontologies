@@ -2,7 +2,7 @@
 id: a6334c9d-e908-5403-8cce-27450d0a6c17
 type: procedural
 created: '2026-06-30T12:00:00Z'
-modified: '2026-12-30T00:00:00Z'
+modified: '2026-12-31T00:00:00Z'
 namespace: how-to/ontology-corpus
 title: Add a Domain Ontology to the Corpus
 tags:
@@ -58,8 +58,8 @@ Format.
   `pip install --require-hashes -r scripts/requirements.txt` and `npm ci`.
 - [`yq` version 4 by mikefarah](https://github.com/mikefarah/yq) and `jq`,
   for the index of the corpus.
-- Familiarity with the base model: the knowledge triad (`_semantic`,
-  `_episodic`, `_procedural`), core traits, and trait inheritance via `extends`.
+- Familiarity with the base model: the knowledge triad (`semantic`,
+  `episodic`, `procedural`), core traits, and trait inheritance via `extends`.
   See [the ontology model](https://modeled-information-format.github.io/ontologies/explanation/ontology-model/) if you need it.
 
 ## 1. Create the ontology file
@@ -94,13 +94,13 @@ ontology:
     - shared-traits   # cross-domain mixins: lifecycle, owned, scored, tagged, reviewed, and more
 # Domain namespaces (added under the inherited base-type triad).
 namespaces:
-  _semantic:
+  semantic:
     type_hint: semantic
     children:
       known_issues:
         description: "Known product defects and workarounds"
         type_hint: semantic
-  _episodic:
+  episodic:
     type_hint: episodic
     children:
       tickets:
@@ -186,8 +186,8 @@ relationships:
 ```
 
 The `base` of each entity type is unprefixed (`semantic`, `episodic`,
-`procedural`); namespace paths keep the underscore prefix (`_semantic/...`).
-Many ontologies in the corpus still declare them without it; do not copy that form.
+`procedural`), and so is a namespace path (`semantic/...`). The older form with an
+underscore, `_semantic/...`, is still read, but do not write it.
 Write the name of a relationship in lowercase with hyphens: MIF rejects a document
 that uses a relationship type with an underscore.
 Every name under `traits:` must resolve to a trait defined here or inherited

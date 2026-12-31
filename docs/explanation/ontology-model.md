@@ -2,7 +2,7 @@
 id: 82533e0a-a310-5dd4-9b1d-418e7d4f6e58
 type: semantic
 created: '2026-06-30T12:00:00Z'
-modified: '2026-12-29T00:00:00Z'
+modified: '2026-12-31T00:00:00Z'
 namespace: explanation/ontology-corpus
 title: The Ontology Model
 tags:
@@ -20,7 +20,7 @@ relationships:
   - type: relates-to
     target: ../tutorials/author-your-first-ontology.md
   - type: relates-to
-    target: ../adr/ADR-001-underscore-prefixed-base-namespaces.md
+    target: ../adr/ADR-006-base-type-namespaces-without-underscore.md
 ontology:
   '@type': OntologyReference
   id: mif-docs
@@ -43,7 +43,7 @@ a concept typed in one domain stays legible to tools and people working in anoth
 This page is about the *why* behind the corpus, why it is central rather than
 per-project, why the model is written once and read twice, and the reasoning
 behind the three choices that shape every ontology in it: the knowledge triad,
-trait composition, and the underscore-prefixed base namespaces. For the catalog
+trait composition, and the names of the base namespaces. For the catalog
 of what the corpus currently holds, see the
 [ontology corpus reference](https://modeled-information-format.github.io/ontologies/reference/ontology-corpus/); to add to it, start
 with the [tutorial](https://modeled-information-format.github.io/ontologies/tutorials/author-your-first-ontology/).
@@ -64,7 +64,7 @@ the shared cross-domain traits, the relationship types: these are declared once,
 in `mif-base` and `shared-traits`, and every domain ontology builds on them. A
 `decisions` concept from a software-engineering ontology and a `decisions` concept
 from a regenerative-agriculture ontology share the same base type, the same
-`confidence` and `provenance` traits, the same `_semantic/decisions` namespace.
+`confidence` and `provenance` traits, the same `semantic/decisions` namespace.
 They were authored by different people for different work, and they still
 interoperate, because they converge on the same vocabulary underneath. The corpus
 is the place that convergence happens, not a registry that polices what each
@@ -72,7 +72,7 @@ domain may say, but the common ground each domain extends.
 
 That bet has a real cost, and it is worth naming. A shared vocabulary is a
 constraint: a domain author cannot model "a decision" however they please; they
-inherit `_semantic/decisions` and compose the base traits whether or not they
+inherit `semantic/decisions` and compose the base traits whether or not they
 would have designed them that way. The corpus trades some local freedom for
 cross-domain meaning. For knowledge that is meant to travel, that trade is the whole
 point.
@@ -144,15 +144,15 @@ The base ontology divides everything into three top-level namespaces, and the
 division is not arbitrary. It follows a long-standing taxonomy of what knowledge
 *is*:
 
-- `_semantic`: facts, concepts, and relationships. Declarative knowledge: what
+- `semantic`: facts, concepts, and relationships. Declarative knowledge: what
   is true, what something is, why a choice was made. A decision with its
-  rationale lives here, under `_semantic/decisions`.
-- `_episodic`: events, experiences, and timelines. Time-bound records: what
+  rationale lives here, under `semantic/decisions`.
+- `episodic`: events, experiences, and timelines. Time-bound records: what
   happened and when. An outage and its postmortem live here, under
-  `_episodic/incidents`.
-- `_procedural`: step-by-step processes. How-to knowledge: the sequence you
+  `episodic/incidents`.
+- `procedural`: step-by-step processes. How-to knowledge: the sequence you
   follow to get something done. An operational runbook lives here, under
-  `_procedural/runbooks`.
+  `procedural/runbooks`.
 
 Three, and not more, because these are genuinely different kinds of thing, not
 three topics. A fact does not expire the way an event recedes into the past; a
@@ -232,21 +232,26 @@ layering is intentional: `mif-base` carries the triad and the core traits, `shar
 domain ontology adds the specifics. Each layer extends the one beneath without
 rewriting it.
 
-## Why the base namespaces start with an underscore
+## Why the base namespaces have no underscore
 
-The three base namespaces are written `_semantic`, `_episodic`, and
-`_procedural`, underscore first. The prefix is a marker. It says "this namespace
-is part of the base model, not something a domain invented," and it makes that
-distinction visible at a glance in a path and unambiguous to a parser. A domain
-adds its own namespaces without a prefix (`livestock`, `entities`, `features`)
-and the underscore keeps the base type triad from ever colliding with or being
-mistaken for domain vocabulary. Many older
-ontologies in the corpus still write the three without it. The decision and the
-alternatives weighed are
-recorded in
-[ADR-001, Underscore-Prefixed Base Namespaces](https://modeled-information-format.github.io/ontologies/adr/adr-001-underscore-prefixed-base-namespaces/);
-this is the short version of why the convention is worth the small ugliness of a
-leading underscore.
+The three base namespaces are written `semantic`, `episodic`, and `procedural`.
+These are also the names of the folders that hold the documents of a bundle, so a
+namespace and its folder are the same path.
+
+Until 2026-12-31 the corpus wrote them with an underscore first, `_semantic`, to
+mark them as part of the base model. That mark lost its purpose when MIF decided
+that both forms are one namespace: a domain that writes `semantic` writes the base
+namespace, with or without the underscore. So the corpus now writes the form that
+matches the folders.
+
+The older form is still read. A document with `namespace: _semantic/decisions`
+and an ontology that declares `_semantic` stay valid, and no check warns of
+them. The visibility prefixes `_public`, `_shared`, `_local`, and `_system` are
+reserved names and no base types, and they keep their underscore.
+
+The decision and the alternatives weighed are recorded in
+[ADR-006, Base-Type Namespaces Without the Underscore](https://modeled-information-format.github.io/ontologies/adr/adr-006-base-type-namespaces-without-underscore/).
+It replaces ADR-001, which chose the underscore.
 
 ## The explicitness is the feature
 
@@ -265,7 +270,7 @@ not overhead the corpus tolerates: it is the thing the corpus is for.
 The corpus is the vocabulary; the [MIF specification](https://mif-spec.dev) is the
 format that vocabulary plugs into. A MIF concept declares which ontology it
 conforms to with an `ontology` reference (`id`, `version`, and an optional `uri`)
-and a `namespace` path such as `_semantic/decisions`. That declaration works the
+and a `namespace` path such as `semantic/decisions`. That declaration works the
 same way in YAML frontmatter and in JSON-LD, the same two readings the ontologies
 themselves carry. The schema that defines a valid ontology,
 [`ontology.schema.json`](https://mif-spec.dev/schema/ontology/ontology.schema.json),
@@ -279,4 +284,4 @@ drift.
 
 - [Ontology corpus reference](https://modeled-information-format.github.io/ontologies/reference/ontology-corpus/): the catalog of base ontologies, shared traits, and domain ontologies.
 - [Author your first ontology](https://modeled-information-format.github.io/ontologies/tutorials/author-your-first-ontology/): a hands-on path from empty file to a working domain ontology.
-- [ADR-001: Underscore-Prefixed Base Namespaces](https://modeled-information-format.github.io/ontologies/adr/adr-001-underscore-prefixed-base-namespaces/): the decision record behind the namespace convention.
+- [ADR-006: Base-Type Namespaces Without the Underscore](https://modeled-information-format.github.io/ontologies/adr/adr-006-base-type-namespaces-without-underscore/): the decision record behind the namespace convention.

@@ -106,7 +106,7 @@ on, the human-amber meaning each domain contributes.
 
 ```mermaid
 graph LR
-  base["mif-base<br/>_semantic · _episodic · _procedural"] --> traits["shared-traits"]
+  base["mif-base<br/>semantic · episodic · procedural"] --> traits["shared-traits"]
   base --> generic["mif-generic"]
   traits --> eng["engineering-base"]
   generic --> eng

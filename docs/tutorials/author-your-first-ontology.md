@@ -2,7 +2,7 @@
 id: a875e4c1-bfb3-5690-86da-5c9703aaedc6
 type: procedural
 created: '2026-06-30T12:00:00Z'
-modified: '2026-12-29T00:00:00Z'
+modified: '2026-12-31T00:00:00Z'
 namespace: tutorials/ontology-corpus
 title: Author Your First Ontology
 tags:
@@ -79,12 +79,12 @@ both define an entity type or a trait of the same name: the later one applies.
 ## Step 2: Declare one namespace
 
 A namespace is the path a record files itself under. The base ontologies already
-define the three top-level namespaces: `_semantic`, `_episodic`, `_procedural`.
+define the three top-level namespaces: `semantic`, `episodic`, `procedural`.
 You add one child of your own. Append this:
 
 ```yaml
 namespaces:
-  _semantic:
+  semantic:
     description: "Facts about garden hardware"
     type_hint: semantic
     children:
@@ -93,12 +93,12 @@ namespaces:
         type_hint: semantic
 ```
 
-This declares the path `_semantic/sensors`. A soil-sensor record will name that
+This declares the path `semantic/sensors`. A soil-sensor record will name that
 path so a reader (human or parser) knows it is declarative knowledge about a
 sensor.
 
-**Checkpoint.** Your `namespaces:` block declares `_semantic` with a child
-`sensors`. You did not redefine `_episodic` or `_procedural`; they are inherited.
+**Checkpoint.** Your `namespaces:` block declares `semantic` with a child
+`sensors`. You did not redefine `episodic` or `procedural`; they are inherited.
 
 ## Step 3: Define one entity type that composes inherited traits
 
@@ -176,7 +176,7 @@ right. Neither is a translation of the other.
 - An ontology declares itself with `ontology: { id, version, extends }`, and
   `extends:` pulls in the namespaces, traits, relationships, and entity types of
   the ontologies it names.
-- Namespaces give a record its filing path; you added `_semantic/sensors` without
+- Namespaces give a record its filing path; you added `semantic/sensors` without
   touching the inherited triad.
 - You define the entity types your domain adds and compose inherited traits (`measured`, `located`, `provenance`) by name instead
   of copying fields.

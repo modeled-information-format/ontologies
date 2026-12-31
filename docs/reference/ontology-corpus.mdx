@@ -2,7 +2,7 @@
 id: 7c09e4c0-23e3-5a4a-b6ea-e8914ce0dc7c
 type: semantic
 created: '2026-06-30T12:00:00Z'
-modified: '2026-12-29T00:00:00Z'
+modified: '2026-12-31T00:00:00Z'
 namespace: reference/ontology-corpus
 title: Ontology Corpus Reference
 tags:
@@ -60,28 +60,29 @@ ontology extends a base ontology (`mif-base`, `shared-traits`,
 
 ## Namespace triad
 
-`mif-base` defines three top-level namespaces, each prefixed with an underscore to
-mark it as a base-type namespace. Each carries a `type_hint` and a set of children.
-The path format is `_<top-level>/<child>` (for example, `_semantic/decisions`).
+`mif-base` defines three top-level namespaces, named as the folders of a bundle are.
+Each carries a `type_hint` and a set of children.
+The path format is `<top-level>/<child>` (for example, `semantic/decisions`). The older
+form with an underscore, `_semantic/decisions`, is still read and means the same.
 
 | Namespace | `type_hint` | Description |
 | --- | --- | --- |
-| `_semantic` | `semantic` | Facts, concepts, relationships (declarative knowledge). |
-| `_episodic` | `episodic` | Events, experiences, timelines (time-bound records). |
-| `_procedural` | `procedural` | Step-by-step processes (how-to knowledge). |
+| `semantic` | `semantic` | Facts, concepts, relationships (declarative knowledge). |
+| `episodic` | `episodic` | Events, experiences, timelines (time-bound records). |
+| `procedural` | `procedural` | Step-by-step processes (how-to knowledge). |
 
 | Child path | `type_hint` | Description |
 | --- | --- | --- |
-| `_semantic/decisions` | `semantic` | Architectural choices with rationale. |
-| `_semantic/knowledge` | `semantic` | APIs, context, learnings, security (factual knowledge). |
-| `_semantic/entities` | `semantic` | Entity definitions: technologies, components, systems. |
-| `_semantic/preferences` | `semantic` | User preferences, settings, configuration choices. |
-| `_episodic/incidents` | `episodic` | Production issues, outages, postmortems. |
-| `_episodic/sessions` | `episodic` | Debug sessions, work sessions, meeting notes. |
-| `_episodic/blockers` | `episodic` | Impediments, issues preventing progress. |
-| `_procedural/runbooks` | `procedural` | Operational procedures, SOPs, playbooks. |
-| `_procedural/patterns` | `procedural` | Code conventions, best practices, testing strategies. |
-| `_procedural/migrations` | `procedural` | Migration steps, upgrade procedures, data transformations. |
+| `semantic/decisions` | `semantic` | Architectural choices with rationale. |
+| `semantic/knowledge` | `semantic` | APIs, context, learnings, security (factual knowledge). |
+| `semantic/entities` | `semantic` | Entity definitions: technologies, components, systems. |
+| `semantic/preferences` | `semantic` | User preferences, settings, configuration choices. |
+| `episodic/incidents` | `episodic` | Production issues, outages, postmortems. |
+| `episodic/sessions` | `episodic` | Debug sessions, work sessions, meeting notes. |
+| `episodic/blockers` | `episodic` | Impediments, issues preventing progress. |
+| `procedural/runbooks` | `procedural` | Operational procedures, SOPs, playbooks. |
+| `procedural/patterns` | `procedural` | Code conventions, best practices, testing strategies. |
+| `procedural/migrations` | `procedural` | Migration steps, upgrade procedures, data transformations. |
 
 A `type_hint` value is one of `semantic`, `episodic`, or `procedural`. Domain
 ontologies add their own namespaces under these top-level paths.
@@ -275,7 +276,7 @@ ontology:
   id: mif-base
   version: "2.1.0"
   uri: https://mif-spec.dev/ontologies/mif-base.ontology.yaml
-namespace: _semantic/decisions
+namespace: semantic/decisions
 ```
 
 The `namespace` value is one of the triad child paths (or a domain namespace) the

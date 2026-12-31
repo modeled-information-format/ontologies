@@ -31,7 +31,7 @@ person reads, the generated `<name>.ontology.jsonld` a parser resolves, and the 
 
 | Layer | Files | What it is |
 | --- | --- | --- |
-| Base | [`mif-base.ontology.yaml`](ontologies/mif-base.ontology.yaml) | The knowledge triad (`_semantic`, `_episodic`, `_procedural`) and the core traits `timestamped`, `confidence`, `provenance` |
+| Base | [`mif-base.ontology.yaml`](ontologies/mif-base.ontology.yaml) | The knowledge triad (`semantic`, `episodic`, `procedural`) and the core traits `timestamped`, `confidence`, `provenance` |
 | Shared traits | [`shared-traits.ontology.yaml`](ontologies/shared-traits.ontology.yaml) | Cross-domain trait mixins (`located`, `measured`, `auditable`, `lifecycle`, and more) every domain can compose |
 | Intermediate bases | [`mif-generic`](ontologies/mif-generic.ontology.yaml), [`engineering-base`](ontologies/engineering-base.ontology.yaml), [`research`](ontologies/research.ontology.yaml), [`agriculture`](ontologies/agriculture.ontology.yaml), [`clinical-health-base`](ontologies/clinical-health-base.ontology.yaml), [`physical-science-base`](ontologies/physical-science-base.ontology.yaml) | Supertypes that several domains share. `mif-generic` adds generic entity types, and `engineering-base` builds on it |
 | Domain ontologies | [`ontologies/*.ontology.yaml`](ontologies/) | The domain ontologies, including `software-security`, `scientific`, `regenerative-agriculture`, `regulatory-legal`, and `trend-analysis` |
@@ -73,8 +73,9 @@ Namespaces, entity types, traits, relationships, and discovery patterns are
 inherited through `extends` (MIF specification, §10.8.7): an ontology can use an
 entity type its parents declare. See
 [the ontology model](docs/explanation/ontology-model.md) for the reasoning, and
-[ADR-001](docs/adr/ADR-001-underscore-prefixed-base-namespaces.md) for why
-base-type namespaces carry the `_` prefix.
+[ADR-006](docs/adr/ADR-006-base-type-namespaces-without-underscore.md) for why
+base-type namespaces are written without an underscore. The older form,
+`_semantic/entities`, is still read and means the same.
 
 A MIF concept then names the ontology it conforms to:
 
@@ -82,7 +83,7 @@ A MIF concept then names the ontology it conforms to:
 ontology:
   id: my-farm
   version: "0.1.0"
-namespace: _semantic/entities
+namespace: semantic/entities
 ```
 
 ## Documentation
@@ -97,7 +98,7 @@ understanding.
 | Reference | [Ontology corpus reference](docs/reference/ontology-corpus.mdx) |
 | Explanation | [The ontology model](docs/explanation/ontology-model.md) |
 | Runbooks | [Release the corpus](docs/runbooks/release-the-corpus.md) · [Diagnose a CI gate failure](docs/runbooks/ci-gate-failure.md) |
-| Decisions | [ADR-001: underscore-prefixed base namespaces](docs/adr/ADR-001-underscore-prefixed-base-namespaces.md) · [ADR-005: the ontologies site publishes the corpus](docs/adr/ADR-005-ontologies-site-publishes-the-corpus.md) · [all decisions](docs/adr) |
+| Decisions | [ADR-006: base-type namespaces without the underscore](docs/adr/ADR-006-base-type-namespaces-without-underscore.md) · [ADR-005: the ontologies site publishes the corpus](docs/adr/ADR-005-ontologies-site-publishes-the-corpus.md) · [all decisions](docs/adr) |
 
 ## Contributing
 
