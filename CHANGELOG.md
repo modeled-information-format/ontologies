@@ -53,6 +53,8 @@ this file tracks the corpus as a whole.
   its name: `mif:namespace/semantic` in place of `mif:namespace/_semantic`. A document or an
   ontology that writes the older form stays valid. The visibility prefixes `_public`,
   `_shared`, `_local` and `_system` keep their underscore.
+- ADR-006 records this decision and replaces ADR-001, which chose the underscore. The pages
+  and the examples show the form without it.
 
 ## [0.7.0] - 2026-12-30
 

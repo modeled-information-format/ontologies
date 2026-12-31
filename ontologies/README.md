@@ -2,7 +2,7 @@
 id: dd393c31-6c92-4ebf-8fef-9752e79274c3
 type: semantic
 created: '2026-06-30T12:00:00Z'
-modified: '2026-12-30T00:00:00Z'
+modified: '2026-12-31T00:00:00Z'
 namespace: reference/ontology-corpus
 title: MIF Ontologies
 tags:
@@ -37,21 +37,21 @@ This directory contains ontology definitions for the Modeled Information Format.
 
 The base ontology defines the namespace hierarchy for the three base knowledge types (MIF §4.2).
 
-**Important:** Namespace paths use an underscore prefix (`_semantic`, `_episodic`, `_procedural`) to distinguish base type namespaces from domain-specific namespaces. This convention ensures consistent namespace identification across implementations.
+**Important:** A namespace path names its base type as the folder is named: `semantic`, `episodic`, `procedural`. The older form with an underscore, such as `_semantic/decisions`, is still read and means the same. Do not write it.
 
 ```text
-_semantic/             # Facts, concepts, relationships
+semantic/              # Facts, concepts, relationships
 ├── decisions/         # Architectural choices, rationale
 ├── knowledge/         # APIs, context, learnings, security
 ├── preferences/       # Settings and preferences
 └── entities/          # Entity definitions
 
-_episodic/             # Events, experiences, timelines
+episodic/              # Events, experiences, timelines
 ├── incidents/         # Production issues, postmortems
 ├── sessions/          # Debug sessions, work sessions
 └── blockers/          # Impediments, issues
 
-_procedural/           # Step-by-step processes
+procedural/            # Step-by-step processes
 ├── runbooks/          # Operational procedures
 ├── patterns/          # Code conventions, testing
 └── migrations/        # Migration steps, upgrades
@@ -156,14 +156,14 @@ the field itself (MIF §10.8.6).
 A concept classifies itself with a hierarchical `namespace` path in its
 frontmatter. MIF §10.1 defines the general form as `{root}/{scope}+[/{session}]`,
 where the root is an organization name or a reserved `_` prefix (§10.2). For
-ontology-typed concepts the root is usually a base-type prefix (`_semantic`,
-`_episodic`, `_procedural`) followed by a child namespace the declared ontology
+ontology-typed concepts the root is usually a base type (`semantic`,
+`episodic`, `procedural`) followed by a child namespace the declared ontology
 defines or inherits.
 
 Examples:
 
-- `_semantic/decisions`
-- `_procedural/patterns`
+- `semantic/decisions`
+- `procedural/patterns`
 
 > **Namespace is not a storage path:** MIF §3.3 recommends (SHOULD) one directory
 > per base type in a bundle (`semantic/`, `episodic/`, `procedural/`, optionally
@@ -177,15 +177,15 @@ Choose namespaces based on the kind of knowledge a concept records:
 
 | Knowledge | Namespace | Description |
 |-----------|-----------|-------------|
-| Architectural choices | `_semantic/decisions` | Why we chose X over Y |
-| API/technical facts | `_semantic/knowledge` | How X works |
-| Component definitions | `_semantic/entities` | What X is |
-| Production issues | `_episodic/incidents` | When X broke |
-| Debug sessions | `_episodic/sessions` | Work session notes |
-| Blockers/impediments | `_episodic/blockers` | What's blocking progress |
-| Operational procedures | `_procedural/runbooks` | How to deploy X |
-| Code conventions | `_procedural/patterns` | How we write X |
-| Upgrade steps | `_procedural/migrations` | How to migrate to X |
+| Architectural choices | `semantic/decisions` | Why we chose X over Y |
+| API/technical facts | `semantic/knowledge` | How X works |
+| Component definitions | `semantic/entities` | What X is |
+| Production issues | `episodic/incidents` | When X broke |
+| Debug sessions | `episodic/sessions` | Work session notes |
+| Blockers/impediments | `episodic/blockers` | What's blocking progress |
+| Operational procedures | `procedural/runbooks` | How to deploy X |
+| Code conventions | `procedural/patterns` | How we write X |
+| Upgrade steps | `procedural/migrations` | How to migrate to X |
 
 ## Declaring Ontology in Concepts
 
@@ -202,7 +202,7 @@ ontology:
   id: regenerative-agriculture
   version: "0.4.0"
   uri: https://mif-spec.dev/ontologies/regenerative-agriculture.ontology.yaml
-namespace: _semantic/entities
+namespace: semantic/entities
 ---
 ```
 
@@ -225,7 +225,7 @@ namespace: _semantic/entities
     "version": "0.4.0",
     "uri": "https://mif-spec.dev/ontologies/regenerative-agriculture.ontology.yaml"
   },
-  "namespace": "_semantic/entities",
+  "namespace": "semantic/entities",
   "content": "..."
 }
 ```

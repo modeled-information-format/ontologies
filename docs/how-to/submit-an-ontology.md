@@ -2,7 +2,7 @@
 id: eff55f6b-2664-54db-a34d-d6ba14b37ad8
 type: procedural
 created: '2026-06-30T12:00:00Z'
-modified: '2026-12-30T00:00:00Z'
+modified: '2026-12-31T00:00:00Z'
 namespace: how-to/ontology-corpus
 title: Submit an Ontology to the Corpus
 tags:
@@ -20,7 +20,7 @@ relationships:
   - type: relates-to
     target: ../reference/ontology-corpus.mdx
   - type: relates-to
-    target: ../adr/ADR-001-underscore-prefixed-base-namespaces.md
+    target: ../adr/ADR-006-base-type-namespaces-without-underscore.md
   - type: relates-to
     target: ../runbooks/release-the-corpus.md
 ontology:
@@ -255,10 +255,10 @@ projection, reviewed, merged, and released.
 
 - [ ] `ontologies/<your-domain>.ontology.yaml` is present, with `extends`
       declared (the parents your entity types compose from).
-- [ ] Namespace references are underscore-correct: base-type namespaces carry the
-      `_` prefix (`_semantic`, `_episodic`, `_procedural`); domain namespaces do
-      not. Many older ontologies here lack the `_`; do not copy that. See
-      [Underscore-prefixed base namespaces](https://modeled-information-format.github.io/ontologies/adr/adr-001-underscore-prefixed-base-namespaces/).
+- [ ] No namespace begins its base type with an underscore: write `semantic`,
+      `episodic`, and `procedural`, as the folders are named. A test in
+      `scripts/tests/test_ontology_validation.py` fails otherwise. See
+      [Base-type namespaces without the underscore](https://modeled-information-format.github.io/ontologies/adr/adr-006-base-type-namespaces-without-underscore/).
 - [ ] `ontologies/<your-domain>.ontology.jsonld` and `<your-domain>.context.jsonld` are
       regenerated and committed beside the YAML.
 - [ ] `ontologies/index.json` is regenerated and committed too.
@@ -275,7 +275,7 @@ projection, reviewed, merged, and released.
   the ontology you submit here.
 - [Ontology corpus](https://modeled-information-format.github.io/ontologies/reference/ontology-corpus/): what the corpus contains and
   how its ontologies are organized.
-- [Underscore-prefixed base namespaces](https://modeled-information-format.github.io/ontologies/adr/adr-001-underscore-prefixed-base-namespaces/):
-  the decision behind the `_` prefix on base-type namespaces.
+- [Base-type namespaces without the underscore](https://modeled-information-format.github.io/ontologies/adr/adr-006-base-type-namespaces-without-underscore/):
+  the decision behind the names of the base-type namespaces.
 - [Release the corpus](https://modeled-information-format.github.io/ontologies/runbooks/release-the-corpus/): cutting the `vX.Y.Z`
   tag that publishes a merged submission.

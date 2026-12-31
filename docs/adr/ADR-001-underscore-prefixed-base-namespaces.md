@@ -2,12 +2,12 @@
 id: b08bdc59-0d84-4545-99af-a1e8a3edecbd
 type: semantic
 created: '2026-06-30T12:00:00Z'
-modified: '2026-12-30T00:00:00Z'
+modified: '2026-12-31T00:00:00Z'
 namespace: decisions/ontology-corpus
 title: Underscore-Prefixed Base-Type Namespaces
 tags:
   - adr
-  - accepted
+  - superseded
   - namespaces
   - conventions
 temporal:
@@ -15,6 +15,8 @@ temporal:
   validFrom: '2026-06-30T00:00:00Z'
   recordedAt: '2026-06-30T12:00:00Z'
 relationships:
+  - type: relates-to
+    target: ADR-006-base-type-namespaces-without-underscore.md
   - type: relates-to
     target: ../explanation/ontology-model.md
   - type: relates-to
@@ -33,7 +35,11 @@ entity:
 
 ## Status
 
-accepted
+superseded by
+[ADR-006](https://modeled-information-format.github.io/ontologies/adr/adr-006-base-type-namespaces-without-underscore/)
+
+The corpus writes base-type namespaces without the underscore since 2026-12-31. This record
+stays as it was decided, so its text below still shows the older form.
 
 ## Context
 
