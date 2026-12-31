@@ -169,7 +169,7 @@
   "@id": "mif:ontology/scientific",
   "@type": "mif:Ontology",
   "identifier": "scientific",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "description": "Scientific research domain ontology \u2014 studies, methods, data, provenance",
   "extends": [
     "mif:ontology/research"
@@ -1809,84 +1809,84 @@
         "@type": "mif:DiscoveryPattern",
         "content_pattern": "\\b(study|trial|investigation|cohort|randomi[sz]ed controlled)\\b",
         "suggest_entity": "mif:entityType/study",
-        "suggest_namespace": "_episodic/studies"
+        "suggest_namespace": "episodic/studies"
       },
       {
         "@id": "mif:pattern/scientific/1",
         "@type": "mif:DiscoveryPattern",
         "content_pattern": "\\b(assay|protocol|method|procedure|RNA-seq|ChIP-seq)\\b",
         "suggest_entity": "mif:entityType/method",
-        "suggest_namespace": "_semantic/science"
+        "suggest_namespace": "semantic/science"
       },
       {
         "@id": "mif:pattern/scientific/2",
         "@type": "mif:DiscoveryPattern",
         "content_pattern": "\\b(specimen|material sample|organism|cell line|tissue|taxon)\\b",
         "suggest_entity": "mif:entityType/sample-organism",
-        "suggest_namespace": "_semantic/science"
+        "suggest_namespace": "semantic/science"
       },
       {
         "@id": "mif:pattern/scientific/3",
         "@type": "mif:DiscoveryPattern",
         "content_pattern": "\\b(measurement|measured value|reading|datum)\\b",
         "suggest_entity": "mif:entityType/measurement",
-        "suggest_namespace": "_semantic/science"
+        "suggest_namespace": "semantic/science"
       },
       {
         "@id": "mif:pattern/scientific/4",
         "@type": "mif:DiscoveryPattern",
         "content_pattern": "\\b(hypothesis|we hypothesi[sz]e|null hypothesis)\\b",
         "suggest_entity": "mif:entityType/hypothesis",
-        "suggest_namespace": "_semantic/science"
+        "suggest_namespace": "semantic/science"
       },
       {
         "@id": "mif:pattern/scientific/5",
         "@type": "mif:DiscoveryPattern",
         "content_pattern": "\\b(protocol application|batch|run performed|executed protocol)\\b",
         "suggest_entity": "mif:entityType/protocol-application",
-        "suggest_namespace": "_procedural/protocols"
+        "suggest_namespace": "procedural/protocols"
       },
       {
         "@id": "mif:pattern/scientific/6",
         "@type": "mif:DiscoveryPattern",
         "content_pattern": "\\b(ClinicalTrials\\.gov|OSF|PROSPERO|multi-omics)\\b",
         "suggest_entity": "mif:entityType/research-investigation",
-        "suggest_namespace": "_episodic/studies"
+        "suggest_namespace": "episodic/studies"
       },
       {
         "@id": "mif:pattern/scientific/7",
         "@type": "mif:DiscoveryPattern",
         "content_pattern": "\\b(sequencer|mass spectrometer|microscope|flow cytometer|instrument)\\b",
         "suggest_entity": "mif:entityType/research-instrument",
-        "suggest_namespace": "_semantic/instruments"
+        "suggest_namespace": "semantic/instruments"
       },
       {
         "@id": "mif:pattern/scientific/8",
         "@type": "mif:DiscoveryPattern",
         "content_pattern": "\\b(DOI|preprint|journal article|ScholarlyArticle)\\b",
         "suggest_entity": "mif:entityType/research-publication",
-        "suggest_namespace": "_semantic/publications"
+        "suggest_namespace": "semantic/publications"
       },
       {
         "@id": "mif:pattern/scientific/9",
         "@type": "mif:DiscoveryPattern",
         "content_pattern": "\\b(MonetaryGrant|grant number|funded by|award)\\b",
         "suggest_entity": "mif:entityType/research-funding",
-        "suggest_namespace": "_semantic/funding"
+        "suggest_namespace": "semantic/funding"
       },
       {
         "@id": "mif:pattern/scientific/10",
         "@type": "mif:DiscoveryPattern",
         "content_pattern": "\\b(dataset|data catalog|DCAT|distribution|data download)\\b",
         "suggest_entity": "mif:entityType/dataset",
-        "suggest_namespace": "_semantic/catalogs"
+        "suggest_namespace": "semantic/catalogs"
       },
       {
         "@id": "mif:pattern/scientific/11",
         "@type": "mif:DiscoveryPattern",
         "content_pattern": "\\b(prov:wasDerivedFrom|provenance|lineage|wasGeneratedBy)\\b",
         "suggest_entity": "mif:entityType/data-provenance",
-        "suggest_namespace": "_episodic/provenance"
+        "suggest_namespace": "episodic/provenance"
       }
     ]
   }

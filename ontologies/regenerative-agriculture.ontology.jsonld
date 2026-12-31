@@ -169,7 +169,7 @@
   "@id": "mif:ontology/regenerative-agriculture",
   "@type": "mif:Ontology",
   "identifier": "regenerative-agriculture",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "Regenerative agriculture ontology with ecosystem coverage",
   "schema_url": "https://mif-spec.dev/schema/ontology/ontology.schema.json",
   "extends": [
@@ -2177,91 +2177,91 @@
         "@type": "mif:DiscoveryPattern",
         "content_pattern": "\\b(soil|organic matter|carbon|SOM|SOC)\\b",
         "suggest_entity": "mif:entityType/soil-profile",
-        "suggest_namespace": "_semantic/land"
+        "suggest_namespace": "semantic/land"
       },
       {
         "@id": "mif:pattern/regenerative-agriculture/1",
         "@type": "mif:DiscoveryPattern",
         "content_pattern": "\\b(field|parcel|paddock|pasture|acreage)\\b",
         "suggest_entity": "mif:entityType/field",
-        "suggest_namespace": "_semantic/land"
+        "suggest_namespace": "semantic/land"
       },
       {
         "@id": "mif:pattern/regenerative-agriculture/2",
         "@type": "mif:DiscoveryPattern",
         "content_pattern": "\\b(cover crop|rotation|cash crop|planting)\\b",
         "suggest_entity": "mif:entityType/crop-rotation",
-        "suggest_namespace": "_procedural/soil-health"
+        "suggest_namespace": "procedural/soil-health"
       },
       {
         "@id": "mif:pattern/regenerative-agriculture/3",
         "@type": "mif:DiscoveryPattern",
         "content_pattern": "\\b(no-till|no till|minimum till|tillage)\\b",
         "suggest_entity": "mif:entityType/crop-rotation",
-        "suggest_namespace": "_procedural/soil-health"
+        "suggest_namespace": "procedural/soil-health"
       },
       {
         "@id": "mif:pattern/regenerative-agriculture/4",
         "@type": "mif:DiscoveryPattern",
         "content_pattern": "\\b(herd|cattle|sheep|goats|livestock)\\b",
         "suggest_entity": "mif:entityType/herd",
-        "suggest_namespace": "_semantic/livestock"
+        "suggest_namespace": "semantic/livestock"
       },
       {
         "@id": "mif:pattern/regenerative-agriculture/5",
         "@type": "mif:DiscoveryPattern",
         "content_pattern": "\\b(rotational grazing|mob grazing|AMP)\\b",
         "suggest_entity": "mif:entityType/grazing-plan",
-        "suggest_namespace": "_procedural/animal-welfare"
+        "suggest_namespace": "procedural/animal-welfare"
       },
       {
         "@id": "mif:pattern/regenerative-agriculture/6",
         "@type": "mif:DiscoveryPattern",
         "content_pattern": "\\b(organic|ROC|regenerative organic|certified)\\b",
         "suggest_entity": "mif:entityType/certification",
-        "suggest_namespace": "_semantic/certifications"
+        "suggest_namespace": "semantic/certifications"
       },
       {
         "@id": "mif:pattern/regenerative-agriculture/7",
         "@type": "mif:DiscoveryPattern",
         "content_pattern": "\\b(audit|inspection|certifier|compliance)\\b",
         "suggest_entity": "mif:entityType/inspection",
-        "suggest_namespace": "_episodic/inspections"
+        "suggest_namespace": "episodic/inspections"
       },
       {
         "@id": "mif:pattern/regenerative-agriculture/8",
         "@type": "mif:DiscoveryPattern",
         "content_pattern": "\\b(carbon credit|carbon offset|sequestration|CO2e)\\b",
         "suggest_entity": "mif:entityType/carbon-credit",
-        "suggest_namespace": "_semantic/carbon"
+        "suggest_namespace": "semantic/carbon"
       },
       {
         "@id": "mif:pattern/regenerative-agriculture/9",
         "@type": "mif:DiscoveryPattern",
         "content_pattern": "\\b(baseline|soil carbon measurement|MRV)\\b",
         "suggest_entity": "mif:entityType/carbon-baseline",
-        "suggest_namespace": "_semantic/carbon"
+        "suggest_namespace": "semantic/carbon"
       },
       {
         "@id": "mif:pattern/regenerative-agriculture/10",
         "@type": "mif:DiscoveryPattern",
         "content_pattern": "\\b(buyer|customer|market|contract|sale)\\b",
         "suggest_entity": "mif:entityType/buyer",
-        "suggest_namespace": "_semantic/supply-chain"
+        "suggest_namespace": "semantic/supply-chain"
       },
       {
         "@id": "mif:pattern/regenerative-agriculture/11",
         "@type": "mif:DiscoveryPattern",
         "content_pattern": "\\b(harvest|yield|bushel|pounds|ton)\\b",
         "suggest_entity": "mif:entityType/harvest-record",
-        "suggest_namespace": "_episodic/transactions"
+        "suggest_namespace": "episodic/transactions"
       },
       {
         "@id": "mif:pattern/regenerative-agriculture/12",
         "@type": "mif:DiscoveryPattern",
         "content_pattern": "\\b(frost|freeze|drought|flood|hail|storm)\\b",
         "suggest_entity": "mif:entityType/weather-event",
-        "suggest_namespace": "_episodic/weather"
+        "suggest_namespace": "episodic/weather"
       }
     ]
   }

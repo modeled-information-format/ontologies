@@ -169,7 +169,7 @@
   "@id": "mif:ontology/software-engineering",
   "@type": "mif:Ontology",
   "identifier": "software-engineering",
-  "version": "0.9.0",
+  "version": "0.10.0",
   "description": "Software engineering domain ontology \u2014 incidents and SDLC operational procedures",
   "extends": [
     "mif:ontology/engineering-base"
@@ -712,42 +712,42 @@
         "@type": "mif:DiscoveryPattern",
         "content_pattern": "\\b(outage|incident|postmortem|RCA)\\b",
         "suggest_entity": "mif:entityType/incident-report",
-        "suggest_namespace": "_episodic/incidents"
+        "suggest_namespace": "episodic/incidents"
       },
       {
         "@id": "mif:pattern/software-engineering/1",
         "@type": "mif:DiscoveryPattern",
         "content_pattern": "\\b(runbook|playbook|SOP|procedure)\\b",
         "suggest_entity": "mif:entityType/runbook",
-        "suggest_namespace": "_procedural/runbooks"
+        "suggest_namespace": "procedural/runbooks"
       },
       {
         "@id": "mif:pattern/software-engineering/2",
         "@type": "mif:DiscoveryPattern",
         "content_pattern": "\\b(deploy|release|rollout)\\s+(steps|procedure)\\b",
         "suggest_entity": "mif:entityType/deployment-procedure",
-        "suggest_namespace": "_procedural/deployments"
+        "suggest_namespace": "procedural/deployments"
       },
       {
         "@id": "mif:pattern/software-engineering/3",
         "@type": "mif:DiscoveryPattern",
         "content_pattern": "\\b(migration|migrate|upgrade)\\s+(guide|plan)\\b",
         "suggest_entity": "mif:entityType/migration-guide",
-        "suggest_namespace": "_procedural/migrations"
+        "suggest_namespace": "procedural/migrations"
       },
       {
         "@id": "mif:pattern/software-engineering/4",
         "@type": "mif:DiscoveryPattern",
         "file_pattern": "**/runbooks/**/*.md",
         "suggest_entity": "mif:entityType/runbook",
-        "suggest_namespace": "_procedural/runbooks"
+        "suggest_namespace": "procedural/runbooks"
       },
       {
         "@id": "mif:pattern/software-engineering/5",
         "@type": "mif:DiscoveryPattern",
         "file_pattern": "**/docs/procedures/**/*.md",
         "suggest_entity": "mif:entityType/deployment-procedure",
-        "suggest_namespace": "_procedural/deployments"
+        "suggest_namespace": "procedural/deployments"
       }
     ]
   }

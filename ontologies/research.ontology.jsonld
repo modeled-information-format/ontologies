@@ -169,7 +169,7 @@
   "@id": "mif:ontology/research",
   "@type": "mif:Ontology",
   "identifier": "research",
-  "version": "0.1.2",
+  "version": "0.2.0",
   "description": "Shared research-methodology supertypes \u2014 the MIF-compliant intermediate layer the research domains extend",
   "extends": [
     "mif:ontology/mif-base",
@@ -740,21 +740,21 @@
         "@type": "mif:DiscoveryPattern",
         "content_pattern": "\\b(study|trial|investigation|experiment)\\b",
         "suggest_entity": "mif:entityType/inquiry",
-        "suggest_namespace": "_episodic/inquiries"
+        "suggest_namespace": "episodic/inquiries"
       },
       {
         "@id": "mif:pattern/research/1",
         "@type": "mif:DiscoveryPattern",
         "content_pattern": "\\b(hypothesis|we hypothesi[sz]e|proposition)\\b",
         "suggest_entity": "mif:entityType/proposition",
-        "suggest_namespace": "_semantic/research"
+        "suggest_namespace": "semantic/research"
       },
       {
         "@id": "mif:pattern/research/2",
         "@type": "mif:DiscoveryPattern",
         "content_pattern": "\\b(dataset|data set|data catalog|distribution)\\b",
         "suggest_entity": "mif:entityType/research-artifact",
-        "suggest_namespace": "_semantic/research"
+        "suggest_namespace": "semantic/research"
       }
     ]
   }

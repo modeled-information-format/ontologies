@@ -23,7 +23,7 @@
 
 ontology:
   id: physical-science-base
-  version: "0.1.2"
+  version: "0.2.0"
   description: "Shared physics/astrophysics supertypes — the MIF-compliant intermediate layer plasma-physics and cosmology extend"
   extends:
     - research
@@ -98,7 +98,7 @@ discovery:
   patterns:
     - content_pattern: "\\b(PACS code|classification scheme|physics classification)\\b"
       suggest_entity: classification-scheme-entry
-      suggest_namespace: _semantic/physical-science
+      suggest_namespace: semantic/physical-science
     - content_pattern: "\\b(physical quantity|named quantity|measured parameter)\\b"
       suggest_entity: physical-quantity
-      suggest_namespace: _semantic/physical-science
+      suggest_namespace: semantic/physical-science

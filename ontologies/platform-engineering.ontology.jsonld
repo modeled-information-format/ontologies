@@ -169,35 +169,35 @@
   "@id": "mif:ontology/platform-engineering",
   "@type": "mif:Ontology",
   "identifier": "platform-engineering",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Platform engineering domain ontology \u2014 internal developer portals, plugins, software templates, golden paths, and typed integrations",
   "extends": [
     "mif:ontology/engineering-base"
   ],
   "namespaces": {
-    "_semantic": {
-      "@id": "mif:namespace/_semantic",
+    "semantic": {
+      "@id": "mif:namespace/semantic",
       "@type": "mif:Namespace",
-      "name": "_semantic",
+      "name": "semantic",
       "description": "Portals, their extensions, and the paths they pave",
       "type_hint": "semantic",
       "children": {
         "portals": {
-          "@id": "mif:namespace/_semantic/portals",
+          "@id": "mif:namespace/semantic/portals",
           "@type": "mif:Namespace",
           "name": "portals",
           "description": "Internal developer portals and the plugins that extend them",
           "type_hint": "semantic"
         },
         "integrations": {
-          "@id": "mif:namespace/_semantic/integrations",
+          "@id": "mif:namespace/semantic/integrations",
           "@type": "mif:Namespace",
           "name": "integrations",
           "description": "Typed bindings from a portal to external systems",
           "type_hint": "semantic"
         },
         "paths": {
-          "@id": "mif:namespace/_semantic/paths",
+          "@id": "mif:namespace/semantic/paths",
           "@type": "mif:Namespace",
           "name": "paths",
           "description": "Software templates and golden paths",
@@ -729,35 +729,35 @@
         "@type": "mif:DiscoveryPattern",
         "content_pattern": "\\b(internal developer (portal|platform)|developer portal|Backstage|\\bIDP\\b)\\b",
         "suggest_entity": "mif:entityType/developer-portal",
-        "suggest_namespace": "_semantic/portals"
+        "suggest_namespace": "semantic/portals"
       },
       {
         "@id": "mif:pattern/platform-engineering/1",
         "@type": "mif:DiscoveryPattern",
         "content_pattern": "\\b(Backstage plugin|portal plugin|frontend plugin|backend plugin|backend module)\\b",
         "suggest_entity": "mif:entityType/portal-plugin",
-        "suggest_namespace": "_semantic/portals"
+        "suggest_namespace": "semantic/portals"
       },
       {
         "@id": "mif:pattern/platform-engineering/2",
         "@type": "mif:DiscoveryPattern",
         "content_pattern": "\\b(software template|scaffolder template|golden-path template|cookiecutter|project skeleton|catalog-info\\.yaml template)\\b",
         "suggest_entity": "mif:entityType/software-template",
-        "suggest_namespace": "_semantic/paths"
+        "suggest_namespace": "semantic/paths"
       },
       {
         "@id": "mif:pattern/platform-engineering/3",
         "@type": "mif:DiscoveryPattern",
         "content_pattern": "\\b(golden path|paved road|paved path)\\b",
         "suggest_entity": "mif:entityType/golden-path",
-        "suggest_namespace": "_semantic/paths"
+        "suggest_namespace": "semantic/paths"
       },
       {
         "@id": "mif:pattern/platform-engineering/4",
         "@type": "mif:DiscoveryPattern",
         "content_pattern": "\\b(Okta|OIDC|SAML|SSO|GitHub|PagerDuty|Snyk|Orca|Chronosphere|Grafana|AWS)\\b[^.]{0,40}\\b(integration|provider|plugin|auth|catalog discovery|entity provider)\\b",
         "suggest_entity": "mif:entityType/portal-integration",
-        "suggest_namespace": "_semantic/integrations"
+        "suggest_namespace": "semantic/integrations"
       }
     ]
   }

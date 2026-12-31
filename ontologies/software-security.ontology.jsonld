@@ -169,7 +169,7 @@
   "@id": "mif:ontology/software-security",
   "@type": "mif:Ontology",
   "identifier": "software-security",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "description": "Software-security domain ontology \u2014 the software-facing slice of security: threats, vulnerabilities, controls, actors, indicators, supply-chain, incidents, frameworks",
   "extends": [
     "mif:ontology/engineering-base"
@@ -2104,70 +2104,70 @@
         "@type": "mif:DiscoveryPattern",
         "content_pattern": "\\b(CVE-\\d{4}-\\d{4,})\\b",
         "suggest_entity": "mif:entityType/vulnerability",
-        "suggest_namespace": "_semantic/vulnerabilities"
+        "suggest_namespace": "semantic/vulnerabilities"
       },
       {
         "@id": "mif:pattern/software-security/1",
         "@type": "mif:DiscoveryPattern",
         "content_pattern": "\\bCWE-\\d+\\b",
         "suggest_entity": "mif:entityType/weakness",
-        "suggest_namespace": "_semantic/weaknesses"
+        "suggest_namespace": "semantic/weaknesses"
       },
       {
         "@id": "mif:pattern/software-security/2",
         "@type": "mif:DiscoveryPattern",
         "content_pattern": "\\b(AC|AU|SC|SI|IA)-\\d+\\b",
         "suggest_entity": "mif:entityType/security-control",
-        "suggest_namespace": "_semantic/controls"
+        "suggest_namespace": "semantic/controls"
       },
       {
         "@id": "mif:pattern/software-security/3",
         "@type": "mif:DiscoveryPattern",
         "content_pattern": "\\b(APT\\d+|Lazarus Group|FIN\\d+|Sandworm|Volt Typhoon)\\b",
         "suggest_entity": "mif:entityType/threat-actor",
-        "suggest_namespace": "_semantic/actors"
+        "suggest_namespace": "semantic/actors"
       },
       {
         "@id": "mif:pattern/software-security/4",
         "@type": "mif:DiscoveryPattern",
         "content_pattern": "\\b(Operation|Campaign)\\s+[A-Z][a-zA-Z]+\\b",
         "suggest_entity": "mif:entityType/attack-campaign",
-        "suggest_namespace": "_episodic/campaigns"
+        "suggest_namespace": "episodic/campaigns"
       },
       {
         "@id": "mif:pattern/software-security/5",
         "@type": "mif:DiscoveryPattern",
         "content_pattern": "\\b(IOC|YARA|Sigma rule|STIX pattern|TLP:)\\b",
         "suggest_entity": "mif:entityType/indicator-of-compromise",
-        "suggest_namespace": "_semantic/indicators"
+        "suggest_namespace": "semantic/indicators"
       },
       {
         "@id": "mif:pattern/software-security/6",
         "@type": "mif:DiscoveryPattern",
         "content_pattern": "\\b(supply chain|SBOM|C-SCRM)\\b",
         "suggest_entity": "mif:entityType/supply-chain-risk",
-        "suggest_namespace": "_semantic/supply-chain"
+        "suggest_namespace": "semantic/supply-chain"
       },
       {
         "@id": "mif:pattern/software-security/7",
         "@type": "mif:DiscoveryPattern",
         "content_pattern": "\\b(pen test|red team|audit finding|compliance review)\\b",
         "suggest_entity": "mif:entityType/security-assessment",
-        "suggest_namespace": "_episodic/assessments"
+        "suggest_namespace": "episodic/assessments"
       },
       {
         "@id": "mif:pattern/software-security/8",
         "@type": "mif:DiscoveryPattern",
         "content_pattern": "\\b(acceptable use policy|data classification policy)\\b",
         "suggest_entity": "mif:entityType/security-policy",
-        "suggest_namespace": "_procedural/policies"
+        "suggest_namespace": "procedural/policies"
       },
       {
         "@id": "mif:pattern/software-security/9",
         "@type": "mif:DiscoveryPattern",
         "content_pattern": "\\b(Mimikatz|WannaCry|Cobalt Strike|S\\d{4})\\b",
         "suggest_entity": "mif:entityType/malware",
-        "suggest_namespace": "_semantic/threats"
+        "suggest_namespace": "semantic/threats"
       }
     ]
   }

@@ -169,7 +169,7 @@
   "@id": "mif:ontology/engineering-base",
   "@type": "mif:Ontology",
   "identifier": "engineering-base",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "Shared engineering supertypes \u2014 the MIF-compliant intermediate layer the engineering domains extend",
   "extends": [
     "mif:ontology/mif-base",
@@ -965,14 +965,14 @@
         "@type": "mif:DiscoveryPattern",
         "content_pattern": "\\b(Factory|Singleton|Observer|Repository|Strategy|Decorator)\\s+Pattern\\b",
         "suggest_entity": "mif:entityType/design-pattern",
-        "suggest_namespace": "_semantic/patterns"
+        "suggest_namespace": "semantic/patterns"
       },
       {
         "@id": "mif:pattern/engineering-base/1",
         "@type": "mif:DiscoveryPattern",
         "content_pattern": "\\b(CQRS|Event\\s+Sourcing|Saga)\\b",
         "suggest_entity": "mif:entityType/design-pattern",
-        "suggest_namespace": "_semantic/patterns"
+        "suggest_namespace": "semantic/patterns"
       }
     ]
   }

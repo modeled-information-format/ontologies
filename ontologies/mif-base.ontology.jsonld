@@ -169,40 +169,40 @@
   "@id": "mif:ontology/mif-base",
   "@type": "mif:Ontology",
   "identifier": "mif-base",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "description": "MIF base ontology with the general knowledge triad namespace hierarchy",
   "schema_url": "https://mif-spec.dev/schema/ontology/ontology.schema.json",
   "namespaces": {
-    "_semantic": {
-      "@id": "mif:namespace/_semantic",
+    "semantic": {
+      "@id": "mif:namespace/semantic",
       "@type": "mif:Namespace",
-      "name": "_semantic",
+      "name": "semantic",
       "description": "Facts, concepts, relationships - declarative knowledge",
       "type_hint": "semantic",
       "children": {
         "decisions": {
-          "@id": "mif:namespace/_semantic/decisions",
+          "@id": "mif:namespace/semantic/decisions",
           "@type": "mif:Namespace",
           "name": "decisions",
           "description": "Architectural choices with rationale",
           "type_hint": "semantic"
         },
         "knowledge": {
-          "@id": "mif:namespace/_semantic/knowledge",
+          "@id": "mif:namespace/semantic/knowledge",
           "@type": "mif:Namespace",
           "name": "knowledge",
           "description": "APIs, context, learnings, security - factual knowledge",
           "type_hint": "semantic"
         },
         "entities": {
-          "@id": "mif:namespace/_semantic/entities",
+          "@id": "mif:namespace/semantic/entities",
           "@type": "mif:Namespace",
           "name": "entities",
           "description": "Entity definitions - technologies, components, systems",
           "type_hint": "semantic"
         },
         "preferences": {
-          "@id": "mif:namespace/_semantic/preferences",
+          "@id": "mif:namespace/semantic/preferences",
           "@type": "mif:Namespace",
           "name": "preferences",
           "description": "User preferences, settings, configuration choices",
@@ -210,29 +210,29 @@
         }
       }
     },
-    "_episodic": {
-      "@id": "mif:namespace/_episodic",
+    "episodic": {
+      "@id": "mif:namespace/episodic",
       "@type": "mif:Namespace",
-      "name": "_episodic",
+      "name": "episodic",
       "description": "Events, experiences, timelines - time-bound records",
       "type_hint": "episodic",
       "children": {
         "incidents": {
-          "@id": "mif:namespace/_episodic/incidents",
+          "@id": "mif:namespace/episodic/incidents",
           "@type": "mif:Namespace",
           "name": "incidents",
           "description": "Production issues, outages, postmortems",
           "type_hint": "episodic"
         },
         "sessions": {
-          "@id": "mif:namespace/_episodic/sessions",
+          "@id": "mif:namespace/episodic/sessions",
           "@type": "mif:Namespace",
           "name": "sessions",
           "description": "Debug sessions, work sessions, meeting notes",
           "type_hint": "episodic"
         },
         "blockers": {
-          "@id": "mif:namespace/_episodic/blockers",
+          "@id": "mif:namespace/episodic/blockers",
           "@type": "mif:Namespace",
           "name": "blockers",
           "description": "Impediments, issues preventing progress",
@@ -240,29 +240,29 @@
         }
       }
     },
-    "_procedural": {
-      "@id": "mif:namespace/_procedural",
+    "procedural": {
+      "@id": "mif:namespace/procedural",
       "@type": "mif:Namespace",
-      "name": "_procedural",
+      "name": "procedural",
       "description": "Step-by-step processes - how-to knowledge",
       "type_hint": "procedural",
       "children": {
         "runbooks": {
-          "@id": "mif:namespace/_procedural/runbooks",
+          "@id": "mif:namespace/procedural/runbooks",
           "@type": "mif:Namespace",
           "name": "runbooks",
           "description": "Operational procedures, SOPs, playbooks",
           "type_hint": "procedural"
         },
         "patterns": {
-          "@id": "mif:namespace/_procedural/patterns",
+          "@id": "mif:namespace/procedural/patterns",
           "@type": "mif:Namespace",
           "name": "patterns",
           "description": "Code conventions, best practices, testing strategies",
           "type_hint": "procedural"
         },
         "migrations": {
-          "@id": "mif:namespace/_procedural/migrations",
+          "@id": "mif:namespace/procedural/migrations",
           "@type": "mif:Namespace",
           "name": "migrations",
           "description": "Migration steps, upgrade procedures, data transformations",
@@ -390,110 +390,110 @@
     "content_patterns": [
       {
         "pattern": "\\blet'?s use\\b|\\bdecided to\\b|\\bwe will use\\b",
-        "namespace": "_semantic/decisions"
+        "namespace": "semantic/decisions"
       },
       {
         "pattern": "\\bgoing with\\b|\\bchose\\b|\\bpicked\\b",
-        "namespace": "_semantic/decisions"
+        "namespace": "semantic/decisions"
       },
       {
         "pattern": "\\bthe plan is\\b|\\bour approach\\b",
-        "namespace": "_semantic/decisions"
+        "namespace": "semantic/decisions"
       },
       {
         "pattern": "\\blearned that\\b|\\bturns out\\b|\\bTIL\\b",
-        "namespace": "_semantic/knowledge"
+        "namespace": "semantic/knowledge"
       },
       {
         "pattern": "\\brealized\\b|\\bthe fix was\\b|\\bthe solution\\b",
-        "namespace": "_semantic/knowledge"
+        "namespace": "semantic/knowledge"
       },
       {
         "pattern": "\\bdon'?t forget\\b|\\bremember this\\b",
-        "namespace": "_semantic/knowledge"
+        "namespace": "semantic/knowledge"
       },
       {
         "pattern": "\\bshould always\\b|\\balways use\\b",
-        "namespace": "_procedural/patterns"
+        "namespace": "procedural/patterns"
       },
       {
         "pattern": "\\bconvention\\b|\\bbest practice\\b",
-        "namespace": "_procedural/patterns"
+        "namespace": "procedural/patterns"
       },
       {
         "pattern": "\\bblocked by\\b|\\bstuck on\\b",
-        "namespace": "_episodic/blockers"
+        "namespace": "episodic/blockers"
       },
       {
         "pattern": "\\boutage\\b|\\bincident\\b|\\bpostmortem\\b",
-        "namespace": "_episodic/incidents"
+        "namespace": "episodic/incidents"
       },
       {
         "pattern": "\\brunbook\\b|\\bplaybook\\b|\\bSOP\\b",
-        "namespace": "_procedural/runbooks"
+        "namespace": "procedural/runbooks"
       }
     ],
     "file_patterns": [
       {
         "pattern": "auth|login|session|jwt|oauth|token",
         "namespaces": [
-          "_semantic/knowledge",
-          "_semantic/decisions"
+          "semantic/knowledge",
+          "semantic/decisions"
         ],
         "context": "authentication"
       },
       {
         "pattern": "api|endpoint|route|controller|handler",
         "namespaces": [
-          "_semantic/knowledge",
-          "_semantic/decisions"
+          "semantic/knowledge",
+          "semantic/decisions"
         ],
         "context": "API design"
       },
       {
         "pattern": "db|database|model|schema|migration|sql",
         "namespaces": [
-          "_semantic/decisions",
-          "_procedural/migrations"
+          "semantic/decisions",
+          "procedural/migrations"
         ],
         "context": "database"
       },
       {
         "pattern": "test|spec|mock|fixture",
         "namespaces": [
-          "_procedural/patterns"
+          "procedural/patterns"
         ],
         "context": "testing"
       },
       {
         "pattern": "config|settings|env",
         "namespaces": [
-          "_semantic/decisions",
-          "_semantic/knowledge"
+          "semantic/decisions",
+          "semantic/knowledge"
         ],
         "context": "configuration"
       },
       {
         "pattern": "deploy|docker|kubernetes|helm|ci|cd",
         "namespaces": [
-          "_procedural/runbooks",
-          "_semantic/decisions"
+          "procedural/runbooks",
+          "semantic/decisions"
         ],
         "context": "deployment"
       },
       {
         "pattern": "security|encrypt|hash|sanitize",
         "namespaces": [
-          "_semantic/knowledge",
-          "_semantic/decisions"
+          "semantic/knowledge",
+          "semantic/decisions"
         ],
         "context": "security"
       },
       {
         "pattern": "service|component|module",
         "namespaces": [
-          "_semantic/entities",
-          "_semantic/decisions"
+          "semantic/entities",
+          "semantic/decisions"
         ],
         "context": "components"
       }

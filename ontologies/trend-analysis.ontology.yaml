@@ -1,7 +1,7 @@
 ---
 ontology:
   id: trend-analysis
-  version: "0.5.0"
+  version: "0.6.0"
   description: Strategic foresight and trend-analysis domain ontology — signals, drivers, trends, scenarios,
     forecasts
   extends:
@@ -839,25 +839,25 @@ discovery:
   patterns:
   - content_pattern: \b(weak signal|signal of change|early indicator)\b
     suggest_entity: signal
-    suggest_namespace: _semantic/foresight
+    suggest_namespace: semantic/foresight
   - content_pattern: \b(driver of change|STEEP|long-term force)\b
     suggest_entity: driver
-    suggest_namespace: _semantic/foresight
+    suggest_namespace: semantic/foresight
   - content_pattern: \b(trend|direction of change|trend radar)\b
     suggest_entity: trend
-    suggest_namespace: _semantic/foresight
+    suggest_namespace: semantic/foresight
   - content_pattern: \b(hype cycle|trough of disillusionment|crossing the chasm|S-curve|early adopter)\b
     suggest_entity: adoption-curve
-    suggest_namespace: _semantic/foresight/curves
+    suggest_namespace: semantic/foresight/curves
   - content_pattern: \b(forecast|projected (future|to)|expected to reach)\b
     suggest_entity: forecast
-    suggest_namespace: _semantic/foresight/forecasts
+    suggest_namespace: semantic/foresight/forecasts
   - content_pattern: \b(megatrend|mega[- ]trend|structural transformation|decade[- ]long trend)\b
     suggest_entity: megatrend
-    suggest_namespace: _semantic/foresight
+    suggest_namespace: semantic/foresight
   - content_pattern: \b(scenario|plausible future|strategic uncertainty|world in 20\d\d)\b
     suggest_entity: scenario
-    suggest_namespace: _semantic/foresight/scenarios
+    suggest_namespace: semantic/foresight/scenarios
   - content_pattern: \b(wild[- ]?card|black swan|low[- ]probability.*high[- ]impact|rupture event)\b
     suggest_entity: wild-card
-    suggest_namespace: _semantic/foresight
+    suggest_namespace: semantic/foresight

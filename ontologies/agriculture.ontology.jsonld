@@ -169,7 +169,7 @@
   "@id": "mif:ontology/agriculture",
   "@type": "mif:Ontology",
   "identifier": "agriculture",
-  "version": "0.1.2",
+  "version": "0.2.0",
   "description": "Shared farm supertypes \u2014 the MIF-compliant intermediate layer the agriculture domains extend",
   "extends": [
     "mif:ontology/mif-base",
@@ -608,21 +608,21 @@
         "@type": "mif:DiscoveryPattern",
         "content_pattern": "\\b(farm|ranch|holding|operation)\\b",
         "suggest_entity": "mif:entityType/agricultural-holding",
-        "suggest_namespace": "_semantic/farm"
+        "suggest_namespace": "semantic/farm"
       },
       {
         "@id": "mif:pattern/agriculture/1",
         "@type": "mif:DiscoveryPattern",
         "content_pattern": "\\b(field|parcel|paddock|plot)\\b",
         "suggest_entity": "mif:entityType/land-parcel",
-        "suggest_namespace": "_semantic/farm"
+        "suggest_namespace": "semantic/farm"
       },
       {
         "@id": "mif:pattern/agriculture/2",
         "@type": "mif:DiscoveryPattern",
         "content_pattern": "\\b(crop|cultivar|planting)\\b",
         "suggest_entity": "mif:entityType/cultivar",
-        "suggest_namespace": "_semantic/farm"
+        "suggest_namespace": "semantic/farm"
       }
     ]
   }

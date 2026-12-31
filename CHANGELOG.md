@@ -45,6 +45,14 @@ this file tracks the corpus as a whole.
 - `scripts/validate-namespaces.py` names a base-type namespace without the underscore in its
   messages: `semantic/x`, also where the ontology writes `_semantic/x`. Both forms are still
   read as one namespace, and neither fails or gives a warning.
+- **Every ontology writes a base-type namespace without the underscore:** `semantic/decisions`,
+  not `_semantic/decisions`. The names follow the folders of a bundle. `mif-base` 2.2.0 declares
+  `semantic`, `episodic` and `procedural`, and 26 more ontologies suggest paths in this form.
+  Each of the 27 has a new minor version. What they say is the same as before, because both
+  forms are one namespace. In the JSON-LD files, the address of such a namespace changes with
+  its name: `mif:namespace/semantic` in place of `mif:namespace/_semantic`. A document or an
+  ontology that writes the older form stays valid. The visibility prefixes `_public`,
+  `_shared`, `_local` and `_system` keep their underscore.
 
 ## [0.7.0] - 2026-12-30
 

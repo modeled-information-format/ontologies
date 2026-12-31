@@ -169,7 +169,7 @@
   "@id": "mif:ontology/plasma-physics",
   "@type": "mif:Ontology",
   "identifier": "plasma-physics",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Plasma physics domain ontology: plasma phenomena, confinement devices, diagnostic techniques, and fundamental plasma quantities",
   "extends": [
     "mif:ontology/physical-science-base"
@@ -879,35 +879,35 @@
         "@type": "mif:DiscoveryPattern",
         "content_pattern": "\\b(plasma instability|plasma wave|Langmuir wave|Alfven wave)\\b",
         "suggest_entity": "mif:entityType/plasma-wave-instability",
-        "suggest_namespace": "_semantic/plasma-phenomena"
+        "suggest_namespace": "semantic/plasma-phenomena"
       },
       {
         "@id": "mif:pattern/plasma-physics/1",
         "@type": "mif:DiscoveryPattern",
         "content_pattern": "\\b(tokamak|stellarator|magnetic confinement|reversed-field pinch)\\b",
         "suggest_entity": "mif:entityType/magnetic-confinement-configuration",
-        "suggest_namespace": "_semantic/plasma-devices"
+        "suggest_namespace": "semantic/plasma-devices"
       },
       {
         "@id": "mif:pattern/plasma-physics/2",
         "@type": "mif:DiscoveryPattern",
         "content_pattern": "\\b(inertial confinement fusion|ICF|laser-driven fusion)\\b",
         "suggest_entity": "mif:entityType/laser-inertial-confinement-device",
-        "suggest_namespace": "_semantic/plasma-devices"
+        "suggest_namespace": "semantic/plasma-devices"
       },
       {
         "@id": "mif:pattern/plasma-physics/3",
         "@type": "mif:DiscoveryPattern",
         "content_pattern": "\\b(Debye length|plasma frequency|Larmor radius)\\b",
         "suggest_entity": "mif:entityType/plasma-parameter",
-        "suggest_namespace": "_semantic/plasma-parameters"
+        "suggest_namespace": "semantic/plasma-parameters"
       },
       {
         "@id": "mif:pattern/plasma-physics/4",
         "@type": "mif:DiscoveryPattern",
         "content_pattern": "\\b(Langmuir probe|plasma diagnostic|Thomson scattering)\\b",
         "suggest_entity": "mif:entityType/plasma-diagnostic-technique",
-        "suggest_namespace": "_procedural/plasma-diagnostics"
+        "suggest_namespace": "procedural/plasma-diagnostics"
       }
     ]
   }

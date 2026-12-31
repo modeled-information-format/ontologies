@@ -33,7 +33,7 @@
 
 ontology:
   id: software-security
-  version: "0.5.0"
+  version: "0.6.0"
   description: "Software-security domain ontology — the software-facing slice of security: threats, vulnerabilities, controls, actors, indicators, supply-chain, incidents, frameworks"
   extends:
     - engineering-base
@@ -1057,31 +1057,31 @@ discovery:
   patterns:
     - content_pattern: "\\b(CVE-\\d{4}-\\d{4,})\\b"
       suggest_entity: vulnerability
-      suggest_namespace: _semantic/vulnerabilities
+      suggest_namespace: semantic/vulnerabilities
     - content_pattern: "\\bCWE-\\d+\\b"
       suggest_entity: weakness
-      suggest_namespace: _semantic/weaknesses
+      suggest_namespace: semantic/weaknesses
     - content_pattern: "\\b(AC|AU|SC|SI|IA)-\\d+\\b"
       suggest_entity: security-control
-      suggest_namespace: _semantic/controls
+      suggest_namespace: semantic/controls
     - content_pattern: "\\b(APT\\d+|Lazarus Group|FIN\\d+|Sandworm|Volt Typhoon)\\b"
       suggest_entity: threat-actor
-      suggest_namespace: _semantic/actors
+      suggest_namespace: semantic/actors
     - content_pattern: "\\b(Operation|Campaign)\\s+[A-Z][a-zA-Z]+\\b"
       suggest_entity: attack-campaign
-      suggest_namespace: _episodic/campaigns
+      suggest_namespace: episodic/campaigns
     - content_pattern: "\\b(IOC|YARA|Sigma rule|STIX pattern|TLP:)\\b"
       suggest_entity: indicator-of-compromise
-      suggest_namespace: _semantic/indicators
+      suggest_namespace: semantic/indicators
     - content_pattern: "\\b(supply chain|SBOM|C-SCRM)\\b"
       suggest_entity: supply-chain-risk
-      suggest_namespace: _semantic/supply-chain
+      suggest_namespace: semantic/supply-chain
     - content_pattern: "\\b(pen test|red team|audit finding|compliance review)\\b"
       suggest_entity: security-assessment
-      suggest_namespace: _episodic/assessments
+      suggest_namespace: episodic/assessments
     - content_pattern: "\\b(acceptable use policy|data classification policy)\\b"
       suggest_entity: security-policy
-      suggest_namespace: _procedural/policies
+      suggest_namespace: procedural/policies
     - content_pattern: "\\b(Mimikatz|WannaCry|Cobalt Strike|S\\d{4})\\b"
       suggest_entity: malware
-      suggest_namespace: _semantic/threats
+      suggest_namespace: semantic/threats

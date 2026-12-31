@@ -169,7 +169,7 @@
   "@id": "mif:ontology/cosmology",
   "@type": "mif:Ontology",
   "identifier": "cosmology",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Cosmology domain ontology: astronomical object/data classification (IVOA), IAU nomenclature, and cosmological theory/observation",
   "extends": [
     "mif:ontology/physical-science-base"
@@ -826,35 +826,35 @@
         "@type": "mif:DiscoveryPattern",
         "content_pattern": "\\b(dark energy|dark matter|cosmological constant|inflationary universe)\\b",
         "suggest_entity": "mif:entityType/cosmology-theory-model",
-        "suggest_namespace": "_semantic/cosmology-theory"
+        "suggest_namespace": "semantic/cosmology-theory"
       },
       {
         "@id": "mif:pattern/cosmology/1",
         "@type": "mif:DiscoveryPattern",
         "content_pattern": "\\b(Hubble constant|Hubble-Lemaitre|expansion rate of the universe)\\b",
         "suggest_entity": "mif:entityType/hubble-lemaitre-parameter",
-        "suggest_namespace": "_semantic/cosmology-parameters"
+        "suggest_namespace": "semantic/cosmology-parameters"
       },
       {
         "@id": "mif:pattern/cosmology/2",
         "@type": "mif:DiscoveryPattern",
         "content_pattern": "\\b(cosmic microwave background|CMB|background radiation)\\b",
         "suggest_entity": "mif:entityType/cosmic-background-radiation",
-        "suggest_namespace": "_episodic/cosmology-observations"
+        "suggest_namespace": "episodic/cosmology-observations"
       },
       {
         "@id": "mif:pattern/cosmology/3",
         "@type": "mif:DiscoveryPattern",
         "content_pattern": "\\b(galaxy cluster|supercluster|large-scale structure|cosmic web)\\b",
         "suggest_entity": "mif:entityType/large-scale-structure",
-        "suggest_namespace": "_semantic/cosmology-structure"
+        "suggest_namespace": "semantic/cosmology-structure"
       },
       {
         "@id": "mif:pattern/cosmology/4",
         "@type": "mif:DiscoveryPattern",
         "content_pattern": "\\b(quasar|active galactic nucleus|AGN|blazar|Seyfert galaxy)\\b",
         "suggest_entity": "mif:entityType/astronomical-object-type",
-        "suggest_namespace": "_semantic/cosmology-objects"
+        "suggest_namespace": "semantic/cosmology-objects"
       }
     ]
   }

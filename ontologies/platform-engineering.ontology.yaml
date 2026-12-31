@@ -21,14 +21,14 @@
 
 ontology:
   id: platform-engineering
-  version: "0.2.0"
+  version: "0.3.0"
   description: "Platform engineering domain ontology — internal developer portals, plugins, software templates, golden paths, and typed integrations"
   extends:
     - engineering-base
 
 # Custom namespaces under the cognitive triad inherited from mif-base.
 namespaces:
-  _semantic:
+  semantic:
     description: "Portals, their extensions, and the paths they pave"
     type_hint: semantic
     children:
@@ -306,16 +306,16 @@ discovery:
   patterns:
     - content_pattern: "\\b(internal developer (portal|platform)|developer portal|Backstage|\\bIDP\\b)\\b"
       suggest_entity: developer-portal
-      suggest_namespace: _semantic/portals
+      suggest_namespace: semantic/portals
     - content_pattern: "\\b(Backstage plugin|portal plugin|frontend plugin|backend plugin|backend module)\\b"
       suggest_entity: portal-plugin
-      suggest_namespace: _semantic/portals
+      suggest_namespace: semantic/portals
     - content_pattern: "\\b(software template|scaffolder template|golden-path template|cookiecutter|project skeleton|catalog-info\\.yaml template)\\b"
       suggest_entity: software-template
-      suggest_namespace: _semantic/paths
+      suggest_namespace: semantic/paths
     - content_pattern: "\\b(golden path|paved road|paved path)\\b"
       suggest_entity: golden-path
-      suggest_namespace: _semantic/paths
+      suggest_namespace: semantic/paths
     - content_pattern: "\\b(Okta|OIDC|SAML|SSO|GitHub|PagerDuty|Snyk|Orca|Chronosphere|Grafana|AWS)\\b[^.]{0,40}\\b(integration|provider|plugin|auth|catalog discovery|entity provider)\\b"
       suggest_entity: portal-integration
-      suggest_namespace: _semantic/integrations
+      suggest_namespace: semantic/integrations
