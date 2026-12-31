@@ -28,7 +28,7 @@
 
 ontology:
   id: clinical-health-base
-  version: "0.1.3"
+  version: "0.2.0"
   description: "Shared clinical supertypes — the MIF-compliant intermediate layer cardiology, health, and fitness extend"
   extends:
     - research
@@ -191,13 +191,13 @@ discovery:
   patterns:
     - content_pattern: "\\b(FHIR Patient|patient record|subject of record)\\b"
       suggest_entity: clinical-record-subject
-      suggest_namespace: _semantic/clinical-records
+      suggest_namespace: semantic/clinical-records
     - content_pattern: "\\b(FHIR Encounter|clinical encounter|inpatient admission|outpatient visit)\\b"
       suggest_entity: clinical-encounter
-      suggest_namespace: _episodic/clinical-events
+      suggest_namespace: episodic/clinical-events
     - content_pattern: "\\b(FHIR Observation|clinical observation|vital sign|lab result)\\b"
       suggest_entity: clinical-observation
-      suggest_namespace: _episodic/clinical-events
+      suggest_namespace: episodic/clinical-events
     - content_pattern: "\\b(ICD-11|diagnosis code|diagnostic classification)\\b"
       suggest_entity: diagnostic-classification-entry
-      suggest_namespace: _semantic/clinical-records
+      suggest_namespace: semantic/clinical-records

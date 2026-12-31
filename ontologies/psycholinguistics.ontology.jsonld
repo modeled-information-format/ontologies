@@ -169,7 +169,7 @@
   "@id": "mif:ontology/psycholinguistics",
   "@type": "mif:Ontology",
   "identifier": "psycholinguistics",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "description": "Psycholinguistics and computational stylometry ontology \u2014 constructs, features, indices, protocols, instruments, frameworks, and references for personality-language mapping, voice elicitation, and authorship research.",
   "schema_url": "https://mif-spec.dev/schema/ontology/ontology.schema.json",
   "extends": [
@@ -835,28 +835,28 @@
         "@type": "mif:DiscoveryPattern",
         "content_pattern": "\\b(Big Five|OCEAN|openness|conscientiousness|extraversion|agreeableness|neuroticism|HEXACO|LIWC)\\b",
         "suggest_entity": "mif:entityType/psycholinguistic-construct",
-        "suggest_namespace": "_semantic/constructs"
+        "suggest_namespace": "semantic/constructs"
       },
       {
         "@id": "mif:pattern/psycholinguistics/1",
         "@type": "mif:DiscoveryPattern",
         "content_pattern": "\\b(TTR|MATTR|MTLD|Flesch|Kincaid|readability|type.token ratio|lexical density)\\b",
         "suggest_entity": "mif:entityType/psychometric-index",
-        "suggest_namespace": "_semantic/indices"
+        "suggest_namespace": "semantic/indices"
       },
       {
         "@id": "mif:pattern/psycholinguistics/2",
         "@type": "mif:DiscoveryPattern",
         "content_pattern": "\\b(Stylo|Burrows.?s Delta|stylo|Delta method|stylometry|authorship attribution)\\b",
         "suggest_entity": "mif:entityType/research-instrument",
-        "suggest_namespace": "_semantic/instruments"
+        "suggest_namespace": "semantic/instruments"
       },
       {
         "@id": "mif:pattern/psycholinguistics/3",
         "@type": "mif:DiscoveryPattern",
         "content_pattern": "\\b(elicitation|cognitive interview|think.aloud|voice interview|structured elicitation)\\b",
         "suggest_entity": "mif:entityType/elicitation-protocol",
-        "suggest_namespace": "_semantic/protocols"
+        "suggest_namespace": "semantic/protocols"
       }
     ]
   }

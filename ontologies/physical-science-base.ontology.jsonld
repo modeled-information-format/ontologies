@@ -169,7 +169,7 @@
   "@id": "mif:ontology/physical-science-base",
   "@type": "mif:Ontology",
   "identifier": "physical-science-base",
-  "version": "0.1.2",
+  "version": "0.2.0",
   "description": "Shared physics/astrophysics supertypes \u2014 the MIF-compliant intermediate layer plasma-physics and cosmology extend",
   "extends": [
     "mif:ontology/research"
@@ -305,14 +305,14 @@
         "@type": "mif:DiscoveryPattern",
         "content_pattern": "\\b(PACS code|classification scheme|physics classification)\\b",
         "suggest_entity": "mif:entityType/classification-scheme-entry",
-        "suggest_namespace": "_semantic/physical-science"
+        "suggest_namespace": "semantic/physical-science"
       },
       {
         "@id": "mif:pattern/physical-science-base/1",
         "@type": "mif:DiscoveryPattern",
         "content_pattern": "\\b(physical quantity|named quantity|measured parameter)\\b",
         "suggest_entity": "mif:entityType/physical-quantity",
-        "suggest_namespace": "_semantic/physical-science"
+        "suggest_namespace": "semantic/physical-science"
       }
     ]
   }

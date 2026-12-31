@@ -169,7 +169,7 @@
   "@id": "mif:ontology/regenerative-agriculture-research",
   "@type": "mif:Ontology",
   "identifier": "regenerative-agriculture-research",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "description": "Agriculture / farm research ontology \u2014 research-oriented entity types for husbandry, agronomy, farm infrastructure, grants, and equipment, organized as an IS-A tree rooted in the inherited generic/engineering supertypes.",
   "schema_url": "https://mif-spec.dev/schema/ontology/ontology.schema.json",
   "extends": [
@@ -1737,28 +1737,28 @@
         "@type": "mif:DiscoveryPattern",
         "content_pattern": "\\b(lambing|ewe|newborn|colostrum|dystocia)\\b",
         "suggest_entity": "mif:entityType/husbandry-practice",
-        "suggest_namespace": "_semantic/husbandry"
+        "suggest_namespace": "semantic/husbandry"
       },
       {
         "@id": "mif:pattern/regenerative-agriculture-research/1",
         "@type": "mif:DiscoveryPattern",
         "content_pattern": "\\b(grazing|pasture|soil|forage|rotational)\\b",
         "suggest_entity": "mif:entityType/agronomic-practice",
-        "suggest_namespace": "_semantic/agronomy"
+        "suggest_namespace": "semantic/agronomy"
       },
       {
         "@id": "mif:pattern/regenerative-agriculture-research/2",
         "@type": "mif:DiscoveryPattern",
         "content_pattern": "\\b(fence|fencing|irrigation|tower|PoE|LoRaWAN|mesh)\\b",
         "suggest_entity": "mif:entityType/farm-infrastructure",
-        "suggest_namespace": "_semantic/infrastructure"
+        "suggest_namespace": "semantic/infrastructure"
       },
       {
         "@id": "mif:pattern/regenerative-agriculture-research/3",
         "@type": "mif:DiscoveryPattern",
         "content_pattern": "\\b(grant|cost-share|EQIP|NRCS|funding|program)\\b",
         "suggest_entity": "mif:entityType/grant-program",
-        "suggest_namespace": "_semantic/funding"
+        "suggest_namespace": "semantic/funding"
       }
     ]
   }

@@ -169,7 +169,7 @@
   "@id": "mif:ontology/health",
   "@type": "mif:Ontology",
   "identifier": "health",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Health domain ontology: general clinical-record data (HL7 FHIR core resources) and functioning classification (WHO ICF)",
   "extends": [
     "mif:ontology/clinical-health-base"
@@ -878,42 +878,42 @@
         "@type": "mif:DiscoveryPattern",
         "content_pattern": "\\b(ICD-11|diagnosis code|diagnostic classification)\\b",
         "suggest_entity": "mif:entityType/clinical-diagnosis",
-        "suggest_namespace": "_semantic/health-classification"
+        "suggest_namespace": "semantic/health-classification"
       },
       {
         "@id": "mif:pattern/health/1",
         "@type": "mif:DiscoveryPattern",
         "content_pattern": "\\b(body function|ICF b[1-8]|impairment of function)\\b",
         "suggest_entity": "mif:entityType/body-function",
-        "suggest_namespace": "_semantic/health-functioning"
+        "suggest_namespace": "semantic/health-functioning"
       },
       {
         "@id": "mif:pattern/health/2",
         "@type": "mif:DiscoveryPattern",
         "content_pattern": "\\b(activities of daily living|ICF d[1-9]|participation restriction)\\b",
         "suggest_entity": "mif:entityType/activity-participation-domain",
-        "suggest_namespace": "_semantic/health-functioning"
+        "suggest_namespace": "semantic/health-functioning"
       },
       {
         "@id": "mif:pattern/health/3",
         "@type": "mif:DiscoveryPattern",
         "content_pattern": "\\b(FHIR Patient|patient record|demographics)\\b",
         "suggest_entity": "mif:entityType/patient",
-        "suggest_namespace": "_episodic/health-clinical-record"
+        "suggest_namespace": "episodic/health-clinical-record"
       },
       {
         "@id": "mif:pattern/health/4",
         "@type": "mif:DiscoveryPattern",
         "content_pattern": "\\b(FHIR Observation|vital sign|lab result|clinical measurement)\\b",
         "suggest_entity": "mif:entityType/fhir-observation",
-        "suggest_namespace": "_episodic/health-clinical-record"
+        "suggest_namespace": "episodic/health-clinical-record"
       },
       {
         "@id": "mif:pattern/health/5",
         "@type": "mif:DiscoveryPattern",
         "content_pattern": "\\b(clinical encounter|inpatient admission|outpatient visit)\\b",
         "suggest_entity": "mif:entityType/encounter",
-        "suggest_namespace": "_episodic/health-clinical-record"
+        "suggest_namespace": "episodic/health-clinical-record"
       }
     ]
   }

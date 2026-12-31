@@ -169,7 +169,7 @@
   "@id": "mif:ontology/enterprise-architecture",
   "@type": "mif:Ontology",
   "identifier": "enterprise-architecture",
-  "version": "0.4.1",
+  "version": "0.5.0",
   "description": "Enterprise architecture domain ontology: business capabilities, value streams, and the constraints that bind designs, stated in EARS form with hardness, authority, modality, validity, and scope; with the stakeholders, goals, courses of action, resources, roles, organization units, processes, and information a capability model is read against",
   "schema_url": "https://mif-spec.dev/schema/ontology/ontology.schema.json",
   "extends": [
@@ -1699,28 +1699,28 @@
         "@type": "mif:DiscoveryPattern",
         "content_pattern": "\\b(business capability|capability model|capability map|level [12] capability)\\b",
         "suggest_entity": "mif:entityType/business-capability",
-        "suggest_namespace": "_semantic/business-architecture/capabilities"
+        "suggest_namespace": "semantic/business-architecture/capabilities"
       },
       {
         "@id": "mif:pattern/enterprise-architecture/1",
         "@type": "mif:DiscoveryPattern",
         "content_pattern": "\\b(value stream|value stage|order to cash|procure to pay|lead to order)\\b",
         "suggest_entity": "mif:entityType/value-stream",
-        "suggest_namespace": "_semantic/business-architecture/value-streams"
+        "suggest_namespace": "semantic/business-architecture/value-streams"
       },
       {
         "@id": "mif:pattern/enterprise-architecture/2",
         "@type": "mif:DiscoveryPattern",
         "content_pattern": "\\b(When|While|If|Where)\\b[^.]{0,200}\\bshall\\b",
         "suggest_entity": "mif:entityType/constraint",
-        "suggest_namespace": "_semantic/constraints"
+        "suggest_namespace": "semantic/constraints"
       },
       {
         "@id": "mif:pattern/enterprise-architecture/3",
         "@type": "mif:DiscoveryPattern",
         "content_pattern": "\\b(hard constraint|firm constraint|soft constraint|constraint register|binding constraint)\\b",
         "suggest_entity": "mif:entityType/constraint",
-        "suggest_namespace": "_semantic/constraints"
+        "suggest_namespace": "semantic/constraints"
       }
     ]
   }

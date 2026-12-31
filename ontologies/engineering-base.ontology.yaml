@@ -19,7 +19,7 @@
 
 ontology:
   id: engineering-base
-  version: "0.4.0"
+  version: "0.5.0"
   description: "Shared engineering supertypes — the MIF-compliant intermediate layer the engineering domains extend"
   extends:
     - mif-base
@@ -402,7 +402,7 @@ discovery:
   patterns:
     - content_pattern: "\\b(Factory|Singleton|Observer|Repository|Strategy|Decorator)\\s+Pattern\\b"
       suggest_entity: design-pattern
-      suggest_namespace: _semantic/patterns
+      suggest_namespace: semantic/patterns
     - content_pattern: "\\b(CQRS|Event\\s+Sourcing|Saga)\\b"
       suggest_entity: design-pattern
-      suggest_namespace: _semantic/patterns
+      suggest_namespace: semantic/patterns

@@ -169,7 +169,7 @@
   "@id": "mif:ontology/trend-analysis",
   "@type": "mif:Ontology",
   "identifier": "trend-analysis",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "description": "Strategic foresight and trend-analysis domain ontology \u2014 signals, drivers, trends, scenarios, forecasts",
   "extends": [
     "mif:ontology/mif-base",
@@ -1779,56 +1779,56 @@
         "@type": "mif:DiscoveryPattern",
         "content_pattern": "\\b(weak signal|signal of change|early indicator)\\b",
         "suggest_entity": "mif:entityType/signal",
-        "suggest_namespace": "_semantic/foresight"
+        "suggest_namespace": "semantic/foresight"
       },
       {
         "@id": "mif:pattern/trend-analysis/1",
         "@type": "mif:DiscoveryPattern",
         "content_pattern": "\\b(driver of change|STEEP|long-term force)\\b",
         "suggest_entity": "mif:entityType/driver",
-        "suggest_namespace": "_semantic/foresight"
+        "suggest_namespace": "semantic/foresight"
       },
       {
         "@id": "mif:pattern/trend-analysis/2",
         "@type": "mif:DiscoveryPattern",
         "content_pattern": "\\b(trend|direction of change|trend radar)\\b",
         "suggest_entity": "mif:entityType/trend",
-        "suggest_namespace": "_semantic/foresight"
+        "suggest_namespace": "semantic/foresight"
       },
       {
         "@id": "mif:pattern/trend-analysis/3",
         "@type": "mif:DiscoveryPattern",
         "content_pattern": "\\b(hype cycle|trough of disillusionment|crossing the chasm|S-curve|early adopter)\\b",
         "suggest_entity": "mif:entityType/adoption-curve",
-        "suggest_namespace": "_semantic/foresight/curves"
+        "suggest_namespace": "semantic/foresight/curves"
       },
       {
         "@id": "mif:pattern/trend-analysis/4",
         "@type": "mif:DiscoveryPattern",
         "content_pattern": "\\b(forecast|projected (future|to)|expected to reach)\\b",
         "suggest_entity": "mif:entityType/forecast",
-        "suggest_namespace": "_semantic/foresight/forecasts"
+        "suggest_namespace": "semantic/foresight/forecasts"
       },
       {
         "@id": "mif:pattern/trend-analysis/5",
         "@type": "mif:DiscoveryPattern",
         "content_pattern": "\\b(megatrend|mega[- ]trend|structural transformation|decade[- ]long trend)\\b",
         "suggest_entity": "mif:entityType/megatrend",
-        "suggest_namespace": "_semantic/foresight"
+        "suggest_namespace": "semantic/foresight"
       },
       {
         "@id": "mif:pattern/trend-analysis/6",
         "@type": "mif:DiscoveryPattern",
         "content_pattern": "\\b(scenario|plausible future|strategic uncertainty|world in 20\\d\\d)\\b",
         "suggest_entity": "mif:entityType/scenario",
-        "suggest_namespace": "_semantic/foresight/scenarios"
+        "suggest_namespace": "semantic/foresight/scenarios"
       },
       {
         "@id": "mif:pattern/trend-analysis/7",
         "@type": "mif:DiscoveryPattern",
         "content_pattern": "\\b(wild[- ]?card|black swan|low[- ]probability.*high[- ]impact|rupture event)\\b",
         "suggest_entity": "mif:entityType/wild-card",
-        "suggest_namespace": "_semantic/foresight"
+        "suggest_namespace": "semantic/foresight"
       }
     ]
   }

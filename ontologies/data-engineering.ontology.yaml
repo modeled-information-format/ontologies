@@ -17,7 +17,7 @@
 
 ontology:
   id: data-engineering
-  version: "0.6.0"
+  version: "0.7.0"
   description: "Data engineering domain ontology"
   extends:
     - engineering-base
@@ -354,10 +354,10 @@ discovery:
   patterns:
     - content_pattern: "\\b(Snowflake|Postgres|PostgreSQL|BigQuery|Redshift)\\b"
       suggest_entity: data-platform
-      suggest_namespace: _semantic/entities
+      suggest_namespace: semantic/entities
     - content_pattern: "\\b(dbt|Airflow|Kafka|Iceberg|Delta\\s+Lake|Unity\\s+Catalog|Polaris)\\b"
       suggest_entity: data-platform
-      suggest_namespace: _semantic/entities
+      suggest_namespace: semantic/entities
     - content_pattern: "\\b(write-audit-publish|WAP|reverse-ETL|ELT|ETL)\\b"
       suggest_entity: pipeline-pattern
-      suggest_namespace: _procedural/patterns
+      suggest_namespace: procedural/patterns

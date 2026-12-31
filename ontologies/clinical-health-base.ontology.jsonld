@@ -169,7 +169,7 @@
   "@id": "mif:ontology/clinical-health-base",
   "@type": "mif:Ontology",
   "identifier": "clinical-health-base",
-  "version": "0.1.3",
+  "version": "0.2.0",
   "description": "Shared clinical supertypes \u2014 the MIF-compliant intermediate layer cardiology, health, and fitness extend",
   "extends": [
     "mif:ontology/research"
@@ -478,28 +478,28 @@
         "@type": "mif:DiscoveryPattern",
         "content_pattern": "\\b(FHIR Patient|patient record|subject of record)\\b",
         "suggest_entity": "mif:entityType/clinical-record-subject",
-        "suggest_namespace": "_semantic/clinical-records"
+        "suggest_namespace": "semantic/clinical-records"
       },
       {
         "@id": "mif:pattern/clinical-health-base/1",
         "@type": "mif:DiscoveryPattern",
         "content_pattern": "\\b(FHIR Encounter|clinical encounter|inpatient admission|outpatient visit)\\b",
         "suggest_entity": "mif:entityType/clinical-encounter",
-        "suggest_namespace": "_episodic/clinical-events"
+        "suggest_namespace": "episodic/clinical-events"
       },
       {
         "@id": "mif:pattern/clinical-health-base/2",
         "@type": "mif:DiscoveryPattern",
         "content_pattern": "\\b(FHIR Observation|clinical observation|vital sign|lab result)\\b",
         "suggest_entity": "mif:entityType/clinical-observation",
-        "suggest_namespace": "_episodic/clinical-events"
+        "suggest_namespace": "episodic/clinical-events"
       },
       {
         "@id": "mif:pattern/clinical-health-base/3",
         "@type": "mif:DiscoveryPattern",
         "content_pattern": "\\b(ICD-11|diagnosis code|diagnostic classification)\\b",
         "suggest_entity": "mif:entityType/diagnostic-classification-entry",
-        "suggest_namespace": "_semantic/clinical-records"
+        "suggest_namespace": "semantic/clinical-records"
       }
     ]
   }

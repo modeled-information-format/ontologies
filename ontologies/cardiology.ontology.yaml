@@ -16,7 +16,7 @@
 
 ontology:
   id: cardiology
-  version: "0.2.0"
+  version: "0.3.0"
   description: "Cardiology domain ontology: circulatory disease classification, structured cardiac studies, and functional-status assessment"
   extends:
     - clinical-health-base
@@ -383,16 +383,16 @@ discovery:
   patterns:
     - content_pattern: "\\b(hypertension|ischemic heart disease|coronary artery disease|arrhythmia|heart failure|cardiomyopathy)\\b"
       suggest_entity: hypertensive-disease
-      suggest_namespace: _semantic/cardiology-disorders
+      suggest_namespace: semantic/cardiology-disorders
     - content_pattern: "\\b(echocardiogram|echocardiography|2D echo|ejection fraction)\\b"
       suggest_entity: echocardiography-study
-      suggest_namespace: _episodic/cardiology-studies
+      suggest_namespace: episodic/cardiology-studies
     - content_pattern: "\\b(ECG|EKG|electrocardiogram|QRS|QT interval|PR interval)\\b"
       suggest_entity: ecg-finding
-      suggest_namespace: _episodic/cardiology-studies
+      suggest_namespace: episodic/cardiology-studies
     - content_pattern: "\\b(cardiac catheterization|coronary angiography|PCI)\\b"
       suggest_entity: cardiac-catheterization-study
-      suggest_namespace: _episodic/cardiology-studies
+      suggest_namespace: episodic/cardiology-studies
     - content_pattern: "\\b(NYHA class|New York Heart Association functional class)\\b"
       suggest_entity: nyha-functional-class
-      suggest_namespace: _semantic/cardiology-functional-status
+      suggest_namespace: semantic/cardiology-functional-status

@@ -169,7 +169,7 @@
   "@id": "mif:ontology/heliophysics",
   "@type": "mif:Ontology",
   "identifier": "heliophysics",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Heliophysics domain ontology: space-weather phenomena (geomagnetic storms, solar flares, coronal mass ejections), their named indices and grid impacts, auroral observations, NOAA severity-scale alerts, and monitoring platforms",
   "extends": [
     "mif:ontology/physical-science-base"
@@ -746,70 +746,70 @@
         "@type": "mif:DiscoveryPattern",
         "content_pattern": "\\b(geomagnetic storm|magnetic storm|substorm)\\b",
         "suggest_entity": "mif:entityType/geomagnetic-storm",
-        "suggest_namespace": "_semantic/heliophysics-phenomena"
+        "suggest_namespace": "semantic/heliophysics-phenomena"
       },
       {
         "@id": "mif:pattern/heliophysics/1",
         "@type": "mif:DiscoveryPattern",
         "content_pattern": "\\b(solar flare|X-class flare|M-class flare|active region)\\b",
         "suggest_entity": "mif:entityType/solar-flare-activity",
-        "suggest_namespace": "_semantic/heliophysics-phenomena"
+        "suggest_namespace": "semantic/heliophysics-phenomena"
       },
       {
         "@id": "mif:pattern/heliophysics/2",
         "@type": "mif:DiscoveryPattern",
         "content_pattern": "\\b(coronal mass ejection|CME|halo CME)\\b",
         "suggest_entity": "mif:entityType/coronal-mass-ejection",
-        "suggest_namespace": "_semantic/heliophysics-phenomena"
+        "suggest_namespace": "semantic/heliophysics-phenomena"
       },
       {
         "@id": "mif:pattern/heliophysics/3",
         "@type": "mif:DiscoveryPattern",
         "content_pattern": "\\b(solar wind|interplanetary magnetic field|IMF)\\b",
         "suggest_entity": "mif:entityType/solar-terrestrial-coupling",
-        "suggest_namespace": "_semantic/heliophysics-phenomena"
+        "suggest_namespace": "semantic/heliophysics-phenomena"
       },
       {
         "@id": "mif:pattern/heliophysics/4",
         "@type": "mif:DiscoveryPattern",
         "content_pattern": "\\b(Kp index|Dst index|planetary K index|Ap index)\\b",
         "suggest_entity": "mif:entityType/geomagnetic-index",
-        "suggest_namespace": "_semantic/heliophysics-quantities"
+        "suggest_namespace": "semantic/heliophysics-quantities"
       },
       {
         "@id": "mif:pattern/heliophysics/5",
         "@type": "mif:DiscoveryPattern",
         "content_pattern": "\\b(GOES X-ray flux|flare classification|X-ray flare class)\\b",
         "suggest_entity": "mif:entityType/solar-flare-flux",
-        "suggest_namespace": "_semantic/heliophysics-quantities"
+        "suggest_namespace": "semantic/heliophysics-quantities"
       },
       {
         "@id": "mif:pattern/heliophysics/6",
         "@type": "mif:DiscoveryPattern",
         "content_pattern": "\\b(geomagnetically induced current|\\bGIC\\b)\\b",
         "suggest_entity": "mif:entityType/geomagnetically-induced-current",
-        "suggest_namespace": "_semantic/heliophysics-quantities"
+        "suggest_namespace": "semantic/heliophysics-quantities"
       },
       {
         "@id": "mif:pattern/heliophysics/7",
         "@type": "mif:DiscoveryPattern",
         "content_pattern": "\\b(aurora|auroral display|northern lights|southern lights)\\b",
         "suggest_entity": "mif:entityType/aurora-observation",
-        "suggest_namespace": "_semantic/heliophysics-observations"
+        "suggest_namespace": "semantic/heliophysics-observations"
       },
       {
         "@id": "mif:pattern/heliophysics/8",
         "@type": "mif:DiscoveryPattern",
         "content_pattern": "\\b(NOAA space weather scale|G[1-5] geomagnetic storm|S[1-5] radiation storm|R[1-5] radio blackout)\\b",
         "suggest_entity": "mif:entityType/space-weather-alert-level",
-        "suggest_namespace": "_semantic/heliophysics-alerts"
+        "suggest_namespace": "semantic/heliophysics-alerts"
       },
       {
         "@id": "mif:pattern/heliophysics/9",
         "@type": "mif:DiscoveryPattern",
         "content_pattern": "\\b(GOES satellite|DSCOVR|ACE spacecraft|INTERMAGNET|magnetometer network)\\b",
         "suggest_entity": "mif:entityType/space-weather-observatory",
-        "suggest_namespace": "_semantic/heliophysics-devices"
+        "suggest_namespace": "semantic/heliophysics-devices"
       }
     ]
   }

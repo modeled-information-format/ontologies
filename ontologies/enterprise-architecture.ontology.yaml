@@ -20,7 +20,7 @@
 # identifier conventions, local record types, and namespaces.
 ontology:
   id: enterprise-architecture
-  version: "0.4.1"
+  version: "0.5.0"
   description: "Enterprise architecture domain ontology: business capabilities, value streams, and the constraints that bind designs, stated in EARS form with hardness, authority, modality, validity, and scope; with the stakeholders, goals, courses of action, resources, roles, organization units, processes, and information a capability model is read against"
   schema_url: >-
     https://mif-spec.dev/schema/ontology/ontology.schema.json
@@ -805,13 +805,13 @@ discovery:
   patterns:
     - content_pattern: \b(business capability|capability model|capability map|level [12] capability)\b
       suggest_entity: business-capability
-      suggest_namespace: _semantic/business-architecture/capabilities
+      suggest_namespace: semantic/business-architecture/capabilities
     - content_pattern: \b(value stream|value stage|order to cash|procure to pay|lead to order)\b
       suggest_entity: value-stream
-      suggest_namespace: _semantic/business-architecture/value-streams
+      suggest_namespace: semantic/business-architecture/value-streams
     - content_pattern: \b(When|While|If|Where)\b[^.]{0,200}\bshall\b
       suggest_entity: constraint
-      suggest_namespace: _semantic/constraints
+      suggest_namespace: semantic/constraints
     - content_pattern: \b(hard constraint|firm constraint|soft constraint|constraint register|binding constraint)\b
       suggest_entity: constraint
-      suggest_namespace: _semantic/constraints
+      suggest_namespace: semantic/constraints

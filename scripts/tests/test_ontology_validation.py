@@ -1096,6 +1096,42 @@ namespaces:
             for found in errors.values():
                 self.assertIn("namespace 'semantic/decisions'", found[0])
 
+    def test_no_ontology_of_the_corpus_writes_a_base_type_with_an_underscore(self):
+        """ADR-006: the corpus declares and suggests `semantic/x`, never `_semantic/x`."""
+        import re
+
+        import yaml
+
+        old_form = re.compile(r"^_(semantic|episodic|procedural)(/|$)")
+
+        def paths(value, key=None):
+            if isinstance(value, dict):
+                for name, inner in value.items():
+                    if key in ("namespaces", "children") and isinstance(name, str):
+                        yield name
+                    yield from paths(inner, name)
+            elif isinstance(value, list):
+                for inner in value:
+                    yield from paths(inner, key)
+            elif isinstance(value, str) and key in ("namespace", "namespaces", "suggest_namespace", "replaces"):
+                yield value
+
+        files = sorted((SCRIPTS_DIR.parent / "ontologies").glob("*.ontology.yaml"))
+        self.assertGreater(len(files), 20)
+        found = {}
+        for file in files:
+            data = yaml.safe_load(file.read_text())
+            wrong = sorted({p for p in paths(data) if old_form.match(p)})
+            if wrong:
+                found[file.name] = wrong
+        self.assertEqual(found, {})
+        # The search itself finds the older form in each place where an ontology can write it.
+        sample = {"namespaces": {"_semantic": {"children": {"x": {"replaces": "_episodic/y"}}}},
+                  "discovery": {"patterns": [{"suggest_namespace": "_procedural/z"}],
+                                "content_patterns": [{"namespace": "_semantic/a", "namespaces": ["_episodic"]}]}}
+        self.assertEqual(sorted(p for p in paths(sample) if old_form.match(p)),
+                         ["_episodic", "_episodic/y", "_procedural/z", "_semantic", "_semantic/a"])
+
     def test_matching_type_hint_across_extends_passes(self):
         corpus = {
             "base": {

@@ -169,7 +169,7 @@
   "@id": "mif:ontology/data-engineering",
   "@type": "mif:Ontology",
   "identifier": "data-engineering",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "description": "Data engineering domain ontology",
   "extends": [
     "mif:ontology/engineering-base"
@@ -765,21 +765,21 @@
         "@type": "mif:DiscoveryPattern",
         "content_pattern": "\\b(Snowflake|Postgres|PostgreSQL|BigQuery|Redshift)\\b",
         "suggest_entity": "mif:entityType/data-platform",
-        "suggest_namespace": "_semantic/entities"
+        "suggest_namespace": "semantic/entities"
       },
       {
         "@id": "mif:pattern/data-engineering/1",
         "@type": "mif:DiscoveryPattern",
         "content_pattern": "\\b(dbt|Airflow|Kafka|Iceberg|Delta\\s+Lake|Unity\\s+Catalog|Polaris)\\b",
         "suggest_entity": "mif:entityType/data-platform",
-        "suggest_namespace": "_semantic/entities"
+        "suggest_namespace": "semantic/entities"
       },
       {
         "@id": "mif:pattern/data-engineering/2",
         "@type": "mif:DiscoveryPattern",
         "content_pattern": "\\b(write-audit-publish|WAP|reverse-ETL|ELT|ETL)\\b",
         "suggest_entity": "mif:entityType/pipeline-pattern",
-        "suggest_namespace": "_procedural/patterns"
+        "suggest_namespace": "procedural/patterns"
       }
     ]
   }

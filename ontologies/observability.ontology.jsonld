@@ -169,7 +169,7 @@
   "@id": "mif:ontology/observability",
   "@type": "mif:Ontology",
   "identifier": "observability",
-  "version": "0.4.2",
+  "version": "0.5.0",
   "description": "Observability-platform domain ontology \u2014 services, telemetry signals, capability comparisons, service-ownership registries, migration patterns, market positioning, and roadmap signals, organized as an IS-A tree rooted in generic types",
   "schema_url": "https://mif-spec.dev/schema/ontology/ontology.schema.json",
   "extends": [
@@ -177,22 +177,22 @@
     "mif:ontology/mif-generic"
   ],
   "namespaces": {
-    "_semantic": {
-      "@id": "mif:namespace/_semantic",
+    "semantic": {
+      "@id": "mif:namespace/semantic",
       "@type": "mif:Namespace",
-      "name": "_semantic",
+      "name": "semantic",
       "description": "Facts, concepts, comparisons",
       "type_hint": "semantic",
       "children": {
         "services": {
-          "@id": "mif:namespace/_semantic/services",
+          "@id": "mif:namespace/semantic/services",
           "@type": "mif:Namespace",
           "name": "services",
           "description": "Observability services and the signals/registries they provide",
           "type_hint": "semantic"
         },
         "analysis": {
-          "@id": "mif:namespace/_semantic/analysis",
+          "@id": "mif:namespace/semantic/analysis",
           "@type": "mif:Namespace",
           "name": "analysis",
           "description": "Capability comparisons and market positioning",
@@ -200,15 +200,15 @@
         }
       }
     },
-    "_episodic": {
-      "@id": "mif:namespace/_episodic",
+    "episodic": {
+      "@id": "mif:namespace/episodic",
       "@type": "mif:Namespace",
-      "name": "_episodic",
+      "name": "episodic",
       "description": "Time-stamped product and roadmap signals",
       "type_hint": "episodic",
       "children": {
         "roadmap": {
-          "@id": "mif:namespace/_episodic/roadmap",
+          "@id": "mif:namespace/episodic/roadmap",
           "@type": "mif:Namespace",
           "name": "roadmap",
           "description": "GA dates, launches, deprecations, predictions",
@@ -216,15 +216,15 @@
         }
       }
     },
-    "_procedural": {
-      "@id": "mif:namespace/_procedural",
+    "procedural": {
+      "@id": "mif:namespace/procedural",
       "@type": "mif:Namespace",
-      "name": "_procedural",
+      "name": "procedural",
       "description": "Migration approaches and patterns",
       "type_hint": "procedural",
       "children": {
         "migrations": {
-          "@id": "mif:namespace/_procedural/migrations",
+          "@id": "mif:namespace/procedural/migrations",
           "@type": "mif:Namespace",
           "name": "migrations",
           "description": "Datadog-to-AWS-native migration patterns and case studies",
@@ -931,42 +931,42 @@
         "@type": "mif:DiscoveryPattern",
         "content_pattern": "\\b(CloudWatch|X-Ray|ADOT|OpenTelemetry|Managed Prometheus|Managed Grafana|Application Signals)\\b",
         "suggest_entity": "mif:entityType/observability-service",
-        "suggest_namespace": "_semantic/services"
+        "suggest_namespace": "semantic/services"
       },
       {
         "@id": "mif:pattern/observability/1",
         "@type": "mif:DiscoveryPattern",
         "content_pattern": "\\b(service catalog|service ownership|AppRegistry|myApplications|developer portal|IDP|service map)\\b",
         "suggest_entity": "mif:entityType/service-ownership-registry",
-        "suggest_namespace": "_semantic/services"
+        "suggest_namespace": "semantic/services"
       },
       {
         "@id": "mif:pattern/observability/2",
         "@type": "mif:DiscoveryPattern",
         "content_pattern": "\\b(parity|capability gap|pillar-by-pillar|vs\\.?\\s+Datadog)\\b",
         "suggest_entity": "mif:entityType/capability-comparison",
-        "suggest_namespace": "_semantic/analysis"
+        "suggest_namespace": "semantic/analysis"
       },
       {
         "@id": "mif:pattern/observability/3",
         "@type": "mif:DiscoveryPattern",
         "content_pattern": "\\b(migration|migrate)\\b.*\\b(case study|pattern|Datadog)\\b",
         "suggest_entity": "mif:entityType/migration-pattern",
-        "suggest_namespace": "_procedural/migrations"
+        "suggest_namespace": "procedural/migrations"
       },
       {
         "@id": "mif:pattern/observability/4",
         "@type": "mif:DiscoveryPattern",
         "content_pattern": "\\b(Gartner|Magic Quadrant|market (leader|position)|challenger)\\b",
         "suggest_entity": "mif:entityType/market-position",
-        "suggest_namespace": "_semantic/analysis"
+        "suggest_namespace": "semantic/analysis"
       },
       {
         "@id": "mif:pattern/observability/5",
         "@type": "mif:DiscoveryPattern",
         "content_pattern": "\\b(GA|generally available|re:Invent|end-of-support|maintenance mode|roadmap)\\b",
         "suggest_entity": "mif:entityType/roadmap-signal",
-        "suggest_namespace": "_episodic/roadmap"
+        "suggest_namespace": "episodic/roadmap"
       }
     ]
   }
