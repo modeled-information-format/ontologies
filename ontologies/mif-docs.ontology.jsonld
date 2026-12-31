@@ -141,6 +141,10 @@
       "@id": "mif:takesMetadata",
       "@type": "@json"
     },
+    "phrases": {
+      "@id": "mif:phrases",
+      "@type": "@json"
+    },
     "discovery": {
       "@id": "mif:discoveryConfig"
     },
@@ -169,7 +173,7 @@
   "@id": "mif:ontology/mif-docs",
   "@type": "mif:Ontology",
   "identifier": "mif-docs",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "description": "Document genres of the mif-docs suite and the relationships that connect them into a knowledge graph",
   "extends": [
     "mif:ontology/mif-base",
@@ -633,7 +637,8 @@
         "mif:entityType/product-requirements",
         "mif:entityType/decision-record",
         "mif:entityType/requirements-set",
-        "mif:entityType/feature-specification"
+        "mif:entityType/feature-specification",
+        "mif:entityType/design-spec"
       ],
       "to": [
         "mif:entityType/feature-specification",

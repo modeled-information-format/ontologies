@@ -37,6 +37,12 @@ this file tracks the corpus as a whole.
 
 ## [Unreleased]
 
+### Changed
+
+- **`mif-docs` 1.3.0** lets a `design-spec` start a `realized-by` relationship. The route
+  `kiro-traceability` goes from a design to its task plan that way, but the check refused such a
+  relationship. Nothing else in it changes.
+
 ## [0.7.0] - 2026-12-30
 
 ### Added
